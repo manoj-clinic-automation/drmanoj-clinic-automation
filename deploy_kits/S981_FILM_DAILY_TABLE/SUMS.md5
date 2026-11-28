@@ -1,0 +1,11 @@
+63633f344845357c1d6761a8e7beeb8f  ./KIT_ID.txt
+7b6527acabf13b693379e0c2cb2175a8  ./README.md
+cb6e212ea25c378b3ecc9118997a311e  ./TO_PINS.md5
+a5690a40cf10ca296c7d58915ec4ec18  ./from/xray_film.py
+3a8069ce85153271d6de8bf927ef2696  ./install_S981_FILM_DAILY_TABLE.sh
+9a071e1345b7904c72166682b767f888  ./make_s981.py
+06673dc760d8b7e2ccb366418737ccf4  ./probe_s981.py
+26eb0620fb8c7570898890e84f04dcf4  ./rehearse_s981.sh
+77356744395e17f2a7dc150be261f46e  ./s981_block.txt
+8f2f908009ac533068c0dee43628b5e2  ./to/xray_film.py
+eabf858fba98f74c23eda1521dda246c  ./walk_s981.py

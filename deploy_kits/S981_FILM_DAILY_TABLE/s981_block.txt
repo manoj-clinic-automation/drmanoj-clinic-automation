@@ -1,0 +1,86 @@
+def _s981_daily(con, today, ym, lang):
+    """S981 (his ask 19:28 28-Nov-2026): the daily film table, one per size, newest morning first -- opening (the films left that
+    morning) . billed (films on the X-ray slips from that morning to the day before the next count) . expected next morning
+    (opening - billed; + one box only when the billed films run past the old box: a box goes in only when the old one is at 0) .
+    actual next morning (the next count; 'new box' when the machine shows one went in) . used (the machine's own figure, the
+    log's) . difference = used - billed, the log's own gap with the log's own sign: plus = more films used than billed. A row sits
+    in the month of the day its span ENDS, as on the log. A stretch of uncounted mornings is ONE row; the newest count's row waits
+    for the next morning. Staff (Hindi) never see a held-back (pending) gap, nor the owner's 'check' word. Display only."""
+    hi = lang == "hi"
+    pb = int(_num_setting(con, "box.films"))
+    first, last = month_days(ym)
+    sp, ds = log_spans(con, today)
+    dset = set(ds)
+    lefts = {k: {r["day"]: r["left"] for r in readings(con, k, today)} for k in SIZE_KEYS}
+    head = (("Subah", "Shuru ki film (bachi)", "Parchi ki film", "Agli subah honi chahiye", "Agli subah asal", "Machine se lagi", "Farq")
+            if hi else ("Morning", "Opening (films left)", "Films billed", "Expected next morning", "Actual next morning",
+                        "Films used (machine)", "Difference (used − billed)"))
+    over = " <span class='sm'>· %s</span>" % ("parchi bachi film se zyada" if hi else "billed more than the films left")
+    out = []
+    for k in SIZE_KEYS:
+        rows = []
+        if ds and first.isoformat() <= ds[-1] <= last.isoformat():           # the newest count: its row waits for the next morning
+            d0 = ds[-1]
+            op = lefts[k].get(d0)
+            try:
+                bl = slip_films(con, _d(d0), today)[k]
+            except Exception:                                          # noqa: BLE001
+                bl = None
+            if op is not None and bl is not None:
+                ex = op - bl
+                nb = ""
+                if ex < 0:
+                    ex += pb
+                    nb = " <span class='sm'>· %s</span>" % ("naya box lagega" if hi else "a new box will go in")
+                rows.append("<tr class='off'><td>%s</td><td class='r'>%d</td><td class='r'>%d%s</td><td class='r'>%d%s</td><td class='r'>—</td>"
+                            "<td class='r'>—</td><td>%s</td></tr>" % (
+                                ddm(d0, lang), op, bl, " <span class='sm'>(%s)</span>" % ("ab tak" if hi else "so far"),
+                                ex, nb, "agli subah ki ginti ka intezaar" if hi else "waits for the next morning's count"))
+        for s in reversed(sp):
+            if not (first.isoformat() <= s["end"] <= last.isoformat()):   # the month of its end day, as the log
+                continue
+            op, act = lefts[k].get(s["p"]), lefts[k].get(s["q"])
+            if op is None or act is None:
+                continue
+            bl = int(s["slips"][k])
+            used = int(s["machine"][k])                                   # the log's own figure
+            df = int(s["gap"][k])                                         # the log's own gap, its own sign
+            ex = (op - bl + pb) if (s["load"][k] and bl >= op) else (op - bl)
+            lab = ddm(s["p"], lang)
+            if s["end"] != s["p"]:                    # a row covering more than one day: how many working mornings had no count
+                gone = [x for x in (_d(s["p"]) + dt.timedelta(days=i) for i in range(1, (_d(s["q"]) - _d(s["p"])).days))
+                        if x.weekday() != 6 and x.isoformat() not in dset]        # Sundays are not counting days; a late count was counted
+                lab += " <span class='sm'>→ %s%s</span>" % (dm(s["end"]), (" · " + (("%d subah ginti nahi hui" % len(gone)) if hi else
+                                                            ("%d morning%s not counted" % (len(gone), "" if len(gone) == 1 else "s"))))
+                                                            if gone else "")
+            nb = (" <span class='sm'>· %s</span>" % ("naya box (purana 0 par)" if hi else "new box (the old one at 0)")) if s["load"][k] else ""
+            held = hi and s.get("pending")
+            if held:
+                usedc = dfc = "<td>%s</td>" % _esc(PEND_HI)
+            else:
+                usedc = "<td class='r'>%d</td>" % used
+                dfc = "<td class='r'><span class='%s'>%s</span>%s</td>" % (
+                    "okc" if df == 0 else "gapc", ("%+d" % df) if df else "0",
+                    (" <span class='gapc'>· check: several days uncounted — may be off by a box</span>")
+                    if (s.get("check") and not hi) else "")
+            if held:                       # staff, held back: no billed, no expected, no used, no difference -- the gap cannot be worked out
+                rows.append("<tr><td>%s</td><td class='r'>%d</td><td class='r'>—</td><td class='r'>—</td><td class='r'>%d%s</td>%s%s</tr>" % (
+                    lab, op, act, nb, usedc, dfc))
+            else:
+                rows.append("<tr%s><td>%s</td><td class='r'>%d</td><td class='r'>%d</td><td class='r'>%d%s</td><td class='r'>%d%s</td>%s%s</tr>" % (
+                    " class='gp'" if df else "", lab, op, bl, ex, over if ex < 0 else "", act, nb, usedc, dfc))
+        out.append("<div class='card'><h3>%s — %s</h3><table class='grid'><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>" % (
+            ("Roz ka film hisaab" if hi else "Daily film table"), SIZE_LABEL[k], "".join("<th>%s</th>" % h for h in head),
+            "".join(rows) or "<tr><td colspan='7'>—</td></tr>"))
+    out.append("<p class='mut'>%s</p>" % (
+        "Honi chahiye = shuru ki film minus parchi ki film (parchi purane box se zyada ho to naya box: + 150). Machine se lagi = "
+        "ginti se (naya box: purane box ki saari bachi + naye box se lagi). Farq = machine se lagi minus parchi ki film: plus matlab "
+        "parchi se zyada film lagi." if hi else
+        "Expected = opening minus films billed (+ 150 when the billed films run past the old box: a new box goes in only at 0). "
+        "Films used = from the two counts (with a new box: all the old box's films left + those used from the new one), the same "
+        "figure as the log below. Difference = films used minus films billed, the log's own gap: a plus means more films were used "
+        "than billed."))
+    return "".join(out)
+
+
+def _contacts_card(con, lang, own):

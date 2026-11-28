@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S543 close** (the Sanjeevni chat, full EOS), 28-Nov-2026, evening — the Sanjeevni sections refreshed here (CCM counted whole; the batch swap next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S546 close** (the Sanjeevni chat, full EOS), 28-Nov-2026, evening — the Sanjeevni sections refreshed here (the batch swap live; STOCK as its own section next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S543 close** (the Sanjeevni chat, full EOS), 28-Nov-2026, evening — the Sanjeevni sections refreshed here (CCM counted whole; the batch swap next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S544 close** (the parent, Opus 5.5, full EOS), 28-Nov-2026, evening — the parent's sections refreshed here (the morning check matches money against money); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S541 close** (the parent, Opus 5.5, full EOS), 28-Nov-2026, afternoon — the parent's sections refreshed here (the certificate lands by itself; the refunds-and-gaps screens final); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S542 close** (the Sanjeevni chat, full EOS), 28-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the Stock check page v10 live; CCM's pack next); the other projects' sections as their closes left them.
@@ -1615,23 +1616,26 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S543 close (28-Nov, 18:0x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S546 close (28-Nov, 19:4x)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **TRUECEPROL OD, OXFLIN-OZ, HISTOCALAMIN LOTION (exp Dec-26) — last selling day 30-Nov.** If the batch-swap build is not live by then, Darpan can make the two STOCK bills by hand (one sale on the old batches, one return on the newer, same rate).
+2. **TRUECEPROL OD, OXFLIN-OZ, HISTOCALAMIN LOTION — last selling day Monday 30-Nov:** make sure Darpan makes the two STOCK bills (his Stock milaan card lists them).
 3. **Ask Amir to key his two Stock Issue cards** (27-11: six items; 28-11: DFO MR).
-4. **Then open a fresh Sanjeevni chat with Opus and type `start`** — session 546 builds the batch swap.
+4. **Then open a fresh Sanjeevni chat with Opus and type `start`** — session 547 builds STOCK as its own section.
 5. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
-6. *(optional)* delete `D:\dr-manoj-git\_to_delete_S543\` (four duplicate files).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S543 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S546 close
 
-1. The batch swap (D1113): Darpan's shelf check, the two STOCK bills, closed by the next sale report; STOCK its own section beside Home and Procedures; Batch swaps collapsed on your Expiry watch page.
+1. STOCK as its own section beside Home and Procedures everywhere (D1113), then the swap's judge reads the bill name.
 2. Your monthly exports confirmed on your phone, one by one and when the set is in (D1114).
-3. Watch S975 / S976's first days; the purchase import keeping one row per bill line (F-1710). PARKED by your word: the AutoHotkey runner; the order-list kit.
+3. Watch the batch swap's first days; the purchase import keeping one row per bill line (F-1710). PARKED by your word: the AutoHotkey runner; the order-list kit.
+
+## ✅ DONE AT THE S546 CLOSE — 28-Nov-2026 (the Sanjeevni project)
+
+- The batch swap live (kit S979, 19:31): Darpan's shelf check and two STOCK bills, closed by the next sale report; your Batch swaps section and red push. Tonight: 5 cases, 3 due by 30-Nov.
 
 ## ✅ DONE AT THE S543 CLOSE — 28-Nov-2026 (the Sanjeevni project)
 
