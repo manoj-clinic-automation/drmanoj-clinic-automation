@@ -26,8 +26,9 @@ cash" (safe). The parent's `finance_app.py` / `finance_ingest.py` need no change
 | `/root/finance/sanjeevni_cash.py` | 818ed0a2 → 10cf9e5e | month rows: `stock_p`, `stock_back_p`; "other" and cash income never hold a STOCK rupee |
 | `/root/finance/sanjeevni_approvals.py` | b9d27f27 → e194c0bb | the Hub's month: `stock`, `stock_back` |
 | `/root/finance/finance_ui/finance_approvals.html` | 0f1a517e → 34141b06 | the Hub: the month's stock adjustment; the day's STOCK line before "Cash received"; returns: a STOCK group, never counter / non-cash |
-| `/root/finance/sanjeevni_day.py` | c0f11163 → 1fdee065 | the Hub's day: STOCK out of "Without cash", its own `stock` line, "Cash received" never counts it; a STOCK return named as such |
+| `/root/finance/sanjeevni_day.py` | c0f11163 → af5f979c | the Hub's day: STOCK out of "Without cash", its own `stock` line, "Cash received" never counts it; a STOCK return named as such |
 | `/root/finance/sale_check.html` | 53cf611f → 0ac532f8 | Bhati's sale check: the STOCK line before "Cash mila", never inside "Home / Procedure dawa" |
+| `/root/finance/sale_check.py` | 5a0bf967 → 00126cf6 | Bhati's day payload carries the STOCK line to his page (re-look MUST) |
 | `/root/finance/returns_kinds.py` | a1b9ea77 → 4f085370 | a STOCK return: its own count and group, out of the counter returns and the %, never his OK, never "can't be checked"; the % base never holds a STOCK rupee |
 | `/root/finance/bank_match.py` | 6ada9a34 → 16007613 | a STOCK bill is never looked for in the bank |
 | `/root/finance/batch_swap.py` | 5ed7cdc7 → c2ae0531 | the judge: on a day with a bill NAMED STOCK, a bill whose text is known and is not STOCK is never his; a named lone return is his half; a line one case holds is never another's |
@@ -35,9 +36,9 @@ cash" (safe). The parent's `finance_app.py` / `finance_ingest.py` need no change
 The sale check's "home/procedure not deducted" (`sale_check.py`, unchanged) reads the home / procedure words only, so a STOCK bill never
 appears there; its page shows the STOCK line. Nothing in the database is changed at install; rows appear when Darpan's first STOCK bills come in a sale report.
 
-**Reviews.** Cold review NOT SAFE: 3 MUST (the Hub's day / Bhati's sale check took the STOCK sale off 'Cash received' with no return back — a false 'zyada' on every swap day; the STOCK return named a home-medicine return; the judge skipped a whole day whose names were not yet in) + 9 SHOULD — all MUST and 7 SHOULD built in (S5: the parent's month_read.py has no stock line — named to the parent; S8/S9 noted).
+**Reviews.** Cold review NOT SAFE: 3 MUST (the Hub's day / Bhati's sale check took the STOCK sale off 'Cash received' with no return back — a false 'zyada' on every swap day; the STOCK return named a home-medicine return; the judge skipped a whole day whose names were not yet in) + 9 SHOULD — all MUST and 7 SHOULD built in (S5: the parent's month_read.py has no stock line — named to the parent; S8/S9 noted). Second look SAFE (SHOULDs built in: the module check under the service's own python, undo refuses to revert a later kit, a truthful restore message). Re-look: 1 MUST (Bhati's payload never carried the STOCK line -- `sale_check.py` added) + 2 SHOULD (the STOCK return matched exactly) built in.
 
-**Proof.** `walk_s982.py` 44/44 (twice) on made-up 2099 days over a COPY of the live database (a same-day pair, a lone sale, a lone
+**Proof.** `walk_s982.py` 45/45 (twice) on made-up 2099 days over a COPY of the live database (a same-day pair, a lone sale, a lone
 return, a customer "STOCKIST RAM", home medicine as before), each day against its twin without STOCK: Darpan's expected cash, his
 card, the month lists and cash income identical; the control red on the live files (22 checks — today a STOCK return counts as a counter
 return and a lone STOCK sale lands in Darpan's cash). S979's, S927's and S939's walks the same on old and new files (S930's and S399's

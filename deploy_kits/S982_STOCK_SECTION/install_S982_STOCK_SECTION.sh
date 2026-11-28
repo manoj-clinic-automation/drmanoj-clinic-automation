@@ -19,6 +19,7 @@
 #   /root/finance/batch_swap.py      5ed7cdc7   : the judge takes only bills NAMED STOCK once the day's names are in
 #   /root/finance/sale_check.html    53cf611f   : Bhati's sale check: the STOCK line, never inside home / procedure
 #   /root/finance/darpan_card.html   8510c9cb   : Darpan's card: the STOCK category and its net cash words
+#   /root/finance/sale_check.py      5a0bf967   : Bhati's day payload carries the STOCK line to his page
 #  One line:
 #    cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s982kit && \cp -rp /root/deploy/repo/deploy_kits/S982_STOCK_SECTION /tmp/s982kit && bash /tmp/s982kit/install_S982_STOCK_SECTION.sh
 #  (DRY=1 before bash: every gate, the walks and the proof on copies; NOTHING written.)
@@ -37,7 +38,8 @@ FILES=("finance/day_resync.py 0480d1cc06c32d39f39d640b4477cd79" "finance/returns
        "finance/darpan_app.py e9e69393d7be4096ee7658cb34b1889c" "finance/darpan_kal.py b9967ca69527783870b941b4ab28ded3"
        "finance/darpan_kal.html f9fc6cfec1aeb1ef51993113617af9a8" "finance/darpan_month.html cee5478bc7384812c787c5149283854f"
        "finance/bank_match.py 6ada9a3468cfd95a6eebf727753bfc89" "finance/batch_swap.py 5ed7cdc7b24032d57c039c9f6e2301b4"
-       "finance/sale_check.html 53cf611fa9d1ba012cfec128108dda0b" "finance/darpan_card.html 8510c9cbadffa42a7d4c49baff1e2aae")
+       "finance/sale_check.html 53cf611fa9d1ba012cfec128108dda0b" "finance/darpan_card.html 8510c9cbadffa42a7d4c49baff1e2aae"
+       "finance/sale_check.py 5a0bf9676c02f303791329c0fb744305")
 NEWF="finance/stock_adj.py"
 READS=("finance/finance_app.py 15f6b32b" "finance/finance_ingest.py e5853428" "finance/finance_returns_audit.py b9dc1f9f"
        "finance/expiry_watch.py 38805560" "finance/stockmatch.py ffcbe936" "finance/stock_watch.py 02894900")
@@ -75,7 +77,7 @@ ALL=1
 for e in "${FILES[@]}" "$NEWF x"; do n="${e%% *}"; to="$(to_of "$n")"
   [ -n "$to" ] && [ "$(m5 "$(kf "$n")")" = "$to" ] || { say "!! [1/6] the kit's $(basename "$n") is not at its TO pin - nothing installed"; exit 1; }
   [ "$(m5 "$ROOT/$n")" = "$to" ] || ALL=0; done
-if [ "$ALL" = 1 ]; then say "$KIT: ALREADY INSTALLED - the fifteen files are at the new version."; exit 0; fi
+if [ "$ALL" = 1 ]; then say "$KIT: ALREADY INSTALLED - the sixteen files are at the new version."; exit 0; fi
 mkdir -p "$SCR" && chmod 700 "$SCR" || { say "!! cannot make $SCR - nothing installed"; exit 1; }
 if [ "${DRY:-0}" = 1 ]; then say "[1/6] DRY RUN: kit gates green; no lock"
 elif mkdir "$LOCK" 2>/dev/null; then TOOK_LOCK=1; echo "$KIT $(date '+%Y-%m-%d %H:%M:%S')" > "$LOCK/owner"; say "[1/6] kit gates green; the build lock taken by $KIT"
@@ -86,7 +88,7 @@ for e in "${FILES[@]}"; do n="${e%% *}"; fr="${e#* }"
 for r in "${READS[@]}"; do n="${r% *}"; p="${r#* }"; [ "$(m5 "$ROOT/$n" | cut -c1-8)" = "$p" ] || stop "!! [2/6] $ROOT/$n is not at $p - STOP, nothing installed. Tell Claude."; done
 for p in "$APY" "$VPY"; do PYTHONPYCACHEPREFIX="$SCR/pyc" "$p" -W ignore -m py_compile "$KDIR"/*.py || stop "!! [2/6] a file does not compile on $p - nothing installed"; done
 ST=$(cd /tmp && PYTHONPYCACHEPREFIX="$SCR/pyc" "$APY" -B "$KDIR/stock_adj.py" 2>&1 | tail -1); [ "$ST" = "stock_adj selftest 13 ok" ] || stop "!! [2/6] stock_adj's own test: $ST - nothing installed"
-say "[2/6] the fourteen files at their FROM pins, stock_adj.py new; finance_app / finance_ingest / finance_returns_audit / expiry_watch / stockmatch / stock_watch at their pins; the kit compiles on both pythons; $ST"
+say "[2/6] the fifteen files at their FROM pins, stock_adj.py new; finance_app / finance_ingest / finance_returns_audit / expiry_watch / stockmatch / stock_watch at their pins; the kit compiles on both pythons; $ST"
 # [3/6] the walk on made-up 2099 days over a COPY of the live database (twice), the control red on the live files, the earlier walks the SAME, every live figure the same
 for side in new old; do mkdir -p "$SCR/$side/finance_ui" "$SCR/$side/spine"
   \cp -p "$ROOT"/finance/spine/*.py "$ROOT"/finance/spine/*.json "$SCR/$side/spine/" 2>/dev/null
@@ -98,7 +100,7 @@ for e in "${FILES[@]}" "$NEWF x"; do n="${e%% *}"; case "$n" in finance/finance_
 for c in W A B; do py -c "import sqlite3,sys; s=sqlite3.connect('file:%s?mode=ro' % sys.argv[1], uri=True); d=sqlite3.connect(sys.argv[2]); s.backup(d); d.close(); s.close()" "$LIVE_DB" "$SCR/copy$c.db" >/dev/null
   [ -s "$SCR/copy$c.db" ] || stop "!! [3/6] could not take a copy of the database - nothing installed"; done
 W1=$(py "$KDIR/walk_s982.py" "$SCR/new" "$SCR/copyW.db"); R1=$(echo "$W1" | tail -1)
-case "$R1" in "WALK "*) a=${R1#WALK }; [ "${a%/*}" = "${a#*/}" ] && [ "${a%/*}" -ge 44 ] || { echo "$W1" | grep "^FAIL" | cut -c1-200; stop "!! [3/6] the walk: $R1 - nothing installed"; };;
+case "$R1" in "WALK "*) a=${R1#WALK }; [ "${a%/*}" = "${a#*/}" ] && [ "${a%/*}" -ge 45 ] || { echo "$W1" | grep "^FAIL" | cut -c1-200; stop "!! [3/6] the walk: $R1 - nothing installed"; };;
   *) echo "$W1" | tail -5 | cut -c1-200; stop "!! [3/6] the walk did not finish - nothing installed";; esac
 W2=$(py "$KDIR/walk_s982.py" "$SCR/new" "$SCR/copyW.db"); [ "$(echo "$W2" | tail -1)" = "$R1" ] || stop "!! [3/6] the walk a second time: $(echo "$W2" | tail -1) - nothing installed"
 W0=$(py "$KDIR/walk_s982.py" "$SCR/old" "$SCR/copyW.db")
@@ -139,7 +141,7 @@ print('S982 modules ok', stock_adj.KIT, all(getattr(m,'KIT_S982','')=='S982_STOC
 case "$TK" in "S982 modules ok S982_STOCK_SECTION True True True") ;; *) restore "the modules do not load ($TK)";; esac
 sleep "${NAP:-3}"; LG=$(flog); bad=$(echo "$LG" | grep -iE "stock_adj|day_resync\.py|returns_kinds\.py|sanjeevni_cash\.py|sanjeevni_approvals\.py|sanjeevni_day\.py|darpan_app\.py|darpan_kal\.py|batch_swap\.py|not mounted" | head -3)
 [ -z "$bad" ] || restore "the service log after the restart: $(echo "$bad" | head -1 | cut -c1-120)"
-say "[4/6] fifteen files placed and read back; $FSVC restarted $(TZ=Asia/Kolkata date '+%H:%M IST'), finance healthz $c1, the doors answer, the modules load, the log clean"
+say "[4/6] sixteen files placed and read back; $FSVC restarted $(TZ=Asia/Kolkata date '+%H:%M IST'), finance healthz $c1, the doors answer, the modules load, the log clean"
 [ "${REHEARSE_RED_AT:-}" = 5 ] && restore "rehearsal: a forced red at [5/6]"
 RD=$(cd "$ROOT/finance" && FINANCE_DB="$LIVE_DB" PYTHONPYCACHEPREFIX="$SCR/pyc" timeout 300 "$VPY" -W ignore -B -c "
 import sqlite3,stock_adj

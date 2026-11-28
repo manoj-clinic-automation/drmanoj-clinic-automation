@@ -248,7 +248,7 @@ E["batch_swap.py"] = [
 # ---------------------------------------------------------------- S982 review round 1 (cold review M1-M3, S1-S4, S6, S7)
 E["sanjeevni_day.py"] += [
  ('        if not x["name"] and x["is_return"] and any(k and k in r for r in adj_reasons):\n',
-  '        if not x["name"] and x["is_return"] and _s982 is not None and any(k and k in r and _s982.is_stock_adj(r) for r in adj_reasons):\n'
+  '        if not x["name"] and x["is_return"] and _s982 is not None and any(k and r.startswith(_s982.ADJ_WORD + k + ":") for r in adj_reasons):\n'
   '            x["name"] = S982_LABEL                       # S982: the batch swap\'s STOCK return, never a home-medicine return\n'
   '        if not x["name"] and x["is_return"] and any(k and k in r for r in adj_reasons):\n'),
  ('               for b, (h, t, a) in nc_by_bill.items() if b not in rul]\n'
@@ -284,6 +284,11 @@ E["finance_approvals.html"] += [
   "'<div class=\"mut\">none this month</div>')+'</details>';\n    var sk=notes.filter(function(n){return n.stock});\n"
   "    if(sk.length) h+='<details style=\"margin:8px 0\"><summary><b>STOCK bills — the batch swap · '+sk.length+'</b> <span class=\"mut\">not a customer\\'s return; never in the counter %</span></summary><div class=\"tblwrap\"><table>'+head+'<tbody>'+sk.map(function(n){return cnLineHtml(n,j,notes.indexOf(n))}).join(\"\")+'</tbody></table></div></details>';\n"
   "    var S=K.settings||{};"),
+]
+E["sale_check.py"] = [
+ ('                cash_received=v["cash_received"], cash_received_p=v["cash_received_p"],\n',
+  '                stock=v.get("stock"),                    # S982: the STOCK line (the batch swap) reaches Bhati\'s page\n'
+  '                cash_received=v["cash_received"], cash_received_p=v["cash_received_p"],\n'),
 ]
 E["darpan_card.html"] = [
  ("  '(sale − UPI − ghar − procedure)</span></span><span class=\"v\">'+", "  '(sale − UPI − ghar − procedure − STOCK)</span></span><span class=\"v\">'+"),

@@ -207,6 +207,13 @@ check("F2 the Hub's 'Cash received' (and so Bhati's sale check) = the twin's, pa
       [dv2[k].get("cash_received_p") for k in sorted(dv2)])
 check("F3 STOCK is out of 'Without cash' and on its own line", not any(x.get("bill") == "A999901" for x in wl) and
       ((dv or {}).get("stock") or {}).get("net_p") == 0 and len(((dv or {}).get("stock") or {}).get("list") or []) == 2, (dv or {}).get("stock"))
+try:
+    scm = importlib.import_module("sale_check")
+    pl = scm.day_payload(con, "2099-01-06", "bhati") or {}
+    check("F4 Bhati's sale check receives the STOCK line (and its Cash mila = the twin's)", (pl.get("stock") or {}).get("net_p") == X and
+          pl.get("cash_received_p") == (scm.day_payload(con, "2099-02-06", "bhati") or {}).get("cash_received_p"), (pl.get("stock"), pl.get("cash_received_p")))
+except Exception as ex:                                          # noqa: BLE001
+    check("F4 Bhati's sale check (ran)", False, "%s: %s" % (type(ex).__name__, ex))
 check("F1b home medicine still Home medicine", any(x.get("bill") == "A9152" and x.get("head") == "Home medicine" for x in wl))
 
 # ------------------------------------------------------------------ G: Darpan's card (darpan_app)

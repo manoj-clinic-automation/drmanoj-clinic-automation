@@ -392,7 +392,7 @@ def day_view(con, iso, unit="medical"):
         if x["is_return"]:                                   # S869: the patient as typed, the ID, the mobile (his own page)
             x["patient"] = typed.get(k) or w.get("name") or ""
             x["items_value"] = rs(sum(i["value_p"] for i in x["items"] if i.get("value_p") is not None)) if x["items"] else None
-        if not x["name"] and x["is_return"] and _s982 is not None and any(k and k in r and _s982.is_stock_adj(r) for r in adj_reasons):
+        if not x["name"] and x["is_return"] and _s982 is not None and any(k and r.startswith(_s982.ADJ_WORD + k + ":") for r in adj_reasons):
             x["name"] = S982_LABEL                       # S982: the batch swap's STOCK return, never a home-medicine return
         if not x["name"] and x["is_return"] and any(k and k in r for r in adj_reasons):
             x["name"] = "Home-medicine return -- goods back, no cash refunded"
