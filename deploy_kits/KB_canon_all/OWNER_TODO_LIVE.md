@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S546 close** (the Sanjeevni chat, full EOS), 28-Nov-2026, evening — the Sanjeevni sections refreshed here (the batch swap live; STOCK as its own section next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S545 close** (the parent, Opus 5.5, full EOS), 28-Nov-2026, evening — the parent's sections refreshed here (the staff taps, the film count and the daily film table); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S546 close** (the Sanjeevni chat, full EOS), 28-Nov-2026, evening — the Sanjeevni sections refreshed here (the batch swap live; STOCK as its own section next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S543 close** (the Sanjeevni chat, full EOS), 28-Nov-2026, evening — the Sanjeevni sections refreshed here (CCM counted whole; the batch swap next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S544 close** (the parent, Opus 5.5, full EOS), 28-Nov-2026, evening — the parent's sections refreshed here (the morning check matches money against money); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S541 close** (the parent, Opus 5.5, full EOS), 28-Nov-2026, afternoon — the parent's sections refreshed here (the certificate lands by itself; the refunds-and-gaps screens final); the other projects' sections as their closes left them.
@@ -557,7 +558,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S544 close (28-Nov, 17:0x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S545 close (28-Nov, 20:0x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -588,6 +589,10 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S510\S510_CALL_CONSOLE_ROADMAP_v1.md
 ```
 https://followup.dr-manoj.in/finance/slips?s=approve
 ```
+
+**1a25 · THE X-RAY FILM COUNT WORKS AGAIN, AND THE DAILY FILM TABLE (live 19:1x / 19:51 28-Nov), NOTHING TO DO.** Staff tick "Haan, naya box lagaya gaya" when the count went up; you get a line when they do. The table at the top of `https://followup.dr-manoj.in/finance/slips/film/log`: each morning per size — films left, billed, expected, actual, used, difference (plus = more used than billed). Next session: one plan for the four X-ray pages, with a screen for your look.
+
+**1a24 · THE STAFF SETTLE THE MORNING'S MONEY CARDS THEMSELVES (live 19:1x 28-Nov), NOTHING TO DO.** Parchi banayein (the next blank parchi number filled in), Register galat likha (one tap; a line to your phone for every fix), Refund tha (cash), Pata nahi (to your phone once), Sab ho gaya; a Day check tile for Shavez, Shivani and Alisha.
 
 **1a23 · THE MORNING CHECK MATCHES MONEY AGAINST MONEY (live 16:52 28-Nov), NOTHING TO DO.** From the next register save: no payment-mode cards and no Docterz corrections the next morning; register more → one card with the day's unpaid patients (make the parchi, it settles itself); register less by one bill → reception's card (register wrong, or who did not pay — that one comes to you for approval as every radd does); anything nobody can explain → one push to your phone, once per item; the all-clear push carries the day's sum. Next: the staff taps (the late slip in one tap, the register one-tap fix, "Sab ho gaya").
 
@@ -740,6 +745,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S545 CLOSE — 28-Nov-2026 (the parent, Opus 5.5)
+
+- **The staff taps (S978, live 19:1x 28-Nov):** the morning's money cards settled by the staff in one tap each — the late parchi, the register fix (pushed to you), the cash refund, "Pata nahi", "Sab ho gaya"; the Day check tile; the register opening on yesterday in the morning.
+- **The film count unstuck (S980, live 19:1x):** no count had been saved since 9-Nov; a higher count with the new-box tick now saves.
+- **The daily film table (S981, live 19:51)** on the film log.
 
 ## ✅ DONE AT THE S544 CLOSE — 28-Nov-2026 (the parent, Opus 5.5)
 
