@@ -1,0 +1,15 @@
+2786a17bc07eb38a23f541ea42d64cd3  finance/day_resync.py
+4f085370d2daf6a82c6d9399d482d5ac  finance/returns_kinds.py
+10cf9e5ed328d6a04f5c32dcbc7802ba  finance/sanjeevni_cash.py
+e194c0bb7c20026f9b91e2da4a57f19e  finance/sanjeevni_approvals.py
+1fdee065481bea9ea23414acba8375e7  finance/sanjeevni_day.py
+1bc7c7df4b689268d197226f1d1a2a1c  finance/darpan_app.py
+52b55b932b4678f5fc3c89be9c93ab7e  finance/darpan_kal.py
+be840dbfb066cf9b5cb47ee227ccc33a  finance/darpan_kal.html
+2b26cfb1908adec0a7252f633dcab36f  finance/darpan_month.html
+160076131ee3a354c01ed1bbbf02ae47  finance/bank_match.py
+c2ae0531c9b026dc6127a8e0e2f410dc  finance/batch_swap.py
+0ac532f8f61b03735508cd1c6d48ed6c  finance/sale_check.html
+679643d8a8f99465213a4843c2da00f1  finance/darpan_card.html
+834b7c663aae240f49ad5057cce635b2  finance/stock_adj.py
+34141b06120388de24b4d0ce7bc1d9ee  finance/finance_ui/finance_approvals.html
