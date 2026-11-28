@@ -1,0 +1,9 @@
+e8538b0808b4bd790b00ed6de1a4f9d3  KIT_ID.txt
+70ed986341f39295491201b59bb38f76  README.md
+a381fd364953d847498a1e1b2442caba  cert_doctor.py
+a147f5f226f3769b19e631d6816620e0  cert_watch.py
+10ca7a9f6c2bbff2fd1c1c1ad159d753  clinic_doctor.py
+355d8d3c0e54f58b647d1c219a898f50  freshness_legs.json
+d5a13f21534bc8278b229859379257d1  install_S983_CERT_DOCTOR.sh
+c8c2d84a5da099f92ee33db29d73de38  walk_s578.py
+44a2d410f88a75b242e32dc237e0e189  walk_s983.py
