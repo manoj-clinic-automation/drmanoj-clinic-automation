@@ -330,3 +330,5 @@ _scratch/
 !deploy_kits/S983_CERT_DOCTOR/freshness_legs.json
 # S985 (29-Nov-2026, the parent, S549): the kit walk's request list (paths and login names only, no numbers; in SUMS.md5). Exact path.
 !deploy_kits/S985_ONE_XRAY_PLACE/reqs_s985.json
+# S987 (29-Nov-2026, the parent, S549): S985's walk request list carried in the kit (paths and login names only; in SUMS.md5). Exact path.
+!deploy_kits/S987_XRAY_TODAY_MONTH/reqs_s985.json

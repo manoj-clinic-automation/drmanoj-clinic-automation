@@ -1,0 +1,14 @@
+26d48d6fff2628f04826b50fa030864d  KIT_ID.txt
+4c91c3f344b5e53443427c46d251d7b2  README.md
+d30fdef3846ffa5087224be2ba2b99fe  TO_PINS.md5
+4c73fb024dba6dfacb67f89cd9116ec5  check_s987.py
+a8c9e0aeb072dd47e22ad5e3b6a97add  edge_s987.py
+d299a5402468713651cb32fc582988cf  from/xray_place.py
+98ba3856f5e59a60d93b78566845da73  harness_s985.py
+e06d812f30e771625cf19220c1dbc912  install_S987_XRAY_TODAY_MONTH.sh
+b69800d7a55d54690926c28de8b10ebe  rehearse_s987.sh
+0384d47146ee73e2de508aed7b35bbe6  reqs_s985.json
+58d754fb8145a44685ed777b6cd612bc  s985from/clinic_lists.py
+8f2f908009ac533068c0dee43628b5e2  s985from/xray_film.py
+07dc60072c0b5d62255c0c28ef7d6925  to/xray_place.py
+3ab1a91958e768556676e88707f2af8f  walk_s985.py
