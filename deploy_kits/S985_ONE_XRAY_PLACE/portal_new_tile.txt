@@ -1,0 +1,17 @@
+    {"icon": "\U0001F39E\uFE0F", "name": "X-rays",
+     # S985 NEW (owner, 29-Nov-2026 00:39, D1120). ONE place for everything about X-rays: Today (films left, days left, the
+     # order line, the last counted morning, Needs you, the month so far) . Film & stock . X-ray list . Costs (the Scan App's
+     # page, read only) . Prices & films per X-ray. His alone (the page refuses every other login); Dr Bhawna's "only" list
+     # keeps it off her home.
+     "desc": "Today \u00b7 film & stock \u00b7 list \u00b7 costs \u00b7 prices",
+     "live": True,
+     "url": "/finance/slips/xray",
+     "roles": ["doctor"]},
+    {"icon": "\U0001F4CA", "name": "Procedures",
+     # S689 NEW (owner, 01-Nov-2026, D812) as "X-ray & procedures"; S985 (D1120): renamed Procedures -- the X-ray list moved
+     # to the X-rays tile. His own procedures list from 1-Oct-2026: amounts, a month or a from-to range, a search box, Docterz-
+     # only charges, Excel. The page is his alone. Dr Bhawna's "only" list in tile_grants.json keeps it off her home.
+     "desc": "Procedure list \u00b7 search \u00b7 Excel",
+     "live": True,
+     "url": "/finance/slips/lists/proc",
+     "roles": ["doctor"]},

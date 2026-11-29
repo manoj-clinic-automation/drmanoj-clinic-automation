@@ -1,0 +1,8 @@
+    {"icon": "\U0001F4CA", "name": "X-ray & procedures",
+     # S689 NEW (owner, 01-Nov-2026, D812). His own X-ray list and procedures list from 1-Oct-2026: amounts, a month or a
+     # from-to range, a search box (patient, clinic ID, slip no., procedure), Docterz-only charges, Excel. The page is his alone:
+     # the server refuses every other login. Dr Bhawna's "only" list in tile_grants.json keeps it off her home.
+     "desc": "X-ray & procedure lists \u00b7 search \u00b7 Excel",
+     "live": True,
+     "url": "/finance/slips/lists",
+     "roles": ["doctor"]},
