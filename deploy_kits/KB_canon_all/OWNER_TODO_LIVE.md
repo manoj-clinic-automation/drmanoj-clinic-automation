@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S545 close** (the parent, Opus 5.5, full EOS), 28-Nov-2026, evening — the parent's sections refreshed here (the staff taps, the film count and the daily film table); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S547 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, night — the Sanjeevni sections refreshed here (STOCK as its own section live; Darpan's card next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S548 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, night — the parent's sections refreshed here (the certificates section; one X-ray place approved); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S545 close** (the parent, Opus 5.5, full EOS), 28-Nov-2026, evening — the parent's sections refreshed here (the staff taps, the film count and the daily film table); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S546 close** (the Sanjeevni chat, full EOS), 28-Nov-2026, evening — the Sanjeevni sections refreshed here (the batch swap live; STOCK as its own section next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S543 close** (the Sanjeevni chat, full EOS), 28-Nov-2026, evening — the Sanjeevni sections refreshed here (CCM counted whole; the batch swap next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S544 close** (the parent, Opus 5.5, full EOS), 28-Nov-2026, evening — the parent's sections refreshed here (the morning check matches money against money); the other projects' sections as their closes left them.
@@ -558,7 +560,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S545 close (28-Nov, 20:0x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S548 close (29-Nov, 00:5x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -589,6 +591,8 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S510\S510_CALL_CONSOLE_ROADMAP_v1.md
 ```
 https://followup.dr-manoj.in/finance/slips?s=approve
 ```
+
+**1a26 · THE WEBSITES' CERTIFICATES RENEW THEMSELVES (live 00:04 29-Nov), NOTHING TO DO.** Every hour the server reads each site's certificate as a browser does (family.dr-manoj.in included); at 12 days or fewer it fixes it at night by itself; your phone hears only when it fixed one or could not. `clinic-doctor` shows them as section 4. **ONE X-RAY PLACE** — your ok 00:39; built next session.
 
 **1a25 · THE X-RAY FILM COUNT WORKS AGAIN, AND THE DAILY FILM TABLE (live 19:1x / 19:51 28-Nov), NOTHING TO DO.** Staff tick "Haan, naya box lagaya gaya" when the count went up; you get a line when they do. The table at the top of `https://followup.dr-manoj.in/finance/slips/film/log`: each morning per size — films left, billed, expected, actual, used, difference (plus = more used than billed). Next session: one plan for the four X-ray pages, with a screen for your look.
 
@@ -745,6 +749,11 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S548 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
+
+- **The certificates section (S983, live 00:04 29-Nov):** every website's certificate read hourly as a browser sees it; renewed by itself at night when 12 days or fewer remain; a line to your phone only when fixed or not fixable; section 4 of clinic-doctor; the health line "certificate doctor".
+- **One X-ray place** — the screen approved (00:39); the build next session.
 
 ## ✅ DONE AT THE S545 CLOSE — 28-Nov-2026 (the parent, Opus 5.5)
 
@@ -1627,22 +1636,25 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S546 close (28-Nov, 19:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S547 close (29-Nov, 01:xx)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **TRUECEPROL OD, OXFLIN-OZ, HISTOCALAMIN LOTION — last selling day Monday 30-Nov:** make sure Darpan makes the two STOCK bills (his Stock milaan card lists them).
+2. **Then open a fresh Sanjeevni chat with Opus and type `start`** — session 550 confirms Darpan's STOCK bills on this morning's report, then fixes his cash card (₹1,144 on 26-Nov).
 3. **Ask Amir to key his two Stock Issue cards** (27-11: six items; 28-11: DFO MR).
-4. **Then open a fresh Sanjeevni chat with Opus and type `start`** — session 547 builds STOCK as its own section.
-5. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S546 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S547 close
 
-1. STOCK as its own section beside Home and Procedures everywhere (D1113), then the swap's judge reads the bill name.
+1. Darpan's cash card matching Kal ka hisaab (the bank's full UPI total).
 2. Your monthly exports confirmed on your phone, one by one and when the set is in (D1114).
-3. Watch the batch swap's first days; the purchase import keeping one row per bill line (F-1710). PARKED by your word: the AutoHotkey runner; the order-list kit.
+3. The purchase import keeping one row per bill line (F-1710). PARKED by your word: the AutoHotkey runner; the order-list kit.
+
+## ✅ DONE AT THE S547 CLOSE — 29-Nov-2026 (the Sanjeevni project)
+
+- STOCK bills as their own section (kit S982, 23:42 28-Nov): out of Darpan's cash, out of "home / procedure not deducted", their own month column, out of the return %, never looked for in the bank; the batch swap reads the bill name.
 
 ## ✅ DONE AT THE S546 CLOSE — 28-Nov-2026 (the Sanjeevni project)
 
