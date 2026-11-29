@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S556 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the ordering engine fixed at the root, S994 live); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S557 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, afternoon — the parent's sections refreshed here (how an advance is recovered: your choice, and changeable; your staff-advance screen next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S556 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the ordering engine fixed at the root, S994 live); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S555 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, afternoon — the parent's sections refreshed here (the refined X-rays page and the real cost of an X-ray live, income tax in it; your staff-advance view next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S554 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the stray ROSIKA line fixed, S991 live; the ordering soft start planned); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S553 close** (the parent, Opus 5.5, EOS-light), 29-Nov-2026, midday — the parent's sections refreshed here (the X-rays page and the X-ray costing designed with you; the build next); the other projects' sections as their closes left them.
@@ -568,7 +569,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S555 close (29-Nov, 14:5x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S557 close (29-Nov, 16:0x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -606,7 +607,13 @@ https://followup.dr-manoj.in/finance/slips?s=approve
 https://followup.dr-manoj.in/finance/slips/xray
 ```
 
-**1a31 · NEXT SESSION — YOUR STAFF-ADVANCE SCREEN, FOR YOUR LOOK FIRST.** When a staff member asks for an advance: one quick screen — advances running, this month's attendance, late and overtime so far, and how much of the month's pay is left. Then the six refund and discount screens.
+**1a32 · ADVANCES — HOW EACH ONE IS RECOVERED, YOUR CHOICE — LIVE, NOTHING TO DO.** Installed by you at 15:41. New entry asks: all from one month's salary, or in instalments (how many, from which month, the same each month or your own amounts). Change repayment and Cancel — wrong entry sit beside every advance nothing has been cut from yet. A SPECIAL needs only its narration. Surendra's 9,000: Nov 3,000, then 2,000 in Dec, Jan and Feb.
+
+```
+https://followup.dr-manoj.in/ledger/statement
+```
+
+**1a33 · NEXT SESSION — YOUR STAFF-ADVANCE SCREEN IS BUILT, AS THE MOCK-UP YOU APPROVED.** Per person: what is left to give now (pay earned so far, line by line in rupees, less this month's cuts) and "If I give now". No 50 % limit on it; overtime counted as the salary sheet pays it. Then the six refund and discount screens.
 
 **1a28 · INCOME & COSTS LIVE (08:39) · THE PAGES STOPPED DROPPING (08:34) · CLINIC-DOCTOR SEES THE CERTIFICATES (09:27) — NOTHING TO DO.** The X-rays page's **Income & costs** tab shows the year from April, every month closed and opening on a tap, with a running net. The repeated outages came from the web server's own certificate renewal at every restart; it is off, and clinic-doctor keeps it off. **NEXT SESSION:** the X-rays page made compact (your word 09:32) — a mock-up first for your ok; then the six refund and discount screens. `https://followup.dr-manoj.in/finance/slips/xray?tab=costs`
 
@@ -769,6 +776,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S557 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
+
+- **Advances: your choice of how each is recovered** — in full or instalments you lay down; Change repayment and Cancel on an untouched advance; a SPECIAL needs only its narration.
+- **Surendra's 29-Nov advance re-set:** Nov 3,000, then 2,000 a month to February.
+- **Your staff-advance screen approved** (mock-up v2) and designed; the build next session.
 
 ## ✅ DONE AT THE S555 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
 
