@@ -29,7 +29,7 @@ FILES=("finance/stock_adj.py 834b7c663aae240f49ad5057cce635b2" "finance/day_resy
        "finance/returns_kinds.py 4f085370d2daf6a82c6d9399d482d5ac" "finance/sanjeevni_day.py af5f979ccc5d6c30380ddebbca3ec9d7"
        "finance/finance_ui/finance_approvals.html 34141b06120388de24b4d0ce7bc1d9ee")
 READS=("finance/finance_app.py 15f6b32b" "finance/finance_ingest.py e5853428" "finance/finance_returns_audit.py b9dc1f9f"
-       "finance/bank_match.py 16007613" "finance/batch_swap.py c2ae0531" "finance/darpan_kal.py 52b55b93" "finance/darpan_app.py 1bc7c7df"
+       "finance/bank_match.py 16007613" "finance/batch_swap.py c2ae0531" "finance/darpan_kal.py 52b55b93" "finance/darpan_app.py 1a7c76a0"
        "finance/sanjeevni_cash.py 10cf9e5e" "finance/sanjeevni_approvals.py e194c0bb" "finance/sale_check.py 00126cf6")
 SELFTEST="stock_adj selftest 13 ok, S1000 27 ok"
 STAMP="$(date +%Y%m%d_%H%M%S)"; SCR="${TMPW:-/tmp}/s1000_inst_$STAMP"; TOOK_LOCK=0; PLACING=0; SYNCED=0

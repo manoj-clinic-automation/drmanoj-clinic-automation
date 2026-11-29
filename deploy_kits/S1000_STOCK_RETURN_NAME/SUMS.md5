@@ -3,7 +3,7 @@
 46b5c3cd38eb800fe26802f277e325e4  TO_PINS.md5
 cc53c3565fbafbd84a67d8ab279ced8b  day_resync.py
 a1a855bbb1c61f19aa24c3d947256f39  finance_approvals.html
-1544718f04217a17f38e7ea46fa5346a  install_S1000_STOCK_RETURN_NAME.sh
+db6f747eb5dc673c876e977e9f0a699e  install_S1000_STOCK_RETURN_NAME.sh
 ca72eb137796f438d6e287a777cee9b7  live_s1000.py
 8a588dcc31af85a2f84a9f3333d26ea6  rehearse_s1000.sh
 9359dc1d2c8193ee40b6aebb50a06723  resync_s1000.py
