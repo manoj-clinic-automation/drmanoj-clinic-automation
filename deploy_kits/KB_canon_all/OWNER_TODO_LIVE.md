@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S549 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (the X-rays page; the count card from the 1st; Income & costs approved); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S550 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, morning — the Sanjeevni sections refreshed here (Darpan's card = Kal and the monthly-export pushes live; F-1710 to Fable next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S549 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (the X-rays page; the count card from the 1st; Income & costs approved); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S547 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, night — the Sanjeevni sections refreshed here (STOCK as its own section live; Darpan's card next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S548 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, night — the parent's sections refreshed here (the certificates section; one X-ray place approved); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S545 close** (the parent, Opus 5.5, full EOS), 28-Nov-2026, evening — the parent's sections refreshed here (the staff taps, the film count and the daily film table); the other projects' sections as their closes left them.
@@ -1645,21 +1646,26 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S547 close (29-Nov, 01:xx)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S550 close (29-Nov, 08:2x)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Then open a fresh Sanjeevni chat with Opus and type `start`** — session 550 confirms Darpan's STOCK bills on this morning's report, then fixes his cash card (₹1,144 on 26-Nov).
+2. **Then open a fresh Sanjeevni chat with Fable and type `start`** — session 552 confirms Darpan's STOCK bills on the 28-Nov report, then analyses the purchase duplicates (F-1710); no build.
 3. **Ask Amir to key his two Stock Issue cards** (27-11: six items; 28-11: DFO MR).
 4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S547 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S550 close
 
-1. Darpan's cash card matching Kal ka hisaab (the bank's full UPI total).
-2. Your monthly exports confirmed on your phone, one by one and when the set is in (D1114).
-3. The purchase import keeping one row per bill line (F-1710). PARKED by your word: the AutoHotkey runner; the order-list kit.
+1. The purchase import keeping one row per bill line (F-1710) — Fable's analysis and plan first (552), the build by Opus after your ok.
+2. PARKED by your word: the AutoHotkey runner; the order-list kit.
+
+## ✅ DONE AT THE S550 CLOSE — 29-Nov-2026 (the Sanjeevni project)
+
+- Darpan's cash card = Kal ka hisaab (kit S984, 07:22): the bank's whole UPI, your entries, the unmatched part named.
+- Your monthly exports confirmed on your phone, one by one and when the set is in; the box on the Expiry watch page (kit S986, 08:06).
+- STOK accepted as STOCK (your line 08:08).
 
 ## ✅ DONE AT THE S547 CLOSE — 29-Nov-2026 (the Sanjeevni project)
 
