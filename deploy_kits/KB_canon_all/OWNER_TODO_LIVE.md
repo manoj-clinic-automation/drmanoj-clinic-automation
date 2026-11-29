@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S554 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the stray ROSIKA line fixed, S991 live; the ordering soft start planned); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S555 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, afternoon — the parent's sections refreshed here (the refined X-rays page and the real cost of an X-ray live, income tax in it; your staff-advance view next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S554 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the stray ROSIKA line fixed, S991 live; the ordering soft start planned); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S553 close** (the parent, Opus 5.5, EOS-light), 29-Nov-2026, midday — the parent's sections refreshed here (the X-rays page and the X-ray costing designed with you; the build next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S552 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, morning — the Sanjeevni sections refreshed here (the purchase lines counted once, S989 + S990 live; 3 of 5 batch swaps closed); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S551 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (Income & costs live; the outages ended; the doctor after the outage; the X-rays page to be made compact next); the other projects' sections as their closes left them.
@@ -566,7 +567,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S553 close (29-Nov, 12:0x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S555 close (29-Nov, 14:5x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -598,7 +599,13 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S510\S510_CALL_CONSOLE_ROADMAP_v1.md
 https://followup.dr-manoj.in/finance/slips?s=approve
 ```
 
-**1a29 · THE X-RAYS PAGE AND THE REAL COST OF AN X-RAY — DESIGNED WITH YOU, NOTHING TO DO.** The two final screens: a bold blue Portal button, icons, every action a rounded button; all costs in one block (variable and fixed); November: Rs 276 an X-ray against an average fee of Rs 542, break-even 71 X-rays a month. **NEXT SESSION:** built exactly as the screens show; your figures go in the "My X-ray costs" box on the page. `https://claude.ai/artifact/L3cSz1BeUtyfjnXSprnTaW#artboard-RefinedIncome`
+**1a30 · THE X-RAYS PAGE AND THE REAL COST OF AN X-RAY — LIVE, NOTHING TO DO.** Installed by you at 13:49 and 14:40. Income tax is in the costs (44ADA: half the X-ray income as profit, 30 % + 4 % cess — November Rs 13,946). November so far: Rs 356 for each X-ray; 87 X-rays pay all the costs, and you are on course for 171. Every figure is yours to change in the "My X-ray costs" box at the bottom of Income & costs.
+
+```
+https://followup.dr-manoj.in/finance/slips/xray
+```
+
+**1a31 · NEXT SESSION — YOUR STAFF-ADVANCE SCREEN, FOR YOUR LOOK FIRST.** When a staff member asks for an advance: one quick screen — advances running, this month's attendance, late and overtime so far, and how much of the month's pay is left. Then the six refund and discount screens.
 
 **1a28 · INCOME & COSTS LIVE (08:39) · THE PAGES STOPPED DROPPING (08:34) · CLINIC-DOCTOR SEES THE CERTIFICATES (09:27) — NOTHING TO DO.** The X-rays page's **Income & costs** tab shows the year from April, every month closed and opening on a tap, with a running net. The repeated outages came from the web server's own certificate renewal at every restart; it is off, and clinic-doctor keeps it off. **NEXT SESSION:** the X-rays page made compact (your word 09:32) — a mock-up first for your ok; then the six refund and discount screens. `https://followup.dr-manoj.in/finance/slips/xray?tab=costs`
 
@@ -761,6 +768,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S555 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
+
+- **The X-rays page refined and live:** the bold Portal button, icons, rounded buttons; Today on one laptop screen.
+- **The real cost of an X-ray live:** all costs in one block (variable and fixed), the break-even, your figures in the "My X-ray costs" box.
+- **Income tax added as an X-ray cost** (44ADA, under Rs 50 lakh: 50 % × 30 % + 4 % cess).
 
 ## ✅ DONE AT THE S553 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
 
