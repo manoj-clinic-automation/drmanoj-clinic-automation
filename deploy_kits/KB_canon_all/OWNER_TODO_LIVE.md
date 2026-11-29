@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S552 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, morning — the Sanjeevni sections refreshed here (the purchase lines counted once, S989 + S990 live; 3 of 5 batch swaps closed); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S553 close** (the parent, Opus 5.5, EOS-light), 29-Nov-2026, midday — the parent's sections refreshed here (the X-rays page and the X-ray costing designed with you; the build next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S552 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, morning — the Sanjeevni sections refreshed here (the purchase lines counted once, S989 + S990 live; 3 of 5 batch swaps closed); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S551 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (Income & costs live; the outages ended; the doctor after the outage; the X-rays page to be made compact next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S550 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, morning — the Sanjeevni sections refreshed here (Darpan's card = Kal and the monthly-export pushes live; F-1710 to Fable next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S549 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (the X-rays page; the count card from the 1st; Income & costs approved); the other projects' sections as their closes left them.
@@ -564,7 +565,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S551 close (29-Nov, 09:4x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S553 close (29-Nov, 12:0x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -595,6 +596,8 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S510\S510_CALL_CONSOLE_ROADMAP_v1.md
 ```
 https://followup.dr-manoj.in/finance/slips?s=approve
 ```
+
+**1a29 · THE X-RAYS PAGE AND THE REAL COST OF AN X-RAY — DESIGNED WITH YOU, NOTHING TO DO.** The two final screens: a bold blue Portal button, icons, every action a rounded button; all costs in one block (variable and fixed); November: Rs 276 an X-ray against an average fee of Rs 542, break-even 71 X-rays a month. **NEXT SESSION:** built exactly as the screens show; your figures go in the "My X-ray costs" box on the page. `https://claude.ai/artifact/L3cSz1BeUtyfjnXSprnTaW#artboard-RefinedIncome`
 
 **1a28 · INCOME & COSTS LIVE (08:39) · THE PAGES STOPPED DROPPING (08:34) · CLINIC-DOCTOR SEES THE CERTIFICATES (09:27) — NOTHING TO DO.** The X-rays page's **Income & costs** tab shows the year from April, every month closed and opening on a tap, with a running net. The repeated outages came from the web server's own certificate renewal at every restart; it is off, and clinic-doctor keeps it off. **NEXT SESSION:** the X-rays page made compact (your word 09:32) — a mock-up first for your ok; then the six refund and discount screens. `https://followup.dr-manoj.in/finance/slips/xray?tab=costs`
 
@@ -757,6 +760,11 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S553 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
+
+- **The X-rays page designed (no code):** compact on your laptop's one screen; a bold Portal button, icons, rounded buttons — the final two screens on the design canvas.
+- **The real cost of an X-ray worked out with your figures:** staff by revenue share, the machine and AC paid back with interest in three years, a replacement fund, the break-even shown.
 
 ## ✅ DONE AT THE S551 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
 
