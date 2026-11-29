@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S547 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, night — the Sanjeevni sections refreshed here (STOCK as its own section live; Darpan's card next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S549 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (the X-rays page; the count card from the 1st; Income & costs approved); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S547 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, night — the Sanjeevni sections refreshed here (STOCK as its own section live; Darpan's card next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S548 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, night — the parent's sections refreshed here (the certificates section; one X-ray place approved); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S545 close** (the parent, Opus 5.5, full EOS), 28-Nov-2026, evening — the parent's sections refreshed here (the staff taps, the film count and the daily film table); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S546 close** (the Sanjeevni chat, full EOS), 28-Nov-2026, evening — the Sanjeevni sections refreshed here (the batch swap live; STOCK as its own section next); the other projects' sections as their closes left them.
@@ -560,7 +561,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S548 close (29-Nov, 00:5x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S549 close (29-Nov, 07:4x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -591,6 +592,8 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S510\S510_CALL_CONSOLE_ROADMAP_v1.md
 ```
 https://followup.dr-manoj.in/finance/slips?s=approve
 ```
+
+**1a27 · ONE X-RAY PLACE (live 07:22 29-Nov), NOTHING TO DO.** The **X-rays** tile (Patients) opens one page: Today · Film & stock · X-ray list · Costs · Prices & films per X-ray; your old film-log and X-ray-list links open the tabs; "X-ray & procedures" is now **Procedures**. The count card runs from the 1st (07:45). **INCOME & COSTS** — your ok 07:43; built next session. `https://followup.dr-manoj.in/finance/slips/xray`
 
 **1a26 · THE WEBSITES' CERTIFICATES RENEW THEMSELVES (live 00:04 29-Nov), NOTHING TO DO.** Every hour the server reads each site's certificate as a browser does (family.dr-manoj.in included); at 12 days or fewer it fixes it at night by itself; your phone hears only when it fixed one or could not. `clinic-doctor` shows them as section 4. **ONE X-RAY PLACE** — your ok 00:39; built next session.
 
@@ -749,6 +752,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S549 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
+
+- **One X-ray place (S985, live 07:22):** the X-rays tile and page, five tabs, each the page's own code; the old addresses open the tabs; "Procedures" renamed; staff unchanged.
+- **The count card from the 1st (S987, live 07:45):** X-rays and slip films from the 1st; the machine and the gap from the month's first count (6-Nov this month).
+- **Income & costs** — the screen approved (07:43); the build next session.
 
 ## ✅ DONE AT THE S548 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
 
