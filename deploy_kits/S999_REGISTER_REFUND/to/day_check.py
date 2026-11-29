@@ -1305,7 +1305,12 @@ def check_day(con, d):
             if c.get("word") != "cancelled_ret":
                 continue
             tt = c.get("paid") if c.get("paid") in TENDERS else "cash"
-            for kind, amt, _w in c.get("items") or []:
+            try:                                         # review 4: what the slip was paid (a live chhoot off), as the desk reads it
+                _hd = _CR()._s999_whole(con, dict(con.execute("SELECT * FROM slip WHERE id=?", (c["slip_id"],)).fetchone()))
+                _its = [({"cons": "consult"}.get(k, k), p, "") for k, p in _hd.items()] if _hd else (c.get("items") or [])
+            except Exception:                            # noqa: BLE001
+                _its = c.get("items") or []
+            for kind, amt, _w in _its:
                 if int(amt or 0) > 0:
                     _s999_move(kind if kind in ("consult", "xray", "proc") else "proc", tt, int(amt),
                                "Parchi %s: refunded, and cancelled in Docterz too — %s taken that day is counted back on Docterz's side"
@@ -1482,6 +1487,10 @@ def check_day(con, d):
     for cid, ss in opd_ids.items():
         if not by_cid.get(cid):                          # the patient is nowhere in Docterz -- not even free
             s = ss[0]
+            if fee and _s999_less.get(cid, 0) >= fee:   # S999 (review 2): free at the desk -- nothing taken, nothing to bill
+                out["notes"].append(("OPD parchi %s: consultation free at the desk — nothing to bill" % s["slip_no"],
+                                     "OPD parchi %s: desk par consultation muft — bill nahi banta" % s["slip_no"]))
+                continue
             want.append(dict(amount=max(0, (fee or 0) - _s999_less.get(cid, 0)), tick="", section="consult", cid=cid,   # S999
                              name=_name(con, cid, lines, s), slip=s,
                              item=None, key="addopd:%d" % s["id"], opd=True,
@@ -1491,7 +1500,10 @@ def check_day(con, d):
             if ls and not any(ln["section"] == "consult" and ln["amount_p"] > 0 and (ln["section"], ln["sn"]) not in held
                               for ln in by_cid.get(cid, [])):
                 s = ls[0]
-                want.append(dict(amount=fee or 0, tick="", section="consult", cid=cid, name=_name(con, cid, lines, s), slip=s,
+                if fee and _s999_less.get(cid, 0) >= fee:   # S999 (second look): free at the desk -- nothing to collect
+                    continue
+                want.append(dict(amount=max(0, (fee or 0) - _s999_less.get(cid, 0)), tick="", section="consult", cid=cid,   # S999
+                                 name=_name(con, cid, lines, s), slip=s,
                                  item=None, key="addopd:%d" % s["id"], opd=True,
                                  what_en="consultation (OPD parchi %d, made late)" % s["slip_no"],
                                  what_hi="consultation (OPD parchi %d, baad mein bani)" % s["slip_no"]))
@@ -1718,6 +1730,10 @@ def check_day(con, d):
         out["notes"].append(("%d slip line%s told to reception by the evening check the same day — no morning card" % (_ev_n, "" if _ev_n == 1 else "s"),
                              "%d parchi line shaam ki jaanch ne usi din bataayi — subah koi card nahi" % _ev_n))
 
+    if s999:                                             # review 1: on a gross day a refund is written in the line, not tapped
+        for _c in cards:
+            if _c.get("kind") == "less":
+                _c["s999"] = True
     if s999:                                             # S999 (D1109 screen 2): the register's refund line against the desk
         _dr = _s999_desk(con, d)
         _R999 = sum(int(r["amount_p"] or 0) for r in _dr)
@@ -2250,9 +2266,12 @@ def _one_card(con, c, u, english, d):
                 sel = "".join("<option value='%s'>%s</option>" % (_esc(cid), _esc(_who_en(nm, cid))) for cid, nm in c["cands"])
                 btns.append(_btn(d, c["key"], "lessnp", "Did not pay" if english else "Paise nahi diye", "x",
                                  "<select name='pick' class='rs'>%s</select>" % sel))
-                if taps_on():                            # S978 (F-1733): a refund, always paid back in cash
+                if taps_on() and not c.get("s999"):      # S978 (F-1733): a refund, always paid back in cash
                     btns.append(_btn(d, c["key"], "lessref", "It was a refund (cash)" if english else "Refund tha (cash)", "x",
                                      "<select name='pick' class='rs'>%s</select>" % sel))
+                elif taps_on():                          # S999 (review 1): the register's own line holds a refund now
+                    btns.append("<a class='tb' href='/finance/clinic/register/%s'>%s</a>" % (
+                        d, "A refund: write it in 'Cash given back'" if english else "Refund tha: 'Cash wapas diye' mein likhiye"))
             if taps_on():
                 btns.append(_btn(d, c["key"], "dunno", "Don't know" if english else "Pata nahi", "x"))
         elif c["kind"] == "notfound" and taps_on() and str(c["key"]).count(":") == 2:   # S978 (K2.2): the three taps
@@ -2493,7 +2512,7 @@ def act(date):
                         else "Likh liya. Docterz export mein dikhte hi line hat jayegi.")
         if a == "lessnp" and card.get("kind") == "less" and can_docterz(u):   # S977 (K2.3)
             return done(*_s977_lessnp(con, date, card, (f.get("pick") or "")[:12], who, english))
-        if a == "lessref" and card.get("kind") == "less" and can_docterz(u) and taps_on():   # S978 (F-1733)
+        if a == "lessref" and card.get("kind") == "less" and can_docterz(u) and taps_on() and not card.get("s999"):   # S978 (F-1733); S999
             return done(*_s977_lessnp(con, date, card, (f.get("pick") or "")[:12], who, english, how="returned"))
         if a == "lateslip" and card.get("kind") == "notfound" and can_docterz(u) and taps_on():   # S978 (K2.2)
             return done(*_s978_late(con, date, card, f, who, english))

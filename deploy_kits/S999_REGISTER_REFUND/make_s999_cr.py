@@ -49,7 +49,9 @@ def refund_p(reg):
 def s999_offered(con, d, reg):
     """The line is offered on a day from S999_FROM that is not entered yet, or was saved with it -- a day saved net keeps its
     shape (re-saving it never turns its net cells into gross ones)."""
-    return s999_on() and str(d) >= S999_FROM and (reg is None or s999_gross(reg))
+    if s999_gross(reg):                          # review: a day saved with the line keeps it, whatever the switch says
+        return True
+    return s999_on() and str(d) >= S999_FROM and reg is None
 
 
 def _s999_paid(pm):
@@ -173,7 +175,7 @@ def _s999_form_html(con, d, reg):
     if rows:
         tot = sum(r["amount_p"] for r in rows)
         what = " ; ".join("Parchi %s &middot; %s &middot; &#8377; %s cash wapas%s%s" % (
-            _esc(r["slip_no"]), _esc(r["name"] or "&mdash;"), _r(r["amount_p"]), " (UPI se liya tha)" if r["paid"] == "upi" else "",
+            _esc(r["slip_no"]), _esc(r["name"]) if r["name"] else "&mdash;", _r(r["amount_p"]), " (UPI se liya tha)" if r["paid"] == "upi" else "",
             "" if r["state"] == "approved" else " &mdash; Sir ki manzoori baaki") for r in rows)
         out.append("<div style='background:#FFF4E5;border-radius:10px;padding:10px;margin-top:8px;color:#6B3F00'>"
                    "Desk par likha gaya: <b>%s</b> &mdash; register mein bhi yahi hai?<br>"
@@ -267,3 +269,6 @@ R.append(("clinic_money.py", '''def _register(con, d):
     except Exception:                            # noqa: BLE001 -- the match stands on the row as it is
         return row
 '''))
+
+R.append(("clinic_register.py", '''before={k: before[k] for k in FIELDS}, after=None, who=who)''',
+          '''before=dict({k: before[k] for k in FIELDS}, **_s999_was(before)), after=None, who=who)'''))

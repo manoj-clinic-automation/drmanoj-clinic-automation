@@ -68,7 +68,8 @@ if [ "${1:-}" = "--undo" ]; then
   T0="$(date +%s)"; restart || { release; say "!! --undo: $FSVC did not restart - tell Claude"; exit 1; }
   h="$(wait200)"; sleep "${NAP:-3}"; bad=$(flog | grep -E "Traceback|NOT mounted" | head -1); FINISHED=1; release
   [ "$h" = 200 ] && [ -z "$bad" ] || { say "!! --undo: the files are back but finance healthz $h ${bad:+/ log: $(echo "$bad" | cut -c1-100)} - send a photo of this screen to Claude."; exit 1; }
-  say "$KIT: UNDONE ($FSVC restarted, finance healthz $h, the log clean; a day saved with the line is read net again by the old code)"; exit 0
+  nd=$("$APY" -c "import sqlite3,sys;c=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro',uri=True);cols=[r[1] for r in c.execute('PRAGMA table_info(clinic_register_day)')];print(c.execute('SELECT COUNT(*) FROM clinic_register_day WHERE refund_line=1 AND refund_cash_p>0').fetchone()[0] if 'refund_line' in cols else 0)" "$LIVE_DB" 2>/dev/null || echo "?")
+  say "$KIT: UNDONE ($FSVC restarted, finance healthz $h, the log clean). $nd day(s) were saved with a refund on the line: the old code reads their cells as taken (gross) and does not take the refund off - tell Claude if that is not 0."; exit 0
 fi
 
 cd "$KDIR" || stop "!! cannot enter $KDIR"

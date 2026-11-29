@@ -467,7 +467,9 @@ def shape_lines(con, day, carried, amounts):
                 a = dict(a)
                 if (a.get("refund_t") or "").strip().lower() == "cash":
                     continue                              # given back in cash: Docterz keeps the bill, the register's line holds it
-                s0 = next(x for x in slips if x["id"] == a["slip_id"])
+                s0 = next((x for x in slips if x["id"] == a["slip_id"]), None)
+                if s0 is None:
+                    continue
                 o = opd.setdefault(str(s0["clinic_id"]).strip(), dict(disc=0, slip_id=s0["id"], slip_no=s0["slip_no"]))
                 o["disc"] += int(a.get("amount_p") or 0)
         except Exception:                                 # noqa: BLE001 -- the evening stands without it
@@ -489,7 +491,8 @@ def shape_lines(con, day, carried, amounts):
         _o = opd.get(c)                                   # S999 (F-1813): an OPD discount at the desk -- Docterz should carry it
         if _o and "opd" in have and _o["disc"] > 0:
             dn, gr, dd = money.get("consult", [0, 0, 0])
-            if gr > 0 and dd != _o["disc"]:
+            _fee = _usual_fee(con, day)                   # review: Docterz's net already at fee - discount is right too
+            if gr > 0 and dd != _o["disc"] and not (_fee and dn == _fee - _o["disc"]):
                 ln = dict(cid=c, name=b["name"], kind="consult", p=max(0, gr - _o["disc"]), d=dn, gross=gr, disc=dd,
                           slip_id=_o["slip_id"], slip_no=_o["slip_no"], series="opd", items=[], what="", can=False)
                 if dd < _o["disc"]:

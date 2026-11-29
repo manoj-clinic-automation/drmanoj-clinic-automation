@@ -2,7 +2,8 @@
 IDs made at run time; prints pass / fail and counts only (no patient data). Usage: walk_s999.py <codedir> <db> <from|to> [scratch dir]"""
 import json, os, random, shutil, sqlite3, sys
 code, dbsrc, side = sys.argv[1], sys.argv[2], sys.argv[3]
-tmpd = sys.argv[4] if len(sys.argv) > 4 else os.path.dirname(os.path.abspath(dbsrc))
+import tempfile
+tmpd = sys.argv[4] if len(sys.argv) > 4 else tempfile.mkdtemp()
 os.environ.update(REGPUSH_SPAWN="0", TZ="Asia/Kolkata")
 sys.path.insert(0, code)
 os.chdir(code)
@@ -187,6 +188,49 @@ except Exception:                         # noqa: BLE001
 ok("g2: the day's sum names the line on both sides", ("wapas" in bd and bd.count("wapas") == 2))
 ok("g6: the OPD discount is named in a note", any("OPD parchi" in n[0] for n in (chk(D["g6"]).get("notes") or [])))
 
+
+# --- review gaps (cold review S561)
+def g11():                      # gross day: a radd 'money never taken' -- Docterz bills it, the register never held it
+    d = day(16); a, b = nid(), nid()
+    s_, _ = slip(d, "opd", a, state="cancelled"); adj(s_, None, "cancel", 0, d, d, how="never_taken", cid=a)
+    dline(d, "consult", a, F); slip(d, "opd", b); dline(d, "consult", b, F)
+    register(d, {"cons_cash_p": F}, 0); return d
+
+
+def g12():                      # a consultation free at the desk, nothing in Docterz
+    d = day(17); a, b = nid(), nid()
+    s_, _ = slip(d, "opd", a); adj(s_, None, "discount", F, d, d)
+    slip(d, "opd", b); dline(d, "consult", b, F)
+    register(d, {"cons_cash_p": F}, 0); return d
+
+
+def g13():                      # a discount, then the whole slip refunded; Docterz cancelled the bill too
+    d = day(18); a, b = nid(), nid()
+    s_, _ = slip(d, "opd", a, state="cancelled"); adj(s_, None, "discount", 10000, d, d)
+    adj(s_, None, "cancel", 0, d, d, how="returned", cid=a, refund="cash")
+    slip(d, "opd", b); dline(d, "consult", b, F)
+    register(d, {"cons_cash_p": 2 * F - 10000}, F - 10000); return d
+
+
+def g14():                      # gross day, one consultation short in the register: the less card offers no 'refund' tap
+    d = day(19); a, b = nid(), nid()
+    slip(d, "opd", a); dline(d, "consult", a, F); slip(d, "opd", b); dline(d, "consult", b, F)
+    register(d, {"cons_cash_p": F}, 0); return d
+
+
+E = dict(g11=g11(), g12=g12(), g13=g13(), g14=g14()); con.commit()
+for k in ("g11", "g12", "g13"):
+    c = chk(E[k])
+    ok("%s: checked, no card, nothing left (cards %d)" % (k, len(c.get("cards") or [])), c.get("state") == "checked" and DC.is_clean(c))
+c = chk(E["g14"])
+lc = [x for x in c.get("cards") or [] if x.get("kind") == "less"]
+try:
+    html = DC._one_card(con, lc[0], {"user": "alisha", "roles": ["maker"]}, False, E["g14"]) if lc else ""
+except Exception as ex:          # noqa: BLE001
+    html = "error %s" % ex
+ok("g14: the less card on a gross day sends a refund to the register line, no 'Refund tha' tap",
+   len(lc) == 1 and lc[0].get("s999") and "lessref" not in html and "Cash wapas diye" in html)
+
 # --- the register module
 f = getattr(CR, "net_row", None)
 try:
@@ -209,6 +253,10 @@ try:
     ok("the form: the line and the question on a new day", "Cash wapas diye" in h_new and "Haan, &#8377;" in h_new and "Register mein nahi hai" in h_new)
     ok("the form: no line on a day written net", h_old == "")
     ok("the form: no line before 29-Nov", CR._s999_form_html(con, "2026-11-20", None) == "")
+    os.environ["REGREFUND"] = "0"
+    ok("the switch: off, a new day gets no line, a gross day keeps it", CR._s999_form_html(con, day(22), None) == ""
+       and "Cash wapas diye" in CR._s999_form_html(con, D["g2"], CR.register_row(con, D["g2"])))
+    os.environ["REGREFUND"] = "1"
 except Exception as ex:                   # noqa: BLE001
     ok("register helpers (%s)" % type(ex).__name__, False)
 
@@ -271,6 +319,9 @@ try:
     ok("evening: an OPD part refund asks nothing", e not in by)
     amounts[cc] = {"consult": [F - 10000, F, 10000]}
     ok("evening: an OPD discount already in Docterz asks nothing", not [x for x in EV.shape_lines(con, ed, carried, amounts) if x["cid"] == cc])
+    amounts[cc] = {"consult": [F - 10000, F - 10000, 0]}
+    ok("evening: Docterz billed the lowered fee without a discount line -- asks nothing", not [x for x in EV.shape_lines(con, ed, carried, amounts) if x["cid"] == cc])
+    amounts[cc] = {"consult": [F, F, 0]}
     hdr = "Consultation Date,Clinic Specific Id,Patient UID,Consultation Amount,Consultation Discount,Laboratory Amount,Laboratory Discount,Radiology Amount,Radiology Discount,Procedure Amount,Procedure Discount\n"
     raw = (hdr + "%s,%s,WALKUID0001,%d,100,0,0,0,0,0,0\n" % ("2026-12-25", cc, F // 100)).encode()
     am = EV.read_amounts(raw, ed)

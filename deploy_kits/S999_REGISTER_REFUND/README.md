@@ -13,7 +13,7 @@
 
 **Kept as it was:** every day saved before the line (refund_line 0) is read exactly as before — 61 of 61 real days before 29-Nov read identically by FROM and TO on last night's copy. register_push.py is unchanged (it takes the new day's sum from day_check.breakdown).
 
-**Proof (device VM):** walk_s999 39/39 on the TO (made-up slips on future days of a copy, IDs made at run time); the control on the FROM red (11/34); shape_s999 0 errors. The installer repeats all three on a copy of the live database before placing anything.
+**Proof (device VM):** walk_s999 45/45 on the TO (made-up slips on future days of a copy, IDs made at run time); the control on the FROM red; shape_s999 0 errors. The installer repeats all three on a copy of the live database before placing anything.
 
 **Install (any hour; seconds of clinic-finance restart):** `cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s999kit && \cp -rp /root/deploy/repo/deploy_kits/S999_REGISTER_REFUND /tmp/s999kit && bash /tmp/s999kit/install_S999_REGISTER_REFUND.sh`
 **Undo:** `bash /tmp/s999kit/install_S999_REGISTER_REFUND.sh --undo` (the two columns stay; the old code does not read them).
