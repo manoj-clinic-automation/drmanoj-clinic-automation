@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S559 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, evening — the parent's sections refreshed here (your staff-advance view live; the six refund and discount screens next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S560 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, evening — the parent's sections refreshed here (Refund / Discount at the desk live; screen 2, the register's refund line, next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S559 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, evening — the parent's sections refreshed here (your staff-advance view live; the six refund and discount screens next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S557 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, afternoon — the parent's sections refreshed here (how an advance is recovered: your choice, and changeable; your staff-advance screen next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S556 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the ordering engine fixed at the root, S994 live); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S555 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, afternoon — the parent's sections refreshed here (the refined X-rays page and the real cost of an X-ray live, income tax in it; your staff-advance view next); the other projects' sections as their closes left them.
@@ -570,7 +571,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S559 close (29-Nov, 17:1x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S560 close (29-Nov, 18:0x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -620,7 +621,13 @@ https://followup.dr-manoj.in/ledger/statement
 https://attendance.dr-manoj.in/register/salary/advances
 ```
 
-**1a34 · NEXT SESSION — THE SIX REFUND AND DISCOUNT SCREENS YOU APPROVED.**
+**1a34 · REFUND / DISCOUNT AT THE TOP OF THE PARCHI DESK — LIVE, NOTHING TO DO.** Installed by you at 18:00 (screen 1 of the six). Shavez finds the patient (name, clinic ID or slip number, last 7 days), taps Refund or Discount and the amount; a refund is always cash. Within his limits (refund ₹600 per slip; discount ₹300 consultation, ₹100 X-ray, ₹500 procedure per line) it is approved at once and you get a notice; above them it waits for you on Chhoot / Radd manzoori. Your own entry there is your own approval.
+
+```
+https://followup.dr-manoj.in/finance/slips/desk
+```
+
+**1a35 · NEXT SESSION — SCREEN 2, THE REGISTER'S "CASH WAPAS DIYE" LINE, then screens 3 – 6.** Until screen 2, a consultation discount or part refund must still be corrected in Docterz the same evening.
 
 **1a28 · INCOME & COSTS LIVE (08:39) · THE PAGES STOPPED DROPPING (08:34) · CLINIC-DOCTOR SEES THE CERTIFICATES (09:27) — NOTHING TO DO.** The X-rays page's **Income & costs** tab shows the year from April, every month closed and opening on a tap, with a running net. The repeated outages came from the web server's own certificate renewal at every restart; it is off, and clinic-doctor keeps it off. **NEXT SESSION:** the X-rays page made compact (your word 09:32) — a mock-up first for your ok; then the six refund and discount screens. `https://followup.dr-manoj.in/finance/slips/xray?tab=costs`
 
@@ -783,6 +790,10 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S560 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
+
+- **Refund / Discount at the desk live** — one button, refunds always cash, Shavez's own limits with a notice to you, the UPI choice gone from the old refund form; tested on a copy of last night's data before it went in.
 
 ## ✅ DONE AT THE S559 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
 
