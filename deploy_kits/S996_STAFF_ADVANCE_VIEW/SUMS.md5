@@ -1,0 +1,14 @@
+3526c31638de6d059fbe7ad9e9861491  KIT_ID.txt
+677312fdd8ba7d546d661232f6a684ee  TO_PINS.md5
+e80a525aee9e00a0848109c65fa42d87  to/staff_register/advance_view.py
+eccef586473c5648f8647347e8c8ceeb  to/staff_register/staff_register.py
+864e99aa23b31a55a9c510f180f4fd25  to/staff_ledger.py
+2ddeef432fd5f6a0ab37070615007766  from/staff_register/staff_register.py
+3a712d08c7deb30c0f170abc4b328a38  from/staff_ledger.py
+15bdd26d363a4a913c3c72405ccb44e8  install_S996_STAFF_ADVANCE_VIEW.sh
+89402738b90bd6d071d25ba4f5f3d901  walk_s996.py
+4035d7e656444536dd7d9436fe959056  live_s996.py
+2890c78ebbbd353169921a2edf3b6972  make_s996.py
+ee4edab005dae5370f1541e85551d137  realshape_s996.py
+a1ad847a3057692f445c8f1a85ef428a  rehearse_s996.sh
+f17e5d1660d88ed8f6adb522602257f5  README.md
