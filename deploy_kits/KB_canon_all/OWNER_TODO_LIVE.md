@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S553 close** (the parent, Opus 5.5, EOS-light), 29-Nov-2026, midday — the parent's sections refreshed here (the X-rays page and the X-ray costing designed with you; the build next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S554 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the stray ROSIKA line fixed, S991 live; the ordering soft start planned); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S553 close** (the parent, Opus 5.5, EOS-light), 29-Nov-2026, midday — the parent's sections refreshed here (the X-rays page and the X-ray costing designed with you; the build next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S552 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, morning — the Sanjeevni sections refreshed here (the purchase lines counted once, S989 + S990 live; 3 of 5 batch swaps closed); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S551 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (Income & costs live; the outages ended; the doctor after the outage; the X-rays page to be made compact next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S550 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, morning — the Sanjeevni sections refreshed here (Darpan's card = Kal and the monthly-export pushes live; F-1710 to Fable next); the other projects' sections as their closes left them.
@@ -1664,21 +1665,27 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S552 close (29-Nov, 09:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S554 close (29-Nov, 14:xx)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Next Sanjeevni chat (Opus), type `start`** — session 554 confirms tomorrow's bundle and the new purchase mark; no build first.
-3. **Ask Darpan for the two open batch swaps** (C2CAL SYP, ZUBOGESIC TAB) — his STOK bills, as for the other three.
+2. **Next Sanjeevni chat (Opus), type `start`** — session 556 builds the ordering-engine fix (tested on every day since 04-Nov before you install).
+3. **Ask Darpan for the one open batch swap** (C2CAL SYP) — his STOK bills, as for the others.
 4. **Ask Amir to key his two Stock Issue cards** (27-11: six items; 28-11: DFO MR).
 5. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S552 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S554 close
 
-1. F-1789: a supplier's bill number reused in another month — measured first; a small kit only if it is real.
+1. The ordering engine fixed at the root (F-1795 – F-1797; S554_ORDER_EXTRAS_DESIGN v2), then the side-by-side week, then the switch — your look at the screens first.
 2. PARKED by your word: the AutoHotkey runner; the order-list kit.
+
+## ✅ DONE AT THE S554 CLOSE — 29-Nov-2026 (the Sanjeevni project)
+
+- F-1789: the reused-bill-number worry measured — no real case since April; one stray ROSIKA FORTE line (DEEPAM 502, August) that had jumped onto MANNAT's 20-Nov bill is back where it belongs (kit S991, 13:03); no month's figures changed.
+- F-1702: the three stock-voucher reports of 26-Nov filed in their own folder on your PC; the router now knows them.
+- Why the system's order list carries ~30 medicines Darpan does not order — traced and planned (Fable reviewed).
 
 ## ✅ DONE AT THE S552 CLOSE — 29-Nov-2026 (the Sanjeevni project)
 

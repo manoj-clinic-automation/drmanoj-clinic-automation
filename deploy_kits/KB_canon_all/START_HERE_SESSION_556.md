@@ -1,0 +1,18 @@
+# START HERE — SESSION 556 — written at the S554 close (the Sanjeevni chat), 29-Nov-2026 14:xx IST
+
+**Project: Sanjeevni — Pharmacy & Marg. By Opus. This session CONFIRMS yesterday's installs on the 30-Nov bundle (S984 · S986 · S989 · S990 · S991), then BUILDS the ordering-engine fix (F-1795 – F-1797) to `S554_ORDER_EXTRAS_DESIGN.md` v2 FINAL. Fable checks the proof before he installs. No screen changes in this kit.** Session **556 is RESERVED** for this chat — take it by ONE `db_str_replace` on `board/_numbers` `session_note` (old_str = the end of the newest line). Counters at this close: `D1138 · F-1800 · A-D171 · kit S993 · session 557`. **Read `kit_next` in the same breath as any kit write.**
+
+1. **The open:** `OPEN_ROUTINE_v1` — the three folders; never `git` in the device shell; finance.db copies only in the device VM (D656). The day's checks (`python D:\Downloads\_kbtools\day_open.py --read`; re-run when the page is not today's or a publish landed since). Remind him once of the packs page (D713).
+2. **Confirm (counts only; a sub-agent's figures checked against the API before telling him — F-1743):**
+   - the 30-Nov bundle CONFIRMS `purchase_app.py` 9a5d5cd7 (S991) · `item_check.py` d3527b1f (S989), `hub_panels.py` 2e63986b · `scan_register.py` 60969945 (S990), `darpan_app.py` 1a7c76a0 · `darpan_card.html` 8e3cd949 (S984), `monthly_exports.py` 993a3bda · `expiry_watch.py` 2f507382 + the cron `# S986_EXPORT_PUSHES` (S986) — a mismatch is the first work;
+   - on the 30-Nov database copy: `purchase_app.s991_check(con)` 0 outside; `s991_fix` one row (line 1019 → DEEPAM PHARMA 2026-08-18); `s989_check` double 0; no NULL `cur`.
+3. **The build — read the design whole first** (project knowledge `S554_ORDER_EXTRAS_DESIGN.md`, and `03_WORKING_PAPERS\S554\`), its **v2 FINAL** section wins over v1:
+   - FROM files read from the 30-Nov bundle: `order_rules.py` (`plan()` defined twice — the live one; the carried-short loop ~867), `purchase_app.py` (`_carried_shorts` ~5009; leave the legacy plan ~1791), `order_s778.py` (`hidden()`), `order_proposal` writer.
+   - F1 carry off · F2 floor only for a repeating large sale, 'optional' by cover on the final quantity, never at zero stock · F5 pace (one-day bulk out, the 7-day boost capped) · F3 the awaiting-owner marks read by `plan()` and `interim_plan()` — each behind a setting so the undo is a switch.
+   - The proof (F4): replay every day since 04-Nov on copies; fix-OFF reproduces the stored proposals (the control); per day engine-only vs Darpan's sheet, misses must not rise, 'dropped but sold through' named; dates as dates (`stock_snapshot.as_on` is dd-mm-yyyy text).
+   - Fable reviews the proof (a sub-agent on Fable), then cold review + second look by separate agents; his publish + one server line.
+4. Then §2B items 2 – 3 (K-B, his look at the screens first; K-C the switch) — not in this session unless he asks.
+
+**Kit pattern reminders:** every input in a walk in its live shape (F-1703); a NEW file's name checked against the live folder (F-1779); a module's mount never opens the database (F-1722); a walk never imports from its own folder (F-1756); a control red on the FROM files; a money or count change compared figure by figure on the live copy (A-D165); a made-up root for the rehearsal; NO_PHONE_NUMBERS on the kit's files; his publish + one server line.
+
+**Close:** `CLOSE_ROUTINE_v1` — copy `03_WORKING_PAPERS\S554\close_parts\mk_close_s554.py` and change what changed; `close_build.py` then `--place`; one board batch; project knowledge gets the entry point, the brief, the close report; the publish named once.
