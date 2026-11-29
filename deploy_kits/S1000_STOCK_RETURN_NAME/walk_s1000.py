@@ -206,6 +206,16 @@ if html and node and v5:
           i >= 0 and "CN99051" in seg and "T2501108A" in seg and "<table>" in seg and "tog" in seg, (r.stderr[-200:], seg[:200]))
     check("E2 nothing else on the day page moved (the Without cash and Cash received lines as before)",
           "Cash received" in out and out.count("STOCK bills (the batch swap, no cash)") == 1, r.stderr[-200:])
+elif html and v5:
+    # no node on this machine (the server has none -- F-1755): the same two checks read statically --
+    # the page's STOCK line hands each bill's items to itemTable, and the day's payload carries those items
+    a = html.find('"STOCK bills (the batch swap, no cash)"'); seg = html[a:a + 1500] if a >= 0 else ""
+    its = [it for x in ((v5.get("stock") or {}).get("list") or []) for it in (x.get("items") or [])]
+    check("E1 the STOCK line opens to its bills and each bill to its medicines (itemTable)",
+          a >= 0 and "itemTable(x.items)" in seg and any("T2501108A" in json.dumps(it, default=str) for it in its)
+          and any(x.get("bill") == "CN99051" for x in ((v5.get("stock") or {}).get("list") or [])), seg[:120])
+    check("E2 nothing else on the day page moved (the Without cash and Cash received lines as before)",
+          html.count('"STOCK bills (the batch swap, no cash)"') == 1 and '"Cash received"' in html, "")
 else:
     check("E1 the Hub page could be rendered", False, "html=%s node=%s" % (bool(html), node))
 
