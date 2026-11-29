@@ -334,3 +334,5 @@ _scratch/
 !deploy_kits/S987_XRAY_TODAY_MONTH/reqs_s985.json
 # S988 (29-Nov-2026, the parent, S551): S985's walk request list carried in the kit (paths and login names only; in SUMS.md5). Exact path.
 !deploy_kits/S988_XRAY_INCOME_COSTS/reqs_s985.json
+# S992 (29-Nov-2026, the parent, S555): S985's walk request list carried in the kit (paths and login names only, no numbers; in SUMS.md5). Exact path.
+!deploy_kits/S992_XRAY_REFINED_COSTING/reqs_s985.json
