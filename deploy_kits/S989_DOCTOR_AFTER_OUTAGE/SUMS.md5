@@ -1,0 +1,12 @@
+c4ea0906b57d12504c325c06cd4da4f6  KIT_ID.txt
+00e18a5f676c9aa4911c62e02703d9e5  README.md
+1aae266b71031a5399768f05ec7e7002  TO_PINS.md5
+a381fd364953d847498a1e1b2442caba  from/cert_doctor.py
+10ca7a9f6c2bbff2fd1c1c1ad159d753  from/clinic_doctor.py
+29cb9849cff578faba60d649d445241e  install_S989_DOCTOR_AFTER_OUTAGE.sh
+a0c19d7f43ec1d7772256ce43b893375  rehearse_s989.sh
+fe53b1bdcac4a1bc059ac09036c3ff8b  to/cert_doctor.py
+d293a2e105c3002c72cb204d3a127e17  to/clinic_doctor.py
+441518405bfdba824ff993bf5fc5d194  walk_s578.py
+e1d5565b2e410c08072e528fb2073db8  walk_s983.py
+262e85aaecfa332a3408062f75477843  walk_s989.py
