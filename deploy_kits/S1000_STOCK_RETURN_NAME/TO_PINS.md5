@@ -1,0 +1,5 @@
+33e5b9db9309b1e8096017c42c8590cb  finance/stock_adj.py
+cc53c3565fbafbd84a67d8ab279ced8b  finance/day_resync.py
+b9357a460e8e002bc7bbef3a8d904a64  finance/returns_kinds.py
+f3d7fae549dd54801fb8f3e03a03e15a  finance/sanjeevni_day.py
+a1a855bbb1c61f19aa24c3d947256f39  finance/finance_ui/finance_approvals.html
