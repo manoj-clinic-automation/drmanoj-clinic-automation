@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S551 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (Income & costs live; the outages ended; the doctor after the outage; the X-rays page to be made compact next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S552 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, morning — the Sanjeevni sections refreshed here (the purchase lines counted once, S989 + S990 live; 3 of 5 batch swaps closed); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S551 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (Income & costs live; the outages ended; the doctor after the outage; the X-rays page to be made compact next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S550 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, morning — the Sanjeevni sections refreshed here (Darpan's card = Kal and the monthly-export pushes live; F-1710 to Fable next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S549 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (the X-rays page; the count card from the 1st; Income & costs approved); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S547 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, night — the Sanjeevni sections refreshed here (STOCK as its own section live; Darpan's card next); the other projects' sections as their closes left them.
@@ -1655,20 +1656,26 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S550 close (29-Nov, 08:2x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S552 close (29-Nov, 09:5x)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Then open a fresh Sanjeevni chat with Fable and type `start`** — session 552 confirms Darpan's STOCK bills on the 28-Nov report, then analyses the purchase duplicates (F-1710); no build.
-3. **Ask Amir to key his two Stock Issue cards** (27-11: six items; 28-11: DFO MR).
-4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+2. **Next Sanjeevni chat (Opus), type `start`** — session 554 confirms tomorrow's bundle and the new purchase mark; no build first.
+3. **Ask Darpan for the two open batch swaps** (C2CAL SYP, ZUBOGESIC TAB) — his STOK bills, as for the other three.
+4. **Ask Amir to key his two Stock Issue cards** (27-11: six items; 28-11: DFO MR).
+5. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S550 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S552 close
 
-1. The purchase import keeping one row per bill line (F-1710) — Fable's analysis and plan first (552), the build by Opus after your ok.
+1. F-1789: a supplier's bill number reused in another month — measured first; a small kit only if it is real.
 2. PARKED by your word: the AutoHotkey runner; the order-list kit.
+
+## ✅ DONE AT THE S552 CLOSE — 29-Nov-2026 (the Sanjeevni project)
+
+- The purchase lines counted once (kits S989 09:19 + S990 09:41): August reads 151 lines / ₹3,54,857 (was 256 / ₹6,12,353); the Hub's order-line panel lists each Marg line once (KEDAR 33, was 141). No NEFT or month total was ever affected.
+- Darpan's 28-Nov STOK bills closed 3 of the 5 batch swaps.
 
 ## ✅ DONE AT THE S550 CLOSE — 29-Nov-2026 (the Sanjeevni project)
 
