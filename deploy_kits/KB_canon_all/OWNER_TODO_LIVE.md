@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S550 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, morning — the Sanjeevni sections refreshed here (Darpan's card = Kal and the monthly-export pushes live; F-1710 to Fable next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S551 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (Income & costs live; the outages ended; the doctor after the outage; the X-rays page to be made compact next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S550 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, morning — the Sanjeevni sections refreshed here (Darpan's card = Kal and the monthly-export pushes live; F-1710 to Fable next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S549 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, morning — the parent's sections refreshed here (the X-rays page; the count card from the 1st; Income & costs approved); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S547 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, night — the Sanjeevni sections refreshed here (STOCK as its own section live; Darpan's card next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S548 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, night — the parent's sections refreshed here (the certificates section; one X-ray place approved); the other projects' sections as their closes left them.
@@ -562,7 +563,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S549 close (29-Nov, 07:4x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S551 close (29-Nov, 09:4x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -593,6 +594,8 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S510\S510_CALL_CONSOLE_ROADMAP_v1.md
 ```
 https://followup.dr-manoj.in/finance/slips?s=approve
 ```
+
+**1a28 · INCOME & COSTS LIVE (08:39) · THE PAGES STOPPED DROPPING (08:34) · CLINIC-DOCTOR SEES THE CERTIFICATES (09:27) — NOTHING TO DO.** The X-rays page's **Income & costs** tab shows the year from April, every month closed and opening on a tap, with a running net. The repeated outages came from the web server's own certificate renewal at every restart; it is off, and clinic-doctor keeps it off. **NEXT SESSION:** the X-rays page made compact (your word 09:32) — a mock-up first for your ok; then the six refund and discount screens. `https://followup.dr-manoj.in/finance/slips/xray?tab=costs`
 
 **1a27 · ONE X-RAY PLACE (live 07:22 29-Nov), NOTHING TO DO.** The **X-rays** tile (Patients) opens one page: Today · Film & stock · X-ray list · Costs · Prices & films per X-ray; your old film-log and X-ray-list links open the tabs; "X-ray & procedures" is now **Procedures**. The count card runs from the 1st (07:45). **INCOME & COSTS** — your ok 07:43; built next session. `https://followup.dr-manoj.in/finance/slips/xray`
 
@@ -753,6 +756,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S551 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
+
+- **Income & costs (S988, live 08:39):** the X-rays page's Costs tab is now Income & costs — the year from April, month by month, X-rays · income · costs · net, a running net; costs are the Scan App's own figures.
+- **The outages ended (08:34):** the web server's own certificate renewal (autoSSL) was failing at every restart and holding the pages; switched off by your line.
+- **The doctor after the outage (S989, live 09:27):** clinic-doctor's certificates section reads all 9 sites (all OK); it keeps autoSSL off without restarting anything.
 
 ## ✅ DONE AT THE S549 CLOSE — 29-Nov-2026 (the parent, Opus 5.5)
 
