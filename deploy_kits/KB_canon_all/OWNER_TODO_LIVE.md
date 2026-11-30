@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S567 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the system order first on Darpan's tab, S1010); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S569 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, afternoon — the parent's sections refreshed here (the server's code pull can no longer stall; the work disk clears itself next; then the sign-in protection); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S567 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the system order first on Darpan's tab, S1010); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S568 close** (the parent, Opus 5.5, full EOS; placed by S569's open), 30-Nov-2026, afternoon — the parent's sections refreshed here (the month page's STOCK line; the late-order reminders equal the order page; the sign-in protection next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S566 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, midday — the parent's sections refreshed here (the weekly audit's backup gap closed; the sign-in protection next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S565 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, morning — the Sanjeevni sections refreshed here (the bill-wise statement from the 1st live, S1009); the other projects' sections as their closes left them.
@@ -580,7 +581,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S568 close (30-Nov, placed 15:2x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S569 close (30-Nov, 15:4x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -664,7 +665,9 @@ https://followup.dr-manoj.in/finance/slips/revenue
 
 **1a43 · THE LATE-ORDER REMINDERS EQUAL THE ORDER PAGE — LIVE, NOTHING TO DO.** Reception's and Shavez's order lines on Aaj ka kaam no longer count orders marked not needed or that came on another dealer's bill (7 → 3, 10 → 6 today).
 
-**1a41 · NEXT — THE SIGN-IN PROTECTION** (wrong passwords slowed down, a daily line of failed sign-ins, a password change ends old sessions), built from tonight's backup copy.
+**1a44 · THE SERVER'S CODE PULL CAN NO LONGER STALL SILENTLY — LIVE, NOTHING TO DO.** Installed by you at 15:37: a half-finished install's "busy" mark is cleared by itself after 30 minutes, and your health page shows a 'repository pull' line that goes red if pickups stop.
+
+**1a41 · NEXT — THE WORK DISK CLEARS ITSELF AT NIGHT** (your ask at 15:39: the "disk full" stall should not come back), **then THE SIGN-IN PROTECTION** (wrong passwords slowed down, a daily line of failed sign-ins, a password change ends old sessions), built from tonight's backup copy.
 
 **1a28 · INCOME & COSTS LIVE (08:39) · THE PAGES STOPPED DROPPING (08:34) · CLINIC-DOCTOR SEES THE CERTIFICATES (09:27) — NOTHING TO DO.** The X-rays page's **Income & costs** tab shows the year from April, every month closed and opening on a tap, with a running net. The repeated outages came from the web server's own certificate renewal at every restart; it is off, and clinic-doctor keeps it off. **NEXT SESSION:** the X-rays page made compact (your word 09:32) — a mock-up first for your ok; then the six refund and discount screens. `https://followup.dr-manoj.in/finance/slips/xray?tab=costs`
 
@@ -827,6 +830,11 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S569 CLOSE — 30-Nov-2026 (the parent, Opus 5.5)
+
+- **The earlier session's records placed** (the month page's stock line; the late-order reminders) — the session that built them lost its connection at the disk reset.
+- **The server's code pull can no longer stall silently** (F-1834) — walked with its control red, reviewed twice, rehearsed, installed by you at 15:37; the new health line read green at once.
 
 ## ✅ DONE AT THE S568 CLOSE — 30-Nov-2026 (the parent, Opus 5.5; placed by S569's open)
 
