@@ -25,5 +25,9 @@ block: the doors mounted, his section, reception's fold — each by wrapping a v
 control on the FROM files red at A0; `js_s1014.js` (Darpan's tab in jsdom, 13/13) and `js_s1014_owner.js` (his section, 5/5) — node +
 jsdom, run at the build (the server has no node); `rehearse_s1014.sh` on a made-up root. The slip rendered to PDF: one A5 page.
 
+**First install (16:1x IST):** stopped itself after placing -- the installer asked the doors' healthz for 200, but the finance gate
+answers 302 to every path not signed in; everything was put back (finance 200). The installer now judges the doors by 404/000/5xx only
+(the module load and the log prove the mount), and the rehearsal's stand-in health answers 302 like the real gate.
+
 **Install:** `cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s1014kit && \cp -rp /root/deploy/repo/deploy_kits/S1014_RETURNS_DESK /tmp/s1014kit && bash /tmp/s1014kit/install_S1014_RETURNS_DESK.sh`
 **Undo:** `bash undo_s1014.sh` (the two files back, purchase_return.py aside) or `preturn.on = 0`.

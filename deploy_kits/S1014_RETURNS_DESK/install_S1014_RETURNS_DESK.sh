@@ -98,8 +98,9 @@ for e in "$NEWF x" "${FILES[@]}"; do n="${e%% *}"; mv -f "$(stg "$n")" "$ROOT/$n
 T0=$(date +%s); restart || restore "the restart of $FSVC"
 [ "${REHEARSE_RED_AT:-}" = 4 ] && restore "rehearsal: a forced red at [4/6]"
 c1=$(wait200 "$FIN_PORT" /finance/healthz); [ "$c1" = 200 ] || restore "finance healthz $c1 after the restart"
-hz1=$(hz "$FIN_PORT" /finance/porders/api/preturn/healthz); [ "$hz1" = 200 ] || restore "/finance/porders/api/preturn/healthz answered $hz1"
-for u in /finance/porders/api/preturn /finance/porders/preturn/R-0001/slip /finance/porders/flow /finance/porders/s454/order /finance/darpan/kal /finance/porders/api/today/healthz; do d=$(door "$u"); case "$d" in 404|000|5*) restore "$u answered $d";; esac; done
+# the finance gate answers 302 to every path not signed in (F-1688), so a door is judged only by 404 / 000 / 5xx; the mount itself is
+# proven by the module load below and by the log (S1014 doors not mounted) -- the first install stopped here on a 302 (S570).
+for u in /finance/porders/api/preturn/healthz /finance/porders/api/preturn /finance/porders/preturn/R-0001/slip /finance/porders/flow /finance/porders/s454/order /finance/darpan/kal /finance/porders/api/today/healthz; do d=$(door "$u"); case "$d" in 404|000|5*) restore "$u answered $d";; esac; done
 TK=$(cd "$ROOT/finance" && PYTHONPYCACHEPREFIX="$SCR/pyc" timeout 120 "$VPY" -W ignore -B -c "
 import purchase_return as R, order_flow as F; print('S1014 modules ok', R.KIT, hasattr(F, '_init_before_s1014'))" 2>&1 | tail -1)
 [ "$TK" = "S1014 modules ok S1014_RETURNS_DESK True" ] || restore "the modules do not load ($TK)"
