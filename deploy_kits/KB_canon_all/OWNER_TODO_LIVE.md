@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S573 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, evening — the parent's sections refreshed here (the code store tidies itself; the server's old backups next; then the sign-in protection); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S572 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (purchase returns part 2, S1017); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S573 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, evening — the parent's sections refreshed here (the code store tidies itself; the server's old backups next; then the sign-in protection); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S571 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, evening — the parent's sections refreshed here (the work disk clears itself at night; housekeeping with a one-time clean-up next; then the sign-in protection); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S570 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (purchase returns part 1, S1014); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S569 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, afternoon — the parent's sections refreshed here (the server's code pull can no longer stall; the work disk clears itself next; then the sign-in protection); the other projects' sections as their closes left them.
@@ -1798,22 +1799,25 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S570 close (30-Nov, 16:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S572 close (30-Nov, 18:3x)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Next Sanjeevni chat (Opus), type `start`** — session 572 checks the 1 December records, the bill-wise statement's first day, how Darpan used his new order tab, then builds purchase returns part 2.
+2. **Next Sanjeevni chat (Opus), type `start`** — session 575 checks the 1 December records, the bill-wise statement's first day, how Darpan used his new order tab and the returns desk, then builds purchase returns part 3.
 3. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his two Stock Issue cards.**
 4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S570 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S572 close
 
-1. Purchase returns part 2: the signed slip read from its scan, Amir's card, the dealer's credit, the month rule (your choice B).
-2. Purchase returns part 3: the returns box on Stock check; the order engine leaves set-aside units out; "Return to dealer" on the Expiry watch.
-3. Either list, no switch (K-C, your word 15:50) — after Darpan's first day on the new tab.
-4. PARKED by your word: the AutoHotkey runner; the order-list kit.
+1. Purchase returns part 3: the returns box on Stock check; the order engine leaves set-aside units out; "Add to return" on the Expiry watch — Near expiry and Dump (your word 18:18).
+2. Either list, no switch (K-C, your word 15:50) — after Darpan's first day on the new tab.
+3. PARKED by your word: the AutoHotkey runner; the order-list kit.
+
+## ✅ DONE AT THE S572 CLOSE — 30-Nov-2026 (the Sanjeevni project)
+
+- Purchase returns part 2: the signed slip picked up from its scan, Amir's card, Marg's return checked, the dealer's credit; red after 30 days (Ask the dealer / Wait 15 days); an awaited credit no longer holds the NEFT from 1st November; no loss road (kit S1017, 18:16).
 
 ## ✅ DONE AT THE S570 CLOSE — 30-Nov-2026 (the Sanjeevni project)
 
