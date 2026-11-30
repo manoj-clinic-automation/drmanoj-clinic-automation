@@ -1,0 +1,9 @@
+3ec150a01834ee3abfbfd794ddb3e596  ./KIT_ID.txt
+bbf79e4ca11726ac44a72ff46fb1880c  ./README.md
+e172026bba48e8565a82887723910822  ./TO_PINS.md5
+56eee0834e6d7880cad9ed3c4db3c6fa  ./install_S1020_HOLD_RELEASE.sh
+93d8792121d63283763cae00f0906b73  ./purchase_app.py
+6d08ab637cd039f7a19d49a42794f86f  ./rehearse_s1020.sh
+8fe7b85c1f71e5b0ca09728a2ea685c7  ./scan_register.py
+1e8ae0f0db332a72900ce8a28b355a9b  ./undo_s1020.sh
+43403b8dbc95528dfa00cfee3e396e69  ./walk_s1020.py

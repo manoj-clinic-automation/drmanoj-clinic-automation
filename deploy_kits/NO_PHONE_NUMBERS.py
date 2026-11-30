@@ -91,6 +91,14 @@ HISTORY_DIRS = ("KB_canon_all",)
 BASELINE = os.path.join(
     os.environ.get("SANJ_CONFIG_STORE", "D:\\Downloads\\margsync\\_config"),
     "canon_number_baseline.json")
+# S1021 (S574, 30-Nov-2026): run from the assistant's Linux shell, the Windows default above is ONE relative folder name, and
+# save_baseline() made a folder literally named 'D:\Downloads\margsync\_config' in whatever folder the run stood in (the
+# repository root, 31-Aug). Off Windows, with no SANJ_CONFIG_STORE, the store is the same folder through the device mount when
+# it is there; otherwise there is no baseline (read none, write none). Windows is unchanged.
+if os.name != "nt" and "SANJ_CONFIG_STORE" not in os.environ:
+    _lx = os.path.join(os.path.expanduser("~"), "mnt", "Downloads", "margsync", "_config")
+    CONFIG_STORE = _lx
+    BASELINE = os.path.join(_lx, "canon_number_baseline.json") if os.path.isdir(_lx) else None
 
 
 def is_history(path):
@@ -110,6 +118,8 @@ def fingerprint(d):
 
 
 def load_baseline():
+    if BASELINE is None:
+        return None
     try:
         return set(json.load(io.open(BASELINE, encoding="utf-8")).get("known", []))
     except (OSError, ValueError):
@@ -117,6 +127,8 @@ def load_baseline():
 
 
 def save_baseline(fps, note):
+    if BASELINE is None:
+        return False
     try:
         os.makedirs(os.path.dirname(BASELINE), exist_ok=True)
         json.dump({"_what": "Fingerprints of numbers ALREADY present in carried-forward "
@@ -577,6 +589,8 @@ def main():
 
         if hist:
             known = load_baseline()
+            if known is None and BASELINE is None:   # S1021: no store in reach (off Windows) -- strict, never 'established'
+                known = set()
             hist_fps = {}
             for rel, ln, masked in hist:
                 path = rel if os.path.isabs(rel) else os.path.join(base, rel)
