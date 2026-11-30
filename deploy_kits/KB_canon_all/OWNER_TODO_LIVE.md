@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S572 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (purchase returns part 2, S1017); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S575 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (his Release of a dealer's hold, S1020; Darpan's own orders with the system's next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S572 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (purchase returns part 2, S1017); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S573 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, evening — the parent's sections refreshed here (the code store tidies itself; the server's old backups next; then the sign-in protection); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S571 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, evening — the parent's sections refreshed here (the work disk clears itself at night; housekeeping with a one-time clean-up next; then the sign-in protection); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S570 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (purchase returns part 1, S1014); the other projects' sections as their closes left them.
@@ -1799,21 +1800,25 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S572 close (30-Nov, 18:3x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S575 close (30-Nov, 19:5x)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Next Sanjeevni chat (Opus), type `start`** — session 575 checks the 1 December records, the bill-wise statement's first day, how Darpan used his new order tab and the returns desk, then builds purchase returns part 3.
+2. **Next Sanjeevni chat (Opus), type `start`** — session 576: why Darpan could not see the system's order today, and both orders living together; then the 1 December checks and purchase returns part 3.
 3. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his two Stock Issue cards.**
 4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S572 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S575 close
 
-1. Purchase returns part 3: the returns box on Stock check; the order engine leaves set-aside units out; "Add to return" on the Expiry watch — Near expiry and Dump (your word 18:18).
-2. Either list, no switch (K-C, your word 15:50) — after Darpan's first day on the new tab.
+1. Darpan's own orders and the system's order together (your word 19:47, D1180) — find why the system's order was not visible to him today; then the either-list rule (D1169).
+2. Purchase returns part 3: the returns box on Stock check; the order engine leaves set-aside units out; "Add to return" on the Expiry watch — Near expiry and Dump.
 3. PARKED by your word: the AutoHotkey runner; the order-list kit.
+
+## ✅ DONE AT THE S575 CLOSE — 30-Nov-2026 (the Sanjeevni project)
+
+- Your Release of a dealer's hold: per dealer, per month, two taps on your purchase check, Undo; the credit carried into the next month and holding it again (kit S1020, 19:11).
 
 ## ✅ DONE AT THE S572 CLOSE — 30-Nov-2026 (the Sanjeevni project)
 
