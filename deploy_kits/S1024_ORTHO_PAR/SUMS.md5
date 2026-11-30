@@ -1,0 +1,11 @@
+d62ad0d464be5209186f8e0e35ec1e53  KIT_ID.txt
+647d1dc825a0b8019dd7318ca3c5ad8d  README.md
+7f7537d4827974aefa16e752db49cd89  TO_PINS.md5
+38a1ead79469e3dbe4852411386bc756  blocks/order_rules_block.txt
+ece3b8ee8197338b215c891f6232ba35  install_S1024_ORTHO_PAR.sh
+f7ed71134644d49f84f1cc3ad86dde2d  order_rules.py
+009c3fd246ec505bc18f2be6894bcf06  ortho_par.py
+e36a55f54f9fe32a47870318296b9774  rehearse_s1024.sh
+af684eac067b00a583e86b88fd7a14a7  s1024_tool.py
+14d892f1490dba34327c3eecd3bc85dd  undo_s1024.sh
+21b3a8287dd61b11bbe5d972a8288b17  walk_s1024.py

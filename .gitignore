@@ -343,3 +343,7 @@ _scratch/
 !deploy_kits/S1012_DUTY_ORDERS_GONE/DUTY_MAP_v26.json
 # S1013 (30-Nov-2026, the parent, S569): the kit's TO legs file (49 legs: leg names, paths, hours; no numbers; in SUMS.md5). Exact path.
 !deploy_kits/S1013_PULL_LOCK_AGE/to/freshness_legs.json
+# S1025 (30-Nov-2026, the parent, S580): the duty map v26 (the undo copy) and v27 + the TO legs file (50 legs) carried in the kit (duties, SQL, leg names; no numbers; in SUMS.md5). Exact paths.
+!deploy_kits/S1025_XRAY_TRUTH/DUTY_MAP_v26.json
+!deploy_kits/S1025_XRAY_TRUTH/DUTY_MAP_v27.json
+!deploy_kits/S1025_XRAY_TRUTH/freshness_legs.json

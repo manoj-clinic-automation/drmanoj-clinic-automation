@@ -39,6 +39,8 @@ file; a duty's id from that file is shown in brackets, e.g. `[amir.count_voucher
 
 **30-Nov-2026 · kit S1012_DUTY_ORDERS_GONE (F-1686; the parent, S568 — map v25 → v26):** `[reception.order_arrival]` and `[shavez.order_followup]` learn S958's ONE not-needed rule (a line he stopped or that came, *Ab nahi milta* asked, Darpan's *Abhi nahi chahiye*; his *keep* brings it back) and S628's rule that a line which came on another dealer's bill is *came* and makes its order arrived; Shavez's carries leave the count the same way. On the 30-Nov copy the lines read 7 and 10 while the order page had 3 late orders — now 3 and 6, equal at 98 clock times 13-Oct → 30-Nov. The floor's own piece (`aaj_seed.REWRITE`) is untouched: a new CTE `LN` after `S` reads `main.purchase_order_line`.
 
+**30-Nov-2026 · kit S1025_XRAY_TRUTH (D1182 K1 + K4 carry; the parent, S580 — map v26 → v27):** `[alisha.xray_photo]` counts an X-ray slip day as filed by the ONE rule every X-ray screen now asks (`xray_match.py`: a photo from 3 days before to 14 days after the X-ray day, nearest first, one photo for one day; a filed day takes a further photo only within 2 days or on the date of its other films), leaving out too a day being filed while the table is fresh — read from the table `xray_day_state`, which `xray_match.py --refresh` rewrites every 10 minutes 07:00–22:50 IST (cron tag S1025_XRAY_MATCH); while that table is older than 30 minutes the line also takes the old two-day rule, and keeps every day the table last called filed. `[alisha.check_blood]` and `[sukhveer.blood_mail]` take S1023's blood rules: a report up to 14 days after the order settles it; Check karein's line starts when the test is late (the end of the day; after 5 pm, the next day 11:00) and keeps it 30 days; Sukhveer's looks back 30 days (an order the lab missed leaves at 14). The floor's own pieces (`aaj_seed.REWRITE`) are untouched and still fit.
+
 **How to read a row.**
 *Due when* = the table and the condition that say the work is waiting. *Door* = the tile on that person's own portal home, and
 the page it opens, where the waiting work is shown. *Owner's line* = what reaches the owner if it is missed:
@@ -147,10 +149,10 @@ Meri attendance, Scan Purchase.
 | Each morning: Morning match first pass `[alisha.match_first_pass]` | a clinic day since 13-Sep with no `clinic_money_day` (maker_done / closed) | Morning match → /finance/clinic/match — yesterday only | JSON |
 | Explain each open match flag `[alisha.match_flags]` | `clinic_money_flag.owner=0, status='open'` | Morning match → the day's card | JSON |
 | Staff Register: enter each day (maker) | staff_register.db `day_review` missing / draft (none today) | Staff Register (tile shows "to enter") | none |
-| Check karein: blood test with no report after 2 days `[alisha.check_blood]` | `blood_order` (from 19-Sep) with no `lab_report` within 7 days and no live `record_check` answer | Check karein → /finance/checks "Blood test likha tha, report nahi aayi" | JSON |
+| Check karein: blood test with no report once late `[alisha.check_blood]` | `blood_order` (from 19-Sep, the last 30 days, late by S1023's rule) with no `lab_report` within 14 days and no live `record_check` answer | Check karein → /finance/checks "Blood test likha tha, report nahi aayi" | JSON |
 | Check karein: X-ray file with no clinic ID `[alisha.check_xray_files]` | `xray_filing.state='check'` not answered `not_xray` / `id_fixed` | Check karein "X-ray file ka clinic ID nahi mila" | JSON |
 | Check karein: reports patients sent on WhatsApp | `record_wa` not yet saved / answered (none open) | Check karein | none |
-| Report baaki: put each X-ray photo in the folder by the 3 pm upload -- a morning X-ray the same day, an evening one the next day (S834) `[alisha.xray_photo]` | X-ray slip of the last 7 days, DUE (Docterz's shift; no line yet: the slip's own time), with no `record_file` X-ray for that ID on its day or the two days after | Report baaki → /finance/slips/pending?t=xray "photo baaki" | JSON |
+| Report baaki: put each X-ray photo in the folder by the 3 pm upload -- a morning X-ray the same day, an evening one the next day (S834) `[alisha.xray_photo]` | X-ray slip of the last 7 days, DUE (Docterz's shift; no line yet: the slip's own time), not filed by the one rule (`xray_match.py`, read from `xray_day_state`; S1025) | Report baaki → /finance/slips/pending?t=xray "photo baaki" | JSON |
 | Report baaki: place a lab report that came with no clinic ID | `lab_noid` with no ID and no answer, last 7 days (1 open) | Report baaki (blood tab) | none |
 | Log a slip at the chamber when Shavez is away | `slip` | OPD & X-ray/Proc Slips | none |
 | Follow-up calls | the Call Tracker Google Sheet (no table on the server) | Call Tracker | none |
@@ -209,7 +211,7 @@ Home: **Report baaki** (blood tab), Forms & Downloads, Meri attendance, Scan Pur
 
 | Duty | Due when (system state) | Door on his home (tile → page) | Owner's line if missed |
 |---|---|---|---|
-| Get the lab to mail each blood report, tap "Mail kar diya" `[sukhveer.blood_mail]` | `blood_order` (last 14 days, before today) with no `lab_report` within 7 days, not "not tested", not put off | Report baaki → /finance/slips/pending "der ho gayi" | JSON |
+| Get the lab to mail each blood report, tap "Mail kar diya" `[sukhveer.blood_mail]` | `blood_order` (last 30 days, before today; one the lab missed 14) with no `lab_report` within 14 days, not "not tested", not put off | Report baaki → /finance/slips/pending "der ho gayi" | JSON |
 
 ## The owner (login `manoj`)
 

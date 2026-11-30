@@ -1,0 +1,24 @@
+
+
+
+# ---- S1024 ORTHO_PAR (D1186, F-1867; Sanjeevni session 579, 30-Nov-2026) -----------------------------------------------------------------
+#  Braces in the system's order. On the orthotics vendor's own order day (its row in order_supplier_rule, made by the S1024 installer:
+#  weekly MON, lead 2 -- his D-a words 22:08-22:10, ordering clubbed, no Thursdays) the fixed list gains the vendor's block from
+#  ortho_par.add_block: one line per size = its par - the shelf of record - on order (pieces), and a par-0 size sold since the last brace day as
+#  ONE optional line. The engine's medicine lines are untouched (the block is added after S994 and the vendor is never in the engine's
+#  list); interim lists never carry braces. ortho.par_on = 0 -> plan() returns exactly the engine's dict. Any fault -> the engine's dict,
+#  one line on stderr.
+KIT_S1024 = "S1024_ORTHO_PAR"
+_plan_before_s1024 = plan
+
+
+def plan(con, today=None, suppliers=None):                      # noqa: F811
+    d = _plan_before_s1024(con, today, suppliers)
+    try:
+        import ortho_par                                      # noqa: PLC0415
+        if ortho_par.on(con):
+            ortho_par.add_block(con, d, today, suppliers)
+    except Exception as e:                                    # noqa: BLE001 -- the medicine list is never stopped by braces
+        print("S1024 brace block skipped: %r" % (e,), file=sys.stderr)
+    return d
+# ---- S1024 end ----------------------------------------------------------------------------------------------------------------------------
