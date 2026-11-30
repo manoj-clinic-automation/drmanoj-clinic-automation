@@ -1,0 +1,11 @@
+507e82d777af076eeeed2f15673db47f  KIT_ID.txt
+35416ca46acef4c78d873776b4b887c4  TO_PINS.md5
+20a119d5fc3cf63a5878211c60269e52  to/revenue_report.py
+45bc8be5e003b436c9a15650c273c24e  to/slip_adjust.py
+d57d7866ae5cab05327fc1d6162d87cf  to/desk_money.py
+a1b86b655057777b2c9e55f0dd8f539b  install_S1004_REVENUE_REPORT.sh
+eb512410c73861e4aa175a9d1403fa5e  make_s1004.py
+b9098a5783d4828fd4f492a9396b121e  walk_s1004.py
+2989dabb0d821bed622a2ae6f55e87eb  live_s1004.py
+c595566511bec8c31a68a67a4142ede0  rehearse_s1004.sh
+2a53400229506551eb9e8f70af2f2e73  README.md

@@ -1,0 +1,64 @@
+/* ---- S1005 (D1150, K-B2): the system's own medicine order under the Marg sheet's list -- Darpan changes it and makes it final.
+   Until the switch it is only compared: reception orders from the Marg list above. Two taps for ✕ and पक्की (no dialog). ---- */
+let S5OPEN={}, S5ARM=null, S5ADD=false;
+function s5two(b,body){
+ if(b.dataset.busy) return;
+ if(S5ARM!==b){
+  if(S5ARM&&S5ARM.isConnected){S5ARM.innerHTML=S5ARM.dataset.t;S5ARM.classList.remove("arm");}
+  b.dataset.t=b.dataset.t||b.innerHTML; b.innerHTML=(b.dataset.lab||"दोबारा दबाइए"); b.classList.add("arm"); S5ARM=b;
+  setTimeout(()=>{if(S5ARM===b){b.innerHTML=b.dataset.t;b.classList.remove("arm");S5ARM=null;}},4000); return;
+ }
+ S5ARM=null; b.dataset.busy="1"; s5post(body);
+}
+async function s5post(body){
+ try{const j=await post(OU+"/sys",body); OJ=j; renderOrder(); toast(body.do==="final"?"✓ सिस्टम सूची पक्की":"✓ हो गया");}
+ catch(e){toast(""+e); loadOrder();}
+}
+function s5tags(l){return (l.tags||[]).map(t=>' <span class="badge '+(t.t==="old"?"amber":(t.t==="added"?"ok":""))+'">'+esc(t.text)+'</span>').join("");}
+function s5shelf(l){return l.shelf===""?"":'शेल्फ '+esc(l.shelf)+(l.days_left===0?' · <span class="bad">खत्म</span>':(l.days_left!=null?' · ~'+l.days_left+' दिन':''));}
+function s5line(b,l,can){
+ can=can&&!l.ro; const k={supplier_norm:b.supplier_norm,item:l.item,kind:l.kind};
+ let h='<div class="oln'+(l.ro?' held':'')+'"><div class="oit">'+(l.optional?'<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" checked '+(can?'':'disabled ')+'style="width:22px;height:22px" onchange=\'s5post('+oesc(JSON.stringify({do:"tick",on:false,supplier_norm:b.supplier_norm,item:l.item}))+')\'>':'')+
+  '<b>'+esc(l.item)+'</b>'+(l.optional?'</label>':'')+' <span class="muted">'+esc(l.packing)+'</span>'+s5tags(l)+'<div class="muted">'+s5shelf(l)+'</div></div><div class="oqt">';
+ if(can) h+='<span class="btn pm" onclick=\'s5post('+oesc(JSON.stringify(Object.assign({do:"qty",dir:-1},k)))+')\'>−</span><b class="oq">'+oqty(l.qty,l.unit)+'</b><span class="btn pm" onclick=\'s5post('+oesc(JSON.stringify(Object.assign({do:"qty",dir:1},k)))+')\'>+</span>'+
+  '<div><span class="btn sm" data-lab="हटाओ? दोबारा दबाइए" onclick=\'s5two(this,'+oesc(JSON.stringify(Object.assign({do:"remove"},k)))+')\'>✕ नहीं चाहिए</span></div>';
+ else h+='<b class="oq">'+oqty(l.qty,l.unit)+'</b>';
+ return h+'</div></div>';
+}
+function s5block(b,can){
+ const sn=b.supplier_norm; if(!(sn in S5OPEN)) S5OPEN[sn]=false;
+ let h='<details class="osup" data-sn="'+esc(sn)+'"'+(S5OPEN[sn]?' open':'')+' ontoggle="if(this.isConnected)S5OPEN[this.dataset.sn]=this.open"><summary><b>'+esc(b.display)+'</b> · '+b.n+' दवा'+
+  (b.n_opt?' · '+b.n_opt+' ज़रूरी नहीं':'')+(b.stale?' <span class="badge amber">नई सूची में नहीं</span>':'')+(b.held?' <span class="badge">रुका हुआ — गिनती में नहीं</span>':'')+'</summary>';
+ h+=b.lines.map(l=>s5line(b,l,can)).join("");
+ if(b.optional.length){
+  h+='<details class="oflow" style="margin:8px 0 2px"><summary>ज़रूरी नहीं — शेल्फ पर काफ़ी ('+b.optional.length+') · टिक करें तो जाएगी</summary>'+
+   b.optional.map(l=>'<label class="oln" style="justify-content:flex-start;gap:10px"><input type="checkbox" '+(can&&!b.held?'':'disabled ')+'style="width:22px;height:22px" onchange=\'s5post('+oesc(JSON.stringify({do:"tick",on:true,supplier_norm:sn,item:l.item}))+')\'>'+
+    '<span><b>'+esc(l.item)+' · '+esc(oqty(l.qty,l.unit))+'</b> <span class="muted">'+s5shelf(l)+'</span></span></label>').join("")+'</details>';
+ }
+ return h+'</details>';
+}
+function s1005Html(s){
+ if(!s||!s.on||!s.list_exists) return "";
+ if(!s.opened) return sec('<div class="row"><span class="k">सिस्टम की सूची '+esc(s.list_time)+' बजे आएगी।</span></div>');
+ const can=s.can_edit&&!(OWNER_RO||OJ.me==="owner");
+ let h='<div class="ohead" id="s1005"><b>सिस्टम मेडिसिन ऑर्डर — दिनांक '+esc(s.ddmmyyyy)+'</b><div class="muted">'+s.n_suppliers+' सप्लायर · '+s.n_lines+' दवा'+(can?' · बदलिए, फिर पक्की कीजिए':'')+'</div>'+
+  (s.switched?'':'<div class="muted">अभी तुलना के लिए — रिसेप्शन ऊपर वाली Marg सूची से ही ऑर्डर करेगी</div>')+'</div>';
+ const sh=s.shelf||{};
+ if(sh.sales_through||sh.upto) h+='<div class="muted" style="background:#fff;border-radius:8px;padding:6px 8px;margin:0 0 8px">स्टॉक = Marg '+esc(sh.sales_through||sh.upto)+' तक'+
+  ((sh.bills||[]).length?' + '+sh.bills.length+' स्कैन बिल ('+sh.bills.map(x=>esc(x.vendor)+' '+esc(x.date)).join(" · ")+')':'')+'</div>';
+ if(s.final) h+=sec('<span class="ok">✓ सिस्टम सूची पक्की '+esc(s.final.hm)+' ('+esc(s.final.by_label)+') · '+s.final.n_lines+' दवा</span>');
+ else if(can) h+=sec('<div class="muted">आप या डॉक्टर साहब — जो पहले करे</div><button class="btn primary opk" data-lab="पक्की? दोबारा दबाइए" onclick=\'s5two(this,'+oesc(JSON.stringify({do:"final"}))+')\'>सिस्टम सूची पक्की करो</button>');
+ if(!s.final){
+  h+=s.suppliers.map(b=>s5block(b,can)).join("");
+  if(can) h+='<span class="btn" style="display:block;text-align:center;border-style:dashed;margin:8px 0" onclick="s5addOpen()">+ दवा जोड़ो (सिस्टम सूची में)</span>';
+ }
+ return h;
+}
+function s5addOpen(){S5ADD=true; oaddOpen();}
+const _s5oaddClose=oaddClose; oaddClose=function(){S5ADD=false; _s5oaddClose();};
+const _s5oaddPick=oaddPick; oaddPick=async function(i,x){
+ if(!S5ADD) return _s5oaddPick(i,x);
+ try{const j=await post(OU+"/sys",{do:"add",item:x.item,supplier_norm:x.supplier_norm||""}); OJ=j; oaddClose(); renderOrder(); toast("जोड़ी — "+x.item);}
+ catch(e){toast(""+e);}
+};
+/* ---- S1005 end ---- */
