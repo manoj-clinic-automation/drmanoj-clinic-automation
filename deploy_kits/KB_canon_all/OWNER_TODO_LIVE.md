@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S563 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, morning — the parent's sections refreshed here (screen 6 live — all six screens done; five small fixes live; the backup gap next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S566 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, midday — the parent's sections refreshed here (the weekly audit's backup gap closed; the sign-in protection next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S565 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, morning — the Sanjeevni sections refreshed here (the bill-wise statement from the 1st live, S1009); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S563 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, morning — the parent's sections refreshed here (screen 6 live — all six screens done; five small fixes live; the backup gap next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S564 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, morning — the Sanjeevni sections refreshed here (the system order's screens and the bill-wise statement live, S1005 + S1007); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S558 close** (the Sanjeevni chat, full EOS), 29-Nov-2026, night — the Sanjeevni sections refreshed here (K-B's store and the STOCK return fix live, S997 + S1000); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S562 close** (the parent, Opus 5.5, full EOS), 29-Nov-2026, night — the parent's sections refreshed here (screens 3, 4 and 5 live; screen 6, his revenue report, next); the other projects' sections as their closes left them.
@@ -576,7 +578,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S563 close (30-Nov, 10:5x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S566 close (30-Nov, 11:5x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -654,7 +656,9 @@ https://followup.dr-manoj.in/finance/slips/revenue
 
 **1a39 · FIVE SMALL FIXES — LIVE, NOTHING TO DO.** Installed by you about 10:15: the seven discounts stuck on removed slips closed; the headings; the X-rays Prices tab; the certificate tool, the phone check, the nightly code backup.
 
-**1a40 · NEXT SESSION — THE WEEKLY AUDIT'S BACKUP GAP (the server follow-up tracker's records into the encrypted nightly backup), THEN THE SIGN-IN PROTECTION.**
+**1a40 · THE FOLLOW-UP RECORDS IN THE NIGHTLY BACKUP — LIVE, NOTHING TO DO.** Installed by you at 11:39: the server follow-up tracker's records go into the encrypted nightly backup from tonight; the sign-in program into the code backup (the passwords file stays encrypted).
+
+**1a41 · NEXT SESSION — THE SIGN-IN PROTECTION** (wrong passwords slowed down, a daily line of failed sign-ins, a password change ends old sessions), built from tonight's backup copy.
 
 **1a28 · INCOME & COSTS LIVE (08:39) · THE PAGES STOPPED DROPPING (08:34) · CLINIC-DOCTOR SEES THE CERTIFICATES (09:27) — NOTHING TO DO.** The X-rays page's **Income & costs** tab shows the year from April, every month closed and opening on a tap, with a running net. The repeated outages came from the web server's own certificate renewal at every restart; it is off, and clinic-doctor keeps it off. **NEXT SESSION:** the X-rays page made compact (your word 09:32) — a mock-up first for your ok; then the six refund and discount screens. `https://followup.dr-manoj.in/finance/slips/xray?tab=costs`
 
@@ -817,6 +821,10 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S566 CLOSE — 30-Nov-2026 (the parent, Opus 5.5)
+
+- **The weekly audit's backup gap closed** — the server follow-up tracker's records in the encrypted nightly (AF-46) and the sign-in program in the code backup (AF-45). Walked on made-up folders with its control red, reviewed twice (the first review's one MUST — the undo — fixed), rehearsed 19/19, installed by you at 11:39.
 
 ## ✅ DONE AT THE S563 CLOSE — 30-Nov-2026 (the parent, Opus 5.5)
 
@@ -1753,23 +1761,26 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S564 close (30-Nov, 10:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S565 close (30-Nov, 11:5x)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Next Sanjeevni chat (Opus), type `start`** — session 565 checks the bill-wise statement's first day, then brings the screens for Darpan's system order (his tab, a printable order sheet) and your every-line PC view, for your look.
-3. **1 December:** Amir's month-end Marg exports as usual — the statement waits for the bill-wise one.
-4. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his two Stock Issue cards.**
-5. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+2. **Next Sanjeevni chat (Opus), type `start`** — session 567 checks the bill-wise statement's first day (1 December), then brings the screens for Darpan's system order (his tab, a printable order sheet) and your every-line PC view, for your look.
+3. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his two Stock Issue cards.**
+4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S564 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S565 close
 
 1. The system order for Darpan — visible on his tab, printable as an order sheet, worked on paper or on screen — and your PC view with every line in one table (your word 10:25; your look first).
 2. The purchase returns flow, after the statement settles (your word 08:43).
 3. The switch to the system order (K-C) on your word.
 4. PARKED by your word: the AutoHotkey runner; the order-list kit.
+
+## ✅ DONE AT THE S565 CLOSE — 30-Nov-2026 (the Sanjeevni project)
+
+- The bill-wise statement from the 1st — no wait for Amir's month-end report; that report only proves the list; scanned bills that agree are matched by themselves; Amir reminded from the 3rd (kit S1009, 11:40).
 
 ## ✅ DONE AT THE S564 CLOSE — 30-Nov-2026 (the Sanjeevni project)
 
