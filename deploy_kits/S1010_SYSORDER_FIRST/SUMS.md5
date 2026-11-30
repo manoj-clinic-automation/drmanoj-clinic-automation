@@ -1,0 +1,15 @@
+7a57f613f59af3fc830140fd50a05bb3  KIT_ID.txt
+a640b2a0369e2361d573ddff54e9d68e  README.md
+d6daae945205608d21d7189239b5549d  TO_PINS.md5
+67fe47ab9bb4b56337c2cc408f1d2ee1  blocks/darpan_css.txt
+a7b2342235771227ebd182bb5f20468f  blocks/darpan_js.txt
+5b35cae9af6a5d6d7c81041a0517bd07  blocks/owner_js.txt
+f86c42ab5ad1d8c3abe29f0440e13e06  blocks/sheet_py.txt
+8a3914581ee0ff2f6865e9939e55bf82  darpan_kal.html
+9c0941a9c408be1123e2f433c6596332  darpan_kal.py
+161a8968a4ab916f9f54fca15e3db4ae  install_S1010_SYSORDER_FIRST.sh
+63e4011b61310bfe0ba32dd3a58a623f  make_s1010.py
+34a09f4e9a23f26d902c5c283cec58da  order_today.py
+a3d8cb6615786e6106725c72b7fae629  rehearse_s1010.sh
+816625f4f7fa765a15a381d3dfbcf04e  undo_s1010.sh
+2667b560626c0b1d72a8688a1c40229d  walk_s1010.py

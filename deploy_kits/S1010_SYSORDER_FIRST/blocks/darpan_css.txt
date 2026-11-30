@@ -1,0 +1,13 @@
+ /* S1010 (D1155 b): the system's order card first; the PC table; the Marg fold */
+ .s10card{background:#fff;border:2px solid #0F5F5F;border-radius:12px;padding:10px 12px}
+ .s10bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+ .s10bar .btn{display:inline-flex;align-items:center;gap:6px;border-radius:22px;min-height:44px;box-sizing:border-box;text-decoration:none;color:#1c1c1c}
+ .s10tw{background:#fff;border:1px solid #e4e0da;border-radius:10px;overflow:auto;margin:10px 0}
+ table.s10t{width:100%;border-collapse:collapse;font-size:15px}
+ table.s10t th{text-align:left;font-weight:600;color:#555;background:#EEF4F4;padding:8px 10px}
+ table.s10t td{padding:6px 10px;border-bottom:1px solid #eee;vertical-align:middle}
+ table.s10t tr.s10g td{background:#f6f5f1;color:#0F5F5F;border-bottom:1px solid #ddd}
+ table.s10t tr.s10o td{background:#f1f4f8}
+ table.s10t tr.held td{opacity:.55}
+ table.s10t .btn.pm{padding:4px 12px}
+ .s10jump{display:block;text-align:center;margin:8px 0;border-color:#e3a008;color:#6b4500;background:#fff3d6}

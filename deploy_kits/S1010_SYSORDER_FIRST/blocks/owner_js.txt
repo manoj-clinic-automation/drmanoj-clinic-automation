@@ -1,0 +1,34 @@
+/* S1010 (D1155 b): every line in ONE table, a filter row and a find box -- no dealer to open */
+var F="all", FQ="";
+window.s1005f=function(f){F=f; R();};
+window.s1005find=function(v){FQ=v; var t=document.getElementById("s1005tb"); if(t&&J) t.innerHTML=tbody(J,J.can_edit);};
+function isChg(l){return (l.tags||[]).some(function(t){return t.t==="qty"||t.t==="added";});}
+function isOld(l){return (l.tags||[]).some(function(t){return t.t==="old";});}
+function isLow(l){return l.days_left!=null&&l.days_left<=3;}
+function match(b,l,opt){var q=(FQ||"").trim().toLowerCase();
+ if(q&&String(l.item||"").toLowerCase().indexOf(q)<0&&String(b.vendor||"").toLowerCase().indexOf(q)<0&&String(b.display||"").toLowerCase().indexOf(q)<0)return false;
+ if(F==="changed")return !opt&&!l.ro&&isChg(l);
+ if(F==="low")return !opt&&!l.ro&&isLow(l);
+ if(F==="old")return !opt&&!l.ro&&isOld(l);
+ if(F==="opt")return opt||!!l.optional;
+ return true;}
+function counts(j){var c={changed:0,low:0,old:0,rows:0,opt:0};
+ j.suppliers.forEach(function(b){c.rows+=b.lines.length+b.optional.length; c.opt+=b.optional.length; b.lines.forEach(function(l){if(l.optional)c.opt++; if(l.ro)return; if(isChg(l))c.changed++; if(isLow(l))c.low++; if(isOld(l))c.old++;});});
+ return c;}
+function fchip(f,lab,n){return '<button class="fc'+(F===f?' on':'')+'" onclick="s1005f(\''+f+'\')">'+lab+' <b>'+n+'</b></button>';}
+function grp(b,can){var sn=b.supplier_norm;
+ var sub=b.n+" medicine"+(b.n===1?"":"s")+(b.n_ticked?" · "+b.n_ticked+" optional ticked":"")+(b.n_opt?" · "+b.n_opt+" optional":"")+(changed(b.changed)?" · "+changed(b.changed):"");
+ return '<tr class="gr"><td colspan="6"><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">'+IC.truck+'<b>'+E(b.vendor)+'</b><span class="mu">'+E(sub)+'</span>'+
+  (b.held?'<span class="tag t-stale">held — not counted'+(b.reason?' · '+E(b.reason):'')+'</span>':'')+
+  (b.stale?'<span class="tag t-stale">not on the newest list ('+E(J.relist_at)+')</span>'+(can?' <button class="bp" style="min-height:28px;font-size:12px;padding:0 10px" data-lab="Tap again to drop" onclick=\'s1005two(this,'+A(JSON.stringify({do:"drop",supplier_norm:sn}))+')\'>Drop its old lines today</button>':''):'')+
+  '</span></td></tr>';}
+function tbody(j,can){var h="",any=false,all=(F==="all"&&!(FQ||"").trim());
+ j.suppliers.forEach(function(b){var rows="";
+  b.lines.forEach(function(l){if(match(b,l,false))rows+=lineRow(b,l,can);});
+  b.optional.forEach(function(l){if(match(b,l,true))rows+=optRow(b,l,can);});
+  if(rows||all){h+=grp(b,can)+rows; any=true;}});
+ return any?h:'<tr><td colspan="6" class="mu" style="padding:12px">No line matches.</td></tr>';}
+function allTable(j,can){var c=counts(j);
+ return '<div class="flt">'+fchip("all","All lines",c.rows)+fchip("changed","Changed",c.changed)+fchip("low","Low shelf · 3 days or less",c.low)+fchip("old","Old · goes once",c.old)+fchip("opt","Optional",c.opt)+
+  '<input class="fq" aria-label="Find a medicine or dealer" placeholder="Find a medicine or dealer" value="'+E(FQ)+'" oninput="s1005find(this.value)"></div>'+
+  '<div class="tw"><table><thead><tr><th>Medicine</th><th>Shelf</th><th>Lasts</th><th>Order</th><th>Why</th><th></th></tr></thead><tbody id="s1005tb">'+tbody(j,can)+'</tbody></table></div>';}

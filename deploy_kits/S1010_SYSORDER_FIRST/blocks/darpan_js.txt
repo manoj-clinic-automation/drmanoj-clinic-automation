@@ -1,0 +1,26 @@
+/* ---- S1010 (D1155 b, F-1824): the system's order FIRST on the tab; on a wide screen (PC) one table of every line; the order sheet to print ---- */
+const S10WIDE=900;
+let S10MOPEN=null, S10MKEY=null;   /* the Marg fold as Darpan left it (null: open while it holds work) */
+function s10line(b,l,can){
+ can=can&&!l.ro; const k={supplier_norm:b.supplier_norm,item:l.item,kind:l.kind};
+ const nm=(l.optional?'<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" checked '+(can?'':'disabled ')+'style="width:20px;height:20px" onchange=\'s5post('+oesc(JSON.stringify({do:"tick",on:false,supplier_norm:b.supplier_norm,item:l.item}))+')\'>':'')+
+  '<b>'+esc(l.item)+'</b>'+(l.optional?'</label>':'')+s5tags(l);
+ const dl=l.days_left==null?'':(l.days_left===0?'<span class="bad">खत्म</span>':'~'+l.days_left);
+ const q=can?'<span class="btn pm" onclick=\'s5post('+oesc(JSON.stringify(Object.assign({do:"qty",dir:-1},k)))+')\'>−</span> <b class="oq">'+oqty(l.qty,l.unit)+'</b> <span class="btn pm" onclick=\'s5post('+oesc(JSON.stringify(Object.assign({do:"qty",dir:1},k)))+')\'>+</span>':'<b class="oq">'+oqty(l.qty,l.unit)+'</b>';
+ const x=can?'<span class="btn sm" data-lab="हटाओ? दोबारा दबाइए" onclick=\'s5two(this,'+oesc(JSON.stringify(Object.assign({do:"remove"},k)))+')\'>✕</span>':'';
+ return '<tr'+(l.ro?' class="held"':'')+'><td>'+nm+'</td><td class="muted">'+esc(l.packing)+'</td><td>'+esc(l.shelf)+'</td><td>'+dl+'</td><td style="white-space:nowrap">'+q+'</td><td>'+x+'</td></tr>';
+}
+function s10opt(b,l,can){
+ return '<tr class="s10o"><td><label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" '+(can&&!b.held?'':'disabled ')+'style="width:20px;height:20px" onchange=\'s5post('+oesc(JSON.stringify({do:"tick",on:true,supplier_norm:b.supplier_norm,item:l.item}))+')\'><b>'+esc(l.item)+'</b></label> <span class="badge">ज़रूरी नहीं · टिक करें तो जाएगी</span></td><td class="muted">'+esc(l.packing)+'</td><td>'+esc(l.shelf)+'</td><td>'+(l.days_left==null?'':(l.days_left===0?'<span class="bad">खत्म</span>':'~'+l.days_left))+'</td><td class="muted">'+oqty(l.qty,l.unit)+'</td><td></td></tr>';
+}
+function s10table(s,can){
+ let h='<div class="s10tw"><table class="s10t"><thead><tr><th>दवा</th><th>पैकिंग</th><th>शेल्फ</th><th>कितने दिन</th><th>ऑर्डर</th><th></th></tr></thead><tbody>';
+ s.suppliers.forEach(b=>{
+  h+='<tr class="s10g"><td colspan="6"><b>'+esc(b.display)+'</b> · '+b.n+' दवा'+(b.n_opt?' · '+b.n_opt+' ज़रूरी नहीं':'')+(b.stale?' <span class="badge amber">नई सूची में नहीं</span>':'')+(b.held?' <span class="badge">रुका हुआ — गिनती में नहीं</span>':'')+'</td></tr>';
+  h+=b.lines.map(l=>s10line(b,l,can)).join("")+b.optional.map(l=>s10opt(b,l,can)).join("");
+ });
+ return h+'</tbody></table></div>';
+}
+function s10wide(){try{return window.innerWidth>=S10WIDE;}catch(e){return false;}}
+let S10W=s10wide();
+try{window.addEventListener("resize",function(){const w=s10wide(); if(w!==S10W){S10W=w; try{if(OJ&&OJ.sysorder&&el("order").style.display!=="none")renderOrder();}catch(e){}}});}catch(e){}

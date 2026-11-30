@@ -1,0 +1,116 @@
+# ------------------------------------------------------------------ S1010 (D1155 b): the printed order sheet
+SHEET_CSS = (
+    "@page{size:A4;margin:12mm}"
+    "body{margin:0;font-family:'Noto Sans Devanagari',Inter,Arial,sans-serif;color:#1F2328;font-size:11.5pt;background:#fff}"
+    ".pg{max-width:760px;margin:0 auto;padding:14px}"
+    ".hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #1F2328;padding-bottom:6px}"
+    ".t1{font-size:17pt;font-weight:700}.mu{color:#4A5057;font-size:10pt}"
+    ".dl{break-inside:avoid;page-break-inside:avoid;margin-top:12px}"
+    ".dn{font-weight:700;font-size:13pt;display:flex;justify-content:space-between;margin:0 0 3px}"
+    "table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10pt;border-bottom:1.5px solid #1F2328;padding:4px 5px}"
+    "td{border-bottom:1px solid #9AA0A6;padding:5px;height:20px;vertical-align:middle}"
+    ".bx{width:16px;height:16px;border:1.5px solid #1F2328;border-radius:3px;display:inline-block}"
+    ".wr{border-bottom:1px solid #1F2328;display:inline-block;width:64px;height:16px}"
+    ".op td{color:#4A5057}.fin{border:2px solid #2E6B3A;color:#2E6B3A;font-weight:700;padding:6px 10px;border-radius:6px;margin-top:8px}"
+    ".np{margin:10px 0;display:flex;gap:10px;align-items:center}"
+    ".np button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#0F5F5F;color:#fff;font:inherit;font-weight:700;cursor:pointer}"
+    "@media print{.np{display:none}.pg{padding:0}}"
+)
+
+
+def sheet_html(con, viewer="darpan", who=""):
+    """The day's system order as an A4 sheet: one block per dealer, a tick and a write-in column, the optional lines to tick, rows to
+    write a new medicine in, and who checked it. Hindi for Darpan's tab, English for the owner's page. Read only."""
+    import html as _h
+    e = _h.escape
+    hi = viewer != "owner"
+
+    def T(h_, en):
+        return h_ if hi else en
+
+    def q(l):
+        u = (T("पत्ता", "strips") if l.get("unit") == "strip" else T("नग", "pcs"))
+        return "%s %s" % (l.get("qty"), u)
+
+    def dl(l):
+        v = l.get("days_left")
+        return "" if v is None else (T("खत्म", "out") if v == 0 else "~%s" % v)
+
+    p = payload(con, viewer, who)
+    f = p.get("final")
+    if f:                                                         # a final list prints its snapshot -- the list as it was made final
+        p = dict(p, n_lines=f.get("n_lines") or 0, n_suppliers=f.get("n_suppliers") or 0)
+    now = dt.datetime.now().strftime("%d-%m-%Y %H:%M")
+    title = T("ऑर्डर शीट", "Order sheet")
+    out = ["<!doctype html><html lang='%s'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+           "<title>%s %s</title><style>%s</style></head><body><div class='pg'>" % ("hi" if hi else "en", title, e(p.get("ddmmyyyy") or ""), SHEET_CSS)]
+    out.append("<div class='np'><button onclick='window.print()'>%s</button><span class='mu'>%s</span></div>"
+               % (T("प्रिंट करें", "Print"), T("A4 पर छापें · फिर फ़ोन/PC पर बदलें", "A4 · changes go in on the screen afterwards")))
+    out.append("<div class='hd'><div><div class='t1'>Sanjeevni Medicos — %s</div><div class='mu'>%s · %s %s%s · %s %s</div></div>"
+               "<div class='mu' style='text-align:right'>%s %s · %s %s</div></div>"
+               % (title, T("सिस्टम मेडिसिन ऑर्डर", "System medicine order"), e(p.get("weekday") or ""), e(p.get("ddmmyyyy") or ""),
+                  (" · " + T("बनी", "made") + " " + e(p.get("made_at"))) if p.get("made_at") else "", T("छपी", "printed"), now,
+                  p.get("n_suppliers", 0), T("सप्लायर", "dealers"), p.get("n_lines", 0), T("दवा", "medicines")))
+    if not p.get("on"):
+        out.append("<p>%s</p>" % T("सिस्टम सूची अभी बंद है।", "The system's order is switched off."))
+        return "".join(out) + "</div></body></html>"
+    if hi and not p.get("opened"):
+        out.append("<p>%s</p>" % (T("सिस्टम की सूची %s बजे आएगी।", "") % e(p.get("list_time") or "")))
+        return "".join(out) + "</div></body></html>"
+    if not p.get("list_exists"):
+        out.append("<p>%s</p>" % T("आज सिस्टम की सूची नहीं बनी।", "No system list today."))
+        return "".join(out) + "</div></body></html>"
+    sh = p.get("shelf") or {}
+    st = T("स्टॉक = Marg %s तक", "Stock = Marg to %s") % e(str(sh.get("sales_through") or sh.get("upto") or "?"))
+    if sh.get("bills"):
+        st += T(" + %d स्कैन बिल (%s)", " + %d scanned bills (%s)") % (len(sh["bills"]), " · ".join("%s %s" % (e(str(b.get("vendor") or "")), e(str(b.get("date") or ""))) for b in sh["bills"]))
+    out.append("<div class='mu' style='margin-top:5px'>%s. %s</div>" % (st, T("✓ = ठीक है · बदलना हो तो 'बदलें' में नई संख्या · हटाना हो तो 0",
+                                                                         "✓ = right · write a new figure under 'Change to' · 0 to remove")))
+    if f:
+        out.append("<div class='fin'>✓ %s %s (%s) — %s</div>" % (T("पक्की", "Final"), e(f.get("hm") or ""), e(f.get("by_label") or ""),
+                                                               T("यह पक्की सूची है", "this is the final list")))
+    hdr = "<tr><th style='width:22px'>✓</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr>" % (
+        T("दवा", "Medicine"), T("पैकिंग", "Packing"), T("शेल्फ", "Shelf"), T("दिन", "Days"), T("ऑर्डर", "Order"), T("बदलें", "Change to"))
+    if f:
+        for b in f.get("snapshot") or []:
+            ls = [l for l in (b.get("lines") or []) if isinstance(l, dict)]
+            if not ls:
+                continue
+            out.append("<div class='dl'><div class='dn'><span>%s</span><span class='mu'>%d %s</span></div><table>%s" % (
+                e(str(b.get("vendor") or "")), len(ls), T("दवा", "medicines"), hdr))
+            for l in ls:
+                out.append("<tr><td><span class='bx'></span></td><td><b>%s</b></td><td></td><td></td><td></td><td><b>%s</b></td><td><span class='wr'></span></td></tr>" % (
+                    e(str(l.get("item") or "")), e(q(l))))
+            out.append("</table></div>")
+    for b in ([] if f else (p.get("suppliers") or [])):
+        if b.get("held"):
+            continue
+        lines = [l for l in b.get("lines") or [] if not l.get("held")]
+        opt = b.get("optional") or []
+        if not lines and not opt:
+            continue
+        stl = (" <span class='mu'>(%s)</span>" % T("नई सूची में नहीं", "not on the newest list")) if b.get("stale") else ""
+        out.append("<div class='dl'><div class='dn'><span>%s%s</span><span class='mu'>%d %s</span></div><table>%s" % (
+            e(b.get("vendor") or b.get("display") or ""), stl, len(lines), T("दवा", "medicines"), hdr))
+        for l in lines:
+            tg = " ".join(e(str(t.get("text") or "")) for t in (l.get("tags") or []) if t.get("t") in ("old", "added", "opt"))
+            out.append("<tr><td><span class='bx'></span></td><td><b>%s</b>%s</td><td>%s</td><td>%s</td><td>%s</td><td><b>%s</b></td><td><span class='wr'></span></td></tr>" % (
+                e(l.get("item") or ""), (" <span class='mu'>(%s)</span>" % tg) if tg else "", e(l.get("packing") or ""), e(str(l.get("shelf") or "")),
+                dl(l), e(q(l)), ))
+        for l in opt:
+            out.append("<tr class='op'><td><span class='bx'></span></td><td>%s <span class='mu'>(%s)</span></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td><span class='wr'></span></td></tr>" % (
+                e(l.get("item") or ""), T("ज़रूरी नहीं — भेजनी हो तो ✓", "optional — tick to send"), e(l.get("packing") or ""),
+                e(str(l.get("shelf") or "")), dl(l), e(q(l))))
+        out.append("</table></div>")
+    out.append("<div class='dl'><div class='dn'><span>%s</span><span></span></div><table><tr><th>%s</th><th>%s</th><th>%s</th></tr>%s</table></div>" % (
+        T("नई दवा (हाथ से लिखें)", "A new medicine (write in)"), T("सप्लायर", "Dealer"), T("दवा", "Medicine"), T("संख्या", "Quantity"),
+        "<tr><td></td><td></td><td></td></tr>" * 4))
+    out.append("<div style='margin-top:16px;border-top:1.5px solid #1F2328;padding-top:8px;display:flex;justify-content:space-between'>"
+               "<span>%s ____________ %s ________</span><span>%s ☐ %s ________</span></div>" % (
+                   T("जाँचा:", "Checked by:"), T("समय:", "time:"), T("फ़ोन/PC पर डाला:", "Entered on the screen:"), T("समय:", "time:")))
+    out.append("<div class='mu' style='margin-top:6px'>%s</div>" % T(
+        "जाँच के बाद: आज का ऑर्डर → सिस्टम मेडिसिन ऑर्डर में बदलाव करें, फिर 'सिस्टम सूची पक्की करो'। यह शीट रिसेप्शन को नहीं जाती।",
+        "After the check: make the changes on the screen, then Make final. This sheet does not go to reception."))
+    return "".join(out) + "</div></body></html>"
+
+
