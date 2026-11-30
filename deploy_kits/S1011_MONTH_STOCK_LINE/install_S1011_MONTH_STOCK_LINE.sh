@@ -14,7 +14,7 @@ ROOT="${ROOT:-/root}"; FD="${FD:-$ROOT/finance}"
 VPY="${VPY:-$ROOT/wa/venv/bin/python3}"; APY="${APY:-/usr/bin/python3}"
 LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"
 LIVE_DB="${LIVE_DB:-$FD/finance.db}"
-F="month_read.py"; FROM8="5fe72275"; AT="$FD/$F"; BAK="$FD/$F.bak_S1011_$FROM8"
+F="month_read.py"; FROM8="5fe72275"; FROM5="5fe722758a34e00df687407f6d30c99c"; AT="$FD/$F"; BAK="$FD/$F.bak_S1011_$FROM8"
 TO5="$(awk '$2=="to/month_read.py"{print $1}' "$KDIR/TO_PINS.md5")"
 SCR="$(mktemp -d /tmp/s1011_inst.XXXXXX)"; chmod 700 "$SCR"; TOOK_LOCK=0; CHANGED=0; FINISHED=0
 m5() { if [ -f "$1" ]; then md5sum "$1" | awk '{print $1}'; else echo ABSENT; fi; }
@@ -56,7 +56,7 @@ say "   [1/6] kit sums ok"
 for x in "$APY" "$VPY"; do [ -x "$x" ] || stop "!! [2/6] $x is not there - STOP. Tell Claude."; done
 [ -f "$LIVE_DB" ] && [ -f "$FD/sanjeevni_cash.py" ] || stop "!! [2/6] the database or sanjeevni_cash.py is missing - STOP. Tell Claude."
 [ "$(m5 "$AT")" = "$TO5" ] && { say "$KIT: ALREADY in place - nothing to do"; exit 0; }
-h="$(m8 "$AT")"; [ "$h" = "$FROM8" ] || stop "!! [2/6] $AT is $h, not $FROM8 - it changed after this kit was built: STOP. Tell Claude."
+h="$(m5 "$AT")"; [ "$h" = "$FROM5" ] || stop "!! [2/6] $AT is ${h:0:8}, not $FROM8 - it changed after this kit was built: STOP. Tell Claude."
 say "   [2/6] the ground: month_read $FROM8"
 mkdir -p "$SCR/fin" || stop "!! [3/6] no scratch - nothing installed"
 \cp -p "$FD"/*.py "$SCR/fin/" || stop "!! [3/6] could not lay out the walk - nothing installed"
@@ -66,7 +66,7 @@ py_compile.compile(sys.argv[2], cfile=sys.argv[1], doraise=True)' "$SCR/x.pyc" "
 o=$(dbcopy "$SCR/copy.db"); [ "$o" = copied ] || stop "!! [3/6] could not copy the database: $o - nothing installed"
 W="$(py "$VPY" "$KDIR/walk_s1011.py" "$SCR/fin" "$SCR/copy.db" "$SCR/to_$F")"
 WC="$(py "$VPY" "$KDIR/walk_s1011.py" "$SCR/fin" "$SCR/copy.db" "$SCR/from_$F")"
-WH="$(py "$VPY" "$KDIR/whole_s1011.py" "$SCR/fin" "$SCR/copy.db" "$SCR/from_$F" "$SCR/to_$F")"; whc=$?
+WH="$(py "$VPY" "$KDIR/whole_s1011.py" "$SCR/fin" "$SCR/copy.db" "$SCR/from_$F" "$SCR/to_$F")"
 n_all="$(echo "$W" | tail -1)"
 echo "$W" | grep -q "^FAIL" && { echo "$W" | grep -E "FAIL|Error|Traceback" | head -8; stop "!! [3/6] walk_s1011 is not all green here - nothing installed. Send a photo to Claude."; }
 echo "$n_all" | grep -q "^WALK S1011 " || { echo "$W" | tail -5; stop "!! [3/6] walk_s1011 did not finish - nothing installed. Send a photo to Claude."; }

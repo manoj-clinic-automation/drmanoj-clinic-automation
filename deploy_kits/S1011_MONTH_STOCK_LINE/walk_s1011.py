@@ -43,21 +43,24 @@ ok("W2 Nov (the 28-Nov pair) STOCK line present with both figures", sp > 0 and l
    and ("sale ₹%s" % MR._inr(sp)) in st[0]["note"] and ("return ₹%s" % MR._inr(sb)) in st[0]["note"]
    and (("nets to 0" in st[0]["note"]) == (sp == sb)), repr(st))
 # W3 a month with no STOCK bill draws no STOCK line
-h, un, _ = sanj(con, "2026-10")
-ok("W3 Oct: no STOCK line", not [x for x in h["rows"] if "STOCK" in x["label"]])
+nost = [x["ym"] for x in SC.month_rows(con, "medical") if not x["stock_p"] and not x["stock_back_p"]]
+ok("W3 the %d months with no STOCK bill draw no STOCK line" % len(nost), nost and not [ym for ym in nost if [x for x in sanj(con, ym)[0]["rows"] if "STOCK" in x["label"]]])
 # W4 a lone STOCK sale (no return): the subtotal still = Hub income (the sale never income)
 c4 = mem(); e = c4.execute("SELECT id FROM day_entry WHERE unit='medical' AND business_date='2026-11-27'").fetchone()[0]
 c4.execute("INSERT INTO day_noncash_bill(day_entry_id,unit,bill_date,head,head_text,bill_no,amount_p) VALUES(?,?,?,?,?,?,?)", (e, "medical", "2026-11-27", "other", "STOCK ADJUSTMENT", "WALK-S1011", 123400))
 h, un, _ = sanj(c4, "2026-11")
 st = [x for x in h["rows"] if "STOCK bills" in x["label"]]
 ok("W4 lone sale: subtotal = Hub income", h["sub"]["total"] == hub(c4, "2026-11") - ret_row(h), "%s vs %s" % (h["sub"]["total"], hub(c4, "2026-11")))
-ok("W4b lone sale: line '−' 1,234, muted", len(st) == 1 and st[0]["label"].startswith("−") and st[0]["total"] == -123400 and st[0]["neg"] is True, repr(st))
+n4 = (sp - sb) + 123400
+ok("W4b lone sale: the line takes the sale off, muted", len(st) == 1 and st[0]["label"].startswith("−") and st[0]["total"] == -n4 and st[0]["neg"] is True, repr(st))
 # W5 a lone STOCK return (more back than sold): '+' line, subtotal = Hub income
 c5 = mem(); e = c5.execute("SELECT id FROM day_entry WHERE unit='medical' AND business_date='2026-11-27'").fetchone()[0]
 c5.execute("INSERT INTO cash_adjustment(day_entry_id,amount_p,reason,source) VALUES(?,?,?,?)", (e, 50000, "STOCK credit note WALK: walk", "manual"))
 h, un, _ = sanj(c5, "2026-11")
 st = [x for x in h["rows"] if "STOCK bills" in x["label"]]
-ok("W5 lone return: '+' line, subtotal = Hub income", len(st) == 1 and st[0]["label"].startswith("+") and st[0]["total"] == 50000 and h["sub"]["total"] == hub(c5, "2026-11") - ret_row(h), repr(st))
+n5 = (sp - sb) - 50000
+ok("W5 lone return: the return put back, sign by the net, subtotal = Hub income", len(st) == 1 and st[0]["label"].startswith("−" if n5 >= 0 else "+")
+   and st[0]["total"] == -n5 and h["sub"]["total"] == hub(c5, "2026-11") - ret_row(h), repr(st))
 # W6 nothing else moved: every other head and the clinic/physio rows the same as the module's own other heads
 _, un6, r = sanj(con, "2026-11")
 ok("W6 no piece unread", not un6, repr(un6))

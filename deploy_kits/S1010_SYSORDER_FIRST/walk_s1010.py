@@ -93,8 +93,10 @@ else:
         okk = (c == 200 and any(t["text"].startswith("optional · ticked") for t in l["tags"]) and q["ticked_n"] == p["ticked_n"] + 1
                and any("टिक किया" in t["text"] for t in ld["tags"]))
         r2, c2 = T.act(con, "owner", "manoj", dict(do="tick", on=False, supplier_norm=ob["supplier_norm"], item=ol["item"]))
+        if not ob["lines"]:                                       # the dealer had no other line: the tick made its ONLY line, and S644
+            return okk and c2 == 409 and (r2 or {}).get("error") == "last_line"   # never empties a row -- the refusal is right (as S1005 W16)
         return okk and c2 == 200 and P()["ticked_n"] == p["ticked_n"]
-    guard("S2", _tick, "ticked: 'optional · ticked by …' and the count +1; ticked out again")
+    guard("S2", _tick, "ticked: 'optional · ticked by …' and the count +1; ticked out again (or, a dealer with no other line, refused as its last line)")
 # ---- B  the order sheet
 p = P()
 pd = P("darpan")
