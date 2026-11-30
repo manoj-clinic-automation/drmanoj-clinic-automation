@@ -139,9 +139,16 @@ if ob:
     guard("W15", lambda: T.act(con, "owner", "manoj", dict(do="tick", on=True, supplier_norm=ob["supplier_norm"], item=oi))[1] == 200
           and any(l["item"] == oi and l["optional"] for b in P()["suppliers"] if b["supplier_norm"] == ob["supplier_norm"] for l in b["lines"]),
           "his tick puts %s on the list" % oi)
-    guard("W16", lambda: T.act(con, "darpan", "darpan", dict(do="tick", on=False, supplier_norm=ob["supplier_norm"], item=oi))[1] == 200
-          and any(l["item"] == oi for b in P()["suppliers"] if b["supplier_norm"] == ob["supplier_norm"] for l in b["optional"]),
-          "Darpan's untick puts it back")
+    _one = [len(ls) for s_, k_, st_, ls in rows_now() if s_ == ob["supplier_norm"] and k_ == "fixed"]
+    if _one == [1]:                                            # the tick made this dealer's only line: S644 never empties a row
+        guard("W16", lambda: (lambda r: r[1] == 409 and r[0]["error"] == "last_line" and r[0]["message"] == T.MSG_HI["last_line"])(
+            T.act(con, "darpan", "darpan", dict(do="tick", on=False, supplier_norm=ob["supplier_norm"], item=oi)))
+              and any(l["item"] == oi for b in P()["suppliers"] if b["supplier_norm"] == ob["supplier_norm"] for l in b["lines"]),
+              "Darpan's untick of the dealer's only line is refused (a row is never emptied) -- the line stays")
+    else:
+        guard("W16", lambda: T.act(con, "darpan", "darpan", dict(do="tick", on=False, supplier_norm=ob["supplier_norm"], item=oi))[1] == 200
+              and any(l["item"] == oi for b in P()["suppliers"] if b["supplier_norm"] == ob["supplier_norm"] for l in b["optional"]),
+              "Darpan's untick puts it back")
 else:
     na("W15", "no optional line today")
     na("W16", "no optional line today")
