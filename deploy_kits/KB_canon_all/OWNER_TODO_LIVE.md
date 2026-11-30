@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S576 close** (the Sanjeevni chat, EOS-light), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (Darpan's own order and the system's: traced and designed; Fable re-analyses next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S578 close** (the Sanjeevni chat, EOS-light), 30-Nov-2026, late evening — the Sanjeevni sections refreshed here (the ordering re-analysis done; the full plan with braces; Opus builds K-A next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S576 close** (the Sanjeevni chat, EOS-light), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (Darpan's own order and the system's: traced and designed; Fable re-analyses next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S574 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, evening — the parent's sections refreshed here (the server's old backups tidy themselves; the X-ray and blood report fixes next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S575 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (his Release of a dealer's hold, S1020; Darpan's own orders with the system's next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S572 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (purchase returns part 2, S1017); the other projects' sections as their closes left them.
@@ -1810,21 +1811,27 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S576 close (30-Nov, 20:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S578 close (30-Nov, 22:0x)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Next Sanjeevni chat with FABLE, type `start`** — session 578: the re-analysis of ordering (the current rules on past days, fewer orders, slow movers, the cross-check design); you see the figures before anything is built.
-3. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his two Stock Issue cards.**
-4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+2. **Next Sanjeevni chat with OPUS, type `start`** — session 579: it asks your one word on the plan's four defaults (rhythm A / safety 7 · data quantities · brace par 1-2-0 · the record questioned), then builds K-A (braces in the system's orders).
+3. **The System Board's numbers page is full again** — the parent chat trims it at its next open (its job); until then no chat can add a close line there.
+4. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his two Stock Issue cards.**
+5. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S576 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S578 close
 
-1. Fable: the ordering re-analysis (D1185) — the current rules replayed on the 15 test days; 2-3 dealer rhythms over Jun-Nov (orders a week, stock value, empty-shelf days); slow movers; why 58 of Darpan's medicines were never on a system list; the cross-check design reviewed.
-2. Then Opus: the cross-check kit (D1184, F-1865), on your OK.
-3. The 01-Dec confirms; the statement's and Darpan's first days; purchase returns part 3.
+1. Opus, session 579: K-A `ORTHO_PAR` (D1186, F-1867) after his one word; the 01-Dec confirms; the statement's and Darpan's first days (counts only).
+2. K-B the cross-check (D1184 + the seven changes, F-1865); K-C quantities + rhythm A as settings (after two weeks of K-B, his word); K-D the match bar.
+3. Purchase returns part 3 (D1167, D1177); F-1855; F-1798.
+
+## ✅ DONE AT THE S578 CLOSE — 30-Nov-2026 (the Sanjeevni project)
+
+- The ordering rules re-analysed on real past days (the current list is a quarter shorter and cleaner; 32 of Darpan's never-listed medicines are ones the record said were well stocked; braces were invisible to the system by design) and three dealer rhythms measured on the real sales — safety stock, not the calendar, is what cuts orders.
+- Your word 21:46 taken: braces ordered through the system with a thin shelf; the full build plan written for Opus (four kits, four defaults for your one word each).
 
 ## ✅ DONE AT THE S576 CLOSE — 30-Nov-2026 (the Sanjeevni project)
 
