@@ -1,0 +1,17 @@
+286c73c9859b6f29e5195e839efb01da  KIT_ID.txt
+b9938b587484d1c4326e5048ea6f6ab5  README.md
+70b00137efa5308bdb426205e5de6d8d  install_S1007_BILLWISE_STATEMENT.sh
+bf3dd0001678381d2b829f989eee06b9  undo_s1007.sh
+aca8f5490a9f5fadff4014b6f7852b6e  walk_s1007.py
+383b31b6dead9d6540a7e21a628a1264  rehearse_s1007.sh
+ee40242dc0026ca1facca05e02c6773d  hz.sh
+718443fd8fe3858d2f9b5668bd72d052  purchase_statement.py
+135520874a75a39b6c3c808c9df9d6db  porders.py
+4d6caf98de21fe1e57fe95b7d8f56498  purchase_app.py
+f1c09a41044526022e8d45b7e85aee9a  scan_register.py
+1a12d412a4822b3d01405f812da40b51  amir_day.py
+dfd63c407f2a368cd7782455066007e1  blocks/amir_day_s1007.py
+4fddc2e24b3f8ef2016cf7fcbb7bd464  blocks/porders_s1007.py
+6dab31cb78db1a8a671c6f3e4129904e  blocks/purchase_app_s1007.py
+8c2bfcc8dc64ae9f9ef8c362f77b7ec4  blocks/scan_register_s1007.py
+ea5f7f7f2b45374871befbdfd3c1b5a1  TO_PINS.md5
