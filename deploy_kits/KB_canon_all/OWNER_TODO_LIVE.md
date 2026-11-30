@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S578 close** (the Sanjeevni chat, EOS-light), 30-Nov-2026, late evening — the Sanjeevni sections refreshed here (the ordering re-analysis done; the full plan with braces; Opus builds K-A next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S577 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, late evening — the parent's sections refreshed here (Check karein comes up boldly on staff screens; blood reports follow one set of rules; the X-ray fix next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S578 close** (the Sanjeevni chat, EOS-light), 30-Nov-2026, late evening — the Sanjeevni sections refreshed here (the ordering re-analysis done; the full plan with braces; Opus builds K-A next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S576 close** (the Sanjeevni chat, EOS-light), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (Darpan's own order and the system's: traced and designed; Fable re-analyses next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S574 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, evening — the parent's sections refreshed here (the server's old backups tidy themselves; the X-ray and blood report fixes next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S575 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (his Release of a dealer's hold, S1020; Darpan's own orders with the system's next); the other projects' sections as their closes left them.
@@ -589,7 +590,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S574 close (30-Nov, 20:2x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S577 close (30-Nov, 22:1x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -681,7 +682,11 @@ https://followup.dr-manoj.in/finance/slips/revenue
 
 **1a47 · THE SERVER'S OLD BACKUPS TIDY THEMSELVES — LIVE, NOTHING TO DO.** Every Sunday 03:00; today's one-time clean-up removed 1,344 files (4.46 GB). Your morning page shows each week's result.
 
-**1a41 · NEXT — THE X-RAY AND BLOOD REPORT FIXES** (your OK, 20:15): the true 'filed' count on every screen (your X-ray pages included), nothing stuck inside, digits only in the ID box; then blood; then **Check karein comes up boldly** — a mock-up for your look first. Then the sign-in protection. One server line from you after a publish, as usual.
+**1a48 · CHECK KAREIN COMES UP BOLDLY — LIVE, NOTHING TO DO.** Installed by you at 21:03: a red bar on top of every staff page of the clinic server when that person has Check karein work waiting, with a Kholo › button that opens the newest item; it disappears when nothing is left; never on your screens, never on paper.
+
+**1a49 · BLOOD REPORTS FOLLOW ONE SET OF RULES — LIVE, NOTHING TO DO.** Installed by you at 21:59: a report counts up to 14 days after the test; Check karein and Report baaki turn red at the same moment; 30 days on the staff lists, then yours and Shavez's; a report moved to the right patient settles that patient's test.
+
+**1a41 · NEXT — THE X-RAY FIX** (session 580, your choice of a fresh session 22:03): the true 'filed' count on every screen (your X-ray pages included) — the 15 already filed stop showing as pending; nothing stuck inside; numbers only in the ID box. Then the red bar on the portal home and your console line opening at the item. One server line from you after a publish, as usual.
 
 **1a28 · INCOME & COSTS LIVE (08:39) · THE PAGES STOPPED DROPPING (08:34) · CLINIC-DOCTOR SEES THE CERTIFICATES (09:27) — NOTHING TO DO.** The X-rays page's **Income & costs** tab shows the year from April, every month closed and opening on a tap, with a running net. The repeated outages came from the web server's own certificate renewal at every restart; it is off, and clinic-doctor keeps it off. **NEXT SESSION:** the X-rays page made compact (your word 09:32) — a mock-up first for your ok; then the six refund and discount screens. `https://followup.dr-manoj.in/finance/slips/xray?tab=costs`
 
@@ -844,6 +849,11 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S577 CLOSE — 30-Nov-2026 (the parent, Opus 5.5)
+
+- **Check karein comes up boldly** (your mock-up, newest first 20:42, approved 20:46) — live on staff pages at 21:03.
+- **Blood reports follow one set of rules** (14 days, one start, 30 days, moved reports settle) — live at 21:59; the same 3 overdue tests as before.
 
 ## ✅ DONE AT THE S574 CLOSE — 30-Nov-2026 (the parent, Opus 5.5)
 
