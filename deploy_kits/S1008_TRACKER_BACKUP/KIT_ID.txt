@@ -1,0 +1,3 @@
+S1008_TRACKER_BACKUP
+project the parent (session S566, 30-Nov-2026) -- AF-46 + AF-45: clinic_state_backup.py 02485a9e -> 2edb6793 ; code_bundle.py b5c955f5 -> 6e583148
+clinic_state_backup.py -> /root/state_backup/ ; code_bundle.py -> /root/state_backup/

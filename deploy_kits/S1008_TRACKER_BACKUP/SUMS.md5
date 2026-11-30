@@ -1,0 +1,14 @@
+53e2e34bed19ffbba76b93a0dec2f478  KIT_ID.txt
+89c41e320ec536210b2e558fc0a74e72  README.md
+d7e8a640fd8e9c53d6b76e3dfe1b1328  TO_PINS.md5
+2edb67931062e1533cfdad2720dd687b  clinic_state_backup.py
+6e583148edaad17b408ef1f14838a590  code_bundle.py
+02485a9ea185a03d352840c860186d33  from/clinic_state_backup.py
+b5c955f5ca8bf74d00bf4c41c51abfb2  from/code_bundle.py
+2d02f697abc93a990a91ada0b7142f4e  walk_s1008.py
+a173c6a347ec700380cc525a11e4b056  measure_s1008.py
+4dbf11e49174072d79730517362c131e  make_s1008.py
+0af2b1108ba01c2af82481d56113ea4c  fake_preflight_s1008.py
+f0eef7e0c90e96a8c365a2012d1a7d0e  rehearse_s1008.sh
+11674e33b17966a4d39ac1b983efbce8  install_S1008_TRACKER_BACKUP.sh
+a491a40d44f164d2eccdbe4e65a57cbf  undo_state_s1008.py
