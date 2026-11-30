@@ -12,7 +12,7 @@ The Sanjeevni subtotal now follows the Hub's own rule (`sanjeevni_cash.month_row
 - No table, no data written, **no restart** — `month_read.py` is read only by `owner_console.py --build`, a fresh process each time.
 - Proof on the 30-Nov database copy: walk 8/8 (W1 every month's Sanjeevni subtotal = the Hub's income; W2 November's 28-Nov pair
   shown, nets to 0; W3 no line in a month without STOCK bills; W4 a lone STOCK sale; W5 a lone return; W6 nothing unread; W7 grand total = the heads);
-  the control (the live file) red on 4; the whole month reading FROM vs TO equal but the one line.
+  the control (the live file) red on 4; the month reading FROM vs TO (every part that reads from finance.db) equal but the one line and the totals it moves.
 - Install (one line, any hour):
   `cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s1011kit && \cp -rp /root/deploy/repo/deploy_kits/S1011_MONTH_STOCK_LINE /tmp/s1011kit && bash /tmp/s1011kit/install_S1011_MONTH_STOCK_LINE.sh`
 - Undo (one line): `cd /root/deploy/repo && rm -rf /tmp/s1011kit && \cp -rp /root/deploy/repo/deploy_kits/S1011_MONTH_STOCK_LINE /tmp/s1011kit && bash /tmp/s1011kit/install_S1011_MONTH_STOCK_LINE.sh --undo`

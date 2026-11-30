@@ -30,6 +30,11 @@ for ma, mb in zip(a["months"], b["months"]):
             y["sub"] = x["sub"]
         for k in ("total", "cash_p", "cash_pct"):
             mb["revenue"][k] = ma["revenue"][k]
+        for k, v in list((mb.get("summary") or {}).items()):       # the summary's money follows the grand total: it may move by d only
+            va = (ma.get("summary") or {}).get(k)
+            if v != va and isinstance(v, (int, float)) and isinstance(va, (int, float)):
+                moves = moves and (v - va == d or k.endswith("_pct"))
+                mb["summary"][k] = va
 same = moves and json.dumps(strip(a), sort_keys=True, default=str) == json.dumps(strip(b), sort_keys=True, default=str)
 nst = json.dumps(b, default=str).count("STOCK bills")
 print("WHOLE: the rest equal=%s · STOCK rows in TO=%d · months=%d · unread FROM=%d TO=%d" % (same, nst, len(b["months"]),

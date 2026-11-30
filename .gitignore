@@ -338,3 +338,6 @@ _scratch/
 !deploy_kits/S992_XRAY_REFINED_COSTING/reqs_s985.json
 # S993 (29-Nov-2026, the parent, S555): S985's walk request list carried in the kit (paths and login names only, no numbers; in SUMS.md5). Exact path.
 !deploy_kits/S993_XRAY_INCOME_TAX/reqs_s985.json
+# S1012 (30-Nov-2026, the parent, S568): the duty map v25 (the undo copy) and v26 carried in the kit (duties and SQL, no numbers; in SUMS.md5). Exact paths.
+!deploy_kits/S1012_DUTY_ORDERS_GONE/DUTY_MAP_v25.json
+!deploy_kits/S1012_DUTY_ORDERS_GONE/DUTY_MAP_v26.json
