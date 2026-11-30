@@ -1,0 +1,17 @@
+ec958bdc937bd5df95eec94dcad4c0d9  KIT_ID.txt
+9e22e89a53b4bcf03f23517bfad1427b  TO_PINS.md5
+3da9191adb65ae9e0de41b8565b466bc  to/cert_land.py
+d9f0d29bfe002ead0886571daa749f09  to/clinic_lists.py
+b5c955f5ca8bf74d00bf4c41c51abfb2  to/code_bundle.py
+5fe722758a34e00df687407f6d30c99c  to/month_read.py
+830d2cd0511a8e6da8f5421da217540e  to/owner_sheets.py
+38c553d9d1e9d411612818702d1b3ff9  to/phone_check.py
+87cf48d7766c88b6273fbf4a6672850c  to/slip_adjust.py
+66d2916c8715d2d20b3b70010e5e6c29  to/slip_log.py
+a56b7d24d5367f3cbcea23cd715eae0e  install_S1006_SMALL_FIXES_S563.sh
+c95f2d2df9d4afb7d2616e34a620dd49  make_s1006.py
+d12a5245638f4aea77f78e10b37024e3  walk_s1006.py
+d0c35069ffbd94a8f9276c20053aa41a  live_s1006.py
+6353488b86014f151df720bcf5b78d39  void_pending.py
+ee0a1dfc7e25064ec4d2923889c0ab0a  rehearse_s1006.sh
+1d51a97380c13ad9f2a2117ca922415d  README.md
