@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S568 close** (the parent, Opus 5.5, full EOS; placed by S569's open), 30-Nov-2026, afternoon — the parent's sections refreshed here (the month page's STOCK line; the late-order reminders equal the order page; the sign-in protection next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S567 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the system order first on Darpan's tab, S1010); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S568 close** (the parent, Opus 5.5, full EOS; placed by S569's open), 30-Nov-2026, afternoon — the parent's sections refreshed here (the month page's STOCK line; the late-order reminders equal the order page; the sign-in protection next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S566 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, midday — the parent's sections refreshed here (the weekly audit's backup gap closed; the sign-in protection next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S565 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, morning — the Sanjeevni sections refreshed here (the bill-wise statement from the 1st live, S1009); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S563 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, morning — the parent's sections refreshed here (screen 6 live — all six screens done; five small fixes live; the backup gap next); the other projects' sections as their closes left them.
@@ -1772,22 +1773,25 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S565 close (30-Nov, 11:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S567 close (30-Nov, 15:xx)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Next Sanjeevni chat (Opus), type `start`** — session 567 checks the bill-wise statement's first day (1 December), then brings the screens for Darpan's system order (his tab, a printable order sheet) and your every-line PC view, for your look.
+2. **Next Sanjeevni chat (Opus), type `start`** — session 570 checks the 1 December records, the bill-wise statement's first day, and how Darpan used his new order tab.
 3. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his two Stock Issue cards.**
 4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S565 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S567 close
 
-1. The system order for Darpan — visible on his tab, printable as an order sheet, worked on paper or on screen — and your PC view with every line in one table (your word 10:25; your look first).
-2. The purchase returns flow, after the statement settles (your word 08:43).
-3. The switch to the system order (K-C) on your word.
-4. PARKED by your word: the AutoHotkey runner; the order-list kit.
+1. The purchase returns flow, after the statement settles (your word 08:43; a mock-up first).
+2. The switch to the system order (K-C) on your word.
+3. PARKED by your word: the AutoHotkey runner; the order-list kit.
+
+## ✅ DONE AT THE S567 CLOSE — 30-Nov-2026 (the Sanjeevni project)
+
+- Darpan's tab shows the system order first (Marg part folded below while it has work), one table on the PC, an A4 order sheet to check; your page shows every line in one table with filters and a find box; the "optional · ticked" label fixed (kit S1010, 13:49).
 
 ## ✅ DONE AT THE S565 CLOSE — 30-Nov-2026 (the Sanjeevni project)
 
