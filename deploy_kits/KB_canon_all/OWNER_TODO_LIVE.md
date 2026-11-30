@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S571 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, evening — the parent's sections refreshed here (the work disk clears itself at night; housekeeping with a one-time clean-up next; then the sign-in protection); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S573 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, evening — the parent's sections refreshed here (the code store tidies itself; the server's old backups next; then the sign-in protection); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S571 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, evening — the parent's sections refreshed here (the work disk clears itself at night; housekeeping with a one-time clean-up next; then the sign-in protection); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S570 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, evening — the Sanjeevni sections refreshed here (purchase returns part 1, S1014); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S569 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, afternoon — the parent's sections refreshed here (the server's code pull can no longer stall; the work disk clears itself next; then the sign-in protection); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S567 close** (the Sanjeevni chat, full EOS), 30-Nov-2026, afternoon — the Sanjeevni sections refreshed here (the system order first on Darpan's tab, S1010); the other projects' sections as their closes left them.
@@ -583,7 +584,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S571 close (30-Nov, 17:0x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S573 close (30-Nov, 18:2x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -671,7 +672,9 @@ https://followup.dr-manoj.in/finance/slips/revenue
 
 **1a45 · THE COMPUTER'S WORK DISK CLEARS ITSELF AT NIGHT — LIVE, NOTHING TO DO.** Every night at 03:10 your PC checks the Claude work disk; at 80 % or more it clears it (your 14:17 fix, done for you). Your Claude app can stay open: between midnight and 6 am the check closes it, clears, and opens it again; if it ever cannot reopen it, it retries at the next run and your morning page says so. No separate button (your word: not required).
 
-**1a41 · NEXT — THE CODE STORE AND THE SERVER TIDIED** (your "yes, with a one-time clean-up"): old build folders and old backup copies saved to the SSD and Drive, checked, then removed; after that a weekly and monthly tidy with the counts on your morning page — **then THE SIGN-IN PROTECTION.** You may be asked once for permission to delete in the code folder.
+**1a46 · THE CODE STORE TIDIES ITSELF — LIVE, NOTHING TO DO NOW.** Once a month your PC's nightly run zips the old build folders to the SSD and your Drive, checks both copies, and removes the folders only on the following night after checking again. The first run is tonight (about 490 folders, 85 MB). **After the 02-Dec night, your next double-click of `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` carries the removal to GitHub** — a larger publish than usual, expected.
+
+**1a41 · NEXT — THE SERVER'S OLD BACKUP COPIES TIDIED** (1,636 older than 30 days, 4.5 GB — mostly database backups; your 'yes, with a one-time clean-up'): then **THE SIGN-IN PROTECTION.** One server line from you after a publish, as usual.
 
 **1a28 · INCOME & COSTS LIVE (08:39) · THE PAGES STOPPED DROPPING (08:34) · CLINIC-DOCTOR SEES THE CERTIFICATES (09:27) — NOTHING TO DO.** The X-rays page's **Income & costs** tab shows the year from April, every month closed and opening on a tap, with a running net. The repeated outages came from the web server's own certificate renewal at every restart; it is off, and clinic-doctor keeps it off. **NEXT SESSION:** the X-rays page made compact (your word 09:32) — a mock-up first for your ok; then the six refund and discount screens. `https://followup.dr-manoj.in/finance/slips/xray?tab=costs`
 
@@ -834,6 +837,11 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S573 CLOSE — 30-Nov-2026 (the parent, Opus 5.5)
+
+- **The code store tidies itself** (D1172, the repository half) — old build folders zipped to the SSD and Drive, checked twice, removed on a later night; your morning page shows each run.
+- **The server's old backups measured** (your line, 17:40) — the server half is next.
 
 ## ✅ DONE AT THE S571 CLOSE — 30-Nov-2026 (the parent, Opus 5.5)
 
