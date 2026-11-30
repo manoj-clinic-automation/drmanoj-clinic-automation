@@ -23,7 +23,7 @@ https://claude.ai/artifact/PYj8NcQqukGtEZZpGu3a1E, his "Ok" 18:43 IST):
 appended block. Read only, pinned: `purchase_return.py` 16064305 · `amir_day.py` 4a5d1360 · `voucher_scan.py` 105da057 ·
 `/root/assetapp/claude_reader.py` 4a66ee35. No crontab line; no setting.
 
-**Proof:** `walk_s1020.py` on the 30-Nov copy (rule A set as on the box): the real awaited credit (JANTA, Oct, waiting) holds November;
+**Proof:** `walk_s1020.py` on a copy (rule A set as on the box): an awaited credit -- the real one (JANTA, Oct, waiting) on the 30-Nov copy, or, when the live copy holds none (19:07 IST: Janta settled), one made on the copy (a recorded return + Marg's purchase return of it) -- holds its month;
 released → November clear, words name it, Undo shown; a second release refused; one live release per credit per month (unique index);
 December holds again, *carried from November*; payment-sheet words both months; released again for December; both undone → as before;
 bad input refused; a finalised month (October): no box, refused; rule B: S1017's filter as before, no box; the door doctor-only. Control red

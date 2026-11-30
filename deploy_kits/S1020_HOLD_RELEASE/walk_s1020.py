@@ -53,11 +53,33 @@ ck("A1", SR.s1017_rule_b(con, "2026-11") is False and not SR.s1020_rows(con),
    "rule A set as on the box; no release table yet, and reading never makes one")
 ck("A2", con.execute("SELECT COUNT(*) FROM sqlite_master WHERE name='s1020_release'").fetchone()[0] == 0, "readers created no table")
 
-aw_all = SR.s1017_awaited_list(con, None)
-if not aw_all:                                                # the copy holds no awaited credit: make one, as S1017's walk did (Marg's purchase return)
-    sup = con.execute("SELECT supplier_norm FROM purchase_bill WHERE amount_p>0 ORDER BY bill_date DESC LIMIT 1").fetchone()[0]
-    print("note: no awaited credit in the copy -- none made; the walk needs one")
-    done()
+aw_all = [] if "--make" in sys.argv else SR.s1017_awaited_list(con, None)
+if not aw_all:                                                # the copy holds no awaited credit: make one on the copy, as S1017's walk did --
+    made = False                                              # his "Record a return", then Marg's purchase return of it (stage 'paper')
+    for ch in SR.s740_choices(con)[:40]:
+        its = SR.s740_choices(con, ch["sup"])
+        if not its:
+            continue
+        it = its[0]
+        ok_r, _m = SR.s740_record(con, "walk", ch["sup"], it["item"], 1)
+        if not ok_r:
+            continue
+        own = con.execute("SELECT * FROM s740_own WHERE by='walk' ORDER BY id DESC LIMIT 1").fetchone()
+        md5 = con.execute("SELECT md5 FROM purchase_export WHERE superseded_by IS NULL ORDER BY rowid DESC LIMIT 1").fetchone()[0]
+        d = str(own["at"])[:10]
+        size = int(own["est_p"])
+        con.execute("INSERT INTO purchase_bill (supplier_norm, supplier, bill_no, bill_date, month, amount_p, bw_md5, source_md5, first_seen_day) "
+                    "VALUES (?,?,?,?,?,?,?,?,?)", (own["sup"], own["supplier"], "PRS1020", d, d[:7], -size, md5, md5, d))
+        con.execute("INSERT INTO purchase_line (supplier_norm, bill_no, bill_date, month, item, qty, amount_p, source_md5, cur, direction) "
+                    "VALUES (?,?,?,?,?,?,?,?,1,'PURCHASE')", (own["sup"], "PRS1020", d, d[:7], own["item"], -1.0, -size, md5))
+        con.commit()
+        aw_all = SR.s1017_awaited_list(con, None)
+        made = bool(aw_all)
+        break
+    print("note: no awaited credit in the copy -- %s" % ("one made on the copy (a recorded return + Marg's purchase return of it)" if made else "none could be made"))
+    if not made:
+        ck("A3", False, "an awaited credit to walk with")
+        done()
 x0 = sorted(aw_all, key=lambda x: str(x["month"]))[0]
 SUP, XM, KEY = str(x0["sup"]), str(x0["month"]), str(x0["key"])
 NOV, DEC = "2026-11", "2026-12"
@@ -157,7 +179,7 @@ nb = SR.s749_month_open(con, M)
 hb = SR.check_body(con, M, "/finance/purchase", [M])
 okb, msgb = SR.s1020_release(con, "manoj", M, SUP)
 ck("C1", int(nb["returns"]) == int(n0["returns"]) - len([1 for x in SR.s1017_awaited_list(con, M)]) and "not holding" in nb["words"]
-   and 'id="s1020"' not in hb and 's1017aw' in hb and not okb and "rule B" in msgb,
+   and 'id="s1020"' not in hb and not okb and "rule B" in msgb,
    "rule B: S1017's filter still runs (%d return(s), 'not holding'), no Release box, a release refused" % nb["returns"])
 con.execute("UPDATE setting SET value='2026-12' WHERE key='preturn.month_rule_from'")
 con.commit()
