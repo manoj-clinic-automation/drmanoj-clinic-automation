@@ -1,0 +1,34 @@
+def reception_html(con):
+    """A fold on reception's order screen: the open returns, each with its slip to print; S1017: a dealer to ask for a late credit note
+    ("Poochh liya" clears it). '' when there is none (or switched off)."""
+    try:
+        s = state(con, "sender", "ro")
+    except Exception as ex:                                      # noqa: BLE001
+        print("S1014 reception fold failed: %r" % (ex,), file=sys.stderr)
+        return ""
+    asks = [p for p in (s.get("picked") or []) if p.get("ask_open")] if s.get("on") else []
+    if not s.get("on") or not (s.get("open") or asks):
+        return ""
+    e = H.escape
+    rows = "".join("<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #E3E6EA'>"
+                   "<span><b>%s</b> · %s · %d dawa · ₹%s%s</span><a href='%s?print=1' "
+                   "style='min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:#0F5F5F;color:#fff;"
+                   "text-decoration:none;font-weight:700'>Parchi print (A5)</a></div>"
+                   % (e(o["rno"]), e(o["supplier"]), o["n"], e(o["value"]), (" · <span style='color:#5B6168'>print %s</span>" % e(o["slip"])) if o["slip"] else "",
+                      e(o["slip_url"])) for o in s.get("open") or [])
+    arows = "".join("<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #E3E6EA'>"
+                    "<span><b style='color:#B42318'>Credit note maangiye</b> · %s · %s · ₹%s · maal %s ko gaya</span>"
+                    "<button type=button onclick=\"s1017asked(this,'%s')\" style='min-height:40px;padding:0 14px;border-radius:10px;border:0;"
+                    "background:#0F5F5F;color:#fff;font-weight:700;font:inherit'>Poochh liya</button></div>"
+                    % (e(p["supplier"]), e(p["rno"]), e(p["value"]), e(p["picked"]), e(p["rno"])) for p in asks)
+    js = ("<script>function s1017asked(b,r){b.disabled=true;fetch('%s/act?lang=ro',{method:'POST',credentials:'same-origin',"
+          "headers:{'Content-Type':'application/json'},body:JSON.stringify({do:'asked',rno:r})}).then(function(x){return x.json();})"
+          ".then(function(j){if(j&&j.ok){b.parentNode.style.display='none';}else{b.disabled=false;b.textContent='Nahi hua - phir dabaiye';}})"
+          ".catch(function(){b.disabled=false;b.textContent='Nahi hua - phir dabaiye';});}</script>" % P) if asks else ""
+    return ("<details id='s1014rec'%s style='margin:14px 0;background:#fff;border:1px solid #D7DBDF;border-radius:12px;padding:10px 12px'>"
+            "<summary style='font-weight:700;cursor:pointer;min-height:32px'>Dealer ko wapsi — parchi (%d)%s</summary>"
+            "<div style='font-size:13px;color:#5B6168;margin:4px 0'>Dealer ka aadmi maal le jaaye to parchi par uska naam aur sign karaayein; "
+            "phir shaam ke bilon ke saath scan karein.</div>%s%s</details>%s"
+            % (" open" if asks else "", len(s.get("open") or []), (" · credit maangna %d" % len(asks)) if asks else "", arows, rows, js))
+
+

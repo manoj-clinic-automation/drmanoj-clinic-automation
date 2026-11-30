@@ -1,0 +1,1 @@
+ if(S.past&&S.past.length)h+='<details style="margin-top:8px"><summary class="mu">Withdrawn in the last 60 days ('+S.past.length+')</summary>'+S.past.map(o=>'<div class="mu">'+esc(o.rno)+' · '+esc(o.supplier)+' · withdrawn '+esc(o.withdrawn)+'</div>').join("")+'</details>';

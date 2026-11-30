@@ -1,0 +1,4 @@
+        audit(con, who, "withdraw", rno)
+        con.commit()
+        return dict(ok=True, rno=rno), 200
+    return _msg("bad_do", lang, 400)

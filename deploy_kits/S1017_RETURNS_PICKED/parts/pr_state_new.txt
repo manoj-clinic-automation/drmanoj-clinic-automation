@@ -1,0 +1,55 @@
+@_rowed
+def state(con, viewer="owner", lang="en"):
+    ensure(con)
+    if not on(con):
+        return dict(ok=True, on=False, kit=KIT, version=VERSION)
+    try:                                                          # S1017: a signed slip scanned since the last look is picked up now
+        sweep(con)
+    except Exception as ex:                                       # noqa: BLE001 -- the lists stand without it
+        print("S1017 sweep failed: %r" % (ex,), file=sys.stderr)
+        try:
+            con.rollback()
+        except sqlite3.Error:
+            pass
+    opens = [_ret_out(con, r, lang) for r in con.execute("SELECT * FROM preturn WHERE status='open' ORDER BY id")]
+    opens = [o for o in opens if o["n"]]
+    for o in opens:
+        o["stale"] = bool(o["slip_at"]) and _age(o["slip_at"]) >= SLIP_STALE_DAYS
+    prow = con.execute("SELECT * FROM preturn WHERE status='picked' ORDER BY id").fetchall()
+    by = _model_by_key(con) if prow else None
+    cdays = credit_days(con)
+    picked = [_picked_out(con, r, lang, viewer, by, cdays) for r in prow]
+    since = (dt.date.today() - dt.timedelta(days=60)).isoformat()
+    past = []
+    for r in con.execute("SELECT * FROM preturn WHERE status IN ('withdrawn','closed') AND COALESCE(withdrawn_at, closed_at, created_at)>=? "
+                         "ORDER BY id DESC LIMIT 20", (since,)):
+        p = _ret_out(con, r, lang)
+        p["ended"] = _ended(r)
+        past.append(p)
+    notes, takes = [], []
+    if viewer == "owner":
+        for r in con.execute("SELECT rno, supplier, sup, scan_ref, withdrawn_at FROM preturn WHERE status='withdrawn' AND scan_id IS NOT NULL "
+                             "AND withdrawn_at>=? ORDER BY id", (since,)):
+            notes.append("%s was withdrawn on %s, but its signed slip was scanned (%s) — were the goods picked up after all?" % (
+                r["rno"], ddmm(r["withdrawn_at"]), r["scan_ref"] or "scan"))
+        for a in con.execute("SELECT a.ref, a.action, a.detail FROM preturn_audit a JOIN preturn p ON p.rno=a.ref WHERE p.status='open' "
+                             "AND a.action IN ('scan_before_print','scan_lines_differ') AND a.at>=? ORDER BY a.id", (since,)):
+            try:
+                dj = json.loads(a["detail"] or "{}")
+            except ValueError:
+                dj = {}
+            sc_ = dj.get("scan") or "a scan"
+            if a["action"] == "scan_lines_differ" and dj.get("id"):
+                takes.append(dict(rno=a["ref"], scan=int(dj["id"]), stamp=sc_))
+            notes.append(("Scan %s reads slip %s, but it is older than the slip's print (or the slip was never printed) — not taken as picked up. Was an old paper scanned?"
+                          if a["action"] == "scan_before_print" else
+                          "Scan %s reads slip %s, but its medicines are not that return's — not taken as picked up. Check the paper.") % (sc_, a["ref"]))
+    return dict(ok=True, on=True, kit=KIT, version=VERSION, kit2=KIT_S1017, viewer=viewer, lang=lang, open=opens, picked=picked,
+                past=past, notes=notes, takes=takes, credit_days=cdays, stale_days=SLIP_STALE_DAYS,
+                counts=dict(set_aside=len([o for o in opens if not o["slip_at"]]), slip=len([o for o in opens if o["slip_at"]]),
+                            stale=len([o for o in opens if o["stale"]]), picked=len([p for p in picked if not p["in_marg"]]),
+                            in_marg=len([p for p in picked if p["in_marg"]]), overdue=len([p for p in picked if p["overdue"]]),
+                            open_value=rupees(sum(o["value_p"] for o in opens))),
+                reasons=[dict(k=k, label=(hi if lang == "hi" else ro if lang == "ro" else en)) for k, hi, en, ro in REASONS])
+
+

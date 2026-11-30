@@ -1,0 +1,23 @@
+Switch: setting preturn.on (1); 0 = no section drawn, every door 409. No phone number, no patient detail is read or printed here.
+
+PART 2 -- kit S1017_RETURNS_PICKED (30-Nov-2026, Sanjeevni session 572; D1167, his "Yes" 16:50 IST): PICKED UP, IN MARG, THE CREDIT.
+  * PICKED UP: the signed slip scanned on the pharmacy lane (reception, with the evening bills) is read by the Scan App's reader as a stock
+    voucher of type RETURN with its number R-nnnn (the Scan App's claude_reader S1017 block) and filed kind 'Stock voucher'. sweep() reads
+    those scans (assets.db, READ ONLY) and marks the return 'picked' (compare-and-set) -- no staff tap: the scan is the event -- only when
+    the return was PRINTED, the scan is not older than the print (SCAN_EARLY_H hours of clock slack) and at least one medicine read on it
+    is one of the return's lines; otherwise a note on his section, nothing picked. A printed slip not scanned in SLIP_STALE_DAYS days is
+    told on his section only.
+  * IN MARG: on pickup ONE S740 row (s740_own, source 'slip') is written for the return, so Amir's "Wapsi baaki" card and Marg's purchase
+    return claim (by the item on it in about that quantity, or about the value) run on S740's own roads; scan_register's S1017 block words
+    them as the slip (its number and lines). Proved by his next purchase export, as every S740 return.
+  * THE CREDIT: closed by S740's roads (the credit note scanned and agreeing, or the dealer taking it off a later bill). A picked return
+    whose credit is not in by preturn.credit_days (30) is red on his section: Ask the dealer (a line on reception's fold; "Poochh liya"
+    clears it) . Wait 15 days. There is NO loss road (his word 18:03 30-Nov: the dealer has to send credit against every return) --
+    a return stays open, and red when late, until its credit is in.
+  * THE MONTH RULE (his choice B, from 1st November -- his word 17:49 30-Nov: October is settled and paid): a credit still awaited does
+    not hold the month's NEFT; it stays on his list and on that dealer's line of
+    the payment sheet (scan_register / purchase_app S1017 blocks). Setting preturn.month_rule = A puts S740's old hold back.
+  * F-1843: (a) a line added in the same moment as the print never lands on the printed return; (b) printed returns leave the lists once
+    picked up; (c) the slip's Back goes to the Purchase orders page when the slip was opened directly.
+Doors added: POST act {do: ask | wait | take} (owner) and {do: asked} (owner + sender); GET /finance/porders/preturn/<rno>/scan (owner: the
+signed slip's scan)."""

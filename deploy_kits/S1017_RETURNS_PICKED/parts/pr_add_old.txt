@@ -1,0 +1,21 @@
+        t = now_iso()
+        rid = _open_for(con, sup)
+        if rid is None:
+            try:
+                cur = con.execute("INSERT INTO preturn (sup, supplier, status, created_by, created_at) VALUES (?,?,?,?,?)",
+                                  (sup, bt["supplier"], "open", who, t))
+                rid = cur.lastrowid
+                con.execute("UPDATE preturn SET rno=? WHERE id=?", (_rno(con, rid), rid))
+            except sqlite3.IntegrityError:                       # two adds at once: the other one opened it (cold review S7)
+                con.rollback()
+                rid = _open_for(con, sup)
+                if rid is None:
+                    raise
+        val = int(bt["rate_p"]) * qty
+        cur = con.execute("INSERT INTO preturn_line (rid, item, packing, batch, expiry, qty, unit, rate_p, value_p, reason, src_bill, src_date, by, at) "
+                          "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                          (rid, item, bt["packing"], bt["batch"], bt["expiry"], qty, unit_word(bt["packing"], "en"), int(bt["rate_p"]), val,
+                           reason, bt["bill_no"], bt["bill_date"], who, t))
+        audit(con, who, "add", _rno(con, rid), dict(line=cur.lastrowid, item=item, batch=bt["batch"], qty=qty, reason=reason, value_p=val))
+        con.commit()
+        return dict(ok=True, rno=_rno(con, rid), line=cur.lastrowid), 200

@@ -1,0 +1,3 @@
+    @bp.route(P + "/healthz")
+    def s1014_healthz():
+        return jsonify(ok=True, module="purchase_return", kit=KIT, version=VERSION)

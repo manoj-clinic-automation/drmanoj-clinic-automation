@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------------------------------------- S1017_RETURNS_PICKED (D1167; Sanjeevni)
+# A GOODS RETURN SLIP -- the pharmacy's OWN paper, printed by its returns desk (Sanjeevni's purchase_return.py) and signed by the dealer's
+# man who takes the goods back -- scanned on the pharmacy lane is read by read_pharmacy() as a STOCK VOUCHER of type RETURN: doc_kind
+# 'stock_voucher', voucher_type 'RETURN', bill_no its number R-nnnn (as 'R-0012'), its lines; no seller, no amount. S973's marking then
+# files it kind 'Stock voucher' unchanged (asset_register is not touched): never a dealer's bill, never on Amir's enter list. Sanjeevni's
+# returns desk reads it (assets.db, READ ONLY) and marks the return picked up; its voucher_scan skips type RETURN. PHARMACY_PROMPT and the
+# max-tokens fallback get one more rule only when S973's rule is in them (S973_READY); clean() is re-bound to keep a return slip's number.
+# Planned on the board (D646) by the Sanjeevni chat; the Scan App chat owns this file.
+KIT_S1017 = "S1017_RETURNS_PICKED"
+S1017_RS_RULE = """
+
+A GOODS RETURN SLIP ("GOODS RETURN SLIP", "वापसी पर्ची") is ALSO the pharmacy's own paper: printed by its own system and handed with goods
+to a dealer's man who takes them back, it carries its number large in a box -- the letter R, a dash and digits, like R-0012. For such a
+slip answer as a stock voucher: "doc_kind": "stock_voucher", "voucher_type": "RETURN", "bill_no" the slip's number exactly as printed
+(R-0012), "bill_date" its date, "vendor": null, "total_amount": null, "items" every line printed with the item's FULL name, "qty", "batch"
+and "expiry". The dealer it is addressed to ("To: ...") is NOT the seller of this paper. A dealer's own credit note, debit note or bill
+is never a return slip."""
+if S973_READY and S1017_RS_RULE not in PHARMACY_PROMPT:
+    PHARMACY_PROMPT = PHARMACY_PROMPT + S1017_RS_RULE
+    _S783_PROMPT_BEFORE = _S783_PROMPT_BEFORE + S1017_RS_RULE
+    S1017_READY = True
+else:
+    S1017_READY = False
+_clean_before_s1017 = clean
+
+
+def clean(data):                                                     # noqa: F811 -- S1017: a goods return slip keeps its R-number
+    out = _clean_before_s1017(data)
+    if out is None or not isinstance(data, dict):
+        return out
+    if _txt(data.get("doc_kind"), 20) != "stock_voucher" or (_txt(data.get("voucher_type"), 10) or "").upper() != "RETURN":
+        return out
+    import re as _s1017_re
+    m = _s1017_re.fullmatch(r"R-?0*(\d{1,6})", _s1017_re.sub(r"[\s/.]", "", str(data.get("bill_no") or "").upper()))
+    if not m or int(m.group(1)) == 0:
+        return out                                                   # no slip number: S973's own verdict stands (a Marg voucher stays one)
+    out["doc_kind"] = "stock_voucher"
+    out["voucher_type"] = "RETURN"
+    out["bill_no"] = "R-%04d" % int(m.group(1))
+    out["vendor"] = None                                             # the pharmacy's own paper: never a seller
+    out["total_amount"] = None
+    raw = [it for it in (data.get("items") if isinstance(data.get("items"), list) else []) if isinstance(it, dict) and _txt(it.get("name"))]
+    for it, src in zip(out.get("items") or [], raw):                 # as S973: the quantity as printed
+        q = src.get("qty_printed", src.get("qty"))
+        it["qty_printed"] = _txt(q, 20) if q is not None else None
+    return out
+# ---- S1017 end -------------------------------------------------------------------------------------------------------------------------

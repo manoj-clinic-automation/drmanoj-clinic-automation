@@ -1,0 +1,2 @@
+       "printed": ("This slip is already printed -- its lines stay as printed; the owner can withdraw the whole return.",
+                   "पर्ची छप चुकी है — लाइन नहीं हटेगी । पूरी वापसी डॉक्टर साहब हटा सकते हैं ।")}

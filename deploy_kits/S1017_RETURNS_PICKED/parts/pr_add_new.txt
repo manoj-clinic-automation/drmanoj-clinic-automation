@@ -1,0 +1,28 @@
+        val = int(bt["rate_p"]) * qty
+        for attempt in (0, 1):                                   # S1017 (F-1843 a): a print in the same moment never takes this line
+            t = now_iso()
+            rid = _open_for(con, sup)
+            if rid is None:
+                try:
+                    cur = con.execute("INSERT INTO preturn (sup, supplier, status, created_by, created_at) VALUES (?,?,?,?,?)",
+                                      (sup, bt["supplier"], "open", who, t))
+                    rid = cur.lastrowid
+                    con.execute("UPDATE preturn SET rno=? WHERE id=?", (_rno(con, rid), rid))
+                except sqlite3.IntegrityError:                   # two adds at once: the other one opened it (cold review S7)
+                    con.rollback()
+                    rid = _open_for(con, sup)
+                    if rid is None:
+                        raise
+            cur = con.execute("INSERT INTO preturn_line (rid, item, packing, batch, expiry, qty, unit, rate_p, value_p, reason, src_bill, src_date, by, at) "
+                              "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                              (rid, item, bt["packing"], bt["batch"], bt["expiry"], qty, unit_word(bt["packing"], "en"), int(bt["rate_p"]), val,
+                               reason, bt["bill_no"], bt["bill_date"], who, t))
+            st = con.execute("SELECT status, slip_at FROM preturn WHERE id=?", (rid,)).fetchone()   # this connection now holds the write lock:
+            if st is not None and st[0] == "open" and not st[1]:                                    # what it reads is what stands
+                break
+            con.rollback()                                       # printed (or picked) between the look and the write: a fresh return
+            if attempt:
+                return _msg("printed", lang, 409)
+        audit(con, who, "add", _rno(con, rid), dict(line=cur.lastrowid, item=item, batch=bt["batch"], qty=qty, reason=reason, value_p=val))
+        con.commit()
+        return dict(ok=True, rno=_rno(con, rid), line=cur.lastrowid), 200

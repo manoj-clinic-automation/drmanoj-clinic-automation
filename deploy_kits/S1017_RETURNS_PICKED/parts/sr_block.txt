@@ -1,0 +1,182 @@
+# ---- S1017 (30-Nov-2026, Sanjeevni session 572, kit S1017_RETURNS_PICKED; D1167, his "Yes" 16:50 IST; PLANNED on board/_numbers v2768) ------
+#  PURCHASE RETURNS, PART 2 -- a return set aside on the returns desk (purchase_return.py, S1014) whose SIGNED SLIP is scanned is 'picked'
+#  and purchase_return writes ONE s740_own row for it (source 'slip'): the dealer, the line of the most value as its item (S740's claim of
+#  Marg's purchase return reads that item in about that quantity, or about the whole value), the slip's value. Every road from there is
+#  S740's own -- Amir's "Wapsi baaki", the claim, the credit note scanned, the dealer taking it off a later bill. This block only WORDS a
+#  slip's row (its R-number and lines, on Amir's card and the owner's row 6) and carries the loss road (the owner accepted the loss while
+#  Marg holds the purchase return: Amir removes it).
+#  THE MONTH RULE (his choice B on the mock, D1167): a return whose credit is still AWAITED from the dealer (stage 'waiting' -- the dealer's
+#  paper not yet in -- or 'paper' -- Marg holds the purchase return, its credit note not yet scanned) no longer holds the month's NEFT. Only
+#  the two hold counts read it -- s749_month_open's and s749_rows' (the step view's row 8) -- by the caller's own code object; every other
+#  reader of s740_pending (Amir's card, the dealers' summaries, the scan viewer) still sees every pending return. The words and the
+#  payment sheet name what is awaited. Setting preturn.month_rule = A puts S740's hold back. READ ONLY here.
+KIT_S1017 = "S1017_RETURNS_PICKED"
+S1017_AWAITED = ("waiting", "paper")
+import sys as _s1017_sys                                       # noqa: E402
+import threading as _s1017_threading                           # noqa: E402
+_S1017_T = _s1017_threading.local()                           # per worker thread: did rule B's filter really run under this call?
+
+
+def _s1017_slip(con, own_id):
+    """The returns desk's row behind an S740 'slip' row -> dict(rno, picked, scan, loss, lines); None when there is none."""
+    try:
+        r = con.execute("SELECT id, rno, picked_at, scan_ref, loss_at FROM preturn WHERE own_id=?", (int(own_id),)).fetchone()
+        if r is None:
+            return None
+        ls = con.execute("SELECT item, packing, qty, unit, value_p FROM preturn_line WHERE rid=? AND removed_at IS NULL ORDER BY id", (r[0],)).fetchall()
+    except (sqlite3.Error, TypeError, ValueError):
+        return None
+    return dict(rno=str(r[1] or ""), picked=str(r[2] or ""), scan=str(r[3] or ""), loss=str(r[4] or ""),
+                lines=[dict(item=str(l[0] or ""), packing=str(l[1] or ""), qty=int(l[2] or 0), unit=str(l[3] or ""), value_p=int(l[4] or 0)) for l in ls])
+
+
+def _s1017_what(sl, n=6):
+    w = ", ".join("%s %d" % (l["item"], l["qty"]) for l in sl["lines"][:n])
+    return w + (" ..." if len(sl["lines"]) > n else "")
+
+
+_s740_stage_before_s1017 = _s740_stage
+
+
+def _s740_stage(con, cx, r, scans, lk, rowby, offs, used_off):    # noqa: F811 -- S1017: a slip's row in its own words
+    _s740_stage_before_s1017(con, cx, r, scans, lk, rowby, offs, used_off)
+    if r.get("kind") != "own" or r.get("source") != "slip":
+        return
+    sl = _s1017_slip(con, r.get("own_id"))
+    if not sl:
+        return
+    r["slip"] = sl
+    mb = r.get("mb")
+    if r.get("resolved"):
+        return
+    if sl["loss"] and mb is not None:                         # the loss accepted: Marg keeps the purchase return (the goods did go) and
+        r.update(stage="resolved", road="loss", ref=mb["bill_no"], resolved=True,   # no credit is expected any more
+                 en="Loss accepted by you (%s): purchase return %s stays in Marg; no credit expected (return slip %s)." % (ddmon(sl["loss"]), mb["bill_no"], sl["rno"]))
+    elif mb is None:
+        n = len(sl["lines"])
+        r.update(stage="do_own", hi="Marg mein %s ka purchase return banaiye &mdash; wapsi parchi %s: %s." % (_esc_h(r["supplier"]), _esc_h(sl["rno"]),
+                                                                                                         _esc_h(_s1017_what(sl))),
+                 en="Picked up %s (signed slip %s, scan %s): %d item%s, about %s at purchase rate — Amir enters the purchase return." % (
+                     ddmon(sl["picked"]) if sl["picked"] else "—", sl["rno"], sl["scan"] or "—", n, "" if n == 1 else "s", rs(r["amount_p"])),
+                 whose="Return: Amir enters it in Marg")
+
+
+_s740_line_before_s1017 = _s740_line
+
+
+def _s740_line(con, x, tr, owner_buttons, prefix):              # noqa: F811 -- S1017: a slip's row; its buttons live on the returns desk
+    sl = x.get("slip")
+    if x.get("kind") != "own" or x.get("source") != "slip" or not sl:
+        return _s740_line_before_s1017(con, x, tr, owner_buttons, prefix)
+    t = tr.get(x["key"]) or {}
+    since = _s738_dm(t.get("first_seen") or x["opened"])
+    n = len(sl["lines"])
+    head = "%s · return slip %s · %d item%s" % (esc(x["supplier"]), esc(sl["rno"]), n, "" if n == 1 else "s")
+    what = "Picked up %s (signed slip scanned) · about %s" % (esc(ddmon(sl["picked"]) if sl["picked"] else "—"), esc(rs(x["amount_p"])))
+    if x["resolved"]:
+        st = '<span class="s740p s740d">resolved %s</span>' % esc(_s738_dm(t.get("resolved_at")) if t.get("resolved_at") else "")
+        whose = ""
+    else:
+        st = '<span class="s740p">pending</span>'
+        whose = '<span class="s740m">%s · since %s</span>' % (esc(x.get("whose") or ""), esc(since))
+    return ('<div class="s740l" data-s740="%s"><span class="s740k">%s</span><span>%s</span>%s%s</div><div class="s740m">%s</div>'
+            '<div class="s740m">Lines: %s. Its steps are on Purchase orders → Returns to dealers.</div>'
+            % (esc(x["key"]), head, what, st, whose, esc(x.get("en") or ""), esc(_s1017_what(sl, 20))))
+
+
+S1017_FROM = "2026-11"                                         # his word 17:49 IST 30-Nov: October is settled and paid -- B from 1st November
+
+
+def s1017_rule_b(con, month=None):
+    """True while the month rule is B (his choice, D1167) for this month -- every month from preturn.month_rule_from (2026-11) on; an
+    earlier month keeps S740's hold. Setting preturn.month_rule = A puts S740's hold back everywhere."""
+    try:
+        if str(setting(con, "preturn.month_rule", "B") or "B").strip().upper() == "A":
+            return False
+        frm = str(setting(con, "preturn.month_rule_from", S1017_FROM) or S1017_FROM).strip()[:7]
+    except Exception:                                         # noqa: BLE001
+        frm = S1017_FROM
+    return month is None or str(month)[:7] >= frm
+
+
+def s1017_awaited(x):
+    return (not x.get("resolved")) and x.get("stage") in S1017_AWAITED
+
+
+def s1017_awaited_list(con, month=None):
+    """READ ONLY: the pending returns whose credit is awaited from the dealer, of months up to month (every month when None)."""
+    return [x for x in _s740_pending_before_s1017(con) if s1017_awaited(x) and (month is None or str(x.get("month") or "") <= month)]
+
+
+def s1017_words(x):
+    sl = x.get("slip") or {}
+    if sl.get("rno"):
+        return "return slip %s %s" % (sl["rno"], rs(x["amount_p"]))
+    if x.get("kind") == "on_bill":
+        return "return on bill %s %s" % (x.get("bill_no") or "", rs(x["amount_p"]))
+    if x.get("mb"):
+        return "purchase return %s %s" % (x["mb"].get("bill_no") or "", rs(x["mb"].get("size") or x["amount_p"]))
+    return "return %s" % rs(x["amount_p"])
+
+
+_s740_pending_before_s1017 = s740_pending
+_S1017_HOLD_CODES = set()
+for _f in (globals().get("_s749_month_open_before_s750"), globals().get("_s749_rows_before_s750")):
+    if _f is not None and getattr(_f, "__code__", None) is not None:
+        _S1017_HOLD_CODES.add(_f.__code__)
+S1017_READY = len(_S1017_HOLD_CODES) == 2                     # the walk goes red when the two hold counts are not where they were
+
+
+def s740_pending(con):                                        # noqa: F811 -- S1017: the two NEFT hold counts leave out awaited credits (rule B)
+    out = _s740_pending_before_s1017(con)
+    try:
+        f = _s1017_sys._getframe(1)
+        if f.f_code in _S1017_HOLD_CODES and s1017_rule_b(con, f.f_locals.get("month") or "0000-00"):   # the caller's own month
+            out = [x for x in out if not s1017_awaited(x)]
+            _S1017_T.fired = True
+    except Exception:                                         # noqa: BLE001 -- unsure: every pending return holds, as before
+        return _s740_pending_before_s1017(con)
+    return out
+
+
+_s749_month_open_before_s1017 = s749_month_open
+
+
+def s749_month_open(con, month, r=None):                      # noqa: F811 -- S1017: the awaited credits named, not holding
+    _S1017_T.fired = False
+    n = _s749_month_open_before_s1017(con, month, r)
+    try:
+        if s1017_rule_b(con, month) and getattr(_S1017_T, "fired", False):   # the words only when the hold count itself left them out
+            k = len(s1017_awaited_list(con, month))
+            n["awaited_credits"] = k
+            if k:
+                bit = "%d credit%s awaited from dealers (not holding)" % (k, "" if k == 1 else "s")
+                n["words"] = " · ".join([n["words"], bit]) if n.get("words") else bit
+    except Exception as e:                                    # noqa: BLE001 -- the count stands without the words
+        print("scan_register S1017 month words: %r" % (e,), file=_s1017_sys.stderr)
+    return n
+
+
+_check_body_before_s1017 = check_body
+
+
+def check_body(con, month, prefix, months, r=None):          # noqa: F811 -- S1017: under the strip, the credits awaited (rule B)
+    _S1017_T.fired = False
+    h = _check_body_before_s1017(con, month, prefix, months, r)
+    try:
+        if not s1017_rule_b(con, month) or not getattr(_S1017_T, "fired", False):
+            return h
+        aw = s1017_awaited_list(con, month)
+        if not aw:
+            return h
+        m = re.search(r'<div class="strip [^"]*" id="s726strip">.*?</div>', h, re.S)
+        if not m:
+            return h
+        note = ('<div class="mut" id="s1017aw" style="margin:4px 0 8px">%d credit%s awaited from dealers — not holding the NEFT (your rule B); '
+                'each stays on that dealer\'s line of the payment sheet until the credit comes: %s.</div>'
+                % (len(aw), "" if len(aw) == 1 else "s", esc("; ".join("%s: %s" % (x.get("supplier") or x.get("sup"), s1017_words(x)) for x in aw[:12]))))
+        return h[:m.end()] + note + h[m.end():]
+    except Exception as e:                                    # noqa: BLE001
+        print("scan_register S1017 note: %r" % (e,), file=_s1017_sys.stderr)
+        return h
+# ---- S1017 end --------------------------------------------------------------------------------------------------------------------------

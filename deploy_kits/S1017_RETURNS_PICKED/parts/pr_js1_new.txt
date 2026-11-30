@@ -1,0 +1,3 @@
+ '<span class="chip">Open value <b>₹'+esc(c.open_value||"0")+'</b></span>'+(c.stale?'<span class="chip" style="border-color:#B42318;color:#B42318">Printed, not scanned '+(S.stale_days||3)+'+ days <b>'+c.stale+'</b></span>':'')+
+ '<span class="chip">2 · Picked up, Amir to enter <b>'+(c.picked||0)+'</b></span><span class="chip">3 · In Marg, credit awaited <b>'+(c.in_marg||0)+'</b></span>'+
+ (c.overdue?'<span class="chip" style="border-color:#B42318;color:#B42318">Credit late ('+(S.credit_days||30)+'+ days) <b>'+c.overdue+'</b></span>':'')+'</div>'+

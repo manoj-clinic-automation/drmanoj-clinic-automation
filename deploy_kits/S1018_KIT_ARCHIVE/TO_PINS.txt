@@ -1,0 +1,5 @@
+FROM a3d095c4 D:\Downloads\_kbtools\NIGHTLY.bat
+FROM 05281b17 D:\Downloads\_kbtools\day_open.py
+TO   9319845b D:\Downloads\_kbtools\kit_archive.py (NEW)
+TO   0a0fe04a D:\Downloads\_kbtools\NIGHTLY.bat
+TO   e4248597 D:\Downloads\_kbtools\day_open.py

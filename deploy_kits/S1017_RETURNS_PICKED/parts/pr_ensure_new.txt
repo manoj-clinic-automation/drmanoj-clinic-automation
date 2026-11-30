@@ -1,0 +1,17 @@
+S1017_COLS = (("scan_id", "INTEGER"), ("own_id", "INTEGER"), ("ask_at", "TEXT"), ("asked_at", "TEXT"), ("asked_by", "TEXT"),
+              ("wait_until", "TEXT"), ("loss_at", "TEXT"), ("loss_by", "TEXT"))
+
+
+def ensure(con):
+    for d in DDL:
+        con.execute(d)
+    have_c = {r[1] for r in con.execute("PRAGMA table_info(preturn)")}
+    if any(c not in have_c for c, _t in S1017_COLS):                 # S1017: part 2's columns, once
+        for c, t in S1017_COLS:
+            if c not in have_c:
+                try:
+                    con.execute("ALTER TABLE preturn ADD COLUMN %s %s" % (c, t))
+                except sqlite3.OperationalError as ex:              # another worker added it a moment ago
+                    if "duplicate column" not in str(ex).lower():
+                        raise
+        con.commit()

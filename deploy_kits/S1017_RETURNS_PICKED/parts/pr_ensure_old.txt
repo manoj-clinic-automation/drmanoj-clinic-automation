@@ -1,0 +1,3 @@
+def ensure(con):
+    for d in DDL:
+        con.execute(d)

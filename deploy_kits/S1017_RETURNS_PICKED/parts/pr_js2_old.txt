@@ -1,0 +1,1 @@
+(o.slip?'printed '+esc(o.slip):'not printed')

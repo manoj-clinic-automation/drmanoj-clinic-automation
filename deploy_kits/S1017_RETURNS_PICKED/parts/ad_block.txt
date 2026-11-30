@@ -1,0 +1,53 @@
+# ---- S1017 (30-Nov-2026, Sanjeevni session 572, kit S1017_RETURNS_PICKED; D1167; PLANNED on board/_numbers v2768) -----------------------------
+#  A return whose signed slip was scanned (purchase_return.py, the returns desk) reaches "Wapsi baaki" as S740's row of source 'slip'
+#  (scan_register's S1017 block words it): the card names the slip -- its number, the day the goods went, its lines -- instead of "kaagaz
+#  nahi". Amir taps nothing: his next purchase export proves the purchase return, as every S740 return. Before his day is read, the desk's
+#  sweep picks up any slip scanned since the last look (fail-soft: his day never waits on it).
+KIT_S1017 = "S1017_RETURNS_PICKED"
+import sqlite3  # noqa: E402 -- S1017
+_state_before_s1017 = state
+
+
+def state(cx, day, who="", step=None, owner=False):           # noqa: F811 -- S1017: slips scanned since the last look, picked up first
+    try:
+        import purchase_return as PR                           # noqa: PLC0415
+        rf = cx.row_factory
+        cx.row_factory = sqlite3.Row
+        try:
+            PR.sweep(cx)
+        finally:
+            cx.row_factory = rf
+    except Exception as e:                                     # noqa: BLE001 -- his day never waits on it
+        print("amir_day S1017: the returns desk could not be read: %s" % str(e)[:200], file=sys.stderr)
+        try:
+            cx.rollback()
+        except sqlite3.Error:
+            pass
+    return _state_before_s1017(cx, day, who, step, owner)
+
+
+_s740_card_before_s1017 = _s740_card
+
+
+def _s740_card(rets):                                         # noqa: F811 -- S1017: a slip's row names the slip and its lines
+    h = _s740_card_before_s1017(rets)
+    for r in rets:
+        sl = r.get("slip")
+        if r.get("kind") != "own" or r.get("source") != "slip" or not sl:
+            continue
+        mark = "<div class=bill data-s740='%s'>" % _esc(r["key"])
+        old = ("<div class=who>%s</div><div style='font-size:15px'>%s &middot; kaagaz nahi</div>" % (_esc(r["supplier"]), _esc(r.get("item") or "")))
+        i = h.find(mark)
+        if i < 0:
+            continue
+        j = h.find(old, i)
+        if j < 0 or j > i + len(mark) + 5:
+            continue
+        lis = "".join("<li>%s %s &mdash; %d %s</li>" % (_esc(l["item"]), _esc(l["packing"]), int(l["qty"]), _esc(l["unit"])) for l in sl["lines"][:20])
+        new = ("<div class=who>%s &middot; Wapsi parchi %s</div><div style='font-size:15px'><b>Maal gaya: %s</b> &middot; &#8377;%s</div>"
+               "<ul style='margin:4px 0 0 18px;padding:0;font-size:14px'>%s</ul>"
+               % (_esc(r["supplier"]), _esc(sl["rno"]), _esc(_ddmmyyyy(str(sl["picked"])[:10])) if sl["picked"] else "&mdash;",
+                  _esc(_s738_rs(r["amount_p"])), lis))
+        h = h[:j] + new + h[j + len(old):]
+    return h
+# ---- S1017 end --------------------------------------------------------------------------------------------------------------------------

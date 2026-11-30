@@ -1,0 +1,54 @@
+# ---- S1017 (30-Nov-2026, Sanjeevni session 572, kit S1017_RETURNS_PICKED; D1167, his choice B; PLANNED on board/_numbers v2768) -----------
+#  THE MONTH RULE B on the payment sheet: a purchase return whose credit is still awaited from the dealer no longer holds the month's NEFT
+#  (scan_register S1017); instead it stays on THAT DEALER'S LINE of every payment sheet from its month on, until the credit note (or a later
+#  bill taking it off) settles it -- one muted line under the dealer's row, on the screen and on the printed sheet. Nothing is deducted:
+#  the credit comes off by itself when Marg holds the dealer's credit note or a later bill carries it. READ ONLY; fail-soft.
+KIT_S1017 = "S1017_RETURNS_PICKED"
+import sys as _s1017_sys                                       # noqa: E402
+_pay_rows_before_s1017 = _pay_rows
+_pay_sheet_table_before_s1017 = _pay_sheet_table
+
+
+def _pay_rows(con, month):                                    # noqa: F811 -- S1017: each dealer's awaited credits
+    s, groups = _pay_rows_before_s1017(con, month)
+    try:
+        SR = _s454_sr()
+        if hasattr(SR, "s1017_awaited_list") and SR.s1017_rule_b(con, month):
+            by = {}
+            for x in SR.s1017_awaited_list(con, month):
+                by.setdefault(str(x.get("sup") or ""), []).append(x)
+            for g in groups:
+                xs = by.get(str(g.get("norm") or ""))
+                if xs:
+                    g["s1017_aw"] = ["%s (%s)" % (SR.s1017_words(x), _s1017_month(x.get("month"))) for x in xs]
+    except Exception as e:                                     # noqa: BLE001 -- the sheet stands without the lines
+        print("purchase_app S1017 awaited credits: %r" % (e,), file=_s1017_sys.stderr)
+    return s, groups
+
+
+def _s1017_month(m):
+    try:
+        return _month_name(str(m or ""))
+    except Exception:                                          # noqa: BLE001
+        return str(m or "")
+
+
+def _pay_sheet_table(groups, prefix, month, editable):        # noqa: F811 -- S1017: the awaited credits under the dealer's row
+    h = _pay_sheet_table_before_s1017(groups, prefix, month, editable)
+    try:
+        for g in groups:
+            aw = g.get("s1017_aw")
+            if not aw:
+                continue
+            mark = 'id="py_%s"' % _esc(g["norm"])
+            i = h.find(mark)
+            j = h.find("</tr>", i) if i >= 0 else -1
+            if j < 0:
+                continue
+            row = ('<tr class="s1017aw"><td colspan="9" class="muted" style="padding-top:0">Credit awaited from this dealer: %s — not deducted; '
+                   'it comes off when the dealer\'s credit note or a later bill carries it.</td></tr>' % _esc("; ".join(aw)))
+            h = h[:j + 5] + row + h[j + 5:]
+    except Exception as e:                                     # noqa: BLE001
+        print("purchase_app S1017 sheet lines: %r" % (e,), file=_s1017_sys.stderr)
+    return h
+# ---- S1017 end --------------------------------------------------------------------------------------------------------------------------

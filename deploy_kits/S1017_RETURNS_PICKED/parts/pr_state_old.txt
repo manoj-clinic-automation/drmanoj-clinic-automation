@@ -1,0 +1,17 @@
+@_rowed
+def state(con, viewer="owner", lang="en"):
+    ensure(con)
+    if not on(con):
+        return dict(ok=True, on=False, kit=KIT, version=VERSION)
+    opens = [_ret_out(con, r, lang) for r in con.execute("SELECT * FROM preturn WHERE status='open' ORDER BY id")]
+    opens = [o for o in opens if o["n"]]
+    past = [_ret_out(con, r, lang) for r in con.execute(
+        "SELECT * FROM preturn WHERE status<>'open' AND COALESCE(withdrawn_at, closed_at, created_at)>=? ORDER BY id DESC LIMIT 20",
+        ((dt.date.today() - dt.timedelta(days=60)).isoformat(),))]
+    return dict(ok=True, on=True, kit=KIT, version=VERSION, viewer=viewer, lang=lang, open=opens,
+                past=[p for p in past if p["status"] == "withdrawn"],
+                counts=dict(set_aside=len([o for o in opens if not o["slip_at"]]), slip=len([o for o in opens if o["slip_at"]]),
+                            open_value=rupees(sum(o["value_p"] for o in opens))),
+                reasons=[dict(k=k, label=(hi if lang == "hi" else ro if lang == "ro" else en)) for k, hi, en, ro in REASONS])
+
+

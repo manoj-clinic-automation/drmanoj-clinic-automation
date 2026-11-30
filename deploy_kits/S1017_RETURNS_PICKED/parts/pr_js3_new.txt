@@ -1,0 +1,10 @@
+ if(S.picked&&S.picked.length){h+='<div style="margin-top:14px;font-weight:700">Picked up — until the dealer\'s credit</div><table><tr><th>Slip</th><th>Dealer</th><th>Goods</th><th>Where it stands</th><th></th></tr>';
+  S.picked.forEach(o=>{h+='<tr><td><b>'+esc(o.rno)+'</b><div class="mu">picked '+esc(o.picked)+'</div>'+(o.scan_url?'<a class="mu" href="'+esc(o.scan_url)+'" target="_blank" rel="noopener">signed slip</a>':'')+'</td>'+
+   '<td>'+esc(o.supplier)+'<div class="mu">₹'+esc(o.value)+' · '+o.n+' item'+(o.n>1?'s':'')+'</div></td><td>'+o.lines.map(l=>esc(l.item)+' · '+l.qty+' '+esc(l.unit)).join('<br>')+'</td>'+
+   '<td'+(o.overdue?' style="color:#B42318;font-weight:600"':'')+'>'+esc(o.words)+(o.overdue?'<div>Credit not in after '+o.age+' days.</div>':'')+(o.asked?'<div class="mu">reception asked the dealer '+esc(o.asked)+'</div>':(o.ask_open?'<div class="mu">with reception to ask</div>':''))+
+   (o.wait?'<div class="mu">waiting till '+esc(o.wait)+'</div>':'')+(o.loss?'<div class="mu">loss accepted '+esc(o.loss)+'</div>':'')+'</td><td>'+(o.overdue?
+   '<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="b" onclick=\'s1014two(this,{do:"ask",rno:"'+esc(o.rno)+'"})\'>Ask the dealer</button>'+
+   '<button type="button" class="b" onclick=\'s1014two(this,{do:"wait",rno:"'+esc(o.rno)+'"})\'>Wait 15 days</button></div>':'')+'</td></tr>';});h+='</table>';}
+ if(S.takes&&S.takes.length)h+=S.takes.map(t=>'<div style="margin:4px 0"><button type="button" class="b" onclick=\'s1014two(this,{do:"take",rno:"'+esc(t.rno)+'",scan:'+(+t.scan)+'})\'>Take scan '+esc(t.stamp)+' as '+esc(t.rno)+' picked up</button></div>').join("");
+ if(S.notes&&S.notes.length)h+=S.notes.map(t=>'<div style="background:#FBE7E5;color:#8C1D18;padding:6px 10px;border-radius:8px;margin:6px 0">'+esc(t)+'</div>').join("");
+ if(S.past&&S.past.length)h+='<details style="margin-top:8px"><summary class="mu">Closed or withdrawn in the last 60 days ('+S.past.length+')</summary>'+S.past.map(o=>'<div class="mu">'+esc(o.rno)+' · '+esc(o.supplier)+' · ₹'+esc(o.value)+' · '+esc(o.ended)+'</div>').join("")+'</details>';

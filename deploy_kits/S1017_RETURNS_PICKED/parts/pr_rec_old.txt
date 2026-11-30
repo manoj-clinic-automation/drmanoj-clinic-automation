@@ -1,0 +1,22 @@
+def reception_html(con):
+    """A fold on reception's order screen: the open returns, each with its slip to print. '' when there is none (or switched off)."""
+    try:
+        s = state(con, "sender", "ro")
+    except Exception as ex:                                      # noqa: BLE001
+        print("S1014 reception fold failed: %r" % (ex,), file=sys.stderr)
+        return ""
+    if not s.get("on") or not s.get("open"):
+        return ""
+    e = H.escape
+    rows = "".join("<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #E3E6EA'>"
+                   "<span><b>%s</b> · %s · %d dawa · ₹%s%s</span><a href='%s?print=1' "
+                   "style='min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:#0F5F5F;color:#fff;"
+                   "text-decoration:none;font-weight:700'>Parchi print (A5)</a></div>"
+                   % (e(o["rno"]), e(o["supplier"]), o["n"], e(o["value"]), (" · <span style='color:#5B6168'>print %s</span>" % e(o["slip"])) if o["slip"] else "",
+                      e(o["slip_url"])) for o in s["open"])
+    return ("<details id='s1014rec' style='margin:14px 0;background:#fff;border:1px solid #D7DBDF;border-radius:12px;padding:10px 12px'>"
+            "<summary style='font-weight:700;cursor:pointer;min-height:32px'>Dealer ko wapsi — parchi (%d)</summary>"
+            "<div style='font-size:13px;color:#5B6168;margin:4px 0'>Dealer ka aadmi maal le jaaye to parchi par uska naam aur sign karaayein; "
+            "phir shaam ke bilon ke saath scan karein.</div>%s</details>" % (len(s["open"]), rows))
+
+

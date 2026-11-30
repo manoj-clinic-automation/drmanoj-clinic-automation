@@ -1,0 +1,30 @@
+    @bp.route(SLIP + "/<rno>/scan")
+    def s1017_scan(rno):                                          # S1017: the signed slip's scan -- the owner only, read only
+        u, con, kind, err = _gate()
+        if err:
+            return err
+        if kind != "owner":
+            return Response("<p>Only the owner opens the signed slip here.</p>", status=403, mimetype="text/html")
+        if not re.match(r"^R-\d{4,6}$", str(rno or "")):
+            return Response("<p>No such slip.</p>", status=404, mimetype="text/html")
+        try:
+            ensure(con)
+            r = con.execute("SELECT scan_id FROM preturn WHERE rno=?", (rno,)).fetchone()
+            got = None
+            if r is not None and r[0] is not None:
+                import purchase_app                               # noqa: PLC0415
+                got = purchase_app._s446_file_bytes(int(r[0]), ("Stock voucher", "Pharmacy"))
+        except Exception as e:                                    # noqa: BLE001
+            print("S1017 scan failed: %r" % (e,), file=sys.stderr)
+            return Response("<p>The scan is not available just now.</p>", status=503, mimetype="text/html")
+        if not got:
+            return Response("<p>No scan of this slip yet.</p>", status=404, mimetype="text/html")
+        data = got[1]
+        mt = ("application/pdf" if data[:4] == b"%PDF" else "image/jpeg" if data[:3] == b"\xff\xd8\xff" else "image/png" if data[:8] == b"\x89PNG\r\n\x1a\n"
+              else "application/octet-stream")
+        return Response(data, mimetype=mt, headers={"Content-Disposition": 'inline; filename="%s.scan"' % rno, "Cache-Control": "no-store",
+                                                    "X-Content-Type-Options": "nosniff"})
+
+    @bp.route(P + "/healthz")
+    def s1014_healthz():
+        return jsonify(ok=True, module="purchase_return", kit=KIT, version=VERSION, kit2=KIT_S1017)

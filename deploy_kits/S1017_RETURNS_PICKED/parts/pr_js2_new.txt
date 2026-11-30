@@ -1,0 +1,1 @@
+(o.slip?'printed '+esc(o.slip)+(o.stale?' · <b style="color:#B42318">not scanned yet</b>':''):'not printed')

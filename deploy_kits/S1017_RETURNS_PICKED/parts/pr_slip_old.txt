@@ -1,0 +1,6 @@
+    o = _ret_out(con, r, "en")
+    if auto_print and r["status"] == "open" and o["n"]:
+        t = now_iso()
+        con.execute("UPDATE preturn SET prints=prints+1, slip_at=COALESCE(slip_at, ?), slip_by=COALESCE(slip_by, ?) WHERE id=?", (t, who, r["id"]))
+        audit(con, who, "print", rno)
+        con.commit()

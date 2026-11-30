@@ -1,0 +1,8 @@
+       "printed": ("This slip is already printed -- its lines stay as printed; the owner can withdraw the whole return.",
+                   "पर्ची छप चुकी है — लाइन नहीं हटेगी । पूरी वापसी डॉक्टर साहब हटा सकते हैं ।"),
+       "owner_decides": ("Only the owner decides this.", "यह डॉक्टर साहब तय करते हैं।"),
+       "not_picked": ("That return is not waiting for its credit.", "यह वापसी क्रेडिट के इंतज़ार में नहीं है।"),
+       "not_asked": ("Nothing to ask the dealer for this return.", "इस वापसी के लिए डीलर से कुछ पूछना नहीं है।"),
+       "not_takeable": ("That scan cannot be taken for this return (not printed, an older scan, or already picked up).",
+                        "यह स्कैन इस वापसी के लिए नहीं लिया जा सकता।"),
+       "no_loss": ("Every return waits for the dealer's credit -- there is no 'accept the loss'.", "हर वापसी का क्रेडिट डीलर देगा।")}

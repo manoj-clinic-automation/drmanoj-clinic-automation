@@ -1,0 +1,40 @@
+        audit(con, who, "withdraw", rno)
+        con.commit()
+        return dict(ok=True, rno=rno), 200
+    if do == "take":                                             # S1017: he takes a scan the reader garbled as the slip's pickup
+        if kind != "owner":
+            return _msg("owner_decides", lang, 403)
+        rno = str(b.get("rno") or "")
+        try:
+            sid = int(b.get("scan"))
+        except (TypeError, ValueError):
+            sid = 0
+        r = con.execute("SELECT * FROM preturn WHERE rno=? AND status='open' AND slip_at IS NOT NULL", (rno,)).fetchone()
+        s = next((x for x in (slip_scans() or []) if x["id"] == sid and x["rno"] == rno), None)
+        if not r or s is None or not _after_print(s["at"], r["slip_at"]):
+            return _msg("not_takeable", lang, 409)
+        _pick(con, r, s, who)
+        con.commit()
+        return dict(ok=True, rno=rno), 200
+    if do == "loss":                                             # his word 18:03 30-Nov: the dealer sends credit against EVERY return
+        return _msg("no_loss", lang, 409)
+    if do in ("ask", "wait", "asked"):                           # S1017: a picked return whose credit is late
+        if do in ("ask", "wait") and kind != "owner":
+            return _msg("owner_decides", lang, 403)
+        rno = str(b.get("rno") or "")
+        r = con.execute("SELECT * FROM preturn WHERE rno=? AND status='picked'", (rno,)).fetchone()
+        if not r:
+            return _msg("not_picked", lang, 409)
+        t = now_iso()
+        if do == "ask":
+            con.execute("UPDATE preturn SET ask_at=?, asked_at=NULL, asked_by=NULL WHERE id=?", (t, r["id"]))
+        elif do == "asked":
+            if not r["ask_at"] or r["asked_at"]:
+                return _msg("not_asked", lang, 409)
+            con.execute("UPDATE preturn SET asked_at=?, asked_by=? WHERE id=? AND asked_at IS NULL", (t, who, r["id"]))
+        else:
+            con.execute("UPDATE preturn SET wait_until=? WHERE id=?", ((dt.date.today() + dt.timedelta(days=WAIT_DAYS)).isoformat(), r["id"]))
+        audit(con, who, do, rno)
+        con.commit()
+        return dict(ok=True, rno=rno), 200
+    return _msg("bad_do", lang, 400)

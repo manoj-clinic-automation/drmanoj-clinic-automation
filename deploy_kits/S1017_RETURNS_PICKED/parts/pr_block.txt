@@ -1,0 +1,283 @@
+# ------------------------------------------------------------------ S1017: picked up, in Marg, the credit (part 2)
+KIT_S1017 = "S1017_RETURNS_PICKED"
+SLIP_STALE_DAYS = 3
+WAIT_DAYS = 15
+S1017_DEFAULTS = (("preturn.month_rule", "B", "S1017: B = a credit still awaited does not hold the month's NEFT (his choice, D1167); A = S740's hold"),
+                  ("preturn.month_rule_from", "2026-11", "S1017: rule B from this month on (his word 30-Nov: October settled and paid)"),
+                  ("preturn.credit_days", "30", "S1017: a picked return's credit not in after this many days is red on his section"))
+ROAD_EN = {"credit": "credit note", "adjusted": "taken off a later bill", "revised": "revised bill", "loss": "loss accepted",
+           "withdrawn": "withdrawn on the purchase check"}
+
+
+def ensure_s1017(con):
+    have = {r[0] for r in con.execute("SELECT key FROM setting WHERE key IN (%s)" % ",".join("?" * len(S1017_DEFAULTS)), tuple(k for k, _v, _n in S1017_DEFAULTS))}
+    if len(have) < len(S1017_DEFAULTS):
+        for k, v, n in S1017_DEFAULTS:
+            con.execute("INSERT OR IGNORE INTO setting (key, value, note) VALUES (?,?,?)", (k, v, n))
+        con.commit()
+
+
+def _setting(con, key, default):
+    try:
+        r = con.execute("SELECT value FROM setting WHERE key=?", (key,)).fetchone()
+    except sqlite3.Error:
+        return default
+    return str(r[0]).strip() if r and r[0] is not None and str(r[0]).strip() else default
+
+
+def credit_days(con):
+    try:
+        return max(1, min(365, int(_setting(con, "preturn.credit_days", "30"))))
+    except ValueError:
+        return 30
+
+
+def _age(iso):
+    try:
+        return (dt.date.today() - dt.date.fromisoformat(str(iso)[:10])).days
+    except (TypeError, ValueError):
+        return 0
+
+
+def rno_of(s):
+    """A printed slip number -> 'R-0012'; '' when it is not one."""
+    t = re.sub(r"[\s/.]", "", str(s or "").upper())
+    m = re.fullmatch(r"R-?0*(\d{1,6})", t)
+    return ("R-%04d" % int(m.group(1))) if m and int(m.group(1)) > 0 else ""
+
+
+def _scan_time(s):
+    """assets.db's time of a scan -> 'YYYY-MM-DDTHH:MM:SS' (its own clock, IST on the box); '' when it cannot be read."""
+    t = str(s or "").strip().replace(" ", "T")[:19]                 # the Scan App writes 'YYYY-MM-DD HH:MM' (no seconds)
+    try:
+        return dt.datetime.fromisoformat(t).isoformat(timespec="seconds")
+    except ValueError:
+        return ""
+
+
+def slip_scans(path=None):
+    """READ ONLY: the signed return slips scanned -> [dict(id, stamp, rno, at)], oldest first; None when assets.db cannot be read. A slip is
+    a scan the reader read as doc_kind 'stock_voucher', voucher_type 'RETURN', with an R-number; filed 'Stock voucher' (S973) -- or still
+    'Pharmacy' while the Scan App's marking is off."""
+    try:
+        import voucher_scan as VS                                 # noqa: PLC0415
+        p, kinds = path or VS._assets_path(), (VS.SV_KIND, "Pharmacy")
+    except Exception:                                             # noqa: BLE001
+        p, kinds = path or os.environ.get("ASSETS_DB") or "/root/assetapp/assets.db", ("Stock voucher", "Pharmacy")
+    if not p or not os.path.exists(p):
+        return None
+    try:
+        a = sqlite3.connect("file:%s?mode=ro" % p, uri=True, timeout=5)
+    except sqlite3.Error:
+        return None
+    out = []
+    try:
+        if not _has(a, "claude_reading") or not _has(a, "bills"):
+            return []
+        cols = {r[1] for r in a.execute("PRAGMA table_info(bills)")}
+        sel = [c for c in ("id", "stamp_no", "submitted_at", "created_at", "status", "dup_of") if c in cols]
+        q = ("SELECT %s, c.data FROM bills b JOIN claude_reading c ON c.bill_id=b.id WHERE c.ok=1 AND b.kind IN (?,?) AND c.data LIKE ? "
+             "ORDER BY b.id" % ", ".join("b." + c for c in sel))
+        for row in a.execute(q, kinds + ("%RETURN%",)):
+            r = dict(zip(sel, row[:len(sel)]))
+            if str(r.get("status") or "") == "rejected" or r.get("dup_of"):
+                continue
+            try:
+                d = json.loads(row[len(sel)] or "{}")
+            except ValueError:
+                continue
+            if not isinstance(d, dict) or str(d.get("doc_kind") or "") != "stock_voucher" or str(d.get("voucher_type") or "").upper() != "RETURN":
+                continue
+            no = rno_of(d.get("bill_no"))
+            if not no:
+                continue
+            names = [_nm(i.get("name")) for i in (d.get("items") or []) if isinstance(i, dict) and _nm(i.get("name"))]
+            out.append(dict(id=int(r["id"]), stamp=str(r.get("stamp_no") or "#%d" % int(r["id"])), rno=no,
+                            at=_scan_time(r.get("submitted_at") or r.get("created_at")), names=names))
+    except sqlite3.Error:
+        return None
+    finally:
+        a.close()
+    return out
+
+
+def _nm(s):
+    return re.sub(r"[^A-Z0-9]+", " ", str(s or "").upper()).strip()
+
+
+def _fits(names, lines):
+    """At least one medicine read on the scan is one of the return's own lines (the reader may print the name longer or shorter)."""
+    have = [_nm(l["item"]) for l in lines if _nm(l["item"])]
+    for n in names or []:
+        for h in have:
+            if n == h or (len(min(n, h, key=len)) >= 4 and (n.startswith(h) or h.startswith(n))):
+                return True
+    return False
+
+
+SCAN_EARLY_H = 6                                                 # a scan's clock may be UTC where the print's is IST: this much slack
+
+
+def _after_print(scan_at, slip_at):
+    try:
+        return dt.datetime.fromisoformat(str(scan_at)[:19]) >= dt.datetime.fromisoformat(str(slip_at)[:19]) - dt.timedelta(hours=SCAN_EARLY_H)
+    except (TypeError, ValueError):
+        return False
+
+
+def _note_once(con, rno, action, s):
+    if not con.execute("SELECT 1 FROM preturn_audit WHERE action=? AND ref=? AND detail LIKE ?", (action, rno, '%%"%s"%%' % s["stamp"])).fetchone():
+        audit(con, "server (S1017 scan)", action, rno, dict(scan=s["stamp"], id=s["id"]))
+
+
+def _pick(con, r, s, who):
+    """The pick itself (compare-and-set): 'picked' + ONE S740 row. -> True when this call picked it."""
+    cur = con.execute("UPDATE preturn SET status='picked', picked_at=?, scan_id=?, scan_ref=? "
+                      "WHERE id=? AND status='open' AND picked_at IS NULL AND slip_at IS NOT NULL", (s["at"] or now_iso(), s["id"], s["stamp"], r["id"]))
+    if cur.rowcount != 1:
+        return False
+    r2 = con.execute("SELECT * FROM preturn WHERE id=?", (r["id"],)).fetchone()
+    own = _own_put(con, r2, r2["slip_at"])
+    con.execute("UPDATE preturn SET own_id=? WHERE id=?", (own, r["id"]))
+    audit(con, who, "picked", r["rno"], dict(scan=s["stamp"], own=own))
+    return True
+
+
+def _SR():
+    import scan_register                                          # noqa: PLC0415 -- beside this file
+    return scan_register
+
+
+def _own_put(con, r, at):
+    """ONE S740 row for a picked return (source 'slip'): the dealer, the line of the most value (S740 claims Marg's purchase return by its
+    item in about that quantity, else by about the whole value) and the whole slip's value. -> its id."""
+    SR = _SR()
+    SR.s740_ensure(con)
+    ls = _lines(con, r["id"])
+    top = max(ls, key=lambda l: (int(l["value_p"] or 0), -int(l["id"])))
+    try:
+        sname = SR._pa().supplier_key(r["sup"])
+    except Exception:                                             # noqa: BLE001
+        sname = r["supplier"] or r["sup"]
+    try:
+        unit = SR._s740_unit(top["packing"])
+    except Exception:                                             # noqa: BLE001
+        unit = "pc"
+    cur = con.execute("INSERT INTO s740_own (sup, supplier, item, qty, unit, est_p, source, loss_id, by, at) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                      (r["sup"], sname, top["item"], float(top["qty"]), unit, sum(int(l["value_p"] or 0) for l in ls), "slip", None,
+                       "server (S1017 %s)" % r["rno"], at))
+    return int(cur.lastrowid)
+
+
+def _close(con, r, road, ref=""):
+    cur = con.execute("UPDATE preturn SET status='closed', closed_at=?, close_road=?, credit_ref=? WHERE id=? AND status='picked'",
+                      (now_iso(), road, ref or None, r["id"]))
+    if cur.rowcount:
+        audit(con, "server (S1017)", "closed", r["rno"], dict(road=road, ref=ref))
+
+
+def _model_by_key(con):
+    """S740's model of the returns, by key ('own:<id>'); None when it cannot be read or the scans could not be (never close on an unread
+    store)."""
+    try:
+        m = _SR().s740_model(con)
+    except Exception as ex:                                       # noqa: BLE001
+        print("S1017 S740 model failed: %r" % (ex,), file=sys.stderr)
+        return None
+    if not m.get("assets_ok", True):
+        return None
+    return {x["key"]: x for x in m.get("returns") or []}
+
+
+def sweep(con, scans=None, force=False):
+    """WRITES, compare-and-set, idempotent; commits when it wrote. (1) A signed slip scanned -> its return 'picked' + ONE S740 row. (2) A
+    withdrawn return's slip scanned -> noted for him. (3) A picked return's S740 row resolved -> 'closed' with its road (an accepted
+    loss resolves once Marg holds the purchase return: the stock stays right, no credit is expected). Once per request unless forced. -> number of rows changed."""
+    # (porders' sign-in leaves an empty transaction open on every request -- ensure_schema's INSERT OR IGNORE -- and every module on this
+    # connection commits its own writes at once, as part 1 does: the sweep commits only when it wrote)
+    if not force:
+        try:
+            from flask import g, has_request_context             # noqa: PLC0415
+            if has_request_context():
+                seen = g.__dict__.setdefault("_s1017_swept", set())
+                if id(con) in seen:
+                    return 0
+                seen.add(id(con))
+        except Exception:                                         # noqa: BLE001
+            pass
+    ensure(con)
+    ensure_s1017(con)
+    if not on(con):
+        return 0
+    n0 = con.total_changes
+    sc = slip_scans() if scans is None else scans
+    for s in sc or []:
+        r = con.execute("SELECT * FROM preturn WHERE rno=?", (s["rno"],)).fetchone()
+        if r is None:
+            continue
+        if r["status"] == "open" and _lines(con, r["id"]):
+            if not r["slip_at"] or not s["at"] or not _after_print(s["at"], r["slip_at"]):
+                _note_once(con, r["rno"], "scan_before_print", s)   # a scan older than the print (or of a slip never printed)
+                continue
+            if not _fits(s.get("names"), _lines(con, r["id"])):
+                _note_once(con, r["rno"], "scan_lines_differ", s)   # the number read, its medicines not this return's
+                continue
+            _pick(con, r, s, "server (S1017 scan)")
+        elif r["status"] == "withdrawn" and r["scan_id"] is None:
+            cur = con.execute("UPDATE preturn SET scan_id=?, scan_ref=? WHERE id=? AND scan_id IS NULL", (s["id"], s["stamp"], r["id"]))
+            if cur.rowcount == 1:
+                audit(con, "server (S1017 scan)", "scan_of_withdrawn", r["rno"], dict(scan=s["stamp"]))
+    if con.total_changes != n0:
+        con.commit()
+    picked = con.execute("SELECT * FROM preturn WHERE status='picked' AND own_id IS NOT NULL ORDER BY id").fetchall()
+    if picked:
+        by = _model_by_key(con)
+        if by is not None:
+            for r in picked:
+                o = con.execute("SELECT withdrawn_at FROM s740_own WHERE id=?", (r["own_id"],)).fetchone()
+                if o is None or o[0]:                            # withdrawn on the purchase check
+                    _close(con, r, "withdrawn")
+                    continue
+                x = by.get("own:%d" % int(r["own_id"]))
+                if x is None:
+                    continue
+                mb = x.get("mb") or {}
+                if mb.get("bill_no") and str(r["marg_ref"] or "") != str(mb["bill_no"]):
+                    con.execute("UPDATE preturn SET marg_ref=? WHERE id=?", (str(mb["bill_no"]), r["id"]))
+                if x.get("resolved"):
+                    _close(con, r, str(x.get("road") or "credit"), str(x.get("ref") or ""))
+    if con.total_changes != n0:
+        con.commit()
+    return con.total_changes - n0
+
+
+def _picked_out(con, r, lang, viewer, by, cdays):
+    o = _ret_out(con, r, lang)
+    x = (by or {}).get("own:%d" % int(r["own_id"])) if r["own_id"] else None
+    mb = (x or {}).get("mb") or {}
+    age = _age(r["picked_at"])
+    if r["loss_at"] and not mb:
+        words = "Loss accepted %s — no credit expected; Amir still enters the purchase return in Marg (the goods did go)." % ddmm(r["loss_at"])
+    elif x is None:
+        words = "Picked up %s." % ddmm(r["picked_at"])
+    elif not mb:
+        words = "Picked up %s — Amir enters the purchase return in Marg." % ddmm(r["picked_at"])
+    elif x.get("stage") == "paper":
+        words = "In Marg as purchase return %s (₹%s) — waiting for the dealer's credit note · %d day%s since pickup." % (
+            mb.get("bill_no"), rupees(mb.get("size")), age, "" if age == 1 else "s")
+    else:
+        words = str(x.get("en") or "") or ("In Marg as purchase return %s." % mb.get("bill_no"))
+    wait = str(r["wait_until"] or "")
+    overdue = bool(age >= cdays and not r["loss_at"] and (not wait or dt.date.today().isoformat() > wait))
+    o.update(picked=ddmm(r["picked_at"]), picked_at=r["picked_at"], scan_ref=r["scan_ref"] or "", words=words, age=age, overdue=overdue,
+             in_marg=bool(mb), marg_ref=str(mb.get("bill_no") or r["marg_ref"] or ""), asked=ddmm(r["asked_at"]) if r["asked_at"] else "",
+             ask_open=bool(r["ask_at"] and not r["asked_at"]), wait=ddmm(wait) if wait else "", loss=ddmm(r["loss_at"]) if r["loss_at"] else "",
+             scan_url=("%s/%s/scan" % (SLIP, r["rno"])) if (viewer == "owner" and r["scan_id"]) else "")
+    return o
+
+
+def _ended(r):
+    if r["status"] == "withdrawn":
+        return "withdrawn %s" % ddmm(r["withdrawn_at"])
+    road = ROAD_EN.get(str(r["close_road"] or ""), str(r["close_road"] or "closed"))
+    return "closed %s · %s%s" % (ddmm(r["closed_at"]), road, (" " + str(r["credit_ref"])) if r["credit_ref"] and road != "loss accepted" else "")
