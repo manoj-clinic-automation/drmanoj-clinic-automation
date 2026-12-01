@@ -1,0 +1,6 @@
+058ac65470273ef7d8613e37d1f56fed  portal/clinic_users.py
+64deb028c06044a8b1a50e14c1dc6677  portal/clinic_sso.py
+23505ad49319ad7777330670ac598d0e  portal/portal.py
+4a783235596d0b983af3df6cb58d91c7  portal/signin_guard.py
+c1dafdcf5bb8e019628260018ac7d64d  staff_register/staff_register.py
+670d838811acda31fada857f694a9de1  wa/clinic_health_report.py
