@@ -1,0 +1,13 @@
+e5d107521fccbbcd25a96c9a6aaf4f94  KIT_ID.txt
+1c4b832012232ec7a88836d28b58969b  README.md
+1bb49eb566ed79e0a6a9fee4ab2de840  TO_PINS.md5
+5590e12bcd3c24058e216faf318e62d2  install_S1042_CHECK_CARDS.sh
+cbf8b83df1aefa7b2a8510badb5773fa  undo_s1042.sh
+1bb0dcf7e6967c525ba15acb46d8e86a  rehearse_s1042.sh
+beb13b08710df98bb83e6884c75f7524  make_s1042.py
+17786c994e9cf21737ad051cb1973e2c  walk_s1042.py
+3a891d6f7852c224c5a544a0cd01a2af  s1042_refile.py
+e7babba8d98a10d699aa15594987f86b  blocks/check_screens.block.py
+6ce9d0d17e5b64d5cba141c8842d520f  blocks/records.block.py
+b8f86fa37693f5d309211e9e1805d1ab  to/check_screens.py
+be46edc52e7cb11b614084b861f26f2e  to/records.py

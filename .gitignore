@@ -351,3 +351,5 @@ _scratch/
 !deploy_kits/S1032_STUCK_SELF_SETTLE/to/freshness_legs.json
 # S1041 (Sanjeevni S585): the kit's new aaj_duties.json (two duties added; no number, no secret)
 !deploy_kits/S1041_BILLS_BESIDE_ATTENDANCE/aaj_duties.json
+# S1043 (Sanjeevni S585): the kit's new aaj_duties.json (two duties added; no number, no secret)
+!deploy_kits/S1043_BILLS_DONE_LINE/aaj_duties.json
