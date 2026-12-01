@@ -357,3 +357,6 @@ _scratch/
 !deploy_kits/S1044_BILLS_LINE_AMIR/aaj_duties.json
 # S1046 (Sanjeevni S585): the kit's new aaj_duties.json (Amir's duty pointed at his own door; no number, no secret)
 !deploy_kits/S1046_AMIR_LINE_DOOR/aaj_duties.json
+# S1053 (01-Dec-2026, the parent, S590): the duty map v27 (the undo copy) and v28 carried in the kit (duties and SQL, no numbers; in SUMS.md5). Exact paths.
+!deploy_kits/S1053_DUTY_XRAY_ONLY/DUTY_MAP_v27.json
+!deploy_kits/S1053_DUTY_XRAY_ONLY/DUTY_MAP_v28.json
