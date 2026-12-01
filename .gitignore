@@ -353,3 +353,5 @@ _scratch/
 !deploy_kits/S1041_BILLS_BESIDE_ATTENDANCE/aaj_duties.json
 # S1043 (Sanjeevni S585): the kit's new aaj_duties.json (two duties added; no number, no secret)
 !deploy_kits/S1043_BILLS_DONE_LINE/aaj_duties.json
+# S1044 (Sanjeevni S585): the kit's new aaj_duties.json (one duty added; no number, no secret)
+!deploy_kits/S1044_BILLS_LINE_AMIR/aaj_duties.json
