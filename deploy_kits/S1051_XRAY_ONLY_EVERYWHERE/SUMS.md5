@@ -1,0 +1,13 @@
+6d82f6c6b3645ebdc6c75190fba5e6d4  KIT_ID.txt
+74c8add0b725a4e4bdb44392b83e7ede  README.md
+d8f58061ae47fcc237d6289d7a022a6e  TO_PINS.md5
+11456b04f27be8c416423cad832c08ba  install_S1051_XRAY_ONLY_EVERYWHERE.sh
+a5e21abb97c9e94878844c48ab6cf7ec  undo_s1051.sh
+d1f9db55703d82e89693bd8da24967ae  rehearse_s1051.sh
+ae8200df7bec06bb098dab9825948a8c  make_s1051.py
+936877e1b88d6610c9287203d34a7f4a  walk_s1051.py
+10592aac7ffe1a6afb47948d0005e776  blocks/slip_log.block.py
+a44743968d1532db783ffc1b99acfe7d  blocks/xray_photo_nudge.block.py
+0903ee345b45d5b07dc28e60d7213598  to/check_screens.py
+dbef0a06bd938fc8cabf8d2c17f91a45  to/slip_log.py
+913fd1aea6e1605c39eaa62b6fe5f630  to/xray_photo_nudge.py
