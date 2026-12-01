@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S588 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, evening — the parent's sections refreshed here (Shavez's Check karein cards; full mobiles; 'Sirf X-ray' closes the X-ray everywhere); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S589 close** (the Sanjeevni chat), 01-Dec-2026, evening — the Sanjeevni sections refreshed here (purchase returns completed; the returns watch; K-C next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S588 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, evening — the parent's sections refreshed here (Shavez's Check karein cards; full mobiles; 'Sirf X-ray' closes the X-ray everywhere); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S585 close** (the Sanjeevni chat), 01-Dec-2026, afternoon — the Sanjeevni sections refreshed here (Amir's visit report; the Marg sheet checked; one arrivals rule; the bill-wise statement surfaced); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S587 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, midday — the parent's sections refreshed here (the sign-in doors guarded; the September photos closed; the reception box comes back); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S584 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, late morning — the parent's sections refreshed here (the refund counted once; stuck X-ray filings settle themselves; the X-ray backlog cut at 01-Oct; S582's small fixes); the other projects' sections as their closes left them.
@@ -1871,21 +1872,27 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S585 close (01-Dec, 16:1x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S589 close (01-Dec, 21:1x)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Tell me once if Amir's visit report of today did not reach you** (a WhatsApp and a notification).
-3. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his Stock Issue and batch-fix vouchers** (now listed on his visit report).
+2. **Ask Amir to enter R-0001 in Marg** on his next visit — a purchase return to L.K. Drug House, NEWTEL H 40, 3 strips (his card names it).
+3. **Tell me once if today's Amir visit report did not reach you** (from S585).
 4. **The packs page (D713):** the Zerodha password; the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S585 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S589 close
 
-1. Watch today's kits land: the 02-Dec bundle confirms them; the first Marg-sheet check day; the first list re-make's own holds; the next visit report's "Cleared" lines.
-2. Session 589: K-C — order quantities and the Monday/Friday rhythm, in shadow first.
-3. The visit report's words checked after three visits; K-D the match bar; purchase returns part 3.
+1. Keep watching the purchase returns (his word 21:06): R-0001 into Marg, L.K.'s credit, December's hold; any slip printed and not scanned in 3 days; every new return slip filed as a slip; the first Add to return from the Expiry watch and its slip.
+2. Session 591: K-C — order quantities and the Monday/Friday rhythm, in shadow first.
+3. Amir's card for a return line with no value (it may show ₹0); the 02-Dec bundle confirms S585's and S589's kits.
+
+## ✅ DONE AT THE S589 CLOSE — 01-Dec-2026 (the Sanjeevni project)
+
+- A signed return slip is filed as a return slip — off the bills list and off reception's questions (19:50).
+- Add to return on your Expiry watch — every Near expiry and Dump row; Stock check shows the return box as "not a loss"; the order list no longer counts set-aside stock (20:35).
+- Every row can be returned: the slip prints the shelf's own batch; a medicine with no bill takes the dealer you pick (21:05).
 
 ## ✅ DONE AT THE S585 CLOSE — 01-Dec-2026 (the Sanjeevni project)
 
