@@ -1,0 +1,14 @@
+bb5f08ecb69e54f20a8db1f00f4c00a2  KIT_ID.txt
+158c4f086d04bdda225fe278d5a0ae14  TO_PINS.md5
+ad38fe2191912d0f27c6ff948c72bb93  README.md
+ecb1dfdc3a8775645fdfbb1d467784db  to/day_check.py
+407569f0b2e2ebbc593e240314c6f62e  to/slip_adjust.py
+9a771985bc1b6bce7180ddf6fba0be30  to/slip_log.py
+d96ca1f492e7e57a65272e63241eb451  blocks/day_check.block.py
+9046ca01329dbdbe2c449e9dfca1c915  blocks/slip_adjust.block.py
+4afa9da2861da6212d4ae3c918c57502  blocks/slip_log.block.py
+f2c052f61252f7506fe7f9b07f1b0428  make_s1029.py
+45b1031f54448ce7eee6d55896b7e94d  walk_s1029.py
+7005e96cb2de95f6ea63c88bfbdbc744  install_S1029_XRAY_ONE_ANSWER.sh
+a405ec4727e45f976e01f832ac338ece  undo_s1029.sh
+6d316641b1d4f08bb90fcbd5178b8bc4  rehearse_s1029.sh
