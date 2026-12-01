@@ -347,3 +347,5 @@ _scratch/
 !deploy_kits/S1025_XRAY_TRUTH/DUTY_MAP_v26.json
 !deploy_kits/S1025_XRAY_TRUTH/DUTY_MAP_v27.json
 !deploy_kits/S1025_XRAY_TRUTH/freshness_legs.json
+# S1032 (01-Dec-2026, the parent, S584): the TO legs file (52 legs) carried in the kit (leg names, paths; no numbers; in SUMS.md5). Exact path.
+!deploy_kits/S1032_STUCK_SELF_SETTLE/to/freshness_legs.json

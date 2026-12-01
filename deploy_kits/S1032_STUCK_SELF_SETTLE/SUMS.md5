@@ -1,0 +1,13 @@
+b7aa5b6e7b65e30719e3570bc38ed394  KIT_ID.txt
+59bce609900a634c7a7fae1aaaec3667  TO_PINS.md5
+424fcaea34bd8f7ae77732d3fb34b4ee  README.md
+9cbea57081e0c7d7a0fad1998ae9a246  to/records.py
+f2dba0e3dd84bc4691b50bb0228dfc8d  to/records_drive.py
+330f943d5819178566ddc851b44cb42f  to/freshness_legs.json
+6338191ef4a83db3f96974ca197b6100  to/xray_settle.py
+d0de87d0031766145fb92354fea842f7  blocks/records.block.py
+7ce0cca8bd4a5d2b25d48ea0f1b7b11d  make_s1032.py
+ac3b8f82e62d295169d07b0b22ea6727  walk_s1032.py
+4c0ad9b11718eba4055bddf32dde5f72  install_S1032_STUCK_SELF_SETTLE.sh
+5bad2212c839957f2241919cef699f9d  undo_s1032.sh
+45e66ab58e64ed23a7741819440c68ec  rehearse_s1032.sh
