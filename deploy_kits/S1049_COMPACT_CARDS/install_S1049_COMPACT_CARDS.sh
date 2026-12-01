@@ -16,7 +16,7 @@ ROOT="${ROOT:-/root}"; LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; DBF
 FIN_PORT="${FIN_PORT:-8106}"; FSVC="${FSVC:-clinic-finance}"
 SYSTEMCTL="${SYSTEMCTL:-systemctl}"
 FILES=("finance/records.py be46edc52e7cb11b614084b861f26f2e")
-WALK_MIN="${WALK_MIN:-17}"
+WALK_MIN="${WALK_MIN:-18}"
 STAMP="$(date +%Y%m%d_%H%M%S)"; SCR="${TMPW:-/tmp}/s1049_inst_$STAMP"; TOOK_LOCK=0; PLACING=0
 m5() { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
 p8() { m5 "$1" | cut -c1-8; }

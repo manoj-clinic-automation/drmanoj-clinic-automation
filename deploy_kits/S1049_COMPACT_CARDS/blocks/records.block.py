@@ -107,12 +107,16 @@ def s1049_photos(con, day, cid, name=""):
         return []
     if _s1042_real(con, cid):
         try:
-            return [p for p in _s1042_photos_all(con, day, cid) if p["kind"] == "filed" and p.get("strict")][:2]
+            return [p for p in _s1042_photos_all(con, day, cid) if p["kind"] == "filed" and p.get("strict")][:4]
         except Exception:                                # noqa: BLE001
             return []
     toks = _s1042_toks(name)
     if not toks:
         return []
+    for k in range(0, 4):                                # a registered patient of those days carrying the name: never by name alone
+        for c, n in _s1042_pool(con, (d0 + dt.timedelta(days=k)).isoformat()).items():
+            if _s1042_real(con, c) and all(t in set(_s1042_words(n or _s1042_name(con, c))) for t in toks):
+                return []
     ans = {a["key"][3:]: a["answer"] for a in _rows(con, "SELECT key, answer FROM record_check WHERE key LIKE 'xf:%'")}
     out = []
     for r in _rows(con, "SELECT src_id, orig_name, day, file_time FROM xray_filing WHERE state='check' ORDER BY src_id"):
@@ -236,7 +240,7 @@ def _s1049_xray_card(i, d):
     else:
         h.append('<div class="row">%s</div>' % _s1049_btn("xray_only", "Sirf X-ray — Docterz mein nahi"))
         h.append('<div class="g">%s Docterz mein ho to ID likhiye:</div>' % (
-            "Photo isi parchi se jud jayegi." if photos else "Parchi isi naam se band ho jayegi."))
+            "Sirf X-ray dabane par photo isi parchi se jud jayegi." if photos else "Sirf X-ray dabane par parchi isi naam se band ho jayegi."))
         h.append('<div class="box"><input name="new_id" inputmode="numeric" placeholder="Sahi clinic ID" maxlength="8" '
                  'aria-label="Sahi clinic ID">%s</div>' % _s1049_btn("id_fixed", "Lagayein"))
         h.append('<div class="row">%s</div>' % _s1049_btn("not_done", "X-ray nahi hua", "o49"))
@@ -303,6 +307,16 @@ def checks_answer49():
     if not item:
         return _s1042_done("Yeh pehle hi ho chuka hai.")
     who, now = _who(u), _stamp()
+    real = _s1042_real(con, item["clinic_id"])
+    if a == "uploaded" and not real:
+        return _s1042_done("Is parchi par ID nahi — 'Sirf X-ray' ya sahi ID lagayein.")
+    if a == "xray_only":
+        try:
+            ok_user = bool(_s757 is not None and (_s757._lab_ok(con, u) or _s757._doctor(u)))
+        except Exception:                                # noqa: BLE001
+            ok_user = False
+        if not ok_user:
+            return _s1042_done("Yeh Shavez / Doctor sahab ka kaam hai.")
     if a == "uploaded":
         con.execute("INSERT INTO record_check(key, kind, clinic_id, answer, note, answered_by, answered_at) VALUES (?,?,?,?,?,?,?) "
                     "ON CONFLICT(key) DO UPDATE SET answer=excluded.answer, note=excluded.note, answered_by=excluded.answered_by, "
@@ -310,7 +324,7 @@ def checks_answer49():
         con.commit()
         return _s1042_done("Theek hai — photo aate hi yeh band ho jayega.")
     day, cid = item["day"], item["clinic_id"]
-    if _s1042_real(con, cid):
+    if real:
         return _s1042_done("Is parchi par sahi ID hai — 'Photo daal di' ya 'X-ray nahi hua' dabaiye.")
     name = _s1049_word_name(con, day, cid)
     photos = s1049_photos(con, day, cid, name)

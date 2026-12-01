@@ -1,0 +1,11 @@
+# START HERE — SESSION 589 — written at the S585 close (the Sanjeevni chat), 01-Dec-2026 16:1x IST
+
+**Project: Sanjeevni — Pharmacy & Marg. Session 589 is RESERVED for this chat. The work: the first proofs of today's nine kits, the 02-Dec confirms, then K-C (quantities in shadow).** Counters at this close: `D1206 · F-1902 · A-D199 · kit S1050 · session 590`. Read the counters before any counter write (F-1901). Take a kit number from the board before the scratch folder is named.
+
+0. **The open:** `OPEN_ROUTINE_v1` — the three folders; never `git` in the device shell; finance.db copies only in the device VM (D656). The day's checks (`python D:\Downloads\_kbtools\day_open.py --read`; re-run when the page is not today's or a publish landed since). Remind him once of the packs page (D713). If the device shell does not answer: a handover paper at once — take no number (F-1874).
+1. **First (counts only, two lines to him):** the 02-Dec bundle CONFIRMS the nine kits' pins (Register §S585: `order_sheet`, `order_d1053`, `order_today`, `order_road`, `darpan_kal(.py/.html)`, `porders_s454`, NEW `order_sheetcheck`, `stock_figure`, `stock_record`, `order_rules`, `record_judges`, `purchase_statement`, `aaj_duties.json`, `aaj_seed`, `aaj_kaam.html`, `owner_console`, `att_correction`, `amir_day`, `owner_notice`, `supplier_msg`, NEW `amir_visit`) and S1027's / S1024's — a mismatch is the first work. Then from the newest copy: `amir_visit` rows (sent_at, left_n), the `supplier_msg` kind `amir_visit` status, `owner_notice` `amir_visit:*` how; the S1033 check counts on the next Marg-sheet day; the S1040 'auto' holds (`order_sysorder_act` who='auto').
+2. **Read first:** the Book §15DH (today's nine kits as built); each kit's README under `deploy_kits/`; `S581_KB_BUILD_PLAN.md` §3 items 7 – 9 (K-C, K-D); D1189, D1190.
+3. **Build K-C** (quantities + the Mon/Fri rhythm, in shadow first) on the arrivals S1040 made one; his mock-up before any screen.
+4. **The visit report's second look** after three visits (Runbook §2B item 3).
+
+**Close:** `CLOSE_ROUTINE_v1` — copy `03_WORKING_PAPERS\S585\close_parts\mk_close_s585.py` (several kits + the Book) and change what changed; run `close_build.py` with `TZ=Asia/Kolkata`; then `--place`; the board batch; project knowledge gets the entry point, the brief, the close report; the publish named once.

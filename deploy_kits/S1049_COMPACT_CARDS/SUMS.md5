@@ -1,10 +1,10 @@
 2f630dcb908622b2e232de768b1e2498  KIT_ID.txt
-13b1edc1914de440a35dc5a082c89368  README.md
-fa2b7b3fd9d1a276707918ce83fa954c  TO_PINS.md5
-0774855686d6a4c7478bef8ea3c3b996  install_S1049_COMPACT_CARDS.sh
+582ac1baec855bd9f6ae058e7863874a  README.md
+20a5ad7a03a86227fb02be4bbc43314c  TO_PINS.md5
+b5d41624cf8f3233af56e031cbb85e59  install_S1049_COMPACT_CARDS.sh
 23e5f5714b46673d2bf99cc353070154  undo_s1049.sh
 520cc8acb0f19bad993b6c32f74c30db  rehearse_s1049.sh
 ea0ca1fba73ce38ef89c6271ab4a0da3  make_s1049.py
-fef725d07dce77228321f8d12087652c  walk_s1049.py
-849741aee9888dad8add926e8cbc2c09  blocks/records.block.py
-fc0220bbf1a6afd4eb7a351ad5c912e6  to/records.py
+b23d8193ebf2c4817f2606ce6b4d1860  walk_s1049.py
+8618fe0f38a5fe473eee7fd5da99a63e  blocks/records.block.py
+f402a4ec94c2396a4b0d9e94dfd242a8  to/records.py

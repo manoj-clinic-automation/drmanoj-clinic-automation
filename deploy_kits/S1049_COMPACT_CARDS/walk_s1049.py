@@ -168,5 +168,16 @@ i9, h9 = page(SHV)
 R.s1042_detail = _d
 t("Z16 a fault in a card's details: the page stands, every card drawn", len(FORM.findall(h9)) == len(i9) > 0)
 ir, hr = page(REC)
-t("Z17 reception's page draws (no X-ray card of Shavez's)", "Check karein" in hr and "answer49" not in hr or not any(i["kind"] == "xray_missing" for i in ir))
+t("Z17 reception's page draws, with no X-ray card of Shavez's", "Check karein" in hr and not any(i["kind"] == "xray_missing" for i in ir))
+USER["u"] = REC
+wk2 = next((i for i in R.check_items(con) if i["kind"] == "xray_missing" and not R._s1042_real(con, i["clinic_id"])), None)
+if wk2 is None:
+    absent("Z18 'Sirf X-ray' is Shavez's and the doctors' only", "no name-only parchi left open")
+else:
+    b18 = con.execute("SELECT answer, note, answered_at FROM record_check WHERE key=?", (wk2["key"],)).fetchone()
+    st, loc = post({"key": wk2["key"], "a": "xray_only"})
+    a18 = con.execute("SELECT answer, note, answered_at FROM record_check WHERE key=?", (wk2["key"],)).fetchone()
+    t("Z18 'Sirf X-ray' is Shavez's and the doctors' only (reception refused, nothing written)", "Shavez / Doctor" in loc
+      and (tuple(b18) if b18 else None) == (tuple(a18) if a18 else None), loc[-60:])
+USER["u"] = SHV
 print("RESULT %d/%d %s" % (ok, ok + bad, "GREEN" if bad == 0 else "RED"))

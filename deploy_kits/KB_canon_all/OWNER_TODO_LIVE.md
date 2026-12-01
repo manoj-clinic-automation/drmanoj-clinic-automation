@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S587 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, midday — the parent's sections refreshed here (the sign-in doors guarded; the September photos closed; the reception box comes back); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S585 close** (the Sanjeevni chat), 01-Dec-2026, afternoon — the Sanjeevni sections refreshed here (Amir's visit report; the Marg sheet checked; one arrivals rule; the bill-wise statement surfaced); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S587 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, midday — the parent's sections refreshed here (the sign-in doors guarded; the September photos closed; the reception box comes back); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S584 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, late morning — the parent's sections refreshed here (the refund counted once; stuck X-ray filings settle themselves; the X-ray backlog cut at 01-Oct; S582's small fixes); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S583 close** (the Sanjeevni chat), 01-Dec-2026, morning — the Sanjeevni sections refreshed here (Darpan works on the system's order and his OK sends it, S1027; the brace lines fixed for Monday); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S582 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, morning — the parent's sections refreshed here (Check karein opens at the item; a clean staff list; one answer for an X-ray; the reception PC's instant name flag; the stuck filing's steps); the other projects' sections as their closes left them.
@@ -1860,21 +1861,28 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S583 close (01-Dec, 08:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S585 close (01-Dec, 16:1x)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Tell Darpan once:** on a day he does not make a Marg sheet, he opens his order tab at 09:30, changes what he wants, and taps **OK karo** — that sends it to reception.
-3. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his two Stock Issue cards.**
+2. **Tell me once if Amir's visit report of today did not reach you** (a WhatsApp and a notification).
+3. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his Stock Issue and batch-fix vouchers** (now listed on his visit report).
 4. **The packs page (D713):** the Zerodha password; the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S583 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S585 close
 
-1. Watch the first system day and Monday 07-Dec's brace lines (counts only); the 02-Dec bundle confirms S1027.
-2. Session 585: K-B2 — Darpan's Marg sheet checked against the system's list, the extra order after an OK, your PC table; with it your settings card fix (F-1889).
-3. K-C quantities in shadow; K-D the match bar; purchase returns part 3.
+1. Watch today's kits land: the 02-Dec bundle confirms them; the first Marg-sheet check day; the first list re-make's own holds; the next visit report's "Cleared" lines.
+2. Session 589: K-C — order quantities and the Monday/Friday rhythm, in shadow first.
+3. The visit report's words checked after three visits; K-D the match bar; purchase returns part 3.
+
+## ✅ DONE AT THE S585 CLOSE — 01-Dec-2026 (the Sanjeevni project)
+
+- Amir's visit report reaches you after each visit — WhatsApp, a notification and your own page (15:59).
+- Darpan's Marg sheet is checked against the stock record before his OK; a sheet after the OK becomes the extra order; your page shows how the order came together (12:44).
+- The order list counts bills scanned but not yet in Marg; a re-made list drops a stale dealer row by itself (12:52).
+- The November bill-wise statement: beside Shivani's attendance corrections; a green done line for reception, Darpan, Amir and your console; Amir's card names the month, the amount difference and the period to export.
 
 ## ✅ DONE AT THE S583 CLOSE — 01-Dec-2026 (the Sanjeevni project)
 

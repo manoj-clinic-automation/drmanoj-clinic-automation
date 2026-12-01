@@ -12,7 +12,7 @@
 
 **File:** `/root/finance/records.py` be46edc5 → `TO_PINS.md5` (one appended block; `make_s1049.py` remakes it from the live bytes). New door: `POST /finance/checks/answer49` (anything it does not own goes on to answer42 / the old answer unchanged).
 
-**Proof:** `walk_s1049.py` (17 checks) on a copy of the database through the real view functions; the control (the live S1042 file) RED at Z01; `rehearse_s1049.sh` on a made-up root.
+**Proof:** `walk_s1049.py` (18 checks) on a copy of the database through the real view functions; the control (the live S1042 file) RED at Z01; `rehearse_s1049.sh` on a made-up root.
 
 **One line** (after his publish):
 `cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s1049kit && \cp -rp /root/deploy/repo/deploy_kits/S1049_COMPACT_CARDS /tmp/s1049kit && bash /tmp/s1049kit/install_S1049_COMPACT_CARDS.sh`
