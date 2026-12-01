@@ -1,0 +1,12 @@
+e5e70260c00b5a95c48297f84e289727  KIT_ID.txt
+32eab54f2436e890a629d724b5cf8002  README.md
+6c3a0d41bbd2e9461e4fe2459056bda4  TO_PINS.md5
+74b0a9798c1d91e46330509bafb9335f  make_s1040.py
+287f739e7a077e0a0df1cf8aa1430288  make_jobs_s1040.py
+bd7116919ee76f0b63ca8119f81ffa9d  walk_s1040.py
+b2afab3a3ebcaed398ab0c47999dec03  blocks/agent_remind.block.py
+f289bedb7e0b7f75230b4eaa7b69422f  from/reception_agent.py
+11da398d2565b99a9dbaa17ef030bf94  to/reception_agent.py
+83d3fcb244d0e1986ad734f73a545583  jobs/j_read_S1040.py
+1effed5cc5bb31a168351d60c824bc7d  jobs/j_send_S1040_1.py
+efe6cd07e6c93115c7f4a13fa95e3fec  jobs/j_undo_S1040.py
