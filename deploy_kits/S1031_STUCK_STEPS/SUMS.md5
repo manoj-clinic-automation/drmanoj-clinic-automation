@@ -1,0 +1,10 @@
+f916574fefabc73bfa2488238a5ad583  ./KIT_ID.txt
+c4fb8f6ff00449436739eae754ff3a2e  ./README.md
+2a6f526c0bdc9c701eece6b5855bcb6e  ./TO_PINS.md5
+05690c07cfe94e97e213895a83758a02  ./blocks/records.block.py
+47f7e86fb296a3ed3bcbe65d288f91b6  ./install_S1031_STUCK_STEPS.sh
+37041b0dcc071af5a8bc2ef4954675f8  ./make_s1031.py
+d0a3b4aed8c1f228d43d831afdfb959f  ./rehearse_s1031.sh
+8acfc3fe94de96089a6e08fb533f9bf8  ./to/records.py
+7aea1fd749eed5abf30a1b1aba255d73  ./undo_s1031.sh
+78ce5fc9165899100cb6cccf6c1788e6  ./walk_s1031.py

@@ -1,0 +1,12 @@
+44e9b22fc533bff127adcdf099eef0b4  ./KIT_ID.txt
+720cb235aa06d35a9d049b6d5cc50cd0  ./README.md
+7358e9c198a56a6a18e6cb7c75701f93  ./TO_PINS.md5
+3df5d412e202d0ee8a848da1e9451bed  ./blocks/agent_xn.block.py
+5896d665e6ed7a9fc4bcb343ab8301e0  ./from/reception_agent.py
+4166aff9e524108af6b6ac2b28f58bbc  ./jobs/j_read_S1030.py
+fc19daf2459b2d43b43e1a31c09e6065  ./jobs/j_send_S1030_1.py
+bc25813a01df3d7fee0b84587b650cc0  ./jobs/j_undo_S1030.py
+5dc5d0dab937350de75925029b767ce5  ./make_jobs_s1030.py
+d9ebf3f825cd508e10d78dd2a94cbf64  ./make_s1030.py
+f289bedb7e0b7f75230b4eaa7b69422f  ./to/reception_agent.py
+8671a8779ed7e728a2a5c07a0ddd7538  ./walk_s1030.py
