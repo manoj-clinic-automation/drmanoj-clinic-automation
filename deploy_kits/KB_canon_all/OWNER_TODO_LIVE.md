@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S580 close** (the parent, Opus 5.5, full EOS, closed by a fresh parent chat), 01-Dec-2026, early morning — the parent's sections refreshed here (the X-ray screens follow one rule; stuck filings surface; numbers only in the ID boxes); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S581 close** (the Sanjeevni chat, EOS-light), 01-Dec-2026, early morning — the Sanjeevni sections refreshed here (S579 closed; Darpan's new order screen agreed and planned; Opus builds K-B1 next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S580 close** (the parent, Opus 5.5, full EOS, closed by a fresh parent chat), 01-Dec-2026, early morning — the parent's sections refreshed here (the X-ray screens follow one rule; stuck filings surface; numbers only in the ID boxes); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S579 close** (the Sanjeevni chat, closed by session 581), 01-Dec-2026, early morning — the Sanjeevni sections refreshed here (braces in the system's orders, S1024; your four answers; the cross-check and the new quantities next, in shadow); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S577 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, late evening — the parent's sections refreshed here (Check karein comes up boldly on staff screens; blood reports follow one set of rules; the X-ray fix next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S578 close** (the Sanjeevni chat, EOS-light), 30-Nov-2026, late evening — the Sanjeevni sections refreshed here (the ordering re-analysis done; the full plan with braces; Opus builds K-A next); the other projects' sections as their closes left them.
@@ -1830,21 +1831,26 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S579 close (01-Dec, 05:xx)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S581 close (01-Dec, 06:4x)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Nothing else today** — the cross-check and the new quantities are being built in this chat (session 581); a mock-up comes to you before any screen of Darpan's changes.
+2. **Open a new Sanjeevni chat and type `start`** — session 583 builds Darpan's new order screen (part 1: his OK sends the system's order).
 3. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his two Stock Issue cards.**
 4. **The packs page (D713):** the Zerodha password; the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S579 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S581 close
 
-1. Session 581: K-B the cross-check (D1189 D-d — expected stock, Theek hai or his own count; F-1875), then K-C quantities + the Mon/Fri rhythm in shadow (D1190).
-2. The first days after 09:30 (counts only); the 02-Dec bundle confirms S1024; Monday 07-Dec the first brace lines.
-3. K-D the match bar; purchase returns part 3 (D1167, D1177); F-1855; F-1798.
+1. Session 583: K-B1 (kit S1027) — Darpan works on the system's order, OK karo sends it (D1193, D1194).
+2. K-B2 — the Marg-sheet cross-check + your PC table and held items; then K-C in shadow; K-D the match bar.
+3. The first days' counts; the 02-Dec bundle confirms S1024; Monday 07-Dec the first brace lines.
+
+## ✅ DONE AT THE S581 CLOSE — 01-Dec-2026 (the Sanjeevni project)
+
+- S579 closed and recorded from its handover; your publish landed 05:32.
+- Darpan's new order screen agreed with you over seven rounds (your "ok" 06:16) and planned in two parts.
 
 ## ✅ DONE AT THE S579 CLOSE — 01-Dec-2026 (the Sanjeevni project)
 
