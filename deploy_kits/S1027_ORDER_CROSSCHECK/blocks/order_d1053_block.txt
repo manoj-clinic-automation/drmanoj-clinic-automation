@@ -1,0 +1,79 @@
+
+
+# ---- S1027_ORDER_CROSSCHECK (01-Dec-2026, Sanjeevni session 583; D1193, D1194 -- K-B1: Darpan's OK on the system's list) ------------------
+#  order_road.py beside this file holds the day's road. Here, three things, each fail-soft (any fault: this file exactly as before):
+#   * live() is also true on the day Darpan OK'd the system's list (the source reads 'darpan' for that day) -- the questions, reception's
+#     raise-only buttons, the sent record and the wrong bills stay with him;
+#   * sheet_now() on that day is 'day:<today>' (the decisions belong to the day's list, not to an older Marg sheet; the OK copied the
+#     'later' answers across and wrote this key's final -- so the lock is open);
+#   * on an order day with the system's list and NO Marg sheet of today, before his OK: WhatsApp-all waits (locked), and reception's banner
+#     says whose OK it waits for; after the OK the banner says it is open. Call stays open always (D1053).
+def _s1027_ro():
+    import order_road                                          # noqa: PLC0415 -- beside this file
+    return order_road
+
+
+def _s1027_road_today(con):
+    try:
+        R = _s1027_ro()
+        if R._global_source(con) != "marg_sheet":
+            return None
+        return R.road_of(con, _os().today().isoformat())
+    except Exception as e:                                     # noqa: BLE001
+        log("S1027 road", e)
+        return None
+
+
+_s1027_live_before = live
+
+
+def live(con):                                                 # noqa: F811 -- S1027
+    if _s1027_live_before(con):
+        return True
+    try:
+        return on(con) and _s1027_road_today(con) == "darpan"
+    except Exception:                                          # noqa: BLE001
+        return False
+
+
+_s1027_sheet_now_before = sheet_now
+
+
+def sheet_now(con):                                            # noqa: F811 -- S1027
+    if _s1027_road_today(con) == "darpan":
+        return "day:" + _os().today().isoformat(), None
+    return _s1027_sheet_now_before(con)
+
+
+_s1027_locked_before = locked
+
+
+def locked(con):                                               # noqa: F811 -- S1027
+    try:
+        if live(con) and _s1027_ro().mode(con) == "system":
+            return True
+    except Exception as e:                                     # noqa: BLE001
+        log("S1027 lock", e)
+    return _s1027_locked_before(con)
+
+
+_s1027_banner_before = banner_html
+
+
+def banner_html(con, en):                                      # noqa: F811 -- S1027
+    try:
+        m = _s1027_ro().mode(con) if live(con) else None
+        if m == "system":
+            t = "Waiting for Darpan's OK on today's order — WhatsApp all is locked; calls are open." if en else \
+                "Darpan ke OK ka intezaar — tab tak WhatsApp band hai. Call chalu hai."
+            return ('<div id="d1053wait" data-s1027="1" style="background:#fff6e0;border:2px solid #8a5a00;border-radius:14px;padding:12px;margin:8px 0">'
+                    '<div style="font-weight:700;color:#6b4500;font-size:16px">%s</div></div>' % esc(t))
+        if m == "ok":
+            fr = final_row(con)
+            at = hm(fr["at"]) if fr else ""
+            t = ("Darpan OK'd today's order %s — WhatsApp is open" % at) if en else ("Darpan ne aaj ka order OK kiya %s — WhatsApp bhej sakte hain" % at)
+            return '<div class="ok" id="d1053final" data-s1027="1"><div class="t">%s</div></div>' % esc(t)
+    except Exception as e:                                     # noqa: BLE001
+        log("S1027 banner", e)
+    return _s1027_banner_before(con, en)
+# ---- S1027 end ----------------------------------------------------------------------------------------------------------------------------

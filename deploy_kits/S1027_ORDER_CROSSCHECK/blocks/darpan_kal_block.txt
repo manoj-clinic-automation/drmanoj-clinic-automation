@@ -1,0 +1,37 @@
+
+
+# ---- S1027_ORDER_CROSSCHECK (01-Dec-2026, Sanjeevni session 583; D1193, D1194 -- K-B1, mock-up v7 "ok" 06:16 IST) -------------------------
+#  On an order day with the system's list and NO Marg sheet of today (order_road.mode 'system'), and after Darpan's OK ('ok'), the tab's
+#  payload also carries `road` (order_road.tab_state): the tab then draws his screen A -- the red "Abhi OK nahi hua" line, "Pehle ye faisle"
+#  on top, the system's list (− / + / ✕ / add, as S1005/S1010), "OK karo — order aage bhejo" (POST /finance/darpan/kal/api/order/sys
+#  {do: final}: order_today sends it through order_road.ok on such a day), "Print karo", the two folds. Any other day: no `road`, the tab
+#  exactly as before. And Darpan's "Orthotic kam hai" card leaves Kal ka hisaab on such a day while sysorder.ortho_card = 0 (F-1875).
+_s1027_payload_before = _s485_payload
+
+
+def _s485_payload(con, who):                                 # noqa: F811 -- S1027
+    out = _s1027_payload_before(con, who)
+    try:
+        if out.get("d1053"):
+            import order_road                                 # noqa: PLC0415 -- beside this file
+            st = order_road.tab_state(con, "darpan")
+            if st:
+                out = dict(out, road=st)
+    except Exception as e:                                   # noqa: BLE001 -- the tab as before
+        print("S1027 road payload failed: %r" % (e,), file=sys.stderr)
+    return out
+
+
+_s1027_ortho_before = _ortho_short_safe
+
+
+def _ortho_short_safe(con):                                  # noqa: F811 -- S1027 (F-1875)
+    try:
+        import order_road                                     # noqa: PLC0415
+        order_road.ensure(con)
+        if order_road.ortho_card_off(con) and order_road.mode(con) in ("system", "ok"):   # a Marg-sheet day keeps the card (braces reach
+            return dict(ok=False, n=0, items=[], off="S1027")                           # its order only through it until K-B2)
+    except Exception as e:                                   # noqa: BLE001 -- the card as before
+        print("S1027 ortho card check failed: %r" % (e,), file=sys.stderr)
+    return _s1027_ortho_before(con)
+# ---- S1027 end ----------------------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,85 @@
+/* ---- S1027_ORDER_CROSSCHECK (01-Dec-2026, Sanjeevni session 583; D1193, D1194 -- K-B1, mock-up v7 "ok" 06:16 IST): on an order day with
+   no Marg sheet of today (the payload's `road`), Darpan works the system's order here and his OK sends it: the red line, Pehle ye faisle,
+   the list (− / + / ✕ / add, as S1005/S1010; a table on a PC), OK karo, Print karo, the two folds. After the OK: one green line. Two taps
+   for every decision and the OK (no dialog). Any other day, or any fault here: the tab exactly as before. ---- */
+(function(){try{const st=document.createElement("style");st.textContent=
+ ".k27box{border-radius:14px;padding:12px;margin:10px 0;font-weight:700;font-size:16px}"+
+ ".k27box.red{border:2px solid #b3261e;color:#b3261e;background:#fff}.k27box.done{border:2px solid #2e6b34;color:#2e6b34;background:#ecfaf3}"+
+ ".btn.k27ok{display:block;width:100%;margin:12px 0 6px}.btn.k27ok[disabled]{opacity:.5}"+
+ ".btn.k27pr{display:block;text-align:center;margin:6px 0 12px;text-decoration:none;color:#1c1c1c;box-sizing:border-box}"+
+ ".k27q{display:flex;justify-content:space-between;gap:8px}";document.head.appendChild(st);}catch(e){}})();
+let K27ARM=null, K27FO={a:false,t:false};
+function k27two(b,fn){
+ if(b.dataset.busy) return;
+ if(K27ARM!==b){
+  if(K27ARM&&K27ARM.isConnected){K27ARM.innerHTML=K27ARM.dataset.t;K27ARM.classList.remove("arm");}
+  b.dataset.t=b.dataset.t||b.innerHTML; b.innerHTML=b.dataset.lab||(b.dataset.t+" — dobara dabaiye"); b.classList.add("arm"); K27ARM=b;
+  setTimeout(()=>{if(K27ARM===b){b.innerHTML=b.dataset.t;b.classList.remove("arm");K27ARM=null;}},4000); return;
+ }
+ K27ARM=null; b.dataset.busy="1"; fn();
+}
+async function k27dec(body){try{const j=await post(OU+"/d1053",body); OJ=j; renderOrder(); toast("✓ Ho gaya");}catch(e){toast(""+e); loadOrder();}}
+async function k27ok(){try{const j=await post(OU+"/sys",{do:"final"}); OJ=j; renderOrder(); toast("✓ Order OK — reception ko gaya");}catch(e){toast(""+e); loadOrder();}}
+function k27btn(label,body,cls){return '<button class="btn sm d53 '+(cls||"")+'" onclick=\'k27two(this,function(){k27dec('+oesc(JSON.stringify(body))+')})\'>'+esc(label)+'</button>';}
+function k27faisle(d){
+ const w=d.wrong||[], n=d.old.length+d.raised.length+w.length; if(!n) return "";
+ let s='<div class="d53t">Pehle ye faisle ('+n+')</div>';
+ d.old.forEach(o=>{const b={do:"decide",kind:o.kind,ref:o.ref};
+  s+='<div class="d53q" data-kind="'+esc(o.kind)+'" data-ref="'+esc(o.ref)+'"><div class="d53i">'+esc(o.item)+' · '+esc(o.qty_en||o.qty)+'</div>'+
+   '<div class="muted">'+esc(o.vendor)+' · order '+esc(o.day)+' · '+(o.age||0)+' din</div>'+
+   (o.said?'<div class="d53said">Reception ('+esc(o.said.by)+') '+esc(o.said.at)+': dealer ke paas nahi</div>':'')+
+   '<div>'+k27btn("Aaj ke order mein jodo",Object.assign({act:"add"},b),"primary")+k27btn("Out of stock → Doctor sahab",Object.assign({act:"na"},b),"d53w")+
+   k27btn("Abhi nahi chahiye",Object.assign({act:"later"},b),"")+'</div></div>';});
+ d.raised.forEach(r=>{const b={do:"decide",qid:r.id};
+  s+='<div class="d53q" data-qid="'+r.id+'"><div class="d53i">'+esc(r.item)+' · '+esc(r.qty_en||r.qty)+'</div><div class="muted">'+esc(r.vendor)+'</div>'+
+   '<div class="d53said">Reception: dealer ke paas nahi</div>'+
+   '<div>'+k27btn("Rehne do, order mein",Object.assign({act:"keep"},b),"primary")+k27btn("Out of stock → Doctor sahab",Object.assign({act:"na"},b),"d53w")+
+   k27btn("Is baar hatao",Object.assign({act:"remove"},b),"")+'</div></div>';});
+ w.forEach(x=>{s+='<a class="d53q" style="display:block;color:inherit;text-decoration:none" href="'+esc(x.url)+'"><div class="k27q"><span>Galat bill — <b>'+esc(x.item)+'</b> · '+esc(x.vendor)+'</span><b>kholo ▸</b></div></a>';});
+ return '<div class="d53box" id="k27faisle">'+s+'</div>';
+}
+function k27folds(){
+ const f=OFLOW; if(!f) return "";
+ let s='<details class="oflow" id="k27aana"'+(K27FO.a?' open':'')+' ontoggle="if(this.isConnected)K27FO.a=this.open"><summary><b>Dealer se aana baaki ('+f.rows.length+')</b></summary>';
+ f.rows.forEach(r=>{s+='<div class="ofl"><b>'+esc(r.vendor)+'</b> · order '+esc(r.day)+(r.status==="late"?' <span class="badge bad">late</span>':'')+
+  '<div>'+r.items.map(i=>esc(i.item)+(i.qty?' <span class="muted">('+esc(i.qty)+')</span>':'')).join(", ")+'</div></div>';});
+ s+='</details><details class="oflow" id="k27oos"'+(K27FO.t?' open':'')+' ontoggle="if(this.isConnected)K27FO.t=this.open"><summary><b>Out of stock / substitute ('+f.team.length+')</b></summary>';
+ f.team.forEach(t=>{s+='<div class="ofl"><b>'+esc(t.item)+'</b> · '+esc(t.vendor)+(t.qty?' · '+esc(t.qty):'')+
+  '<div><span class="badge '+(t.kind==="sub"?'ok':'bad')+'">'+(t.kind==="sub"?'Substitute aaya':'Out of stock')+'</span>'+(t.word?' <span class="badge amber">'+esc(t.word)+'</span>':'')+'</div></div>';});
+ return s+'</details>';
+}
+function k27render(){
+ const j=OJ, d=j.d1053, r=j.road, s=j.sysorder||{};
+ if(j.frozen){el("order").innerHTML=sec('<span class="bad">दवा का ऑर्डर अभी बंद है</span>'); el("obar").style.display="none"; return;}
+ const ro=OWNER_RO||j.me==="owner";
+ let h="";
+ if(r.mode==="ok"){
+  const k=r.ok||{};
+  h+='<div class="k27box done" id="k27done">✓ Aaj ka order OK — '+(k.n_lines||0)+' dawa'+(k.at?' · '+esc(k.at):'')+'</div>';
+  h+=k27faisle(d);
+  if(d.sent&&d.sent.length) h+='<details class="oflow" id="d53sent"><summary><b>भेजा गया — माल आने तक ('+d.sent.length+')</b></summary>'+
+   d.sent.map(x=>'<div class="ofl"><b>'+esc(x.vendor)+'</b> · '+x.n+' दवा<div class="ok">'+esc(x.word)+'</div>'+(x.due?'<div class="'+(x.late?'amber':'muted')+'">'+(x.late?'लेट — '+esc(x.due)+' तक आना था':'माल '+esc(x.due)+' शाम तक')+'</div>':'')+'</div>').join("")+'</details>';
+ }else if(!s.opened){
+  h+=sec('<div class="row"><span class="k">System ka order '+esc(otime(s.list_time))+' baje aayega.</span></div>');
+ }else{
+  h+='<div class="k27box red" id="k27red">⏳ Abhi OK nahi hua — order kisi dealer ko nahi gaya</div>';
+  h+='<div class="ohead"><b style="font-size:17px">System ka order — '+esc(s.weekday||"")+' '+esc(String(s.ddmmyyyy||"").slice(0,5))+'</b><div class="muted">'+(s.n_suppliers||0)+' dealer · '+(s.n_lines||0)+' dawa</div></div>';
+  h+=k27faisle(d);
+  const can=!!s.can_edit&&!ro;
+  h+=(s10wide()?s10table(s,can):(s.suppliers||[]).map(b=>s5block(b,can)).join(""));
+  if(can) h+='<span class="btn" id="k27add" style="display:block;text-align:center;border-style:dashed;margin:8px 0" onclick="s5addOpen()">🔍 + Dawa jodo — naam likhein…</span>';
+  if(!ro){
+   if(r.pending) h+='<button class="btn opk k27ok" id="k27ok" disabled>✓ OK karo (pehle '+(r.pending>0?r.pending+' ':'')+'faisle)</button>';
+   else if(r.can_ok) h+='<button class="btn primary opk k27ok" id="k27ok" data-lab="✓ OK karo — dobara dabaiye" onclick="k27two(this,k27ok)">✓ OK karo — order aage bhejo</button>';
+  }
+  h+='<a class="btn k27pr" id="k27print" href="/finance/darpan/kal/order/sheet" target="_blank" rel="noopener">🖨 Print karo (sirf dekhne ke liye)</a>';
+ }
+ h+=sellFirst(j)+k27folds();
+ el("order").innerHTML=h; el("obar").style.display="none";
+}
+const _k27renderOrder=renderOrder;
+renderOrder=function(){
+ if(OJ&&OJ.d1053&&OJ.road&&(OJ.road.mode==="system"||OJ.road.mode==="ok")){try{k27render();return;}catch(e){console.error(e);}}
+ return _k27renderOrder();
+};
+/* ---- S1027 end ---- */

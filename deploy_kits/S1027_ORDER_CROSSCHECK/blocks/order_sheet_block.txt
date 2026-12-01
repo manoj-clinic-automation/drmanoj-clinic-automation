@@ -1,0 +1,70 @@
+
+
+# ---- S1027_ORDER_CROSSCHECK (01-Dec-2026, Sanjeevni session 583; D1193, D1194 -- K-B1: the day's road) ---------------------------------
+#  order.source stays one global setting. On a day Darpan OK'd the system's list (order_road.ok -- no Marg sheet of that day), the table
+#  order_day_road holds (today, 'darpan'): from then THIS one door answers 'darpan' for today while the setting says marg_sheet, so every
+#  reader that asks the source (entries, order_rules, porders, darpan_kal, order_d1053, order_track, the PDFs) follows the day's road
+#  without learning a new word. Any other day, any other setting, no table, or any fault: the setting, exactly as before.
+_s1027_source_before = source
+
+
+def source(con):                                              # noqa: F811 -- S1027
+    v = _s1027_source_before(con)
+    if v != "marg_sheet":
+        return v
+    try:
+        r = con.execute("SELECT road FROM order_day_road WHERE day=?", (today().isoformat(),)).fetchone()
+    except sqlite3.Error:
+        return v
+    return "darpan" if r and r[0] == "darpan" else v
+
+
+_s1027_entries_before = entries
+
+
+def entries(con, t=None, with_ortho=True):                    # noqa: F811 -- S1027
+    """On a day Darpan OK'd the system's list, a Marg-sheet line still to be ordered (an older sheet's line not yet ordered, or an old line
+    Darpan put back on the order before his OK) is not lost: it rides on its dealer's card (a card of its own when the dealer has none),
+    as on the Marg-sheet road -- left out when the medicine is already on ANY card of the day (never ordered twice from two dealers).
+    Any other day, or any fault: the cards as before."""
+    out = _s1027_entries_before(con, t, with_ortho)
+    try:
+        if _s1027_source_before(con) != "marg_sheet" or source(con) != "darpan":
+            return out
+        import order_rules                                    # noqa: PLC0415
+        if order_rules._frozen(con):
+            return out
+        pa = _pa()
+        drafts = _drafts(con)
+        by = {e["sn"]: e for e in out}
+        have = {pa.norm(x["item"]) for e in out for x in e["lines"]}
+        for l in open_order(con, t or today())["groups"]["to_order"]:
+            sn = l["supplier_norm"]
+            if sn in drafts:
+                continue
+            ed = _edits(con, "sheet", l["id"]).get(l["item"]) or {}
+            if ed.get("removed"):
+                continue
+            e = by.get(sn)
+            if pa.norm(l["item"]) in have or (e is not None and e.get("draft")):
+                continue
+            new = e is None
+            if new:
+                e = dict(sn=sn, vendor=l["supplier"], lines=[], sources=[], state="pending")
+                call, wa, shown, on = book_card(con, e["vendor"])
+                e.update(has_phone=bool(pa._wa_digits(wa)), phone=call, wa=wa, shown=shown, book_on=on)
+                by[sn] = e
+                out.append(e)
+            q = int(ed["qty"]) if ed.get("qty") is not None else int(l["qty"] or 0)
+            e["lines"].append(dict(src="sheet", ref=str(l["id"]), item=l["item"], qty=q, loose=(l["loose"] if ed.get("qty") is None else 0),
+                                   strip=l["strip"], pack_size=l["pack_size"], packing=l["packing"], rate_p=l["rate_p"], entry=l["entry_no"],
+                                   reordered=bool(l["reorder_day"]), line_date=l["line_date"]))
+            have.add(pa.norm(l["item"]))
+            e["sources"] = sorted(set(e.get("sources") or []) | {"sheet"})
+            if new:
+                e["called"] = _called_since(con, sn, e)
+        out.sort(key=lambda e: e["vendor"])
+    except Exception as ex:                                   # noqa: BLE001
+        print("S1027 sheet lines on the road day not added: %r" % (ex,), file=sys.stderr)
+    return out
+# ---- S1027 end ----------------------------------------------------------------------------------------------------------------------------

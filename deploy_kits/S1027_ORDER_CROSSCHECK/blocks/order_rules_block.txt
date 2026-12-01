@@ -1,0 +1,22 @@
+
+
+# ---- S1027_ORDER_CROSSCHECK (01-Dec-2026, Sanjeevni session 583; D1193, D1194 -- K-B1) ---------------------------------------------------
+#  (1) The main guard moved from above S1024's block to the end of the file: the cron runs this file as a script, and S1024's plan() (the
+#      brace block) sat BELOW the guard -- so the 09:00 prepare and the S644 re-make, run by the cron, never called it (found in S583's
+#      read; its walk imported the module, where it worked). Now every definition exists before main() runs.
+#  (2) On a day Darpan OK'd the system's list the source reads 'darpan' for that day only (order_sheet's S1027 block). The Hub's
+#      "Order not sent" lines are the global darpan road's: on such a day they would list every proposal merged on the Marg-sheet road,
+#      which reaches no one by design -- they stay out, exactly as on any other day of order.source = marg_sheet.
+_s1027_needs_you_before = needs_you_lines
+
+
+def needs_you_lines(con):                                        # noqa: F811 -- S1027
+    out = _s1027_needs_you_before(con)
+    try:
+        import order_sheet                                    # noqa: PLC0415
+        if order_sheet.setting(con, "order.source") == "marg_sheet" and _s454_source(con) == "darpan":
+            out = [x for x in out if not str((x or {}).get("text") or "").startswith("Order not sent:")]
+    except Exception as e:                                    # noqa: BLE001 -- the lines as before
+        print("S1027 needs-you filter skipped: %r" % (e,), file=sys.stderr)
+    return out
+# ---- S1027 end ----------------------------------------------------------------------------------------------------------------------------

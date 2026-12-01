@@ -1,0 +1,260 @@
+# ---- S1027_ORDER_CROSSCHECK (01-Dec-2026, Sanjeevni session 583; D1193, D1194 -- K-B1, mock-up v7 "ok" 06:16 IST) -------------------------
+#  order_road.py beside this file holds the day's road. On an order day with the system's list and NO Marg sheet of today
+#  (order_road.mode 'system'), "make final" IS the OK: Darpan (his tab) or the doctor (his page) sends the list to reception through
+#  order_road.ok -- every decision answered first. After the OK the list shows the rows it sent (darpan_ok) as the final; the doctor may
+#  take the OK back while nothing has been ordered from it (do: undo). The pushes go to each person in their own words and to their own
+#  page: the list is ready (sysorder.ready_at) -- the doctor and Darpan; no OK and no Marg sheet by sysorder.remind_at -- both; Darpan's
+#  OK -- the doctor; the list reached reception -- reception (order.notice_to less Darpan and the doctor). A day with a Marg sheet of
+#  today: every screen, door and push as before (the shadow final), except that the 'not final' reminder is no longer sent on it.
+#  Any fault in this block: the S1005/S1010 behaviour.
+MSG_HI.update({"pending": "पहले ऊपर के फ़ैसले।", "sheet_today": "आज Marg की सूची आ गई — उसी से पक्का कीजिए।",
+               "rules_pending": "डॉक्टर साहब के नियम अभी बाकी हैं।", "already": "ऑर्डर OK हो चुका है।"})
+S1027_PUSH_DARPAN_URL = "/finance/darpan/kal#order"
+
+
+def _s1027_ro():
+    import order_road                                            # noqa: PLC0415 -- beside this file
+    return order_road
+
+
+_s1027_rows_before = _rows
+
+
+def _rows(con, day):                                             # noqa: F811 -- S1027: after the OK, the rows it sent
+    out = _s1027_rows_before(con, day)
+    try:
+        R = _s1027_ro()
+        if R._global_source(con) != "marg_sheet" or R.road_of(con, day) != "darpan":
+            return out
+        for r in con.execute("SELECT id, supplier_norm, vendor, kind, status, lines, reason, prepared_at FROM order_proposal WHERE day=? "
+                             "AND status='darpan_ok' AND kind IN ('fixed','interim') ORDER BY vendor, id", (day,)):
+            out.append(dict(id=r[0], supplier_norm=r[1], vendor=r[2], kind=r[3], status=r[4], lines=_js(r[5]), reason=r[6] or "",
+                            prepared_at=r[7] or ""))
+        out.sort(key=lambda x: (x["vendor"] or "", 0 if x["kind"] == "fixed" else 1, x["id"]))
+    except Exception as e:                                       # noqa: BLE001
+        print("S1027 rows failed: %r" % (e,), file=sys.stderr)
+    return out
+
+
+_s1027_payload_before = _payload
+
+
+def _payload(con, viewer="owner", who="", light=False):          # noqa: F811 -- S1027: the road for the two screens
+    out = _s1027_payload_before(con, viewer, who, light)
+    if light or not out.get("on"):
+        return out
+    try:
+        st = _s1027_ro().tab_state(con, viewer, who)
+        if st:
+            out["road"] = st
+    except Exception as e:                                       # noqa: BLE001
+        print("S1027 road state failed: %r" % (e,), file=sys.stderr)
+    return out
+
+
+payload = _rowed(_payload)
+_s1027_act_before = _act
+
+
+def _act(con, viewer, who, b):                                   # noqa: F811 -- S1027: final on a system day = the OK; undo (the owner)
+    do = str((b or {}).get("do") or "")
+    if do not in ("final", "ok", "undo"):
+        return _s1027_act_before(con, viewer, who, b)
+    try:
+        R = _s1027_ro()
+        R.ensure(con)
+        m = R.mode(con)
+    except Exception as e:                                       # noqa: BLE001
+        print("S1027 mode failed: %r" % (e,), file=sys.stderr)
+        return _s1027_act_before(con, viewer, who, b) if do == "final" else _err("unavailable", viewer, 503, "Not done just now.")
+    if do == "undo":
+        if viewer != "owner" or who_kind(con, who) != "owner":
+            return _err("bad", viewer, 403, "Only the owner takes the OK back.")
+        return R.undo(con, str(who or "").strip())
+    if do == "final" and m != "system":
+        return _s1027_act_before(con, viewer, who, b)
+    OR = _or()
+    ensure(con)
+    if not on(con):
+        return _err("off", viewer, 409, "The system's order is switched off (sysorder.on).")
+    if OR._frozen(con):
+        return _err("frozen", viewer, 423, "Medicine ordering is frozen.")
+    if viewer == "darpan" and not OR.darpan_list_open(con):
+        return _err("not_open", viewer, 409, "The list opens at %s." % OR.darpan_list_time(con))
+    who = str(who or "").strip()
+    if not who:
+        return _err("bad", viewer, 400, "who is needed")
+    if viewer == "darpan" and who.lower() not in {x.strip().lower() for x in setting(con, "sysorder.darpan_logins").split(",") if x.strip()}:
+        return _err("not_permitted", viewer, 403, "This login does not work the list.")
+    res, code = R.ok(con, who)
+    if code != 200 and isinstance(res, dict) and viewer == "darpan":
+        if res.get("error") == "pending":
+            res = dict(res, message="पहले ऊपर के %d फ़ैसले।" % int(res.get("pending") or 0))
+        elif res.get("error") in MSG_HI:
+            res = dict(res, message=MSG_HI[res["error"]])
+    return res, code
+
+
+act = _rowed(_act)
+
+
+def _s1027_logins(con, key):
+    return [x.strip().lower() for x in setting(con, key).split(",") if x.strip()] if key.startswith("sysorder.") else \
+        [x.strip().lower() for x in str(_or()._setting(con, key) or "").split(",") if x.strip()]
+
+
+def _s1027_push(con, day, kind, users, title, body, url, tag):
+    """One push to each of `users` in their words, marked sent per person (day, 'kind:user') once that person's phone took it; a person
+    whose phone did not take it is tried again at the next tick. `kind` itself is marked once every person has it."""
+    if setting(con, "sysorder.push") != "1" or not users or _sent(con, day, kind):
+        return 0, 0
+    OR = _or()
+    pl = dict(kind="order", title=title, body=body, url=url, tag=tag, ttl=10800, renotify=True, ts=int(dt.datetime.now().timestamp() * 1000))
+    sent = failed = 0
+    for u in users:
+        k = "%s:%s" % (kind, u)
+        if _sent(con, day, k):
+            continue
+        try:
+            s, f = OR._push(u, pl)
+        except Exception:                                        # noqa: BLE001
+            s, f = 0, 1
+        sent += int(s or 0)
+        failed += int(f or 0)
+        if int(s or 0) > 0:
+            con.execute("INSERT OR IGNORE INTO order_sysorder_push (day, kind, at, sent, failed, body) VALUES (?,?,?,?,?,?)",
+                        (day, k, now_iso(), int(s or 0), int(f or 0), body))
+            con.commit()
+        else:
+            print("%s S1027 push %s not delivered (failed %d) -- tried again next tick" % (now_iso(), k, int(f or 0)))
+    if all(_sent(con, day, "%s:%s" % (kind, u)) for u in users):
+        con.execute("INSERT OR IGNORE INTO order_sysorder_push (day, kind, at, sent, failed, body) VALUES (?,?,?,?,?,?)",
+                    (day, kind, now_iso(), sent, failed, body))
+        con.commit()
+    return sent, failed
+
+
+def push_final(con, day):                                        # noqa: F811 -- S1027: the OK in its own words
+    f = _final(con, day)
+    if not f or who_kind(con, f["by"]) == "owner":
+        return 0, 0
+    own = [u for u in _s1027_logins(con, "sysorder.push_to") if who_kind(con, u) != "darpan"]
+    if f.get("source") == "darpan":
+        return _s1027_push(con, day, "final", own, "Today's order — OK'd by %s" % who_label(con, f["by"], "owner"),
+                           "OK %s · %d medicines · %d dealers — sent to reception" % (_hm(f["at"]), int(f["n_lines"] or 0), int(f["n_suppliers"] or 0)),
+                           OWNER_URL, "s1005_final")
+    return _s1027_push(con, day, "final", own, "System medicine order — final",
+                       "Made final %s by %s · %d medicines · %d dealers%s" % (_hm(f["at"]), who_label(con, f["by"], "owner"), int(f["n_lines"] or 0),
+                                                                             int(f["n_suppliers"] or 0),
+                                                                             "" if f.get("source") == "system" else " (comparison only until the switch)"),
+                       OWNER_URL, "s1005_final")
+
+
+def tick(con, now=None):                                         # noqa: F811 -- S1027: each person in their words, to their own page
+    """The cron's pass (every 5 minutes, 09:00-20:55 IST, Mon-Sat). Once each a day, per person."""
+    ensure(con)
+    if not on(con) or setting(con, "sysorder.push") != "1":
+        return "off"
+    now = now or dt.datetime.now()
+    hm = now.strftime("%H:%M")
+    p = payload(con, "owner", "", light=True)
+    d = p["day"]
+    if not p["list_exists"]:
+        return "no list"
+    R = _s1027_ro()
+    R.ensure(con)
+    m = R.mode(con)
+    to = _s1027_logins(con, "sysorder.push_to")
+    own = [u for u in to if who_kind(con, u) != "darpan"]
+    dar = [u for u in to if who_kind(con, u) == "darpan"]
+    done = []
+
+    def mark(word, r):
+        done.append(word if r[0] > 0 else word + "-undelivered")
+    if hm >= setting(con, "sysorder.ready_at"):
+        if own and not _sent(con, d, "ready"):
+            mark("ready", _s1027_push(con, d, "ready", own, "System medicine order — %s" % p["ddmmyyyy"],
+                                      "%d medicines · %d dealers — %s" % (p["n_lines"], p["n_suppliers"],
+                                                                         "look, change; the OK sends it to reception" if m == "system"
+                                                                         else "look, change, make final"), OWNER_URL, "s1005_ready"))
+        if dar and m == "system" and not _sent(con, d, "ready_d"):
+            mark("ready_d", _s1027_push(con, d, "ready_d", dar, "आज का ऑर्डर",
+                                             "Aaj ka system order taiyaar — %d dealer, %d dawa. Dekhein." % (p["n_suppliers"], p["n_lines"]),
+                                             S1027_PUSH_DARPAN_URL, "s1027_ready"))
+    if hm >= setting(con, "sysorder.remind_at") and m == "system" and not p["final"]:
+        if own and not _sent(con, d, "remind"):
+            mark("remind", _s1027_push(con, d, "remind", own, "Today's order — not OK'd yet",
+                                       "%d medicines · %d dealers — no Marg sheet today; nothing has gone to any dealer" % (p["n_lines"], p["n_suppliers"]),
+                                       OWNER_URL, "s1005_remind"))
+        if dar and not _sent(con, d, "remind_d"):
+            mark("remind_d", _s1027_push(con, d, "remind_d", dar, "आज का ऑर्डर",
+                                              "Aaj ka order abhi OK nahi hua — %d dealer, %d dawa. Dekhein." % (p["n_suppliers"], p["n_lines"]),
+                                              S1027_PUSH_DARPAN_URL, "s1027_remind"))
+    if p["final"] and p["final"]["by_kind"] != "owner" and not _sent(con, d, "final"):
+        mark("final", push_final(con, d))
+    if m == "ok" and not _sent(con, d, "recv"):
+        rec = [u for u in _s1027_logins(con, "order.notice_to") if who_kind(con, u) not in ("owner", "darpan")]
+        f = p["final"] or {}
+        if rec:
+            mark("recv", _s1027_push(con, d, "recv", rec, "Purchase orders",
+                                     "Darpan ki pakki list aa gayi: %d supplier, %d dawa." % (int(f.get("n_suppliers") or p["n_suppliers"]),
+                                                                                              int(f.get("n_lines") or p["n_lines"])),
+                                     "/finance/porders", "porders"))
+    return "sent " + ",".join(done) if done else "nothing due"
+
+
+_s1027_sheet_before = sheet_html
+
+
+def sheet_html(con, viewer="darpan", who=""):                    # noqa: F811 -- S1027: the sheet's last line names the OK
+    h = _s1027_sheet_before(con, viewer, who)
+    try:
+        if _s1027_ro().mode(con) == "system":
+            h = h.replace("फिर 'सिस्टम सूची पक्की करो'", "फिर 'OK karo'").replace("then Make final.", "then OK — it goes to reception.")
+    except Exception:                                            # noqa: BLE001
+        pass
+    return h
+
+
+S1027_OWNER_PATCH = (
+    (r'''function R(){var j=J;''',
+     r'''function s27fin(j){var r=j.road; if(!(r&&r.mode==="system"))return '<button class="bp" data-lab="Tap again to make final" onclick=\'s1005two(this,'+A(JSON.stringify({do:"final"}))+')\'>'+IC.tick+'Make final</button>';
+ if(r.pending)return '<button class="bp" disabled style="opacity:.55;cursor:default">'+IC.tick+'OK — '+(r.pending>0?r.pending+' decision'+(r.pending===1?'':'s')+' first':'decisions not readable')+'</button>';
+ return '<button class="bp" data-lab="Tap again to send to reception" onclick=\'s1005two(this,'+A(JSON.stringify({do:"final"}))+')\'>'+IC.tick+'OK — send to reception</button>';}
+function s27note(j){var n=j.road.pending; return '<div class="mu" style="margin:-2px 0 8px">No Marg sheet today: the OK (Darpan\'s or yours) sends this list to reception — until then nothing goes to any dealer'+(n>0?' · first '+n+' decision'+(n===1?'':'s')+' on Darpan\'s tab':'')+'.</div>';}
+function s27after(j){var r=j.road; if(!r||r.mode!=="ok")return ""; var h="";
+ if(r.sheet_after)h+='<div class="msg" style="margin:6px 0">A Marg sheet came at '+E(r.sheet_after)+', after the OK — it is not ordered. To order from the sheet instead, take the OK back while nothing is ordered.</div>';
+ if(r.can_undo)h+='<div style="margin:6px 0"><button class="bw" data-lab="Tap again to take the OK back" onclick=\'s1005two(this,'+A(JSON.stringify({do:"undo"}))+')\'>Take the OK back</button></div>';
+ return h;}
+function R(){var j=J;'''),
+    (r"""IC.clock+' Not final — Darpan or you</span>'""",
+     r"""IC.clock+(j.road&&j.road.mode==="system"?' Not OK yet — nothing has gone to any dealer':' Not final — Darpan or you')+'</span>'"""),
+    (r'''(can?'<button class="bp" data-lab="Tap again to make final" onclick=\'s1005two(this,'+A(JSON.stringify({do:"final"}))+')\'>'+IC.tick+'Make final</button>':'')''',
+     r'''(can?s27fin(j):'')'''),
+    (r'''var note=j.switched?'':''', r'''var note=(j.road&&j.road.mode==="system")?s27note(j):j.switched?'':'''),
+    (r'''(f.source==="system"?'':''', r'''(f.source==="darpan"?' · OK — sent to reception':f.source==="system"?'':'''),
+    (r''''</div></details><div style="margin:6px 0">'+'<a class="bw" href="/finance/porders/today/sheet"''',
+     r''''</div></details>'+s27after(j)+'<div style="margin:6px 0">'+'<a class="bw" href="/finance/porders/today/sheet"'''),
+    (r'''(j.switched?'Reception''', r'''(j.switched||(j.road&&j.road.mode==="system")?'Reception'''),
+)
+
+
+def _s1027_owner_html(src):
+    """Every anchor must be there exactly once, else his page is left exactly as it was (and the walk says so)."""
+    out = src
+    for a, b in S1027_OWNER_PATCH:
+        if out.count(a) != 1:
+            print("S1027 owner page anchor missing: %r" % a[:50], file=sys.stderr)
+            return src
+        out = out.replace(a, b)
+    return out
+
+
+S1027_OWNER_PATCHED = False
+_s1027_owner = _s1027_owner_html(OWNER_HTML)
+if _s1027_owner != OWNER_HTML:
+    OWNER_HTML = _s1027_owner
+    S1027_OWNER_PATCHED = True
+# ---- S1027 end ----------------------------------------------------------------------------------------------------------------------------
+
+
