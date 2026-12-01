@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S581 close** (the Sanjeevni chat, EOS-light), 01-Dec-2026, early morning — the Sanjeevni sections refreshed here (S579 closed; Darpan's new order screen agreed and planned; Opus builds K-B1 next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S583 close** (the Sanjeevni chat), 01-Dec-2026, morning — the Sanjeevni sections refreshed here (Darpan works on the system's order and his OK sends it, S1027; the brace lines fixed for Monday); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S582 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, morning — the parent's sections refreshed here (Check karein opens at the item; a clean staff list; one answer for an X-ray; the reception PC's instant name flag; the stuck filing's steps); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S581 close** (the Sanjeevni chat, EOS-light), 01-Dec-2026, early morning — the Sanjeevni sections refreshed here (S579 closed; Darpan's new order screen agreed and planned; Opus builds K-B1 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S580 close** (the parent, Opus 5.5, full EOS, closed by a fresh parent chat), 01-Dec-2026, early morning — the parent's sections refreshed here (the X-ray screens follow one rule; stuck filings surface; numbers only in the ID boxes); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S579 close** (the Sanjeevni chat, closed by session 581), 01-Dec-2026, early morning — the Sanjeevni sections refreshed here (braces in the system's orders, S1024; your four answers; the cross-check and the new quantities next, in shadow); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S577 close** (the parent, Opus 5.5, full EOS), 30-Nov-2026, late evening — the parent's sections refreshed here (Check karein comes up boldly on staff screens; blood reports follow one set of rules; the X-ray fix next); the other projects' sections as their closes left them.
@@ -593,7 +595,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S580 close (01-Dec, 05:xx)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S582 close (01-Dec, 08:4x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -691,7 +693,9 @@ https://followup.dr-manoj.in/finance/slips/revenue
 
 **1a50 · THE X-RAY SCREENS TELL THE TRUTH — LIVE, NOTHING TO DO.** Installed by you at 04:46 (01-Dec): every X-ray screen — Check karein, Report baaki, your X-ray list, the Parchi desk's card, the 3 / 6 pm reminder, Aaj ka kaam — uses ONE rule for 'filed' (a photo 3 days before to 14 days after; a follow-up X-ray is a new X-ray). A filing stuck over a day is tried once more, then comes to you and Shavez in red. The X-ray and blood ID boxes take numbers only. On last night's copy: Check karein 26 → 24, Report baaki 23 → 22; nothing filed turned pending.
 
-**1a41 · NEXT — THE PORTAL BAR AND YOUR CONSOLE LINE** (session 582): after tomorrow's backup confirms the X-ray fix, the red Check karein bar on the portal home, and your console line and the pushes opening straight at the item.
+**1a51 · CHECK KAREIN AND THE X-RAY CHECKS — LIVE, NOTHING TO DO.** Installed by you 06:42, 07:08 and 08:05 (01-Dec): the red Check karein bar on the portal home; your console line and the reminders open at the item; WhatsApp off the staff list, a missing X-ray photo Shavez's alone; 'X-ray nahi hua' closes it on Report baaki too; numbers only as clinic IDs; the red 'filing stuck' item says what to do; and since 08:10 the reception PC shows a Hindi box at once for an X-ray photo named without a clinic ID.
+
+**1a41 · NEXT — STUCK FILINGS SORT THEMSELVES OUT, THEN THE X-RAY BACKLOG** (session 584): stuck filings settled by the system first, Shavez only when a person is needed; then I show you the pending X-rays by age and ask you ONE thing — the cut-off date below which old ones are closed.
 
 **1a28 · INCOME & COSTS LIVE (08:39) · THE PAGES STOPPED DROPPING (08:34) · CLINIC-DOCTOR SEES THE CERTIFICATES (09:27) — NOTHING TO DO.** The X-rays page's **Income & costs** tab shows the year from April, every month closed and opening on a tap, with a running net. The repeated outages came from the web server's own certificate renewal at every restart; it is off, and clinic-doctor keeps it off. **NEXT SESSION:** the X-rays page made compact (your word 09:32) — a mock-up first for your ok; then the six refund and discount screens. `https://followup.dr-manoj.in/finance/slips/xray?tab=costs`
 
@@ -854,6 +858,14 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S582 CLOSE — 01-Dec-2026 (the parent, Opus 5.5)
+
+- **Check karein opens at the item** — the bar on the portal home; your console line and the reminders open at the item — live 06:42.
+- **A clean staff list** — WhatsApp off; a missing X-ray photo Shavez's — live 06:42.
+- **One answer for an X-ray; numbers only as clinic IDs** — live 07:08.
+- **The stuck filing says what to do** — live 08:05.
+- **The reception PC flags a badly named X-ray photo at once** — live 08:10 (your YES 08:01).
 
 ## ✅ DONE AT THE S580 CLOSE — 01-Dec-2026 (the parent, Opus 5.5)
 
@@ -1831,21 +1843,27 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S581 close (01-Dec, 06:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S583 close (01-Dec, 08:4x)
 
 1. **Publish today's records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Open a new Sanjeevni chat and type `start`** — session 583 builds Darpan's new order screen (part 1: his OK sends the system's order).
+2. **Tell Darpan once:** on a day he does not make a Marg sheet, he opens his order tab at 09:30, changes what he wants, and taps **OK karo** — that sends it to reception.
 3. **Ask Darpan for the one open batch swap** (C2CAL SYP); **ask Amir to key his two Stock Issue cards.**
 4. **The packs page (D713):** the Zerodha password; the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S581 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S583 close
 
-1. Session 583: K-B1 (kit S1027) — Darpan works on the system's order, OK karo sends it (D1193, D1194).
-2. K-B2 — the Marg-sheet cross-check + your PC table and held items; then K-C in shadow; K-D the match bar.
-3. The first days' counts; the 02-Dec bundle confirms S1024; Monday 07-Dec the first brace lines.
+1. Watch the first system day and Monday 07-Dec's brace lines (counts only); the 02-Dec bundle confirms S1027.
+2. Session 585: K-B2 — Darpan's Marg sheet checked against the system's list, the extra order after an OK, your PC table; with it your settings card fix (F-1889).
+3. K-C quantities in shadow; K-D the match bar; purchase returns part 3.
+
+## ✅ DONE AT THE S583 CLOSE — 01-Dec-2026 (the Sanjeevni project)
+
+- Darpan can now work on the system's order and send it with one OK on a day he makes no Marg sheet — reception orders exactly his list (S1027, live 08:35).
+- Before his OK nothing goes to any dealer by WhatsApp; you can take his OK back while nothing is ordered.
+- Found and fixed: the brace lines would never have reached the 9 am list — they will from Monday.
 
 ## ✅ DONE AT THE S581 CLOSE — 01-Dec-2026 (the Sanjeevni project)
 
