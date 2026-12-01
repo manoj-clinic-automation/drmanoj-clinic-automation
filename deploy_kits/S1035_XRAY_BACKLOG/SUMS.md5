@@ -1,0 +1,13 @@
+4225323289f3c9f7225a46863a7bd940  KIT_ID.txt
+f0e29b843ef903bf2419bfd73bbe3016  TO_PINS.md5
+eac76de740425519bdd339fb3a227b42  README.md
+e3e04fb98093192fcab2e9ebc8b70a1d  to/records.py
+5e7cc76974876cb6fc7f35a5c6fa503b  to/slip_log.py
+d9a0cb367833466bc6aeedbe89f9b113  blocks/records.block.py
+64cce10f7f24b2bd6682e77092a6f1e4  blocks/slip_log.block.py
+dcfa770263dbfc712f84283f56fbce5a  make_s1035.py
+112b3e08f24641c5287e79e1e8d3a99e  walk_s1035.py
+d8487fb39c84a2a99ec1779fe92d9bc9  s1035_backlog.py
+eb6a680dfca191c75803b8e83f225c2f  install_S1035_XRAY_BACKLOG.sh
+21f961872ab665e56e1e7027248cdf1a  undo_s1035.sh
+2a2cd89670aecf9bc66c19c6e6c604c6  rehearse_s1035.sh
