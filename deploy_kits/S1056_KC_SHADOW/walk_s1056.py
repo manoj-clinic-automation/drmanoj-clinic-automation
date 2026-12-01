@@ -73,7 +73,9 @@ ck("W04 Friday 11-Dec: the big three only", lambda: run(FRI) and res[FRI]["due"]
 ck("W05 Tuesday 08-Dec: no dealer due, no due line", lambda: run(TUE) is not None and res[TUE]["due"] == set()
    and not any(x["due"] and x["kind"] == "fixed" for x in res[TUE]["rows"]))
 ck("W06 Thursday 10-Dec: nothing due and no urgent line (Thursdays skipped)", lambda: run(THU) is not None and res[THU]["due"] == set()
-   and not any(x["kind"] == "interim" for x in res[THU]["rows"]))
+   and not any(x["kind"] == "interim" for x in res[THU]["rows"])
+   and all("THU" in k.overlay(dict(supplier_norm=s, blocked_days=b), res["seed"][2], 7, "2026-12-07")["blocked_days"].split(",")
+           for s in BIG3 for b in ("SUN", "", "SUN,THU")))
 ck("W07 Monday 14-Dec: big three + weekly dealers, no fortnightly dealer", lambda: run(MON2) is not None and BIG3 <= res[MON2]["due"]
    and not any(v["cadence"] == "fortnightly" for s, v in res["seed"][2].items() if s in res[MON2]["due"]))
 def lead_of():
@@ -108,8 +110,12 @@ def _plain(d):
     d = json.loads(json.dumps(d, sort_keys=True, default=str))
     (d.get("inputs") or {}).pop("made_at", None)                 # the clock the engine stamps on its note
     return json.dumps(d, sort_keys=True)
+DB2 = DBP + ".w11"
+def _second_copy():
+    s = sqlite3.connect(DBP); d = sqlite3.connect(DB2); s.backup(d); d.close(); s.close()
 def untouched():
-    c = sqlite3.connect(DBP); c.row_factory = sqlite3.Row
+    _second_copy()
+    c = sqlite3.connect(DB2); c.row_factory = sqlite3.Row
     ids = (o.rules, o.rule_for, o.cover_days, o._s644_shape_before_s994, o.model_qty, o._pa().plan_line, o._today)
     p1 = _plain(o.plan(c, MON))
     k.compute(c, MON)
@@ -122,7 +128,7 @@ def after_fault():
     def boom(*a, **kw):
         raise RuntimeError("made-up fault")
     rules0 = o.rules
-    c = sqlite3.connect(DBP); c.row_factory = sqlite3.Row
+    c = sqlite3.connect(DB2); c.row_factory = sqlite3.Row
     o.plan = boom
     try:
         k.compute(c, MON)
@@ -137,6 +143,10 @@ def nothing_else():
     c = sqlite3.connect(DBP)
     t2, s2 = tabsum(c), setting_rows(c); c.close()
     new = {x for x in s2 if x not in before_set}
+    moved = sorted(t for t in set(t2) | set(before_tabs) if t != "setting" and t2.get(t) != before_tabs.get(t))
+    chg = sorted(x for x in before_set if s2.get(x) != before_set[x])
+    if moved or chg or not new <= set(k.SETTINGS):
+        print("NOTE moved tables %s; changed settings %s; new settings %s" % (moved[:8], chg[:8], sorted(new - set(k.SETTINGS))[:8]))
     return t2.keys() - {"setting"} == before_tabs.keys() - {"setting"} and all(t2[t] == before_tabs[t] for t in t2 if t != "setting") \
         and new <= set(k.SETTINGS) and set(k.SETTINGS) <= set(s2) and all(s2[x] == before_set[x] for x in before_set)
 ck("W13 nothing else written: every other table byte-equal, the settings only gain kc.*", nothing_else)
@@ -148,6 +158,10 @@ def rerun():
     run(MON); n2 = len(res[MON]["rows"])
     c = sqlite3.connect(DBP); n3 = c.execute("SELECT COUNT(*) FROM order_kc_run WHERE day=?", (MON.isoformat(),)).fetchone()[0]; c.close()
     return n1 == n2 and n3 == 1 and n1 > 0 and not any(x["item"] == "ZZ STALE" for x in res[MON]["rows"])
+try:
+    os.remove(DB2)
+except OSError:
+    pass
 ck("W14 the same day run again: replaced whole (a stale line gone), not doubled", rerun)
 def off():
     c = sqlite3.connect(DBP); c.execute("UPDATE setting SET value='0' WHERE key='kc.on'"); c.commit()

@@ -170,7 +170,7 @@ def overlay(r, rows, safety, anchor):
     r = dict(r)
     k = rows.get(r.get("supplier_norm")) or dict(cadence="fortnightly", order_days="MON", anchor_date=anchor)
     days = {x.strip().upper() for x in str(k["order_days"]).split(",") if x.strip()}
-    blocked = [x for x in str(r.get("blocked_days") or "SUN,THU").split(",") if x.strip() and x.strip().upper() not in days]
+    blocked = sorted(({x.strip().upper() for x in str(r.get("blocked_days") or "").split(",") if x.strip()} | {"SUN", "THU"}) - days)   # D1189: Thursdays skipped, for every dealer (KEDAR's live row blocks only SUN)
     r.update(cadence=k["cadence"], order_days=k["order_days"], anchor_date=k.get("anchor_date") or anchor, rhythm_mode="fixed",
              blocked_days=",".join(blocked), safety_days=int(safety), cover_cap_days=CAP_HARD, review_on=None, review_target=None,
              review_days=None, _kc=True)

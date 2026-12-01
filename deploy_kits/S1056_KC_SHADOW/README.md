@@ -19,7 +19,7 @@ restarts.
 **Files:** NEW `/root/finance/order_kc.py` (TO_PINS.md5) · crontab `# S1056_KC_SHADOW` · the data step `order_kc.py seed`.
 Read only: `/root/finance/order_rules.py` 7201cf1a.
 
-**Proof:** `walk_s1056.py` (17 checks on a copy: the seed; Mon 07-Dec every dealer, Fri 11-Dec the big three, Tue nothing, Thu nothing
+**Proof:** `walk_s1056.py` (17 checks on a copy -- v2 after the first server walk, F at the close: Thursday blocked for EVERY dealer, the engine checks on a second copy: the seed; Mon 07-Dec every dealer, Fri 11-Dec the big three, Tue nothing, Thu nothing
 and no urgent line, Mon 14-Dec no fortnightly; the cover to the next K-C day + lead + 7 on Monday and Friday; no lot / box / cap; the
 live engine byte-equal before and after in the same process, every swapped name back, also after a fault; nothing else written; a
 re-run replaces the day; kc.on 0; compare adds up). Control on the live folder: every check red. Five mutants killed (safety 3, a name
