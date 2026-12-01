@@ -71,6 +71,7 @@ for e in "${FILES[@]}"; do \cp -p "$ROOT/${e%% *}" "$SCR/old/" || stop "!! [3/6]
 MK=$(py "$KDIR/make_s1036.py" "$SCR/old" "$KDIR" "$SCR/remade") || { echo "$MK" | tail -2; stop "!! [3/6] make_s1036.py refused the live file - nothing installed"; }
 for e in "${FILES[@]}"; do n="${e%% *}"; [ "$(m5 "$SCR/remade/$(basename "$n")")" = "$(to_of "$n")" ] || stop "!! [3/6] $(basename "$n") remade from the live bytes is not the kit's file - nothing installed"; done
 \cp -p "$ROOT"/finance/*.py "$SCR/new/finance/" && \cp -p "$ROOT"/finance/*.py "$SCR/oldf/finance/" && \cp -p "$KDIR"/to/*.py "$SCR/new/finance/" || stop "!! [3/6] could not copy the code - nothing installed"
+for _j in freshness_legs.json; do \cp -p "$ROOT/finance/$_j" "$SCR/new/finance/" 2>/dev/null; \cp -p "$ROOT/finance/$_j" "$SCR/oldf/finance/" 2>/dev/null; done   # S1032's walk reads the legs file (W19)
 if [ -n "${DBCOPY_CMD:-}" ]; then $DBCOPY_CMD "$SCR/copy.db"; else (cd /tmp && "$VPY" -B -c "import sqlite3,sys;s=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro',uri=True);d=sqlite3.connect(sys.argv[2]);s.backup(d);d.close();s.close()" "$DBF" "$SCR/copy.db"); fi
 [ -s "$SCR/copy.db" ] || stop "!! [3/6] could not copy the database - nothing installed"
 chmod 600 "$SCR/copy.db"
