@@ -1,0 +1,17 @@
+7621fe2785638c2deebe96db8d07a058  KIT_ID.txt
+9438d76136d270aaa1001cd5b1ae3ee1  TO_PINS.md5
+c24a9583958e7ac4f21949d1cf461405  FROM_PINS.md5
+391f929bdb670d22d201a9c49b13e5a4  README.md
+999f6abe3fc79c27f115e8b2d29fb0a7  to/day_check.py
+aa91afee17b9333f090f5f6b47cb057d  to/slip_log.py
+cc6dd10c3f218e222de50bc5c3dcc184  to/xray_day_messages.py
+03001e583d3658373da716265bf00440  to/xray_settle.py
+a2d5f3b12b29941776903ca076fa9703  blocks/day_check.block.py
+0498beb58e6b702c7e872ed4511cb769  blocks/slip_log.block.py
+a12db4ebdf5d42b32289a7e09efb2d6a  blocks/xray_day_messages.block.py
+6ac38d1f14f789da74d9ed388f3e50ed  settle_edits.py
+4db2117650f037a09b8f45ffb5d3bbc5  make_s1036.py
+9e46e3730106056d4bea025dd47a65da  walk_s1036.py
+fff9ef1d8e61a05df8dd6db188d79ca9  install_S1036_SMALL_FIXES.sh
+e5f812b25ac1c712a81932d095f19f29  undo_s1036.sh
+b6ec25856b092eee37d46b020d2ff9b1  rehearse_s1036.sh
