@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S585 close** (the Sanjeevni chat), 01-Dec-2026, afternoon — the Sanjeevni sections refreshed here (Amir's visit report; the Marg sheet checked; one arrivals rule; the bill-wise statement surfaced); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S588 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, evening — the parent's sections refreshed here (Shavez's Check karein cards; full mobiles; 'Sirf X-ray' closes the X-ray everywhere); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S585 close** (the Sanjeevni chat), 01-Dec-2026, afternoon — the Sanjeevni sections refreshed here (Amir's visit report; the Marg sheet checked; one arrivals rule; the bill-wise statement surfaced); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S587 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, midday — the parent's sections refreshed here (the sign-in doors guarded; the September photos closed; the reception box comes back); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S584 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, late morning — the parent's sections refreshed here (the refund counted once; stuck X-ray filings settle themselves; the X-ray backlog cut at 01-Oct; S582's small fixes); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S583 close** (the Sanjeevni chat), 01-Dec-2026, morning — the Sanjeevni sections refreshed here (Darpan works on the system's order and his OK sends it, S1027; the brace lines fixed for Monday); the other projects' sections as their closes left them.
@@ -598,7 +599,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S587 close (01-Dec, 12:4x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S588 close (01-Dec, 19:xx)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -699,6 +700,8 @@ https://followup.dr-manoj.in/finance/slips/revenue
 **1a51 · CHECK KAREIN AND THE X-RAY CHECKS — LIVE, NOTHING TO DO.** Installed by you 06:42, 07:08 and 08:05 (01-Dec): the red Check karein bar on the portal home; your console line and the reminders open at the item; WhatsApp off the staff list, a missing X-ray photo Shavez's alone; 'X-ray nahi hua' closes it on Report baaki too; numbers only as clinic IDs; the red 'filing stuck' item says what to do; and since 08:10 the reception PC shows a Hindi box at once for an X-ray photo named without a clinic ID.
 
 **1a61 · THE MORNING MATCH, STUCK X-RAYS AND THE BACKLOG — LIVE, NOTHING TO DO.** Installed by you 09:35, 10:07, 10:22 and 10:58 (01-Dec): a refund written in the register's 'Cash wapas diye' is no longer counted twice (30-Nov now matches); a stuck X-ray filing is looked for in Drive every half hour before anyone is asked — Shavez only when the photo is nowhere; X-rays with no photo before 1-Oct are closed as 'old, not chased' (undoable), the rest from 1-Oct on Shavez's list; small fixes (a re-uploaded photo clears its stuck item; English refusals on your day check; the evening message names Report baaki's total).
+
+**1a64 · SHAVEZ'S CHECK KAREIN CARDS, FULL MOBILES, 'SIRF X-RAY' — LIVE, NOTHING TO DO.** Installed by you 15:22 – 18:53 (01-Dec): each card short, with the ID, name, full mobile (tap to call), slip, date and X-rays; newest first, one count; only X-ray slips; today's patients off; photos offered only on a full match; a name-only slip has 'Sirf X-ray — Docterz mein nahi', which closes it on Check karein, Report baaki, the 3 pm / 6 pm reminders and the date strip (reception's Aaj ka kaam list next session).
 
 **1a63 · THE SIGN-IN PAGES GUARDED, THE SEPTEMBER PHOTOS CLOSED, THE RECEPTION BOX COMES BACK — LIVE, NOTHING TO DO.** Installed by you 12:12 (01-Dec): wrong passwords are counted and paused on the portal's and the staff register's sign-in pages (a device that has signed in as that person before is never shut out by others' guessing); a changed password or a switched-off login signs that person out everywhere; your 08:00 health mail gains a "SIGN-INS (24h)" line from 02-Dec. The six old September photos are off the X-ray check screen (three later 'not in Docterz' ones stay on your page). The reception PC's X-ray name box comes back two minutes after a stray close (live 12:31).
 
@@ -863,6 +866,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S588 CLOSE — 01-Dec-2026 (the parent, Opus 5.5)
+
+- **Shavez's Check karein cards: ID, name, date, X-rays; newest first; one count** — live 15:22.
+- **Compact cards; X-ray slips only; today's patients off; 'Sirf X-ray' for name-only slips** — live 17:42.
+- **Full mobile numbers on the server** — live 18:06.
+- **'Sirf X-ray' closes the X-ray on Report baaki, the reminders and the date strip** — live 18:53.
 
 ## ✅ DONE AT THE S587 CLOSE — 01-Dec-2026 (the parent, Opus 5.5)
 
