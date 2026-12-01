@@ -261,6 +261,8 @@ ck("W18 bill line ids negative and unique", len(ids) == 2 and all(i < 0 for i in
 c = con()
 t = DAY
 c.execute("DELETE FROM order_proposal WHERE day=?", (t,))
+c.execute("INSERT INTO order_notice (day, slot, text, sent, at) VALUES (?,?,?,?,?) ON CONFLICT(day, slot) DO UPDATE SET text=excluded.text",
+          (t, "made_through", "{}", None, OR.now_iso()))
 old = (dt.datetime.now() - dt.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S")
 c.execute("INSERT INTO order_proposal (day, supplier_norm, vendor, kind, status, lines, total_p, reason, prepared_at) VALUES (?,?,?,?,?,?,?,?,?)", (t, "WALK OLD", "WALK OLD", "fixed", "open", json.dumps([dict(item="VINDON", packs=2)]), 100, "", old))
 c.execute("INSERT INTO order_proposal (day, supplier_norm, vendor, kind, status, lines, total_p, reason, prepared_at) VALUES (?,?,?,?,?,?,?,?,?)", (t, "WALK NEW", "WALK NEW", "fixed", "open", json.dumps([dict(item="TYRO BR", packs=1)]), 100, "", old))
@@ -292,6 +294,13 @@ if NEW:
     keep = OR._s997_relist_before_s1040
     OR._s997_relist_before_s1040 = spy
     c.execute("DELETE FROM order_proposal WHERE day=?", (t,))
+    for tb, wh in (("order_darpan_edit", "day=?"), ("purchase_audit", "substr(at,1,10)=?")):   # the walk's day untouched (on a live copy it can be today)
+        try:
+            c.execute("DELETE FROM %s WHERE %s" % (tb, wh), (t,))
+        except sqlite3.Error:
+            pass
+    c.execute("INSERT INTO order_notice (day, slot, text, sent, at) VALUES (?,?,?,?,?) ON CONFLICT(day, slot) DO UPDATE SET text=excluded.text",
+              (t, "made_through", "{}", None, OR.now_iso()))
     c.execute("INSERT INTO order_proposal (day, supplier_norm, vendor, kind, status, lines, total_p, reason, prepared_at) VALUES (?,?,?,?,?,?,?,?,?)", (t, "WALK A", "WALK A", "fixed", "open", "[]", 0, "", old))
     OR._s1040_note(c, t, "0/old")
     c.commit()
