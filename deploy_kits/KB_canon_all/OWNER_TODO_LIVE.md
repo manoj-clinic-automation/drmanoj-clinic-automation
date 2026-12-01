@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S583 close** (the Sanjeevni chat), 01-Dec-2026, morning — the Sanjeevni sections refreshed here (Darpan works on the system's order and his OK sends it, S1027; the brace lines fixed for Monday); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S584 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, late morning — the parent's sections refreshed here (the refund counted once; stuck X-ray filings settle themselves; the X-ray backlog cut at 01-Oct; S582's small fixes); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S583 close** (the Sanjeevni chat), 01-Dec-2026, morning — the Sanjeevni sections refreshed here (Darpan works on the system's order and his OK sends it, S1027; the brace lines fixed for Monday); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S582 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, morning — the parent's sections refreshed here (Check karein opens at the item; a clean staff list; one answer for an X-ray; the reception PC's instant name flag; the stuck filing's steps); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S581 close** (the Sanjeevni chat, EOS-light), 01-Dec-2026, early morning — the Sanjeevni sections refreshed here (S579 closed; Darpan's new order screen agreed and planned; Opus builds K-B1 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S580 close** (the parent, Opus 5.5, full EOS, closed by a fresh parent chat), 01-Dec-2026, early morning — the parent's sections refreshed here (the X-ray screens follow one rule; stuck filings surface; numbers only in the ID boxes); the other projects' sections as their closes left them.
@@ -595,7 +596,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S582 close (01-Dec, 08:4x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S584 close (01-Dec, 11:xx)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -695,7 +696,11 @@ https://followup.dr-manoj.in/finance/slips/revenue
 
 **1a51 · CHECK KAREIN AND THE X-RAY CHECKS — LIVE, NOTHING TO DO.** Installed by you 06:42, 07:08 and 08:05 (01-Dec): the red Check karein bar on the portal home; your console line and the reminders open at the item; WhatsApp off the staff list, a missing X-ray photo Shavez's alone; 'X-ray nahi hua' closes it on Report baaki too; numbers only as clinic IDs; the red 'filing stuck' item says what to do; and since 08:10 the reception PC shows a Hindi box at once for an X-ray photo named without a clinic ID.
 
-**1a41 · NEXT — STUCK FILINGS SORT THEMSELVES OUT, THEN THE X-RAY BACKLOG** (session 584): stuck filings settled by the system first, Shavez only when a person is needed; then I show you the pending X-rays by age and ask you ONE thing — the cut-off date below which old ones are closed.
+**1a61 · THE MORNING MATCH, STUCK X-RAYS AND THE BACKLOG — LIVE, NOTHING TO DO.** Installed by you 09:35, 10:07, 10:22 and 10:58 (01-Dec): a refund written in the register's 'Cash wapas diye' is no longer counted twice (30-Nov now matches); a stuck X-ray filing is looked for in Drive every half hour before anyone is asked — Shavez only when the photo is nowhere; X-rays with no photo before 1-Oct are closed as 'old, not chased' (undoable), the rest from 1-Oct on Shavez's list; small fixes (a re-uploaded photo clears its stuck item; English refusals on your day check; the evening message names Report baaki's total).
+
+**1a62 · ONE ANSWER WHEN YOU HAVE A MOMENT:** three photos from September sit in X-ray check with no clinic ID — close them like the old backlog, or leave them for someone to give the ID?
+
+**1a41 · NEXT — THE SIGN-IN KIT** (session 587, a fresh session, your word 10:24).
 
 **1a28 · INCOME & COSTS LIVE (08:39) · THE PAGES STOPPED DROPPING (08:34) · CLINIC-DOCTOR SEES THE CERTIFICATES (09:27) — NOTHING TO DO.** The X-rays page's **Income & costs** tab shows the year from April, every month closed and opening on a tap, with a running net. The repeated outages came from the web server's own certificate renewal at every restart; it is off, and clinic-doctor keeps it off. **NEXT SESSION:** the X-rays page made compact (your word 09:32) — a mock-up first for your ok; then the six refund and discount screens. `https://followup.dr-manoj.in/finance/slips/xray?tab=costs`
 
@@ -858,6 +863,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S584 CLOSE — 01-Dec-2026 (the parent, Opus 5.5)
+
+- **The refund counted once** — 30-Nov matched; live 09:35.
+- **Stuck X-ray filings settle themselves** — Drive looked at every 30 min; Shavez only when nowhere; two health checks; live 10:07.
+- **The X-ray backlog cut at 1-Oct** — 11 closed as old, not chased; 13 on Shavez's list; live 10:22.
+- **S582's small fixes** — live 10:58 (your second publish: my installer's test folder missed one file; nothing was installed the first time).
 
 ## ✅ DONE AT THE S582 CLOSE — 01-Dec-2026 (the parent, Opus 5.5)
 
