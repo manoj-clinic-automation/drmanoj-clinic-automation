@@ -1,0 +1,10 @@
+4ad17769fcd90c35056d8551822933ab  KIT_ID.txt
+6429944a28cf955d76f251c457906e6d  TO_PINS.md5
+b755d559dbd25b28cbde415620d30b8c  README.md
+b7773995afeffcd3e46146b696b461f9  to/records.py
+602fb808de8bd8b00d0c7605e3314eb2  blocks/records.block.py
+82fae60b528845b72d6ac1f11425395c  make_s1028.py
+b2fe40c450ddd9cabc89a9c96af4eb8c  walk_s1028.py
+72c0980f3ffeee965c364be06b421cb5  install_S1028_CLEAN_LIST.sh
+32b52124f60d4a7aabbd20ef27c4b33c  undo_s1028.sh
+1d968dbf4e27a3526f98d8b8fdee623b  rehearse_s1028.sh
