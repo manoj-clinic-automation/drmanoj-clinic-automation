@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S603 close** (the Sanjeevni chat), 02-Dec-2026, evening — the Sanjeevni sections refreshed here (two kits live; step 2 next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S601 close** (the parent, Opus 5.5, full EOS), 02-Dec-2026, evening — the parent's sections refreshed here (one change live; the salary flow waits your word); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S597 close** (the Scan App chat), 02-Dec-2026, evening — the Scan App sections refreshed here (the R&M section live; first proofs and F-1956 next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S603 close** (the Sanjeevni chat), 02-Dec-2026, evening — the Sanjeevni sections refreshed here (two kits live; step 2 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S602 close** (the Sanjeevni chat), 02-Dec-2026, afternoon — the Sanjeevni sections refreshed here (four kits live; F-1946 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S600 close** (the Sanjeevni chat), 02-Dec-2026, midday — the Sanjeevni sections refreshed here (KC-1 – KC-3 live; F-1931 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S598 close** (the parent, Opus 5.5, full EOS), 02-Dec-2026, morning — the parent's sections refreshed here (five changes live; Bhati's finger waits you); the other projects' sections as their closes left them.
@@ -387,9 +389,9 @@
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S595 close (02-Dec, 08:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S597 close (02-Dec, 20:4x)
 
-*Detail: `S595_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_597.md` (Opus: the R&M build).*
+*Detail: `S597_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_605.md`.*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -397,21 +399,31 @@
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
 
-**2 · The build:** a fresh **Scan App** chat, type **start** — session 597, K1 first. Each kit comes back to you as one publish + one server line.
+**2 · When you want Shavez in R&M:** turn on *Repair & maintenance for Shavez* and/or *Genset diesel for Shavez* on the switch card (the scan app's front page). Both OFF now.
 
-**3 · When you are ready — for Shavez:** turn on *Credit notes on the desk* and *Go to menu for Shavez* (both OFF for him now; you see both already).
+```
+https://followup.dr-manoj.in/scanapp/
+```
+
+**3 · Log a diesel refill** whenever the genset is filled — tank % before and after, the slip by Choose file or *Save, then scan the slip*.
+
+```
+https://followup.dr-manoj.in/scanapp/rm/fuel
+```
+
+**4 · When you are ready — for Shavez:** turn on *Credit notes on the desk* and *Go to menu for Shavez* (both OFF for him now).
 
 ```
 https://followup.dr-manoj.in/scanapp/desk/month#s551switches
 ```
 
-**4 · The opening shelf count and the Fibrecast reorder levels** — Stock now on your Procedure room page, one Save.
+**5 · The opening shelf count and the Fibrecast reorder levels** — Stock now on your Procedure room page, one Save.
 
 ```
 https://followup.dr-manoj.in/scanapp/procroom#s637stock
 ```
 
-**5 · B-0176 (16-Oct) and B-0318 (13-Nov) — Yuvika's dealer challans:** each line's product and quantity on the desk, then Save.
+**6 · B-0176 (16-Oct) and B-0318 (13-Nov) — Yuvika's dealer challans:** each line's product and quantity on the desk, then Save.
 
 ```
 https://followup.dr-manoj.in/scanapp/desk?open=176
@@ -421,19 +433,28 @@ https://followup.dr-manoj.in/scanapp/desk?open=176
 https://followup.dr-manoj.in/scanapp/desk?open=318
 ```
 
-**6 · October's photo from Yuvika:** each line's product and rate, then Save.
+**7 · October's photo from Yuvika:** each line's product and rate, then Save.
 
 ```
 https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 ```
 
-**7 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
+**8 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S595 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S597 close
 
 **Every build follows `BUILD_NORM_v1` (D704).**
 
-1. **The Repair & Maintenance section — K1 core · K2 upkeep on Renewals · K3 genset diesel · K4 the pack hand-off** (`S595_RM_FINAL_PLAN.md`, mock-up v2 FINAL; session 597, Opus). Staff screens installed OFF (`rm.on`, `rm.diesel_on`). `clinic_papers.py`, `asset_register.py`, `claude_reader.py` read whole before a kit touches them. The Book v22 at that close.
+1. **First proofs** — the 03-Dec bundle confirms the five R&M pins; the first real refill read live.
+2. **F-1956** — an R&M job's "Paid?" and the desk's payment mark for the same bill: one truth (a mock-up first if your screen changes).
+
+## ✅ DONE AT THE S597 CLOSE — 02-Dec-2026 (the Scan App project)
+
+- ~~**R&M core**~~ — S1059 live 10:05: the section, the desk's choice, contractors with several contacts, RM-0001 from B-0368.
+- ~~**Upkeep on Renewals**~~ — S1068 live 10:36: "Genset service" due 28-05-2027.
+- ~~**The genset diesel log**~~ — S1072 live 12:03: Fuel by month on the genset page, diesel apart; for you and Shavez only (your word 10:51).
+- ~~**The refill screen as you asked**~~ — S1077 live 12:42: tank % only, *Save, then scan the slip*, English for you.
+- ~~**Your console's R&M line**~~ — handed to the parent (your YES 12:12; no accountants' pack for now); live as its S1079.
 
 ## ✅ DONE AT THE S595 CLOSE — 02-Dec-2026 (the Scan App project)
 
@@ -628,7 +649,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S598 close (02-Dec, 11:xx)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S601 close (02-Dec, 21:xx)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -729,6 +750,10 @@ https://followup.dr-manoj.in/finance/slips/revenue
 **1a51 · CHECK KAREIN AND THE X-RAY CHECKS — LIVE, NOTHING TO DO.** Installed by you 06:42, 07:08 and 08:05 (01-Dec): the red Check karein bar on the portal home; your console line and the reminders open at the item; WhatsApp off the staff list, a missing X-ray photo Shavez's alone; 'X-ray nahi hua' closes it on Report baaki too; numbers only as clinic IDs; the red 'filing stuck' item says what to do; and since 08:10 the reception PC shows a Hindi box at once for an X-ray photo named without a clinic ID.
 
 **1a61 · THE MORNING MATCH, STUCK X-RAYS AND THE BACKLOG — LIVE, NOTHING TO DO.** Installed by you 09:35, 10:07, 10:22 and 10:58 (01-Dec): a refund written in the register's 'Cash wapas diye' is no longer counted twice (30-Nov now matches); a stuck X-ray filing is looked for in Drive every half hour before anyone is asked — Shavez only when the photo is nowhere; X-rays with no photo before 1-Oct are closed as 'old, not chased' (undoable), the rest from 1-Oct on Shavez's list; small fixes (a re-uploaded photo clears its stuck item; English refusals on your day check; the evening message names Report baaki's total).
+
+**1a69 · THE SALARY FLOW — PLAN FINAL, WAITS YOUR WORD.** The screens you passed (`https://claude.ai/artifact/SDmhNsALoB5cUoPhjLsF6K`): the ledger close inside the Month-end flow, two taps, the close report in plain words, the lock desk's stop on a salary below zero (carry · forgive fines · forgive an amount), two totals, the new-advance warning. Say when to build.
+
+**1a68 · 27-NOV RS 600 — RECEPTION'S.** Docterz shows Rs 600 more consultation cash than the register; UPI matches the bank; no cash count that day. Either a patient did not pay or the register was written short — only reception can say.
 
 **1a67 · BHATI'S FINGERPRINT ON THE RECEPTION MACHINE — YOURS.** The physio screens are live (his day sheet, days still to enter, Home visit; your report; the record page; the Sunday box from 06-Dec). The last step — his attendance from the biometric — needs his finger enrolled on the reception machine; a one-card guide comes when you want it. Bhati clears his October / November days on 'Baaki din'; his duty line stays until he is up to date.
 
@@ -901,6 +926,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S601 CLOSE — 02-Dec-2026 (the parent, Opus 5.5)
+
+- **Your console:** Scans & papers ends with the repairs line (open jobs, unpaid, the next upkeep); tap to open Repair & maintenance.
+- **27-Nov Rs 600:** read — not a system mistake; reception's question.
+- **Salary flow:** the plan is final with its screens; built when you say. November settled by you with December advances.
+- **Parchi desk:** left as it is.
 
 ## ✅ DONE AT THE S598 CLOSE — 02-Dec-2026 (the parent, Opus 5.5)
 
