@@ -1,0 +1,11 @@
+3d6beab3774e2c158ef429ffb680b6c3  KIT_ID.txt
+db0229663def7505062275c9faccb50a  TO_PINS.md5
+57b3cc9f8478f212eb221e433f98c4b4  README.md
+ef6a468803ed5e52cb3feb4f201743d7  to/physio_book.py
+9c9d3a2e35e1eaf769c4d48393017be7  to/aaj_duties.json
+b17005b964df5349e9ab497551daed79  blocks/physio_book.block.py
+771ac3653e3b5be1f4fc9d9678424e1c  make_s1066.py
+690e13bc12edac10aea9079593e51496  walk_s1066.py
+0825ca61ccdbdc83b6b0465c4e91054a  install_S1066_PHYSIO_DAY_SHEET.sh
+fcfaffc4a9b8f135e87ada4a3a694845  undo_s1066.sh
+aafa02c3965604a7faef68a85541e221  rehearse_s1066.sh
