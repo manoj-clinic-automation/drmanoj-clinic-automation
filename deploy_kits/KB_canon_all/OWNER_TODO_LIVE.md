@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S589 close** (the Sanjeevni chat), 01-Dec-2026, evening — the Sanjeevni sections refreshed here (purchase returns completed; the returns watch; K-C next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S590 close** (the parent, Opus 5.5, full EOS by a fresh parent chat), 02-Dec-2026, morning — the parent's sections refreshed here ('Sirf X-ray' on reception's list; the no-ID X-ray parchi's photo); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S591 close** (the Sanjeevni chat, by S592), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (K-C in shadow; his page asks; the returns after Amir's visit); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S589 close** (the Sanjeevni chat), 01-Dec-2026, evening — the Sanjeevni sections refreshed here (purchase returns completed; the returns watch; K-C next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S588 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, evening — the parent's sections refreshed here (Shavez's Check karein cards; full mobiles; 'Sirf X-ray' closes the X-ray everywhere); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S585 close** (the Sanjeevni chat), 01-Dec-2026, afternoon — the Sanjeevni sections refreshed here (Amir's visit report; the Marg sheet checked; one arrivals rule; the bill-wise statement surfaced); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S587 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, midday — the parent's sections refreshed here (the sign-in doors guarded; the September photos closed; the reception box comes back); the other projects' sections as their closes left them.
@@ -600,7 +602,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S588 close (01-Dec, 19:xx)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S590 close (02-Dec, 07:xx)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -701,6 +703,8 @@ https://followup.dr-manoj.in/finance/slips/revenue
 **1a51 · CHECK KAREIN AND THE X-RAY CHECKS — LIVE, NOTHING TO DO.** Installed by you 06:42, 07:08 and 08:05 (01-Dec): the red Check karein bar on the portal home; your console line and the reminders open at the item; WhatsApp off the staff list, a missing X-ray photo Shavez's alone; 'X-ray nahi hua' closes it on Report baaki too; numbers only as clinic IDs; the red 'filing stuck' item says what to do; and since 08:10 the reception PC shows a Hindi box at once for an X-ray photo named without a clinic ID.
 
 **1a61 · THE MORNING MATCH, STUCK X-RAYS AND THE BACKLOG — LIVE, NOTHING TO DO.** Installed by you 09:35, 10:07, 10:22 and 10:58 (01-Dec): a refund written in the register's 'Cash wapas diye' is no longer counted twice (30-Nov now matches); a stuck X-ray filing is looked for in Drive every half hour before anyone is asked — Shavez only when the photo is nowhere; X-rays with no photo before 1-Oct are closed as 'old, not chased' (undoable), the rest from 1-Oct on Shavez's list; small fixes (a re-uploaded photo clears its stuck item; English refusals on your day check; the evening message names Report baaki's total).
+
+**1a65 · 'SIRF X-RAY' ON RECEPTION'S LIST, THE NO-ID X-RAY PARCHI'S PHOTO — LIVE, NOTHING TO DO.** Installed 19:50 and 20:55 (01-Dec): a 'Sirf X-ray' case is off reception's Aaj ka kaam X-ray line too; a photo of an X-ray-only patient's parchi (no clinic ID, her name only) closes by itself when the system is certain, else the parchi sits on top of the photo card for one tap. The 01-Dec 16:08 photo waits for Shavez's tap ('Parchi 1637 · ID nahi' → 'Haan, daalein'): nine registered patients share that first name, so the system did not guess. Next for your look: the parchi desk's X-ray form mock-up.
 
 **1a64 · SHAVEZ'S CHECK KAREIN CARDS, FULL MOBILES, 'SIRF X-RAY' — LIVE, NOTHING TO DO.** Installed by you 15:22 – 18:53 (01-Dec): each card short, with the ID, name, full mobile (tap to call), slip, date and X-rays; newest first, one count; only X-ray slips; today's patients off; photos offered only on a full match; a name-only slip has 'Sirf X-ray — Docterz mein nahi', which closes it on Check karein, Report baaki, the 3 pm / 6 pm reminders and the date strip (reception's Aaj ka kaam list next session).
 
@@ -867,6 +871,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S590 CLOSE — 02-Dec-2026 (the parent, Opus 5.5)
+
+- **'Sirf X-ray' closes reception's Aaj ka kaam X-ray line too** — published 19:50 01-Dec.
+- **A no-ID X-ray parchi's photo settles itself when certain; else one tap on top of the photo card** — live 20:55 01-Dec.
+- **Your evening question (Chest AP Rs 400 not in Docterz)** — the flag was right at 20:12; Shavez corrected the parchi at 21:00; green 21:01.
 
 ## ✅ DONE AT THE S588 CLOSE — 01-Dec-2026 (the parent, Opus 5.5)
 
@@ -1872,21 +1882,24 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S589 close (01-Dec, 21:1x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S591 close (02-Dec, 07:xx)
 
-1. **Publish today's records:** double-click on manojz — nothing follows it.
+1. **Publish the records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
 2. **Ask Amir to enter R-0001 in Marg** on his next visit — a purchase return to L.K. Drug House, NEWTEL H 40, 3 strips (his card names it).
-3. **Tell me once if today's Amir visit report did not reach you** (from S585).
-4. **The packs page (D713):** the Zerodha password; the 25 card shops; the card and ICICI passwords.
+3. **The packs page (D713):** the Zerodha password; the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S589 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S591 close
 
-1. Keep watching the purchase returns (his word 21:06): R-0001 into Marg, L.K.'s credit, December's hold; any slip printed and not scanned in 3 days; every new return slip filed as a slip; the first Add to return from the Expiry watch and its slip.
-2. Session 591: K-C — order quantities and the Monday/Friday rhythm, in shadow first.
-3. Amir's card for a return line with no value (it may show ₹0); the 02-Dec bundle confirms S585's and S589's kits.
+1. Your five page asks of 06:54 — answers and one plan first (session 592, now).
+2. The K-C study against Darpan's real orders every session; after Monday 14-Dec one recommendation: switch or not.
+3. The purchase returns after Amir's next visit; Amir's card for a return line with no value.
+
+## ✅ DONE AT THE S591 CLOSE — 02-Dec-2026 (the Sanjeevni project)
+
+- The new ordering rules (K-C) run quietly each morning beside the live list — nothing staff see changed (23:15 01-Dec; confirmed on the server 02-Dec).
 
 ## ✅ DONE AT THE S589 CLOSE — 01-Dec-2026 (the Sanjeevni project)
 
