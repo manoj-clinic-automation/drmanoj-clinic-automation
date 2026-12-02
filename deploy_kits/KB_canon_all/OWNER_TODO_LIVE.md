@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S590 close** (the parent, Opus 5.5, full EOS by a fresh parent chat), 02-Dec-2026, morning — the parent's sections refreshed here ('Sirf X-ray' on reception's list; the no-ID X-ray parchi's photo); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S592 close** (the Sanjeevni chat), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (the five-page plan; Fable reviews first; then the console's data feed); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S590 close** (the parent, Opus 5.5, full EOS by a fresh parent chat), 02-Dec-2026, morning — the parent's sections refreshed here ('Sirf X-ray' on reception's list; the no-ID X-ray parchi's photo); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S591 close** (the Sanjeevni chat, by S592), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (K-C in shadow; his page asks; the returns after Amir's visit); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S589 close** (the Sanjeevni chat), 01-Dec-2026, evening — the Sanjeevni sections refreshed here (purchase returns completed; the returns watch; K-C next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S588 close** (the parent, Opus 5.5, full EOS), 01-Dec-2026, evening — the parent's sections refreshed here (Shavez's Check karein cards; full mobiles; 'Sirf X-ray' closes the X-ray everywhere); the other projects' sections as their closes left them.
@@ -1882,20 +1883,27 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S591 close (02-Dec, 07:xx)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S592 close (02-Dec, 07:3x)
 
 1. **Publish the records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Ask Amir to enter R-0001 in Marg** on his next visit — a purchase return to L.K. Drug House, NEWTEL H 40, 3 strips (his card names it).
-3. **The packs page (D713):** the Zerodha password; the 25 card shops; the card and ICICI passwords.
+2. **Open session 594 on Fable** — it re-checks the purchase pages plan before anything is built.
+3. **Ask Amir to enter R-0001 in Marg** on his next visit — a purchase return to L.K. Drug House, NEWTEL H 40, 3 strips (his card names it).
+4. **The packs page (D713):** the Zerodha password; the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S591 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S592 close
 
-1. Your five page asks of 06:54 — answers and one plan first (session 592, now).
-2. The K-C study against Darpan's real orders every session; after Monday 14-Dec one recommendation: switch or not.
-3. The purchase returns after Amir's next visit; Amir's card for a return line with no value.
+1. Session 594 (Fable): review the five-page plan and write the final build plan.
+2. Then the build, K1 first (the order tracker reads the bills); one step at a time.
+3. Then your command console and its month page — every figure fed right.
+4. Each session: the K-C study; after Monday 14-Dec one recommendation.
+
+## ✅ DONE AT THE S592 CLOSE — 02-Dec-2026 (the Sanjeevni project)
+
+- Your five purchase pages assessed; answers and one plan written (`S592_PURCHASE_PAGES_PLAN.md`).
+- The order tracker's false "missing" lines traced to their cause (5 of 12 medicines had come).
 
 ## ✅ DONE AT THE S591 CLOSE — 02-Dec-2026 (the Sanjeevni project)
 
