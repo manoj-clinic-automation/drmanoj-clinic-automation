@@ -1,0 +1,10 @@
+4c0d5071a472f38ab38c1884d81a6c8d  KIT_ID.txt
+15a4cd3e0cf06991b623372abadccc9c  README.md
+391e29f0247aaf561d28aed346c101a3  TO_PINS.md5
+f3ad02b9f4e45bf48ca82e7aa3ab124e  blocks/day_check.block.py
+044d3c23965e9278ec59540ec3748dc2  to/day_check.py
+a552a6ff2c68ae644fb771ca09c683a2  make_s1074.py
+e20212a946826e94cd7ee49b227f9c1f  walk_s1074.py
+5a1c6c92a1df70b0dd8be4c7ec65777a  install_S1074_NOID_JOIN.sh
+2d6153fe1dd54b1cb07551f2e2462645  undo_s1074.sh
+55044b40036b1544fc7f1fef846ea4a5  rehearse_s1074.sh
