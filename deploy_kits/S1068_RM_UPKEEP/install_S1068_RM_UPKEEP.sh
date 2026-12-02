@@ -96,7 +96,9 @@ case "$EN" in "rm S1059: tables ready"*) ;; *) restore "the R&M tables: $EN";; e
 T0=$(date +%s); "$SYSTEMCTL" restart "$ASVC" || restore "the restart of $ASVC"
 [ "${REHEARSE_RED_AT:-}" = 4 ] && restore "rehearsal: a forced red at [4/6]"
 c2=$(wait200 "$A_PORT" /healthz); [ "$c2" = 200 ] || restore "scan app healthz $c2 after the restart"
-sleep "${NAP:-3}"; bad=$(alog | grep -iE "NOT mounted|Traceback|S1068 (renewals|start)" | head -3)
+# only the NEW server's lines (after its last "Starting gunicorn"): the old master's own shutdown logging can print a traceback
+# ("Worker ... was sent SIGTERM!") -- gunicorn's, not this kit's (the first run, 10:24 IST 02-Dec, stopped on exactly that)
+sleep "${NAP:-3}"; bad=$(alog | awk '/Starting gunicorn/{buf=""} {buf=buf $0 "\n"} END{printf "%s", buf}' | grep -iE "NOT mounted|Traceback|S1068 (renewals|start)" | head -3)
 [ -z "$bad" ] || restore "the service log after the restart: $(echo "$bad" | head -1 | cut -c1-120)"
 [ "${REHEARSE_RED_AT:-}" = 5 ] && restore "rehearsal: a forced red at [5/6]"
 say "[4/6] rm.py placed and read back; $ASVC restarted $(TZ=Asia/Kolkata date '+%H:%M IST'), healthz $c2, the log clean"

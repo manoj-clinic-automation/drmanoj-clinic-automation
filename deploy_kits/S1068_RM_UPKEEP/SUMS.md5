@@ -1,10 +1,10 @@
 868561fa982ff48968abacdbb66ac3a5  KIT_ID.txt
-798d5c673cb47a88d9cc2aa154c8b21d  README.md
+f2cb5686c2f7db5423d00f8638c5798d  README.md
 a8b867660644acf76f932864ed77abce  TO_PINS.md5
 eedd1121cc64158ee8e77e42a676307f  live_s1068.py
 b628a16d51b8aea86be93bf7531bd0f0  make_s1068.py
 0ec209e5c83fa330fecb4ef5b4f8b0df  rm.py
 cfa5d2f90e1339db104275250b74e254  walk_s1068_app.py
-7f7238f3cbd46f0d788dd99f3de0ef49  install_S1068_RM_UPKEEP.sh
-5a417d84352cf129c96916b7794aead9  rehearse_s1068.sh
+c5e6d680ab560aa8c13d8e6c61943cc3  install_S1068_RM_UPKEEP.sh
+dad5d1dfc80ba32a1e16e065a0db75eb  rehearse_s1068.sh
 bc7c0f4e60f35dc3fb7751aeb200a518  undo_s1068.sh

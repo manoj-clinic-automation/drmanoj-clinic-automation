@@ -4,7 +4,7 @@
 94bae223ce52ad1c6affa687b6908264  blocks/clinic_register.block.py
 5d7284784f0b4463589dae3dbb38eaff  to/clinic_register.py
 87be86bdb9005acd49d5bb1c665c3099  make_s1069.py
-fed43a241b8fd606286f766a0ad77192  walk_s1069.py
+de7b1cff5a97d58496852a0aa88621a6  walk_s1069.py
 1cedf51a4bcc8d0efbfcae3749d608b8  install_S1069_SUNDAY_PHYSIO_BOX.sh
 099428a73e610f16eec707c422d0b08c  undo_s1069.sh
 70455dab55181ec50b1ca871a2788e7e  rehearse_s1069.sh

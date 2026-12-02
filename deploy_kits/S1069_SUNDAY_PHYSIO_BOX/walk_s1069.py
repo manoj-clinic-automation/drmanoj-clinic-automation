@@ -44,6 +44,11 @@ try:
     cl = app.test_client()
     RC = {"X-User": "alisha", "X-Roles": "maker"}
     con = dbget()
+    # the scene held still (the copy only): Tue 01-Dec an open day NOT yet entered, whatever the live register holds by now
+    # (the first server run met 01-Dec's register written on the morning of 02-Dec -- its physio row tripped W09)
+    con.execute("DELETE FROM clinic_register_day WHERE business_date='2026-12-01'")
+    con.execute("DELETE FROM clinic_physio_day WHERE business_date='2026-12-01'")
+    con.commit()
 
     def setalone(v):
         con.execute("DELETE FROM setting WHERE key='physio_book.sunday_alone_from'")

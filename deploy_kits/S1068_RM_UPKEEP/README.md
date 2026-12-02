@@ -34,3 +34,8 @@ renewals_one's own function — killed (D1). S1059's own walk 55/55 on the new r
 
 **Undo:** `bash /tmp/s1068kit/undo_s1068.sh` — rm.py back to S1059's; every open Renewals item R&M made closed (an item he renewed on
 the Renewals page is his and stays). The database before: `assets.db.bak_S1068_<time>`.
+
+**First server run (10:24 IST 02-Dec) stopped itself and put rm.py back:** the log check met gunicorn's own shutdown traceback of the OLD
+master ("Worker ... was sent SIGTERM!"), not this kit's -- the new workers started clean at 10:24:31. The check now reads only the new
+server's lines (after its "Starting gunicorn"); rehearsal 11/11 with both cases. The Renewals item the 10:24 start sync made stays and is
+taken over by the reinstall (one item).
