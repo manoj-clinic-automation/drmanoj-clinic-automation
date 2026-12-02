@@ -1,0 +1,7 @@
+# S1058_SCAN_TIES — K1b: scan ties (Sanjeevni S596, 02-Dec-2026)
+
+**What changes for him:** an order that came in the same delivery as another order of the same dealer shows that delivery's one bill (Janta 30-Nov + 01-Dec = B-0373) instead of "No bill scanned yet". An order whose bill was scanned but could not be read shows "Bill scanned — unreadable, rescan asked" (Shraddha 30-Nov = B-0374); reception sees "Dobara scan karo — yeh bill padha nahi gaya". A scanned bill tied to its order whose number differs from an older bill that already has its own scan is a new bill waiting for Marg — reception is no longer asked "Yahi bill hai?" about it (Saisun B-0377).
+
+**Files:** `/root/finance/order_judge.py` f0cd16c8 → TO_PINS (scan_ties, read only) · `/root/finance/order_flow.py` 8cfe1e45 → TO_PINS (the two scan boxes) · `/root/finance/purchase_app.py` 93d87921 → TO_PINS (one appended S1058 block on the scan pass).
+
+**Proof (02-Dec 03:21 copy, device VM):** walk 8/8 — groups and every line unchanged across 125 orders; two scans given (o147 same delivery B-0373, o143 unreadable B-0374 — the VM stands in for B-0374's scan day); the by-hand rules; both pages draw the words. The server's walk adds W09: the real scan pass on two copies, only tied "number differs" scans move. Control 3/3 red. Mutants 3 (2 killed, 1 equivalent — caught by the block's own fail-soft). Rehearsal 9/9 (install, again, undo, FROM mismatch, red at [4/6] and [5/6], DRY).
