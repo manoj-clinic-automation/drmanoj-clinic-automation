@@ -1,0 +1,12 @@
+# START HERE — SESSION 602 — written at the S600 close (the Sanjeevni chat), 02-Dec-2026 12:4x IST
+
+**Project: Sanjeevni — Pharmacy & Marg. Session 602 is RESERVED for this chat. The work: the 03-Dec confirms first, then F-1931 (the duty map's late SQL against `order_flow.groups()`), then the K-C study read.** Counters at this close: `D1229 · F-1943 · A-D207 · kit S1079 · session 603`. Read the counter at the version you pin before ANY number-taking write; after a refused write, query the counter field (`db_query` on `board`, `kit_next > N`) before reading the whole board (F-1934, F-1942).
+
+0. **The open:** `OPEN_ROUTINE_v1` — the three folders; the day page (`python D:\Downloads\_kbtools\day_open.py --read`; re-run if not today's or a publish landed). A RED gate: re-read each failed row before believing it (F-1940 — the mount flakes under bulk reads). S600's six pins (`hub_panels` 21aaf511 · `stock_watch` 5895c406 · `sanjeevni_approvals` 4629f569 · `amir_day` bb6ffb99 · `owner_console` fe3a608b · `month_read` 6611215f) and S596's / S599's kits must read CONFIRMED by the 03-Dec bundle; D713 once.
+1. **Read first:** this project's Book §15DM (S600 as built), Runbook §2B, `S594_CONSOLE_FEED_ANALYSIS.md` §4 (all KC items now built), `claude_code_briefs/DUTY_MAP.md`.
+2. **F-1931:** the duty map's late-order SQL (which rows count "late") checked against `order_flow.groups()` on the newest copy — counts only, both readers side by side. DUTY_MAP is SHARED with the parent: a PLANNED line on `board/_numbers` before any change, and a REWRITE fit (F-1024). If the two agree, close F-1931 by reading; if not, a kit (mock-up only if his screen changes).
+3. **Watch:** FLEMCORT 6's first shelf count (Darpan's next list from 02-Dec); the one arrival line left (ANKLE BINDER L TYNOR, Amir's job); the console's Sanjeevni section and month page as built (one reader each).
+4. **The K-C study (D1211):** counts only, every open; first K-C order day Fri 04-Dec.
+5. **How his pages are dressed:** as A-D203 / A-D204 (the one hook chain in `order_flow.py`; CSS-only regrouping). The Hub's Needs-you lines are built by `sanjeevni_approvals.needs_you` in ANY process with `order_flow.hub_lines_install()` first (S1076, A-D206).
+
+**Close:** `CLOSE_ROUTINE_v1` — copy `03_WORKING_PAPERS\S600\close_parts\mk_close_s600.py` (full EOS with kits and the Book) and change what changed; `close_build.py` with `TZ=Asia/Kolkata`; `--place`; one board batch; project knowledge by file; the publish named once.

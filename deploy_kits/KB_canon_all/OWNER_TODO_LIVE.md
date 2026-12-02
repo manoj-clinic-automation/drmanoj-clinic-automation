@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S598 close** (the parent, Opus 5.5, full EOS), 02-Dec-2026, morning — the parent's sections refreshed here (five changes live; Bhati's finger waits you); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S600 close** (the Sanjeevni chat), 02-Dec-2026, midday — the Sanjeevni sections refreshed here (KC-1 – KC-3 live; F-1931 next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S598 close** (the parent, Opus 5.5, full EOS), 02-Dec-2026, morning — the parent's sections refreshed here (five changes live; Bhati's finger waits you); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S599 close** (the Sanjeevni chat), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (K6 and K7 live; KC-2 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S596 close** (the Sanjeevni chat), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (the purchase pages K1a – K5 live; K6 / K7 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S593 close** (the parent, Opus 5.5, EOS-light), 02-Dec-2026, morning — the parent's sections refreshed here (the physio plan waits your go); the other projects' sections as their closes left them.
@@ -1922,21 +1923,26 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S599 close (02-Dec, 10:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S600 close (02-Dec, 12:4x)
 
 1. **Publish the records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Open session 600** — FLACORT 6 → FLEMCORT 6 and the old arrival lines (KC-2); your look at the desk's close before it is built.
-3. **Ask Amir to enter R-0001 in Marg** on his next visit — a purchase return to L.K. Drug House, NEWTEL H 40, 3 strips (his card names it).
-4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+2. **Ask Amir on his next visit:** enter R-0001 (purchase return to L.K. Drug House, NEWTEL H 40, 3 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (both on his card).
+3. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S599 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S600 close
 
-1. Session 600: KC-2 — FLACORT 6's 50-day arrival line closed as the substitute FLEMCORT 6, FLEMCORT 6 on Darpan's count list, a one-tap close for old arrival lines (the six Yuvika orthotics).
-2. Then your console's feed: KC-1 (the orders line), KC-3 (the month page — the parent's file, PLANNED first).
+1. Session 602: the duty list's late orders checked against your orders page (F-1931) — a fix only if they differ.
+2. Watch FLEMCORT 6's first shelf count and the last arrival line.
 3. Each session: the K-C study; after Monday 14-Dec one recommendation.
+
+## ✅ DONE AT THE S600 CLOSE — 02-Dec-2026 (the Sanjeevni project)
+
+- The old "arrived, not in Marg" lines: 7 → 1; FLACORT 6 closed as FLEMCORT 6 came instead; a fourth button "Another item came instead" with Undo; lines over 30 days fold into one.
+- Your console's Sanjeevni section: one orders line from your orders page; one number per line; the count's wait in days.
+- The month page: December's own jobs; "nothing to clear"; the IPD count all months; returns waiting your OK named.
 
 ## ✅ DONE AT THE S599 CLOSE — 02-Dec-2026 (the Sanjeevni project)
 
