@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S593 close** (the parent, Opus 5.5, EOS-light), 02-Dec-2026, morning — the parent's sections refreshed here (the physio plan waits your go); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S596 close** (the Sanjeevni chat), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (the purchase pages K1a – K5 live; K6 / K7 next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S593 close** (the parent, Opus 5.5, EOS-light), 02-Dec-2026, morning — the parent's sections refreshed here (the physio plan waits your go); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S595 close** (the Scan App chat, EOS-light), 02-Dec-2026, morning — the Scan App sections refreshed here (the R&M section final; the build by Opus in 597); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S594 close** (the Sanjeevni chat), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (the final purchase-pages plan; the build on Opus next; the console repairs after it); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S475 close** (the Scan App project, EOS-light; placed by S595), 02-Dec-2026, morning — the Scan App sections refreshed here (the R&M mock-up for his look; the 18-Nov corrections done); the other projects' sections as their closes left them.
@@ -1910,21 +1911,28 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S594 close (02-Dec, 08:2x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S596 close (02-Dec, 10:2x)
 
 1. **Publish the records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Open session 596 on Opus** — the build of the purchase pages, the order tracker first; your look after each kit.
+2. **Open session 599 on Opus** — the Purchase orders page re-laid (K6), then Stock check with a stock list (K7); your look after each.
 3. **Ask Amir to enter R-0001 in Marg** on his next visit — a purchase return to L.K. Drug House, NEWTEL H 40, 3 strips (his card names it).
-4. **The packs page (D713):** the Zerodha password; the 25 card shops; the card and ICICI passwords.
+4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S594 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S596 close
 
-1. Session 596 (Opus): K1a the order tracker's own judgement → K1b scan ties → K3 navigation → K2 one month line → K4 the bills page → K5 the check → K6 the orders page → K7 Stock check (with the arrival-line close, FLEMCORT 6).
-2. Then your console's feed: KC-1 (the orders line), KC-2 (arrival lines), KC-3 (the month page — the parent's file, PLANNED first).
+1. Session 599 (Opus): K6 the Purchase orders page re-laid → K7 Stock check with a stock list (and the FLACORT 6 / FLEMCORT 6 arrival line closed).
+2. Then your console's feed: KC-1 (the orders line), KC-3 (the month page — the parent's file, PLANNED first).
 3. Each session: the K-C study; after Monday 14-Dec one recommendation.
+
+## ✅ DONE AT THE S596 CLOSE — 02-Dec-2026 (the Sanjeevni project)
+
+- The order tracker judges each line itself: "still missing" 12 → 1 (DFO 4X GEL); Janta's second order reads "same delivery"; Shraddha's unreadable scan says so.
+- One purchase bar with a Back link on your seven purchase pages; one month line on the hub, the check and the bills page; the hub named Purchase hub with December's row.
+- The Purchase bills page: tiles open in place, every scan opens on the page, one card per scan with its next step, the explanations cut.
+- The Purchase check: only the rows with something open; the rest one line.
 
 ## ✅ DONE AT THE S594 CLOSE — 02-Dec-2026 (the Sanjeevni project)
 
