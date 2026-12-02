@@ -84,15 +84,22 @@ setTimeout(()=>{ window.renderOrder=null; },0);
 (async()=>{ document.body.classList.contains=()=>true; })();
 """
 out = ""
+import shutil
+NODE = shutil.which("node")
 try:
+    if not NODE:
+        raise RuntimeError("no node")
     js_run = DRAW.replace("if(document.body.classList.contains(\"otab\"))pload();", "pload();")
-    p = subprocess.run(["node", "-e", js_run + "\nsetTimeout(()=>{const x=document.getElementById('pr1014');console.log(JSON.stringify(x?x.innerHTML:''));},200);"],
+    p = subprocess.run([NODE, "-e", js_run + "\nsetTimeout(()=>{const x=document.getElementById('pr1014');console.log(JSON.stringify(x?x.innerHTML:''));},200);"],
                        capture_output=True, text=True, timeout=60)
     out = (p.stdout or "").strip().splitlines()[-1] if (p.stdout or "").strip() else p.stderr[-200:]
 except Exception as e:                                        # noqa: BLE001
     out = "node: %r" % e
-ok("W09", "R-0003" in out and "VFER 500" in out and "R-0001" not in out and "R-0002" in out,
-   "drawn: the open R-0002, the picked R-0003 of today; a picked return 20 days old not shown")
+if not NODE:
+    print("skip W09 (no node on this machine -- the box is drawn in the browser only)")
+else:
+  ok("W09", "R-0003" in out and "VFER 500" in out and "R-0001" not in out and "R-0002" in out,
+     "drawn: the open R-0002, the picked R-0003 of today; a picked return 20 days old not shown")
 con.close()
 n_ok = sum(1 for _, v in res if v)
 if CONTROL:
