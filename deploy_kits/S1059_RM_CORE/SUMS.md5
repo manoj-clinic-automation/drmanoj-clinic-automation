@@ -1,0 +1,13 @@
+809b6f16e374d1f5848abbe27e698e14  KIT_ID.txt
+a592ed101925004ad87147fbae06c875  README.md
+6efbbdc8063d4fc184db91cc5c190c5e  TO_PINS.md5
+725aa7104893fdd3a78619b36abc51c1  asset_register.py
+f65085aa90ebe16fa9552f6ab3f002c0  clinic_papers.py
+e0717b950391a7e9832cf360efb27426  live_s1059.py
+4ef9e861b2d0dba61429390a8c30fd13  make_s1059.py
+360c5de84c79efa2c5650b9aae014221  rm.py
+22c8c3d0b1d753eb43625df5ef7838de  sorting_desk.py
+8ec1df716774e6876575e8d20101dfbf  walk_s1059_app.py
+9e013dec76f15f733a79239a2d9ecfbc  install_S1059_RM_CORE.sh
+2d014db4547ab7f08d50630557068dcd  rehearse_s1059.sh
+6390bb9aacd8b4f6763d403b3e8a10d3  undo_s1059.sh
