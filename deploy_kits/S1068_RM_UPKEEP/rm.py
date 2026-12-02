@@ -1,0 +1,1725 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""rm.py -- S1059_RM_CORE (D1217, D1219; the owner's word 08:22 IST 02-Dec-2026: the mock-up v2 is FINAL).
+
+THE OWNER'S RULINGS (S595_RM_FINAL_PLAN s1; mock-up v2 FINAL, six screens)
+    ONE Repair & Maintenance section in the scan app -- every fix and upkeep, every trade. Construction work stays its own
+    section; R&M is never Clinic equipment (that makes an asset purchase). A JOB is one problem attended: trade, where, date,
+    who attended, its paper(s), the FINAL amount beside the printed total (never silently overwritten), paid / unpaid, for
+    whom (Clinic / Dr MK personal / NK Pathology), an optional machine, a note, "repeat every N months". Contractors and
+    technicians: one list for every trade, SEVERAL contacts each, Call and WhatsApp buttons as the films supplier's (wa.me
+    for a ten-digit mobile, Call only for a landline); ready messages open on the tapping phone and the tap is recorded.
+    NO SERVER-SIDE SENDING (the parent's /root/wa is not touched). No back-fill: the section starts at B-0368 (RM-0001).
+
+WHAT THIS FILE IS (K1 of four)
+    A part of the asset app (asset_register.py), mounted by one guarded hook at its foot (the S1059 block): if this file is
+    absent or cannot load, the app runs exactly as before -- the bar's tile and the desk's choice give nothing. Its tables
+    come from its own ensure(db) (additive, idempotent):
+        rm_job          a job: title, trade, place, what was done, date of work, who attended (rm_person), machine (an
+                        assets row, with its created_at fingerprint), for whom, final amount, paid (mode + date), repeat
+                        every N months, the job it is "done again" of, a note, the "to confirm" line, made / changed
+        rm_job_paper    a job's papers: bill id + its created_at fingerprint (S557's rule), role estimate / bill / receipt;
+                        ONE live job per paper (a unique index); a mistake is voided, never deleted
+        rm_person       a contractor / technician: name, trade(s), what they do, usual for, note
+        rm_contact      several per person: name, role, phone (in the database only -- F-185)
+        rm_msg          every Call / WhatsApp tap: who, when, which contact, which job, which message
+        rm_audit        every change
+    THE MONEY: a job's printed total = its bills' totals when it has a bill, else its estimates' (an estimate followed by
+    its bill is counted ONCE); receipts pay, they never count. Its spend = the final amount when one is typed, else the
+    printed total. Diesel is NOT here (K3: fuel, apart).
+    THE PAPER'S PLACE (the desk's Save, sorting_desk's S1059 part): For whom = Clinic -> the clinic lane, group 'rm'
+    (clinic_papers keeps it apart from the consumables); Dr MK personal -> his expense lane; NK Pathology -> the lab lane.
+    The accountants' pack therefore takes them as it takes those lanes today (K4 tells the parent: R&M = clinic repairs).
+    Addresses (the /scanapp prefix is added by the app's middleware):
+        GET  /rm                    the section: open jobs, papers not yet a job, by month, recurring upkeep
+        GET  /rm/job/<id>           the job card;  POST: save it
+        GET  /rm/job/new            a new job (?again=<id>: "Done again -- new job");  POST: make it
+        POST /rm/join               a paper the desk sent to R&M joins a job
+        GET  /rm/people             contractors & technicians;  POST: add a person
+        GET  /rm/people/<id>        a person's page;  POST: edit, a contact added / changed / removed
+        POST /rm/tap                a Call / WhatsApp tap: recorded, then the phone's own tel: / wa.me opens
+        GET  /rm/view               his view (the owner only): by month, trade, person, machine, place
+    Who: the owner sees everything. A manager (Shavez) sees the section WITHOUT the Dr MK personal jobs, and only while the
+    switch rm.on is ON (absent = OFF; a row on the owner's Switches card). Reception never (the app's checker gate). A
+    manager's change of For whom, or a final amount that differs from the paper, carries "to confirm" until the owner saves.
+
+THE FIRST ENTRIES (the installer's data step, once: python3 rm.py --first <assets.db>; done-key rm.first_s1059)
+    The machine record "Genset — Eicher 15 kVA"; RM-0001 from B-0368 through the desk's own Save (estimate slip, Machines &
+    equipment, Generator room, Agarwal Associates, final Rs 5,200, Clinic, not yet paid, repeat 6 months). Made only when
+    B-0368 is exactly as read on 02-Dec (that supplier, printed Rs 5,593, not yet sorted, on no job); else NOTHING is written
+    and the reason is printed. Agarwal Associates goes on the list with NO contact numbers -- he types them (F-185).
+"""
+import datetime
+import json
+import re
+import sqlite3
+import sys
+import time
+import urllib.parse
+
+from flask import abort, flash, g, get_flashed_messages, redirect, render_template_string, request, url_for
+from markupsafe import Markup
+
+VERSION = "S1059"
+K2 = "S1068"                  # S1068_RM_UPKEEP: a repeating job is ONE item on the Renewals list (renewals_one's own functions)
+AR = None                     # the asset app's module, handed in by init()
+TODAY = None                  # the walk sets a made-up day here
+MOUNTED = False
+SWITCH = "rm.on"
+FIRST_KEY = "rm.first_s1059"
+OFF_LINE = "Repair & maintenance opens for you when Dr Manoj switches it on."
+CLINIC_NAME = "Dr Manoj Agarwal Clinic, Bareilly"
+
+TRADES = (("electrical", "Electrical"), ("plumbing", "Plumbing"), ("carpentry", "Carpentry"), ("painting", "Painting"),
+          ("civil", "Civil / masonry"), ("machine", "Machines & equipment"), ("ac", "AC & cooling"), ("misc", "Miscellaneous"))
+TRADE_WORD = dict(TRADES)
+PLACES = ("Generator room", "OPD", "Procedure room", "Reception", "Waiting area", "Lab (NK Pathology)", "Terrace / outside",
+          "Residence (Dr MK personal)")
+FOR_WHOM = (("clinic", "Clinic"), ("mk", "Dr MK personal"), ("nk", "NK Pathology"))
+FW_WORD = dict(FOR_WHOM)
+PAID = (("", "Not yet"), ("cash", "Paid — cash"), ("bank", "Paid — Bank / UPI"), ("cheque", "Paid — cheque"))
+PAID_WORD = dict(PAID)
+ROLES = (("estimate", "Estimate slip"), ("bill", "Bill"), ("receipt", "Receipt"), ("paper", "Paper"))
+ROLE_WORD = dict(ROLES, credit_note="Credit note")             # a credit note: kept with its job, counted nowhere, pays nothing
+MSGS = (("call", "Bulane ka message"), ("due", "Service due — reminder"), ("paid", "Payment ho gaya"), ("own", "Khud likhein"))
+MSG_WORD = dict(MSGS)
+NOT_JOB = ("receipt", "statement", "credit_note")     # filed with the R&M bill they pay / lower -- never a job of their own, never spend
+
+DDL = (
+    "CREATE TABLE IF NOT EXISTS rm_job(id INTEGER PRIMARY KEY, title TEXT NOT NULL DEFAULT '', trade TEXT NOT NULL DEFAULT '', "
+    "place TEXT NOT NULL DEFAULT '', what TEXT NOT NULL DEFAULT '', work_date TEXT, person_id INTEGER, asset_id INTEGER, "
+    "asset_created_at TEXT NOT NULL DEFAULT '', for_whom TEXT NOT NULL DEFAULT '', final_amount REAL, paid_mode TEXT NOT NULL DEFAULT '', "
+    "paid_on TEXT, repeat_months INTEGER, again_of INTEGER, note TEXT NOT NULL DEFAULT '', confirm TEXT NOT NULL DEFAULT '', "
+    "made_from INTEGER, made_by TEXT, made_at TEXT, changed_by TEXT, changed_at TEXT, voided_at TEXT NOT NULL DEFAULT '', "
+    "voided_by TEXT NOT NULL DEFAULT '')",
+    "CREATE TABLE IF NOT EXISTS rm_job_paper(id INTEGER PRIMARY KEY, job_id INTEGER NOT NULL, bill_id INTEGER NOT NULL, "
+    "bill_created_at TEXT NOT NULL DEFAULT '', role TEXT NOT NULL DEFAULT 'paper', added_by TEXT, added_at TEXT, "
+    "voided_at TEXT NOT NULL DEFAULT '', voided_by TEXT NOT NULL DEFAULT '')",
+    "CREATE UNIQUE INDEX IF NOT EXISTS rm_job_paper_live ON rm_job_paper(bill_id) WHERE voided_at=''",
+    "CREATE TABLE IF NOT EXISTS rm_person(id INTEGER PRIMARY KEY, name TEXT NOT NULL, trades TEXT NOT NULL DEFAULT '', "
+    "does TEXT NOT NULL DEFAULT '', usual_for TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', active INTEGER NOT NULL DEFAULT 1, "
+    "added_by TEXT, added_at TEXT, changed_by TEXT, changed_at TEXT)",
+    "CREATE TABLE IF NOT EXISTS rm_contact(id INTEGER PRIMARY KEY, person_id INTEGER NOT NULL, name TEXT NOT NULL DEFAULT '', "
+    "role TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', sort INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, "
+    "added_by TEXT, added_at TEXT)",
+    "CREATE TABLE IF NOT EXISTS rm_msg(id INTEGER PRIMARY KEY, at TEXT NOT NULL, who TEXT, person_id INTEGER, contact_id INTEGER, "
+    "job_id INTEGER, msg TEXT NOT NULL DEFAULT '', channel TEXT NOT NULL DEFAULT 'wa')",
+    "CREATE TABLE IF NOT EXISTS rm_audit(id INTEGER PRIMARY KEY, at TEXT NOT NULL, who TEXT, job_id INTEGER, action TEXT NOT NULL, detail TEXT)",
+    # S1068: a repeating job <-> its item on the Renewals list (renewal_item); one live link per job; a link moves when the item is renewed
+    "CREATE TABLE IF NOT EXISTS rm_renewal(id INTEGER PRIMARY KEY, job_id INTEGER NOT NULL, item_id INTEGER NOT NULL, made_at TEXT, "
+    "voided_at TEXT NOT NULL DEFAULT '')",
+    "CREATE UNIQUE INDEX IF NOT EXISTS rm_renewal_live ON rm_renewal(job_id) WHERE voided_at=''",
+)
+TABLES = ("rm_job", "rm_job_paper", "rm_person", "rm_contact", "rm_msg", "rm_audit", "rm_renewal")
+
+
+class Refused(Exception):
+    pass
+
+
+# ---------------------------------------------------------------------------------------------- the database's part
+def ensure(db):
+    """Additive and idempotent ('already exists' from a second gunicorn worker is normal)."""
+    for d in DDL:
+        try:
+            db.execute(d)
+        except sqlite3.OperationalError as ex:
+            if "already exists" not in str(ex).lower():
+                raise
+    db.commit()
+
+
+def ensure_at_mount(db_path, tries=3, wait=1.0, timeout=3):
+    for i in range(max(1, tries)):
+        db = None
+        try:
+            db = sqlite3.connect(db_path, timeout=timeout)
+            ensure(db)
+            return True
+        except sqlite3.OperationalError as ex:
+            if "locked" not in str(ex).lower():
+                raise
+            if i + 1 < tries:
+                time.sleep(wait)
+        finally:
+            if db is not None:
+                db.close()
+    print("rm: the database stayed locked at mount; its tables are left to the installer's data step", file=sys.stderr)
+    return False
+
+
+# ---------------------------------------------------------------------------------------------- small helpers
+def _today():
+    return TODAY or datetime.date.today()
+
+
+def _who():
+    try:
+        return g.user["display_name"] or g.user["username"]
+    except Exception:                                                # noqa: BLE001
+        return ""
+
+
+def _role():
+    try:
+        return g.user["role"] or ""
+    except Exception:                                                # noqa: BLE001
+        return ""
+
+
+def _owner():
+    return _role() == "owner"
+
+
+def _now():
+    try:
+        return AR._now_ist()
+    except Exception:                                                # noqa: BLE001
+        return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _setting(db, key, default):
+    try:
+        r = db.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+        return r[0] if (r and r[0] is not None) else default
+    except sqlite3.Error:
+        return default
+
+
+def switch_on(db):
+    return (_setting(db, SWITCH, "off") or "").strip().lower() == "on"
+
+
+def may_see(db, role=None):
+    """The owner always; a manager only while rm.on is ON; anyone else never."""
+    role = _role() if role is None else role
+    return role == "owner" or (role == "manager" and switch_on(db))
+
+
+def _amount(v):
+    """'5,200' / 'Rs 5200' / '5200.50' -> float; '' -> None; anything else -> Refused."""
+    s = str(v if v is not None else "").strip()
+    s = re.sub(r"(?i)^(rs\.?|inr|₹)\s*", "", s).replace(",", "").strip()
+    if not s:
+        return None
+    try:
+        x = float(s)
+    except ValueError:
+        raise Refused("The amount “%s” is not a number." % str(v)[:20])
+    if x < 0 or x > 10000000:
+        raise Refused("The amount “%s” is out of range." % str(v)[:20])
+    return round(x, 2)
+
+
+def _int(v, lo=0, hi=10 ** 9):
+    try:
+        x = int(str(v).strip())
+    except (TypeError, ValueError):
+        return None
+    return x if lo <= x <= hi else None
+
+
+def iso(s):
+    """dd-mm-yyyy / yyyy-mm-dd / dd/mm/yy -> 'yyyy-mm-dd'; '' -> None; not understood -> Refused."""
+    s = str(s or "").strip()
+    if not s:
+        return None
+    m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})", s)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    else:
+        m = re.match(r"^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2}|\d{4})$", s)
+        if not m:
+            raise Refused("The date “%s” is not understood — write it as dd-mm-yyyy." % s[:20])
+        d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if y < 100:
+            y += 2000
+    try:
+        return datetime.date(y, mo, d).isoformat()
+    except ValueError:
+        raise Refused("The date “%s” is not a real day." % s[:20])
+
+
+def dmy(s):
+    s = str(s or "")[:10]
+    return ("%s-%s-%s" % (s[8:10], s[5:7], s[0:4])) if re.match(r"^\d{4}-\d{2}-\d{2}$", s) else ""
+
+
+def due_after(iso_d, n):
+    """add_months, or None for a date that cannot be read (an old paper's date): such a job shows no due date, never an error."""
+    try:
+        return add_months(iso_d, n)
+    except (ValueError, TypeError):
+        return None
+
+
+def add_months(iso_d, n):
+    d = datetime.date.fromisoformat(iso_d[:10])
+    m = d.month - 1 + int(n)
+    y, m = d.year + m // 12, m % 12 + 1
+    last = [31, 29 if (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]
+    return datetime.date(y, m, min(d.day, last)).isoformat()
+
+
+def rs(x):
+    """Indian grouping, whole rupees: 'Rs 5,200'; None -> '—'."""
+    if x is None:
+        return "—"
+    n = int(round(abs(float(x))))
+    s = str(n)
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        head = re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", head)
+        s = head + "," + tail
+    return ("-" if float(x) < 0 else "") + "Rs " + s
+
+
+def _txt(v, n=200):
+    return re.sub(r"\s+", " ", str(v or "")).strip()[:n]
+
+
+def job_no(jid):
+    return "RM-%04d" % int(jid)
+
+
+def _audit(db, job_id, action, detail):
+    db.execute("INSERT INTO rm_audit(at, who, job_id, action, detail) VALUES(?,?,?,?,?)",
+               (_now(), _who() or "system", job_id, action, json.dumps(detail or {}, ensure_ascii=False)[:1500]))
+
+
+# phones -- the films supplier's own rules (xray_film.py, S688): +91 only before a ten-digit mobile; else dialled as typed
+def phone(v):
+    s = str(v or "").strip()
+    if not s:
+        return ""
+    if not re.match(r"^\+?[\d\s\-()]{6,24}$", s):
+        raise Refused("The number “%s” is not a phone number." % ("x" * min(len(s), 6)))
+    d = re.sub(r"\D", "", s)
+    if len(d) == 12 and d.startswith("91") and d[2] in "6789":
+        d = d[2:]
+    if not 8 <= len(d) <= 13:
+        raise Refused("A phone number has 8 to 13 digits.")
+    return d
+
+
+def is_mobile(d):
+    d = str(d or "")
+    return len(d) == 10 and d.isdigit() and d[0] in "6789"
+
+
+def tel_href(d):
+    return ("tel:+91" + d) if is_mobile(d) else ("tel:" + str(d or ""))
+
+
+def wa_href(d, text=""):
+    if not is_mobile(d):
+        return None
+    return "https://wa.me/91" + d + (("?text=" + urllib.parse.quote(text)) if text else "")
+
+
+# ---------------------------------------------------------------------------------------------- reading
+def _bill(db, bid):
+    return db.execute("SELECT * FROM bills WHERE id=?", (bid,)).fetchone()
+
+
+def _stamp(b):
+    return (b["stamp_no"] if b and b["stamp_no"] else ("#%d" % b["id"])) if b else ""
+
+
+def on_rm_place(b, fw):
+    """Is this paper still where an R&M paper of a job FOR fw sits? Clinic: the clinic lane, group 'rm'; Dr MK: his expense lane,
+    no group; NK: the lab lane, no group. A paper a person has placed elsewhere since is not counted on the job (cold review M2)."""
+    lane, sg = (b["lane"] or "clinic"), (b["subgroup"] or "")
+    return {"clinic": lane == "clinic" and sg == "rm", "mk": lane == "owner_expense" and not sg,
+            "nk": lane == "lab_purchase" and not sg}.get(fw or "", False) and b["status"] != "rejected" and not b["page_of"]
+
+
+def _links(db, jid):
+    out = []
+    for l in db.execute("SELECT * FROM rm_job_paper WHERE job_id=? AND voided_at='' ORDER BY id", (jid,)).fetchall():
+        b = _bill(db, l["bill_id"])
+        if b is not None and (b["created_at"] or "") == (l["bill_created_at"] or ""):
+            out.append((l, b))
+    return out
+
+
+def papers_of(db, jid):
+    """The job's live papers whose fingerprint still matches (S557's rule) AND that are still on R&M: [(link row, bill row)]."""
+    j = db.execute("SELECT for_whom FROM rm_job WHERE id=?", (jid,)).fetchone()
+    fw = j[0] if j else ""
+    return [(l, b) for l, b in _links(db, jid) if on_rm_place(b, fw)]
+
+
+def elsewhere_of(db, jid):
+    """Linked papers a person has placed elsewhere since (shown on the card, never counted)."""
+    j = db.execute("SELECT for_whom FROM rm_job WHERE id=?", (jid,)).fetchone()
+    fw = j[0] if j else ""
+    return [(l, b) for l, b in _links(db, jid) if not on_rm_place(b, fw)]
+
+
+def _s560_paid(db, ids):
+    """A bill of the job paid through the desk's own payment record (S560: a receipt, a statement, 'Paid?' on a bill)."""
+    if not ids:
+        return False
+    try:
+        return db.execute("SELECT 1 FROM paper_payment_bill pb JOIN paper_payment pp ON pp.id=pb.payment_id WHERE pb.bill_id IN (%s) "
+                          "AND pb.voided_at='' AND pp.voided_at='' LIMIT 1" % ",".join("?" * len(ids)), ids).fetchone() is not None
+    except sqlite3.Error:
+        return False
+
+
+def printed(db, jid, papers=None):
+    """The printed total: the bills' when the job has a bill, else the estimates', else any other paper's; receipts never."""
+    ps = papers if papers is not None else papers_of(db, jid)
+    for want in (("bill",), ("estimate",), ("paper",)):
+        sel = [b for l, b in ps if l["role"] in want and b["total_amount"] is not None]
+        if sel:
+            return round(sum(float(b["total_amount"]) for b in sel), 2)
+    return None
+
+
+def spend(j, pr):
+    return float(j["final_amount"]) if j["final_amount"] is not None else (float(pr) if pr is not None else 0.0)
+
+
+def job_on_paper(db, bid):
+    r = db.execute("SELECT l.job_id, l.bill_created_at, b.created_at FROM rm_job_paper l JOIN bills b ON b.id=l.bill_id "
+                   "JOIN rm_job j ON j.id=l.job_id WHERE l.bill_id=? AND l.voided_at='' AND j.voided_at=''", (bid,)).fetchone()
+    return r[0] if (r and (r[1] or "") == (r[2] or "")) else None
+
+
+def job(db, jid):
+    return db.execute("SELECT * FROM rm_job WHERE id=? AND voided_at=''", (jid,)).fetchone()
+
+
+def visible(j, owner):
+    return bool(j) and (owner or (j["for_whom"] or "") != "mk")
+
+
+def person(db, pid):
+    return db.execute("SELECT * FROM rm_person WHERE id=?", (pid,)).fetchone() if pid else None
+
+
+def people(db):
+    return db.execute("SELECT * FROM rm_person WHERE active=1 ORDER BY lower(name)").fetchall()
+
+
+def contacts(db, pid):
+    return db.execute("SELECT * FROM rm_contact WHERE person_id=? AND active=1 ORDER BY sort, id", (pid,)).fetchall()
+
+
+def machine(db, aid, created=None):
+    if not aid:
+        return None
+    a = db.execute("SELECT * FROM assets WHERE id=?", (aid,)).fetchone()
+    if a is None or (created is not None and created != "" and (a["created_at"] or "") != created):
+        return None
+    return a
+
+
+def machines(db, owner):
+    """The machine records this person may see (the app's own rule: a manager sees no hidden / owner-only one)."""
+    real = ("COALESCE(a.status,'Active') NOT IN ('Retired','Sold') AND COALESCE(a.category,'')<>'Document / Licence' "
+            "AND COALESCE(a.kind,'Asset')<>'Consumable'")                  # S1068: real machines only (his 10:0x read: licences were offered)
+    try:
+        if owner:
+            rows = db.execute("SELECT a.id, a.name FROM assets a WHERE " + real + " ORDER BY lower(a.name)").fetchall()
+        else:
+            rows = db.execute("SELECT a.id, a.name FROM assets a JOIN locations l ON l.id=a.location_id WHERE a.hidden=0 "
+                              "AND l.visibility='general' AND " + real + " ORDER BY lower(a.name)").fetchall()
+        return [(r[0], r[1]) for r in rows]
+    except sqlite3.Error:
+        return []
+
+
+def _month(j):
+    return (j["work_date"] or (j["made_at"] or "")[:10] or "")[:7]
+
+
+def view_row(db, j, vis=None):
+    """One job as the pages show it. vis: the machine ids this person may see (None = all)."""
+    ps = papers_of(db, j["id"])
+    pr = printed(db, j["id"], ps)
+    p = person(db, j["person_id"])
+    a = machine(db, j["asset_id"], j["asset_created_at"])
+    if a is not None and vis is not None and a["id"] not in vis:
+        a = None
+    paid = bool(j["paid_mode"]) or any(l["role"] == "receipt" for l, _b in ps) or _s560_paid(db, [b["id"] for _l, b in ps])
+    fill = [w for w, v in (("trade", j["trade"]), ("where", j["place"]), ("who attended", j["person_id"]), ("date", j["work_date"]))
+            if not v]
+    if j["final_amount"] is None and pr is None:
+        fill.append("amount")
+    return {"j": j, "no": job_no(j["id"]), "papers": ps, "printed": pr, "spend": spend(j, pr), "person": p, "machine": a,
+            "title": j["title"] or j["what"] or TRADE_WORD.get(j["trade"], "") or "Job",
+            "trade": TRADE_WORD.get(j["trade"], ""), "fw": FW_WORD.get(j["for_whom"], "to fill"),
+            "paid": paid, "fill": fill, "month": _month(j),
+            "diff": (j["final_amount"] is not None and pr is not None and abs(float(j["final_amount"]) - pr) >= 0.5)}
+
+
+def jobs(db, owner, where="", args=()):
+    rows = db.execute("SELECT * FROM rm_job WHERE voided_at=''" + where + " ORDER BY COALESCE(work_date, substr(made_at,1,10)) DESC, id DESC",
+                      args).fetchall()
+    vis = None if owner else {a for a, _n in machines(db, owner)}
+    return [view_row(db, j, vis) for j in rows if visible(j, owner)]
+
+
+def upkeep(db, owner, rows=None):
+    """Recurring upkeep: a job with 'repeat every N months' and no later job made 'again' of it -> its next due date."""
+    rows = rows if rows is not None else jobs(db, owner)
+    again = {r[0] for r in db.execute("SELECT again_of FROM rm_job WHERE voided_at='' AND again_of IS NOT NULL")}
+    out = []
+    for v in rows:
+        j = v["j"]
+        if j["repeat_months"] and j["id"] not in again and j["work_date"] and due_after(j["work_date"], j["repeat_months"]):
+            out.append(dict(v, every=j["repeat_months"], last=j["work_date"], due=due_after(j["work_date"], j["repeat_months"])))
+    out.sort(key=lambda x: x["due"])
+    return out
+
+
+def loose_papers(db, owner):
+    """A paper on R&M with no job: the clinic lane's group 'rm', not on a live job (the desk makes the job at its Save, so
+    this is a paper put on R&M another way, or whose job was voided)."""
+    rows = db.execute("SELECT b.* FROM bills b WHERE COALESCE(b.lane,'clinic')='clinic' AND COALESCE(b.subgroup,'')='rm' "
+                      "AND b.status<>'rejected' AND b.dup_of IS NULL AND b.page_of IS NULL ORDER BY b.id DESC").fetchall()
+    return [b for b in rows if job_on_paper(db, b["id"]) is None and (b["doc_kind"] or "") not in NOT_JOB]
+
+
+# ---------------------------------------------------------------------------------------------- S1068: upkeep on the Renewals list
+RGROUP = {"clinic": "Clinic", "mk": "Personal", "nk": "NK Pathology"}
+
+
+def _ro():
+    m = sys.modules.get("renewals_one")
+    return m if (m is not None and hasattr(m, "add_item") and hasattr(m, "renew_item")) else None
+
+
+def _open_item(db, iid):
+    """The open item a link leads to: itself, or the one a person's 'Mark renewed' replaced it with (followed, never overruled)."""
+    for _i in range(60):
+        if not iid:
+            return None
+        r = db.execute("SELECT * FROM renewal_item WHERE id=?", (iid,)).fetchone()
+        if r is None:
+            return None
+        if not r["closed"]:
+            return r
+        iid = r["replaced_by"]
+    return None
+
+
+def _close_item(ro, db, it, why):
+    db.execute("UPDATE renewal_item SET closed=1, closed_at=? WHERE id=? AND closed=0", (ro.now_s(), it["id"]))
+    _audit(db, None, "renewal_closed", {"item": it["id"], "why": why})
+
+
+def sync_renewals(db):
+    """A job with 'repeat every N months', a date of work and no live 'Done again' job after it = ONE open item on the Renewals list:
+    what = the job's name, group Clinic / Personal (Dr MK) / NK Pathology, expires on the next due date, every N months, source 'rm'.
+    A 'Done again' job renews its predecessor's item (renewals_one.renew_item: the old row closed as history, a new one opened). A
+    'Mark renewed' a person taps on the Renewals page is followed -- its date stands. Repeat removed, or the job voided -> the item
+    R&M made is closed. Idempotent; no commit (the caller's transaction). Returns the number of items made or renewed."""
+    ro = _ro()
+    if ro is None:
+        return 0
+    n = 0
+    live = {j["id"]: j for j in db.execute("SELECT * FROM rm_job WHERE voided_at=''").fetchall()}
+    succ = {}
+    for j in live.values():
+        if j["again_of"] and j["work_date"]:                         # a 'Done again' job not yet dated supersedes nothing (review R1)
+            succ.setdefault(j["again_of"], []).append(j["id"])
+    want = {jid: j for jid, j in live.items() if j["repeat_months"] and j["work_date"] and jid not in succ}
+    links = {r["job_id"]: r for r in db.execute("SELECT * FROM rm_renewal WHERE voided_at=''").fetchall()}
+    for jid, l in links.items():                                     # 1. a link no longer wanted
+        if jid in want or any(x in want for x in succ.get(jid, [])):
+            continue                                                 #    (a 'Done again' job wanted after it takes the item over)
+        it = _open_item(db, l["item_id"])
+        if it is not None and (it["source"] or "") == "rm":
+            _close_item(ro, db, it, "%s: no repeat now, voided, or done again without repeat" % job_no(jid))
+        db.execute("UPDATE rm_renewal SET voided_at=? WHERE id=?", (_now(), l["id"]))
+    for jid, j in sorted(want.items(), key=lambda kv: (kv[1]["work_date"] or "", kv[0])):   # 2. every wanted job: its one open item
+        try:
+            due = add_months(j["work_date"], j["repeat_months"])
+        except (ValueError, TypeError):                              # an unreadable date on one job never stops the others (review R3)
+            print("S1068 note: %s has an unreadable date of work -- no Renewals item for it" % job_no(jid), file=sys.stderr)
+            continue
+        title = (j["title"] or j["what"] or TRADE_WORD.get(j["trade"], "") or "Upkeep")
+        try:
+            title_m = ro.mask(title)[:ro.WHAT_MAX]
+        except Exception:                                            # noqa: BLE001
+            title_m = title[:120]
+        grp = RGROUP.get(j["for_whom"] or "", "Clinic")
+        l = links.get(jid)
+        if l is not None:
+            it = _open_item(db, l["item_id"])
+            if it is not None:
+                if it["id"] != l["item_id"]:                         # a person's 'Mark renewed' on the Renewals page: follow it
+                    db.execute("UPDATE rm_renewal SET item_id=? WHERE id=?", (it["id"], l["id"]))
+                elif (it["source"] or "") == "rm" and (it["expires_on"], int(it["every_months"] or 0), it["grp"], it["what"]) != (due, int(j["repeat_months"]), grp, title_m):
+                    db.execute("UPDATE renewal_item SET expires_on=?, every_months=?, grp=?, what=? WHERE id=? AND closed=0",
+                               (due, int(j["repeat_months"]), grp, title_m, it["id"]))      # the job card's date / repeat / For whom / name changed
+                    _audit(db, jid, "renewal_changed", {"item": it["id"], "expires_on": due, "every": j["repeat_months"], "grp": grp, "what": title_m})
+                continue
+            db.execute("UPDATE rm_renewal SET voided_at=? WHERE id=?", (_now(), l["id"]))
+        prev = (db.execute("SELECT * FROM rm_renewal WHERE job_id=? AND voided_at=''", (j["again_of"],)).fetchone()
+                if j["again_of"] else None)                          # read now: a second 'Done again' of the same job never shares it (R2)
+        pit = _open_item(db, prev["item_id"]) if prev is not None else None
+        who = "R&M %s" % job_no(jid)
+        if pit is not None and due >= ro.today().isoformat():
+            nid = ro.renew_item(db, pit["id"], due, who=who, source="rm", renewed_on=j["work_date"])
+            if (pit["grp"], int(pit["every_months"] or 0)) != (grp, int(j["repeat_months"])):
+                db.execute("UPDATE renewal_item SET grp=?, every_months=? WHERE id=?", (grp, int(j["repeat_months"]), nid))
+            what = "renewed"
+        else:
+            if pit is not None:                                      # the next due is already past: the old row closed, a new one opened
+                _close_item(ro, db, pit, "%s done again (its next due already past)" % job_no(jid))
+            nid = ro.add_item(db, title, grp, due,
+                              every_months=int(j["repeat_months"]),
+                              note="Repair & maintenance %s%s" % (job_no(jid), (" · " + j["place"]) if j["place"] else ""), source="rm", who=who)
+            if pit is not None:
+                db.execute("UPDATE renewal_item SET replaced_by=? WHERE id=?", (nid, pit["id"]))
+            what = "added"
+        if prev is not None:
+            db.execute("UPDATE rm_renewal SET voided_at=? WHERE id=? AND voided_at=''", (_now(), prev["id"]))
+        db.execute("INSERT INTO rm_renewal(job_id, item_id, made_at) VALUES(?,?,?)", (jid, nid, _now()))
+        _audit(db, jid, "renewal_" + what, {"item": nid, "expires_on": due, "grp": grp})
+        n += 1
+    return n
+
+
+def sync_safe(db):
+    """sync_renewals inside a savepoint: a failure undoes only its own writes and never refuses the save around it."""
+    try:
+        db.execute("SAVEPOINT rm_s1068")
+    except sqlite3.Error:
+        return 0
+    try:
+        n = sync_renewals(db)
+        db.execute("RELEASE SAVEPOINT rm_s1068")
+        return n
+    except Exception as ex:                                          # noqa: BLE001
+        try:
+            db.execute("ROLLBACK TO SAVEPOINT rm_s1068")
+            db.execute("RELEASE SAVEPOINT rm_s1068")
+        except sqlite3.Error:
+            pass
+        print("S1068 renewals sync: %s" % ex, file=sys.stderr)
+        return 0
+
+
+def _state(db):
+    """After a commit: the health page's renewals file refreshed, as renewals_one does at every change (best effort)."""
+    ro = _ro()
+    try:
+        if ro is not None and hasattr(ro, "write_state"):
+            ro.write_state(db)
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1068 renewals state: %s" % ex, file=sys.stderr)
+
+
+def renewal_of(db, jid):
+    l = db.execute("SELECT item_id FROM rm_renewal WHERE job_id=? AND voided_at=''", (jid,)).fetchone()
+    return _open_item(db, l[0]) if l else None
+
+
+# ---------------------------------------------------------------------------------------------- writing a job
+def _clean(db, f, owner, old=None):
+    """The job's fields from a form or the desk's panel. An empty field stays empty ('to fill') -- nothing guessed (D664)."""
+    out = {}
+    if "title" in f:
+        out["title"] = _txt(f.get("title"), 120)
+    if "trade" in f:
+        t = str(f.get("trade") or "").strip()
+        if t and t not in TRADE_WORD:
+            raise Refused("Choose a trade from the list.")
+        out["trade"] = t
+    if "place" in f:
+        out["place"] = _txt(f.get("place"), 80)
+    if "what" in f:
+        out["what"] = _txt(f.get("what"), 400)
+    if "work_date" in f:
+        out["work_date"] = iso(f.get("work_date"))
+    if "person" in f:
+        pv = str(f.get("person") or "").strip()
+        if pv:
+            pid = _int(pv, 1)
+            if not pid or person(db, pid) is None:
+                raise Refused("That contractor is not on the list.")
+            out["person_id"] = pid
+        else:
+            out["person_id"] = None
+    if "machine" in f:
+        mv = str(f.get("machine") or "").strip()
+        if not mv and old is not None and old["asset_id"] and not owner and old["asset_id"] not in {a for a, _n in machines(db, owner)}:
+            pass                                                      # a machine hidden from a manager stays as the owner set it
+        elif mv:
+            aid = _int(mv, 1)
+            ok = {a for a, _n in machines(db, owner)}
+            if not aid or aid not in ok:
+                raise Refused("That machine is not on the list.")
+            out["asset_id"] = aid
+            out["asset_created_at"] = db.execute("SELECT created_at FROM assets WHERE id=?", (aid,)).fetchone()[0] or ""
+        else:
+            out["asset_id"], out["asset_created_at"] = None, ""
+    if "for_whom" in f:
+        fw = str(f.get("for_whom") or "").strip()
+        if fw not in FW_WORD:
+            raise Refused("Choose for whom: Clinic, Dr MK personal or NK Pathology.")
+        out["for_whom"] = fw
+    if "final" in f:
+        out["final_amount"] = _amount(f.get("final"))
+    if "paid" in f:
+        pm = str(f.get("paid") or "").strip()
+        if pm not in PAID_WORD:
+            raise Refused("Choose how it was paid.")
+        out["paid_mode"] = pm
+        if pm:
+            out["paid_on"] = iso(f.get("paid_on")) if str(f.get("paid_on") or "").strip() else ((old["paid_on"] if old and old["paid_mode"] else None) or _today().isoformat())
+        else:
+            out["paid_on"] = None
+    if "repeat" in f:
+        rv = str(f.get("repeat") or "").strip()
+        if rv:
+            n = _int(rv, 1, 120)
+            if not n:
+                raise Refused("Repeat every 1 to 120 months — or leave it empty.")
+            out["repeat_months"] = n
+        else:
+            out["repeat_months"] = None
+    if "note" in f:
+        out["note"] = _txt(f.get("note"), 600)
+    return out
+
+
+def _confirm_line(db, jid, before, after, owner):
+    """A manager's For whom change, or a final amount that differs from the paper -> 'to confirm' until the owner saves."""
+    if owner:
+        return ""
+    why = []
+    if before is not None and (before["for_whom"] or "") != (after.get("for_whom", before["for_whom"]) or ""):
+        why.append("for whom")
+    fin = after.get("final_amount", before["final_amount"] if before is not None else None)
+    pr = printed(db, jid) if jid else None
+    if fin is not None and pr is not None and abs(float(fin) - pr) >= 0.5:
+        why.append("the final amount")
+    old = (before["confirm"] if before is not None else "") or ""
+    return "; ".join(sorted(set([x for x in old.split("; ") if x] + why)))
+
+
+def make_job(db, fields, owner, made_from=None, again_of=None):
+    now, who = _now(), _who() or "system"
+    cols = dict(fields)
+    cols.update(made_by=who, made_at=now, made_from=made_from, again_of=again_of)
+    ks = list(cols)
+    jid = db.execute("INSERT INTO rm_job(%s) VALUES(%s)" % (",".join(ks), ",".join("?" * len(ks))), [cols[k] for k in ks]).lastrowid
+    _audit(db, jid, "job_made", {"from": made_from, "again_of": again_of, **{k: v for k, v in fields.items() if k != "asset_created_at"}})
+    return jid
+
+
+def update_job(db, jid, fields, owner):
+    before = job(db, jid)
+    if before is None:
+        raise Refused("There is no such job.")
+    ch = {k: v for k, v in fields.items() if before[k] != v}
+    conf = _confirm_line(db, jid, before, fields, owner) if not owner else ""
+    if (before["confirm"] or "") != conf:
+        ch["confirm"] = conf
+    if not ch:
+        return before, {}
+    ch.update(changed_by=_who() or "system", changed_at=_now())
+    db.execute("UPDATE rm_job SET %s WHERE id=?" % ",".join("%s=?" % k for k in ch), list(ch.values()) + [jid])
+    _audit(db, jid, "job_changed", {"from": {k: before[k] for k in ch if k not in ("changed_by", "changed_at")},
+                                    "to": {k: v for k, v in ch.items() if k not in ("changed_by", "changed_at")}})
+    return before, ch
+
+
+def link_paper(db, jid, b, role):
+    have = job_on_paper(db, b["id"])
+    if have == jid:
+        return False
+    if have is not None:
+        raise Refused("%s is already on %s — open that job's card." % (_stamp(b), job_no(have)))
+    db.execute("INSERT INTO rm_job_paper(job_id, bill_id, bill_created_at, role, added_by, added_at) VALUES(?,?,?,?,?,?)",
+               (jid, b["id"], b["created_at"] or "", role if role in ROLE_WORD else "paper", _who() or "system", _now()))
+    _audit(db, jid, "paper_joined", {"bill": b["id"], "stamp": _stamp(b), "role": role})
+    return True
+
+
+def add_person(db, name, trades=(), does="", usual="", note=""):
+    name = _txt(name, 80)
+    if not name:
+        raise Refused("Type the name.")
+    for t in trades:
+        if t not in TRADE_WORD:
+            raise Refused("Choose the trade(s) from the list.")
+    pid = db.execute("INSERT INTO rm_person(name, trades, does, usual_for, note, added_by, added_at) VALUES(?,?,?,?,?,?,?)",
+                     (name, ",".join(trades), _txt(does, 200), _txt(usual, 200), _txt(note, 400), _who() or "system", _now())).lastrowid
+    _audit(db, None, "person_added", {"person": pid, "name": name, "trades": list(trades)})
+    return pid
+
+
+def person_by_name(db, name):
+    k = re.sub(r"[^a-z0-9]+", " ", str(name or "").lower()).strip()
+    if not k:
+        return None
+    for p in people(db):
+        if re.sub(r"[^a-z0-9]+", " ", p["name"].lower()).strip() == k:
+            return p["id"]
+    return None
+
+
+# ---------------------------------------------------------------------------------------------- the desk's part (sorting_desk S1059)
+def desk_offer(db, b, owner):
+    """paper_json's R&M panel: the lists, the paper's supplier (known or not), its job if it is already on one."""
+    on = job_on_paper(db, b["id"])
+    oj = job(db, on) if on else None
+    if not visible(oj, owner):
+        on, oj = None, None                                           # a job this person may not see is never named or pre-chosen
+    open_jobs = [(v["j"]["id"], "%s · %s · %s" % (v["no"], v["title"], v["fw"])) for v in jobs(db, owner)
+                 if (not v["paid"] or v["fill"] or v["j"]["confirm"] or v["j"]["id"] == on)][:80]
+    vend = (b["vendor"] or "").strip()
+    return {"rm": {"trades": [list(t) for t in TRADES], "places": list(PLACES), "fw_list": [list(x) for x in FOR_WHOM],
+                   "paid_list": [list(x) for x in PAID], "people": [[p["id"], p["name"]] for p in people(db)],
+                   "machines": [list(m) for m in machines(db, owner)], "jobs": open_jobs,
+                   "vendor": vend, "vendor_known": person_by_name(db, vend) or 0,
+                   "printed_word": rs(b["total_amount"]) if b["total_amount"] is not None else "nothing",
+                   "on_job": on or 0, "on_job_word": ("On %s — its card holds the rest." % job_no(on)) if oj else "",
+                   "fw": (oj["for_whom"] if oj else "")}}
+
+
+def desk_for_whom(db, b, prm, owner):
+    """For whom, before the paper is placed: its own job's (a re-save), else the joined job's, else the panel's (required --
+    never guessed)."""
+    prm = prm if isinstance(prm, dict) else {}
+    jv = str(prm.get("join") or "").strip()
+    on = job_on_paper(db, b["id"])
+    if on is not None and (not jv or _int(jv, 1) == on):
+        oj = job(db, on)
+        if not visible(oj, owner):
+            raise Refused("Repair & maintenance is not open to you for this paper.")
+        return oj["for_whom"] or "clinic"
+    if jv:
+        j = job(db, _int(jv, 1) or 0)
+        if not visible(j, owner):
+            raise Refused("That job is not open to you.")
+        return j["for_whom"] or "clinic"
+    fw = str(prm.get("fw") or "").strip()
+    if fw not in FW_WORD:
+        raise Refused("Repair & maintenance: choose for whom — Clinic, Dr MK personal or NK Pathology.")
+    return fw
+
+
+def receipt_filed(db, b, p, owner):
+    """A receipt / statement / credit note filed with an R&M bill (the desk's S560 / S835): it joins that bill's job as its
+    receipt -- no job of its own, never counted as spend. Returns the desk's message lines."""
+    if job_on_paper(db, b["id"]) is not None:
+        return []
+    src = None
+    for k in ("receipt", "cn"):
+        v = p.get(k) if isinstance(p.get(k), dict) else {}
+        x = str(v.get("pays") or v.get("against") or "").strip()
+        if x.isdigit():
+            src = int(x)
+            break
+    jid = job_on_paper(db, src) if src else None
+    j = job(db, jid) if jid else None
+    if not visible(j, owner):
+        return []
+    link_paper(db, jid, b, "credit_note" if str(p.get("kind") or "") == "credit_note" else "receipt")
+    return ["Filed with %s." % job_no(jid)]
+
+
+def left_rm(db, bid, owner=True):
+    """After a desk Save that put the paper somewhere other than R&M: if it is no longer where its job's papers sit, its link is
+    voided (kept, audited) so the job never counts it. A Dr MK / NK paper re-saved on its own lane stays on its job."""
+    on = job_on_paper(db, bid)
+    if on is None:
+        return []
+    j = job(db, on)
+    b = _bill(db, bid)
+    if j is None or b is None or on_rm_place(b, j["for_whom"]):
+        return []
+    db.execute("UPDATE rm_job_paper SET voided_at=?, voided_by=? WHERE bill_id=? AND voided_at=''", (_now(), _who() or "system", bid))
+    _audit(db, on, "paper_left", {"bill": bid, "stamp": _stamp(b), "lane": b["lane"], "group": b["subgroup"]})
+    return ["Off %s (placed elsewhere)." % job_no(on)] if visible(j, owner) else []
+
+
+def from_desk(db, b, prm, kind, owner):
+    """After the desk placed the paper: a new job made from it, or it joins an open job. Returns (message, job id)."""
+    prm = prm if isinstance(prm, dict) else {}
+    role = kind if kind in ("estimate", "bill", "receipt") else "paper"
+    on = job_on_paper(db, b["id"])
+    jv = str(prm.get("join") or "").strip()
+    if on is not None and (not jv or _int(jv, 1) == on):
+        return "Still on %s." % job_no(on), on
+    if jv:
+        jid = _int(jv, 1)
+        j = job(db, jid or 0)
+        if not visible(j, owner):
+            raise Refused("That job is not open to you.")
+        link_paper(db, jid, b, role)
+        return "Joined to %s." % job_no(jid), jid
+    pv = str(prm.get("person") or "").strip()
+    if not pv and prm.get("addv") and (b["vendor"] or "").strip():
+        pv = str(person_by_name(db, b["vendor"]) or add_person(db, b["vendor"], [prm.get("trade")] if prm.get("trade") in TRADE_WORD else []))
+    f = {"trade": prm.get("trade"), "place": prm.get("place"), "person": pv, "machine": prm.get("machine"),
+         "for_whom": prm.get("fw"), "final": prm.get("final"), "paid": prm.get("paid") or ""}
+    fields = _clean(db, f, owner)
+    fields["work_date"] = (b["bill_date"] or None)          # the paper's own date (read, not guessed); changed on the card
+    jid = make_job(db, fields, owner, made_from=b["id"])
+    link_paper(db, jid, b, role)
+    conf = _confirm_line(db, jid, None, fields, owner)
+    if conf:
+        db.execute("UPDATE rm_job SET confirm=? WHERE id=?", (conf, jid))
+    return "Job %s made." % job_no(jid), jid
+
+
+# ---------------------------------------------------------------------------------------------- pages
+CSS = """<style>
+#rm1059 .tot{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 14px}
+#rm1059 .tot div{background:#fff;border:1px solid #DEDED8;border-radius:10px;padding:10px 16px;min-width:160px}
+#rm1059 .tot b{display:block;font-size:22px;font-weight:600}
+#rm1059 section{background:#fff;border:1px solid #DEDED8;border-radius:10px;overflow:hidden;margin:0 0 16px}
+#rm1059 section .gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:#EDEDE8;border-bottom:1px solid #DEDED8}
+#rm1059 section h3{margin:0;font-size:17px;font-weight:600;color:#1C1C1A}
+#rm1059 .scroll{overflow-x:auto}
+#rm1059 table{width:100%;border-collapse:collapse;font-size:14px}
+#rm1059 th{text-align:left;font-weight:500;color:#4A4A45;padding:8px 12px}
+#rm1059 td{padding:8px 12px;border-top:1px solid #ECECE6;vertical-align:top}
+#rm1059 .sub{font-size:12px;color:#5A5A55}
+#rm1059 .bdg{font-size:12px;padding:2px 7px;border-radius:6px;white-space:nowrap;display:inline-block;margin:1px 2px 1px 0}
+#rm1059 .bdg.ok{background:#E6F2EE;color:#0E5A45}#rm1059 .bdg.amber{background:#FFF1D6;color:#7A4E00}#rm1059 .bdg.none{background:#EEF0F2;color:#5A5A55}
+#rm1059 a.btn,#rm1059 button.btn{display:inline-block;font-size:13px;padding:6px 11px;border-radius:8px;border:1px solid #0B5F5F;color:#0B5F5F;background:#fff;text-decoration:none;white-space:nowrap;cursor:pointer}
+#rm1059 .btn.wa{border-color:#1f7a3d;color:#1f7a3d}
+#rm1059 .note{border-radius:8px;padding:10px 12px;font-size:14px;margin:6px 0}
+#rm1059 .note.amber{background:#FFF1D6;color:#7A4E00}#rm1059 .note.green{background:#E6F2EE;color:#0E5A45}
+#rm1059 form.job{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:end}
+#rm1059 form.job .full{grid-column:1/-1}
+#rm1059 form.job label{display:flex;flex-direction:column;gap:3px;font-size:14px;margin:0}
+#rm1059 form.job input,#rm1059 form.job select,#rm1059 form.job textarea{padding:6px 8px;margin:0;max-width:none;width:100%;box-sizing:border-box}
+#rm1059 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px}
+#rm1059 .filters select{padding:4px 6px;margin:0}
+#rm1059 .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+#rm1059 .box{background:#fff;border:1px solid #DEDED8;border-radius:10px;padding:12px 16px;margin:0 0 14px}
+@media (max-width:820px){ #rm1059 .two{grid-template-columns:1fr} #rm1059 form.job{grid-template-columns:1fr}}
+</style>"""
+
+FLASH = """{% for fm in get_flashed_messages() %}<div class="note {{'green' if fm.startswith(('Saved','Job','Added','Joined','Recorded')) else 'amber'}}">{{fm}}</div>{% endfor %}"""
+
+STATE = """{% macro state(v) %}{% if v.paid %}<span class="bdg ok">Paid</span>{% else %}<span class="bdg amber">Unpaid</span>{% endif %}<span class="bdg none">{{v.fw}}</span>{% if v.j.confirm %}<span class="bdg amber">to confirm: {{v.j.confirm}}</span>{% endif %}{% if v.fill %}<span class="bdg none">to fill: {{v.fill|join(', ')}}</span>{% endif %}{% endmacro %}"""
+
+MAIN_TPL = CSS + STATE + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('dashboard')}}">Scan app ›</a></p>
+<h2 style="margin:0 0 4px">Repair &amp; Maintenance</h2>
+<p class=muted style="margin:0 0 10px">fixes and upkeep — every trade, every place · Construction work stays its own section</p>
+<p style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><a class=btn href="{{url_for('s1059_people')}}">Contractors &amp; technicians</a>{% if is_owner %} <a class=btn href="{{url_for('s1059_view')}}">Your view</a>{% endif %} <a class=btn href="{{url_for('s1059_job_new')}}">+ New job</a></p>
+""" + FLASH + """
+<div class=tot><div><b>{{tot.open_n}}</b>Open jobs · unpaid {{rs(tot.unpaid)}}</div><div><b>{{rs(tot.this)}}</b>This month ({{tot.this_word}}) · {{tot.this_n}} job{{'' if tot.this_n==1 else 's'}}</div>
+<div><b>{{rs(tot.last)}}</b>{{tot.last_word}} · {{tot.last_n}} job{{'' if tot.last_n==1 else 's'}}</div>
+<div><b>{{tot.next_word}}</b>Upkeep due next{% if tot.next_sub %} · {{tot.next_sub}}{% endif %}</div></div>
+<form class=filters method=get><span>Show:</span>
+<select name=trade><option value="">All trades</option>{% for k, w in trades %}<option value="{{k}}"{{' selected' if f.trade==k}}>{{w}}</option>{% endfor %}</select>
+<select name=person><option value="">Any person</option>{% for p in plist %}<option value="{{p.id}}"{{' selected' if f.person==p.id|string}}>{{p.name}}</option>{% endfor %}</select>
+<select name=machine><option value="">Any machine</option>{% for a, n in mlist %}<option value="{{a}}"{{' selected' if f.machine==a|string}}>{{n}}</option>{% endfor %}</select>
+<select name=place><option value="">Any place</option>{% for p in places %}<option{{' selected' if f.place==p}}>{{p}}</option>{% endfor %}</select>
+{% if is_owner %}<label style="display:flex;gap:4px;align-items:center"><input type=checkbox name=clinic value=1{{' checked' if f.clinic}} style="width:auto"> Clinic only (hide Dr MK personal)</label>{% endif %}
+<button class=btn>Show</button>{% if f.any %} <a href="{{url_for('s1059_rm')}}">clear</a>{% endif %}</form>
+<section id=rmopen><div class=gh><h3>Open — waiting on something ({{open|length}})</h3><span class=sub>unpaid · a field still to fill · a figure to confirm</span></div><div class=scroll>
+<table><tr><th>Date</th><th>Trade</th><th>What · where</th><th>Who attended</th><th>Paper</th><th>Amount</th><th>State</th></tr>
+{% for v in open %}<tr><td style="white-space:nowrap">{{dmy(v.j.work_date) or '—'}}</td><td>{{v.trade or '—'}}</td>
+<td><a href="{{url_for('s1059_job', jid=v.j.id)}}" style="font-weight:500">{{v.title}}</a>{% if v.j.what and v.j.what!=v.title %} — {{v.j.what}}{% endif %}<div class=sub>{{v.no}}{% if v.j.place %} · {{v.j.place}}{% endif %}{% if v.machine %} · machine: {{v.machine.name}}{% endif %}{% if v.j.repeat_months %} · repeats every {{v.j.repeat_months}} months{% endif %}</div></td>
+<td>{{v.person.name if v.person else '—'}}</td><td>{% for l, b in v.papers %}<div>{{b.stamp_no or ('#%d' % b.id)}} {{roles.get(l.role, '')|lower}}{% if b.total_amount is not none %} · printed {{rs(b.total_amount)}}{% endif %}</div>{% else %}—{% endfor %}</td>
+<td style="white-space:nowrap">{{rs(v.spend)}}{% if v.diff %}<div class=sub>final (your word)</div>{% endif %}</td><td>{{state(v)}}</td></tr>
+{% else %}<tr><td colspan=7 class=muted>Nothing open.</td></tr>{% endfor %}</table></div></section>
+<section id=rmloose><div class=gh><h3>Papers not yet made into a job ({{loose|length}})</h3><span class=sub>a paper put on Repair &amp; maintenance with no job card yet</span></div>
+{% if loose %}<div class=scroll><table><tr><th>Paper</th><th>Supplier</th><th>Date</th><th>Printed</th><th></th></tr>{% for b in loose %}<tr><td>{{b.stamp_no or ('#%d' % b.id)}}</td><td>{{b.vendor or '—'}}</td><td>{{dmy(b.bill_date) or '—'}}</td><td>{{rs(b.total_amount)}}</td>
+<td style="text-align:right"><a class=btn href="{{url_for('s1059_job_new', paper=b.id)}}">Make its job</a></td></tr>{% endfor %}</table></div>
+{% else %}<p class=muted style="margin:10px 16px">Nothing waiting. (When Shavez picks “Repair &amp; maintenance” on the desk, its Save makes the job card.)</p>{% endif %}</section>
+<section id=rmmonths><div class=gh><h3>By month</h3><span class=sub>every job, newest first · the month's total on its line</span></div>
+{% for m in months %}<div style="padding:8px 16px;background:#F7F7F4;border-top:1px solid #ECECE6;font-size:14px"><b>{{m.word}}</b> · {{m.n}} job{{'' if m.n==1 else 's'}} · {{rs(m.total)}}{% if is_owner %} · Clinic {{rs(m.clinic)}} · Dr MK {{rs(m.mk)}} · NK {{rs(m.nk)}}{% endif %}</div>
+<div class=scroll><table>{% for v in m.rows %}<tr><td style="white-space:nowrap;width:70px">{{dmy(v.j.work_date)[:5] or '—'}}</td><td>{{v.trade or '—'}}</td><td><a href="{{url_for('s1059_job', jid=v.j.id)}}">{{v.title}}</a>{% if v.j.place %} · {{v.j.place}}{% endif %}</td><td>{{v.person.name if v.person else '—'}}</td>
+<td>{% for l, b in v.papers %}{{b.stamp_no or ('#%d' % b.id)}} {% endfor %}</td><td style="white-space:nowrap">{{rs(v.spend)}}</td><td>{{state(v)}}</td></tr>{% endfor %}</table></div>
+{% else %}<p class=muted style="margin:10px 16px">No job recorded yet. Older repairs are not back-filled by the system — add one only if you want it counted.</p>{% endfor %}</section>
+<section id=rmupkeep><div class=gh><h3>Recurring upkeep ({{up|length}})</h3><span class=sub>a job with “repeat every N months” · “Done again — new job” moves it forward</span></div>
+{% if up %}<div class=scroll><table><tr><th>Upkeep</th><th>Machine / place</th><th>Every</th><th>Last done</th><th>Next due</th><th>Usual person</th><th></th></tr>
+{% for u in up %}<tr><td><a href="{{url_for('s1059_job', jid=u.j.id)}}">{{u.title}}</a></td><td>{{u.machine.name if u.machine else ''}}{% if u.machine and u.j.place %} · {% endif %}{{u.j.place}}</td><td>{{u.every}} months</td>
+<td>{{dmy(u.last)}} ({% for l, b in u.papers %}{{b.stamp_no}}{% endfor %})</td><td><b>{{dmy(u.due)}}</b>{% if u.due < today %} <span class="bdg amber">overdue</span>{% endif %}{% if ren.get(u.j.id) %}<div class=sub>on Renewals{% if ren[u.j.id].expires_on != u.due %} — Mark renewed there: {{dmy(ren[u.j.id].expires_on)}}{% endif %}</div>{% endif %}</td><td>{{u.person.name if u.person else '—'}}</td>
+<td style="text-align:right"><a class=btn href="{{url_for('s1059_job_new', again=u.j.id)}}">Done again — new job</a></td></tr>{% endfor %}</table></div>
+{% else %}<p class=muted style="margin:10px 16px">None yet. Set “Repeat every N months” on a job card.</p>{% endif %}
+<p class=sub style="margin:8px 16px">Each line is also one item on the <a href="{{url_for('renewals')}}">Renewals</a> list; a new job of the same kind moves its date forward. Add upkeep (water-tank cleaning, AC service, fire-extinguisher refill …): <a href="{{url_for('s1059_job_new')}}">+ New job</a> with “Repeat every N months”.</p></section>
+<p class=sub>Who sees this page: Dr Manoj, whole. Shavez: the same page without the Dr MK personal jobs, when its switch is on. Reception: not this page.</p>
+</div>"""
+
+JOB_TPL = CSS + STATE + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('s1059_rm')}}">‹ Repair &amp; Maintenance</a></p>
+{% if v %}<h2 style="margin:0 0 4px">Job · {{v.title}}</h2>
+<p style="margin:0 0 4px">{% if v.trade %}<span class="bdg none">{{v.trade}}</span>{% endif %}{{state(v)}}</p>
+<p class=sub style="margin:0 0 10px">job no. {{v.no}}{% if v.j.made_from %} · made from {{made_from}}{% endif %} on {{dmy(v.j.made_at)}} by {{v.j.made_by}}</p>
+{% else %}<h2 style="margin:0 0 8px">{{'New job — done again' if again else 'New job'}}</h2>{% endif %}
+""" + FLASH + """
+<div class=two><div>
+<div class=box><b>The job</b> <span class=sub>what you type here is the record; the paper is its proof</span>
+<form class=job method=post style="margin-top:8px">{% if again %}<input type=hidden name=again value="{{again}}">{% endif %}{% if paper %}<input type=hidden name=paper value="{{paper.id}}">{% endif %}
+<label class=full>Job (a short name)<input name=title value="{{d.title}}" placeholder="e.g. Genset service"></label>
+<label>Trade<select name=trade><option value="">— to fill —</option>{% for k, w in trades %}<option value="{{k}}"{{' selected' if d.trade==k}}>{{w}}</option>{% endfor %}</select></label>
+<label>Where (place)<select name=place><option value="">— to fill —</option>{% for p in places %}<option{{' selected' if d.place==p}}>{{p}}</option>{% endfor %}{% if d.place and d.place not in places %}<option selected>{{d.place}}</option>{% endif %}</select></label>
+<label class=full>What was done<input name=what value="{{d.what}}"></label>
+<label>Date of work<input name=work_date value="{{dmy(d.work_date)}}" placeholder="dd-mm-yyyy"></label>
+<label>Who attended<select name=person><option value="">— to fill —</option>{% for p in plist %}<option value="{{p.id}}"{{' selected' if d.person_id==p.id}}>{{p.name}}</option>{% endfor %}</select><span class=sub><a href="{{url_for('s1059_people', add=1)}}">add a new contractor / technician</a></span></label>
+<label>Machine (optional)<select name=machine><option value="">— none —</option>{% for a, n in mlist %}<option value="{{a}}"{{' selected' if d.asset_id==a}}>{{n}}</option>{% endfor %}</select></label>
+<label>For whom<select name=for_whom><option value="">— choose —</option>{% for k, w in fws %}<option value="{{k}}"{{' selected' if d.for_whom==k}}>{{w}}</option>{% endfor %}</select></label>
+<label>Final amount (Rs)<input name=final inputmode=decimal value="{{'' if d.final_amount is none else ('%g' % d.final_amount)}}"><span class=sub>{% if pr is not none %}paper printed {{rs(pr)}} — the difference is kept visible, never silently overwritten{% else %}no printed total yet{% endif %}</span></label>
+<label>Paid?<select name=paid>{% for k, w in paids %}<option value="{{k}}"{{' selected' if (d.paid_mode or '')==k}}>{{w}}</option>{% endfor %}</select></label>
+<label>Paid on<input name=paid_on value="{{dmy(d.paid_on)}}" placeholder="dd-mm-yyyy (today if empty)"></label>
+<label>Repeat every … months<input name=repeat inputmode=numeric value="{{d.repeat_months or ''}}" placeholder="empty = no repeat"><span class=sub>{% if v and v.j.repeat_months and v.j.work_date %}next due {{dmy(next_due)}} — a “Done again” job moves it forward{% else %}a repeat shows under Recurring upkeep{% endif %}</span></label>
+<label class=full>Note<textarea name=note rows=2>{{d.note}}</textarea></label>
+<div class=full><button class=btn style="background:#0B5F5F;color:#fff">Save</button>{% if v and not is_owner %} <span class=sub>Shavez can fill and save; “For whom” and the final amount are Dr Manoj's to confirm when they differ from the paper.</span>{% endif %}</div>
+</form></div>
+{% if v %}<div class=box><b>Papers on this job</b>
+{% for l, b in v.papers %}<div style="border-top:1px solid #ECECE6;padding:8px 0;font-size:14px"><b>{{b.stamp_no or ('#%d' % b.id)}}</b> · {{b.vendor or 'supplier not read'}}{% if b.bill_no %} · no. {{b.bill_no}}{% endif %}{% if b.bill_date %} · {{dmy(b.bill_date)}}{% endif %}
+{% if b.source_stored %} · <a href="{{url_for('bill_file', bid=b.id)}}" target=_blank>scan</a>{% endif %}
+<div class=sub>{{roles.get(l.role, 'Paper')}} · printed total {{rs(b.total_amount)}}{% if items[b.id] %} · read lines: {{items[b.id]}}{% endif %}</div></div>
+{% else %}<p class=muted>No paper yet.</p>{% endfor %}
+{% if loose %}<form method=post action="{{url_for('s1059_join')}}" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px"><input type=hidden name=job value="{{v.j.id}}"><span class=sub>Bill came — join it:</span>
+<select name=paper>{% for b in loose %}<option value="{{b.id}}">{{b.stamp_no}} · {{b.vendor or ''}} · {{rs(b.total_amount)}}</option>{% endfor %}</select>
+<select name=role>{% for k, w in roleopts %}<option value="{{k}}">{{w}}</option>{% endfor %}</select><button class=btn>Join</button></form>{% endif %}
+{% for l, b in elsewhere %}<div class=sub style="margin-top:6px">{{b.stamp_no or ('#%d' % b.id)}} — placed elsewhere since by a person; not counted here.</div>{% endfor %}
+<p class=sub style="margin:8px 0 0">An estimate followed by a bill: scan the bill, pick “Repair &amp; maintenance” on the desk and choose this job — the two sit together, counted once.</p></div>
+{% if is_owner %}<form method=post action="{{url_for('s1059_void', jid=v.j.id)}}" onsubmit="return confirm('Void {{v.no}}? It is kept on record, out of every total; its papers wait under “Papers not yet made into a job”.')" style="margin:0 0 14px"><button class=btn style="border-color:#8F2D0E;color:#8F2D0E">Void this job (a mistake)</button></form>{% endif %}{% endif %}
+</div><div>
+{% if v and v.person %}<div class=box><b>{{v.person.name}}</b> <a class=sub href="{{url_for('s1059_person', pid=v.person.id)}}">their page ›</a>
+{% if cts %}{% for c in cts %}<div style="margin-top:8px;font-size:14px">{{c.name or v.person.name}}{% if c.role %} · {{c.role}}{% endif %}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+<form method=post action="{{url_for('s1059_tap')}}" target=_blank style="margin:0"><input type=hidden name=contact value="{{c.id}}"><input type=hidden name=job value="{{v.j.id}}"><input type=hidden name=channel value=call><button class=btn>Call</button></form>
+{% if mobile(c.phone) %}{% for k, w in msgs %}<form method=post action="{{url_for('s1059_tap')}}" target=_blank style="margin:0"><input type=hidden name=contact value="{{c.id}}"><input type=hidden name=job value="{{v.j.id}}"><input type=hidden name=msg value="{{k}}"><input type=hidden name=channel value=wa><button class="btn wa" title="WhatsApp">{{w}}</button></form>{% endfor %}{% endif %}
+</div></div>{% endfor %}{% else %}<p class=sub>No contact yet — add one on their page.</p>{% endif %}
+<p class=sub style="margin:8px 0 0">WhatsApp opens on the phone that taps, with a ready message for this job; the tap is recorded.</p></div>{% endif %}
+{% if v and v.machine %}<div class=box><b>{{v.machine.name}}</b> <a class=sub href="{{url_for('asset_view', aid=v.machine.id)}}">machine page ›</a>
+<div class=sub style="margin-top:4px">{{v.j.place}}{% if v.j.repeat_months %} · every {{v.j.repeat_months}} months · last {{dmy(v.j.work_date)}}{% if next_due %} · next {{dmy(next_due)}}{% endif %}{% endif %}</div></div>{% endif %}
+{% if v %}<div class=box><b>History</b>{% for h in hist %}<div class=sub style="margin-top:4px">{{h.at[:16]}} — {{h.who}} — {{h.text}}</div>{% else %}<div class=sub>—</div>{% endfor %}</div>{% endif %}
+</div></div></div>"""
+
+PEOPLE_TPL = CSS + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('s1059_rm')}}">‹ Repair &amp; Maintenance</a></p>
+<h2 style="margin:0 0 4px">Contractors &amp; technicians</h2>
+<p class=muted style="margin:0 0 10px">one list for every trade · a person's page shows their jobs, what was paid, the last visit</p>
+""" + FLASH + """
+<form class=filters method=get><select name=trade><option value="">All trades</option>{% for k, w in trades %}<option value="{{k}}"{{' selected' if ft==k}}>{{w}}</option>{% endfor %}</select><button class=btn>Show</button></form>
+<section><div class=gh><h3>Everyone ({{rows|length}})</h3></div><div class=scroll>
+<table><tr><th>Name</th><th>Trade(s)</th><th>Contacts</th><th>Jobs</th><th>Paid in all</th><th>Last job</th><th>Open</th><th></th></tr>
+{% for r in rows %}<tr><td><a href="{{url_for('s1059_person', pid=r.p.id)}}" style="font-weight:500">{{r.p.name}}</a>{% if r.p.does %}<div class=sub>{{r.p.does}}</div>{% endif %}</td><td>{{r.trades}}</td>
+<td>{{r.nc}}{% if r.roles %} · {{r.roles}}{% endif %}</td><td>{{r.n}}</td><td>{{rs(r.paid)}}</td><td>{{dmy(r.last) or '—'}}</td><td>{% if r.unpaid %}{{rs(r.unpaid)}} unpaid{% else %}—{% endif %}</td>
+<td style="text-align:right"><a class=btn href="{{url_for('s1059_person', pid=r.p.id)}}">Page</a></td></tr>
+{% else %}<tr><td colspan=8 class=muted>Nobody yet.</td></tr>{% endfor %}</table></div></section>
+<p class=sub>Names come in two ways: typed here, or offered by the desk when a repair paper carries a name the list does not have (one tap, never added by itself).</p>
+<div class=box id=rmadd><b>Add a person</b>
+<form class=job method=post style="margin-top:8px"><input type=hidden name=do value=add>
+<label class=full>Name<input name=name></label>
+<div class=full><span style="font-size:14px">Trade(s)</span><div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px">{% for k, w in trades %}<label style="flex-direction:row;gap:4px"><input type=checkbox name=trades value="{{k}}" style="width:auto"> {{w}}</label>{% endfor %}</div></div>
+<label>Does<input name=does placeholder="e.g. genset service, repairs, spares"></label><label>Usual for<input name=usual placeholder="e.g. genset service — every 6 months"></label>
+{% for i in range(3) %}<label>Contact {{i+1}} — name<input name=c_name></label><label>Role · mobile<span style="display:flex;gap:6px"><input name=c_role placeholder="Owner / Mechanic"><input name=c_phone inputmode=tel placeholder="10 digits"></span></label>{% endfor %}
+<label class=full>Note<input name=note></label>
+<div class=full><button class=btn style="background:#0B5F5F;color:#fff">Save</button> <span class=sub>Contacts are shown whole to Dr Manoj and Shavez; a landline gets Call only.</span></div></form></div>
+</div>"""
+
+PERSON_TPL = CSS + STATE + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('s1059_people')}}">‹ Contractors &amp; technicians</a></p>
+<h2 style="margin:0 0 4px">{{p.name}}</h2><p class=muted style="margin:0 0 10px">{{trades}}</p>
+""" + FLASH + """
+<div class=two><div>
+<div class=box><b>Contacts</b> <span class=sub>as many as needed; the first is the one the job card messages</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:14px" id=rmmsgs>Ready message:
+{% for k, w in msgs %}<label style="display:flex;gap:4px;align-items:center"><input type=radio name=rmmsg value="{{k}}"{{' checked' if loop.first}} style="width:auto"> {{w}}</label>{% endfor %}</div>
+<p class=sub style="margin:0 0 6px">e.g. “{{example}}”</p>
+<table><tr><th>Who</th><th>Role</th><th>Number</th><th></th></tr>
+{% for c in cts %}<tr><td>{{c.name or '—'}}</td><td>{{c.role or '—'}}</td><td>{{c.phone or '—'}}</td><td style="white-space:nowrap">
+{% if c.phone %}<form method=post action="{{url_for('s1059_tap')}}" target=_blank style="display:inline;margin:0"><input type=hidden name=contact value="{{c.id}}"><input type=hidden name=channel value=call><button class=btn>Call</button></form>
+{% if mobile(c.phone) %}<form method=post action="{{url_for('s1059_tap')}}" target=_blank style="display:inline;margin:0" class=rmwa><input type=hidden name=contact value="{{c.id}}"><input type=hidden name=channel value=wa><input type=hidden name=msg value=call><button class="btn wa">WhatsApp</button></form>{% endif %}{% endif %}</td></tr>
+{% else %}<tr><td colspan=4 class=muted>No contact yet.</td></tr>{% endfor %}</table>
+<p class=sub>WhatsApp opens on whichever phone taps — yours, Shavez's, reception's; the tap is recorded.</p></div>
+<div class=box><b>Edit</b>
+<form class=job method=post style="margin-top:8px"><input type=hidden name=do value=edit>
+<label class=full>Name<input name=name value="{{p.name}}"></label>
+<div class=full><div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px">{% for k, w in tradelist %}<label style="flex-direction:row;gap:4px"><input type=checkbox name=trades value="{{k}}"{{' checked' if k in mine}} style="width:auto"> {{w}}</label>{% endfor %}</div></div>
+<label>Does<input name=does value="{{p.does}}"></label><label>Usual for<input name=usual value="{{p.usual_for}}"></label>
+<label class=full>Note<input name=note value="{{p.note}}"></label>
+{% for c in cts %}<input type=hidden name=c_id value="{{c.id}}"><label>Contact — name<input name=c_name value="{{c.name}}"></label><label>Role · number<span style="display:flex;gap:6px"><input name=c_role value="{{c.role}}"><input name=c_phone value="{{c.phone}}" inputmode=tel></span></label>{% endfor %}
+<input type=hidden name=c_id value=""><label>New contact — name<input name=c_name></label><label>Role · number<span style="display:flex;gap:6px"><input name=c_role><input name=c_phone inputmode=tel placeholder="10 digits"></span></label>
+<div class=full><button class=btn style="background:#0B5F5F;color:#fff">Save</button> <span class=sub>Empty a contact's name and number to remove it (kept on record). <a href="{{url_for('s1059_job_new', person=p.id)}}">+ New job with them</a></span></div></form></div>
+</div><div>
+<div class=box><b>Their jobs ({{rows|length}} · {{rs(total)}})</b>
+<table>{% for v in rows %}<tr><td style="white-space:nowrap">{{dmy(v.j.work_date) or '—'}}</td><td><a href="{{url_for('s1059_job', jid=v.j.id)}}">{{v.title}}</a>{% for l, b in v.papers %} · {{b.stamp_no}}{% endfor %}</td><td>{{rs(v.spend)}}</td><td>{{state(v)}}</td></tr>
+{% else %}<tr><td class=muted>None yet.</td></tr>{% endfor %}</table></div>
+</div></div>
+<script>(function(){function set(){var r=document.querySelector('input[name=rmmsg]:checked');var v=r?r.value:'call';Array.prototype.forEach.call(document.querySelectorAll('form.rmwa input[name=msg]'),function(i){i.value=v;});}
+document.addEventListener('change',function(e){if(e.target&&e.target.name=='rmmsg'){set();}});set();})();</script>
+</div>"""
+
+VIEW_TPL = CSS + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('s1059_rm')}}">‹ Repair &amp; Maintenance</a></p>
+<h2 style="margin:0 0 4px">Your view</h2><p class=muted style="margin:0 0 10px">you only · each block folds · every figure opens to its jobs</p>
+<form class=filters method=get>{% for k, w in periods %}<label style="display:flex;gap:4px;align-items:center"><input type=radio name=p value="{{k}}"{{' checked' if per==k}} style="width:auto" onchange="this.form.submit()"> {{w}}</label>{% endfor %}
+<label style="display:flex;gap:4px;align-items:center"><input type=checkbox name=clinic value=1{{' checked' if clinic}} style="width:auto" onchange="this.form.submit()"> Clinic only</label></form>
+<div class=tot><div><b>{{rs(t.spend)}}</b>Repairs &amp; upkeep, {{pword}} · {{t.n}} job{{'' if t.n==1 else 's'}}<div class=sub>Clinic {{rs(t.clinic)}} · Dr MK {{rs(t.mk)}} · NK {{rs(t.nk)}}</div></div>
+<div><b>{{rs(t.unpaid)}}</b>Unpaid now · {{t.unpaid_n}} job{{'' if t.unpaid_n==1 else 's'}}{% if t.oldest %} · oldest {{dmy(t.oldest)[:5]}}{% endif %}</div>
+<div><b>{{t.overdue}}</b>Upkeep overdue{% if t.next %}<div class=sub>next: {{t.next}}</div>{% endif %}</div></div>
+<p class=sub>Genset diesel is shown apart once its log starts (fuel, not a repair).</p>
+{% for title, head, rows in blocks %}<details class=box open><summary style="cursor:pointer;font-weight:600">{{title}}</summary><div class=scroll><table><tr>{% for h in head %}<th>{{h}}</th>{% endfor %}</tr>
+{% for r in rows %}<tr>{% for c in r %}<td>{{c}}</td>{% endfor %}</tr>{% else %}<tr><td class=muted colspan={{head|length}}>Nothing yet.</td></tr>{% endfor %}</table></div></details>{% endfor %}
+<p class=sub>Months with no job show nothing — the section starts from its first entry; older repairs are not back-filled unless you add them.</p>
+</div>"""
+
+
+def _gate(fn):
+    def w(*a, **k):
+        if not may_see(AR.get_db()):
+            return OFF_LINE, 403
+        return fn(*a, **k)
+    w.__name__ = fn.__name__
+    return w
+
+
+def _owner_only(fn):
+    def w(*a, **k):
+        if not _owner():
+            abort(403)
+        return fn(*a, **k)
+    w.__name__ = fn.__name__
+    return w
+
+
+def _ym_word(ym):
+    try:
+        return datetime.date(int(ym[:4]), int(ym[5:7]), 1).strftime("%B %Y")
+    except (ValueError, TypeError):
+        return "No date"
+
+
+def _ctx():
+    return dict(rs=rs, dmy=dmy, trades=TRADES, places=PLACES, fws=FOR_WHOM, paids=PAID, roles=ROLE_WORD, msgs=MSGS,
+                roleopts=[r for r in ROLES if r[0] != "paper"], mobile=is_mobile, today=_today().isoformat(),
+                get_flashed_messages=get_flashed_messages)
+
+
+def page_main():
+    db = AR.get_db()
+    owner = _owner()
+    a = request.args
+    f = {"trade": a.get("trade", ""), "person": a.get("person", ""), "machine": a.get("machine", ""), "place": a.get("place", ""),
+         "clinic": owner and a.get("clinic") == "1"}
+    f["any"] = any(f.values())
+    allrows = jobs(db, owner)
+    rows = [v for v in allrows if (not f["trade"] or v["j"]["trade"] == f["trade"]) and (not f["person"] or str(v["j"]["person_id"]) == f["person"])
+            and (not f["machine"] or str(v["j"]["asset_id"]) == f["machine"]) and (not f["place"] or v["j"]["place"] == f["place"])
+            and (not f["clinic"] or v["j"]["for_whom"] != "mk")]
+    t = _today()
+    this, last = t.strftime("%Y-%m"), (t.replace(day=1) - datetime.timedelta(days=1)).strftime("%Y-%m")
+    up = upkeep(db, owner, rows)
+    tot = {"open_n": len([v for v in rows if not v["paid"]]), "unpaid": sum(v["spend"] for v in rows if not v["paid"]),
+           "this": sum(v["spend"] for v in rows if v["month"] == this), "this_n": len([v for v in rows if v["month"] == this]),
+           "this_word": t.strftime("%b"), "last": sum(v["spend"] for v in rows if v["month"] == last),
+           "last_n": len([v for v in rows if v["month"] == last]), "last_word": _ym_word(last).split(" ")[0],
+           "next_word": dmy(up[0]["due"]) if up else "—", "next_sub": up[0]["title"] if up else ""}
+    months = {}
+    for v in rows:
+        m = months.setdefault(v["month"], {"ym": v["month"], "word": _ym_word(v["month"]), "rows": [], "total": 0.0, "n": 0,
+                                           "clinic": 0.0, "mk": 0.0, "nk": 0.0})
+        m["rows"].append(v)
+        m["total"] += v["spend"]
+        m["n"] += 1
+        if v["j"]["for_whom"] in ("clinic", "mk", "nk"):
+            m[v["j"]["for_whom"]] += v["spend"]
+    opn = [v for v in rows if (not v["paid"]) or v["fill"] or v["j"]["confirm"]]
+    ren = {}
+    for u in up:
+        try:
+            it = renewal_of(db, u["j"]["id"])
+        except sqlite3.Error:
+            it = None
+        if it is not None:
+            ren[u["j"]["id"]] = it
+    return AR.page(MAIN_TPL, tot=tot, open=opn, months=sorted(months.values(), key=lambda m: m["ym"], reverse=True), up=up, ren=ren,
+                   loose=loose_papers(db, owner), f=f, plist=people(db), mlist=machines(db, owner), **_ctx())
+
+
+def _job_form_defaults(db, owner):
+    a = request.args
+    d = {"title": "", "trade": "", "place": "", "what": "", "work_date": None, "person_id": None, "asset_id": None, "for_whom": "",
+         "final_amount": None, "paid_mode": "", "paid_on": None, "repeat_months": None, "note": ""}
+    again = _int(a.get("again") or request.form.get("again") or "", 1)
+    if again:
+        o = job(db, again)
+        if visible(o, owner):
+            d.update({k: o[k] for k in ("title", "trade", "place", "person_id", "asset_id", "for_whom", "repeat_months")})
+        else:
+            again = None
+    pid = _int(a.get("person") or "", 1)
+    if pid and person(db, pid):
+        d["person_id"] = pid
+    paper = None
+    pv = _int(a.get("paper") or request.form.get("paper") or "", 1)
+    if pv:
+        paper = next((b for b in loose_papers(db, owner) if b["id"] == pv), None)
+        if paper is not None:
+            d["work_date"] = paper["bill_date"]
+            d["for_whom"] = "clinic"                                  # a loose R&M paper is on the clinic lane: its place says Clinic
+            d["person_id"] = d["person_id"] or person_by_name(db, paper["vendor"])
+    return d, again, paper
+
+
+def _form_fields(form):
+    keys = ("title", "trade", "place", "what", "work_date", "person", "machine", "for_whom", "final", "paid", "paid_on", "repeat", "note")
+    return {k: form.get(k, "") for k in keys}
+
+
+def page_job_new():
+    db = AR.get_db()
+    owner = _owner()
+    d, again, paper = _job_form_defaults(db, owner)
+    if request.method == "POST":
+        try:
+            fields = _clean(db, _form_fields(request.form), owner)
+            if paper is not None and fields.get("for_whom") != "clinic":
+                raise Refused("%s is on the clinic lane — its job is a Clinic job. (Move the paper on the desk to change that.)" % _stamp(paper))
+            jid = make_job(db, fields, owner, made_from=(paper["id"] if paper is not None else None), again_of=again)
+            if paper is not None:
+                dk = paper["doc_kind"] or "bill"
+                link_paper(db, jid, paper, "estimate" if dk == "estimate" else ("bill" if dk == "bill" else ("receipt" if dk in NOT_JOB else "paper")))
+            conf = _confirm_line(db, jid, None, fields, owner)
+            if conf:
+                db.execute("UPDATE rm_job SET confirm=? WHERE id=?", (conf, jid))
+            sync_safe(db)                                             # S1068
+            db.commit()
+            _state(db)
+            flash("Job %s made." % job_no(jid))
+            return redirect(url_for("s1059_job", jid=jid))
+        except Refused as e:
+            db.rollback()
+            flash(str(e))
+            fm = request.form
+            d.update({k: fm.get(k) for k in ("title", "trade", "place", "what", "for_whom", "note") if k in fm})
+            d.update(person_id=_int(fm.get("person") or "", 1), asset_id=_int(fm.get("machine") or "", 1), paid_mode=fm.get("paid") or "",
+                     repeat_months=_int(fm.get("repeat") or "", 1, 120))
+            for k, src in (("work_date", "work_date"), ("paid_on", "paid_on")):
+                try:
+                    d[k] = iso(fm.get(src))
+                except Refused:
+                    d[k] = None
+            try:
+                d["final_amount"] = _amount(fm.get("final"))
+            except Refused:
+                d["final_amount"] = None
+    return AR.page(JOB_TPL, v=None, d=d, again=again, paper=paper, pr=(paper["total_amount"] if paper is not None else None),
+                   plist=people(db), mlist=machines(db, owner), next_due=None, loose=[], cts=[], hist=[], items={}, made_from="", elsewhere=[], **_ctx())
+
+
+def post_void(jid):
+    """The owner voids a job made by mistake: kept on record (voided_at), out of every total and list; its paper links voided too,
+    so its papers wait under 'Papers not yet made into a job'. Nothing is deleted; the papers are not moved."""
+    db = AR.get_db()
+    j = job(db, jid)
+    if j is None:
+        abort(404)
+    now, who = _now(), _who() or "system"
+    db.execute("UPDATE rm_job SET voided_at=?, voided_by=? WHERE id=? AND voided_at=''", (now, who, jid))
+    db.execute("UPDATE rm_job_paper SET voided_at=?, voided_by=? WHERE job_id=? AND voided_at=''", (now, who, jid))
+    _audit(db, jid, "job_voided", {})
+    sync_safe(db)                                                     # S1068: its Renewals item closed
+    db.commit()
+    _state(db)
+    flash("%s voided (kept on record)." % job_no(jid))
+    return redirect(url_for("s1059_rm"))
+
+
+def _hist_text(a):
+    try:
+        d = json.loads(a["detail"] or "{}")
+    except ValueError:
+        d = {}
+    if a["action"] == "job_made":
+        return "job made" + ((" from paper %s" % d.get("from")) if d.get("from") else "") + ((" (done again of %s)" % job_no(d["again_of"])) if d.get("again_of") else "")
+    if a["action"] == "job_changed":
+        to = d.get("to") or {}
+        return "changed: " + ", ".join("%s → %s" % (k.replace("_", " "), "" if v is None else v) for k, v in to.items() if k != "asset_created_at")
+    if a["action"] == "paper_joined":
+        return "paper %s joined (%s)" % (d.get("stamp", ""), ROLE_WORD.get(d.get("role"), ""))
+    if a["action"] == "tap":
+        return "%s to %s%s" % ("Call" if d.get("channel") == "call" else "WhatsApp", d.get("name") or "contact", (" — " + MSG_WORD.get(d.get("msg"), "")) if d.get("msg") else "")
+    return a["action"].replace("_", " ")
+
+
+def page_job(jid):
+    db = AR.get_db()
+    owner = _owner()
+    j = job(db, jid)
+    if not visible(j, owner):
+        abort(404)
+    if request.method == "POST":
+        try:
+            fields = _clean(db, _form_fields(request.form), owner, old=j)
+            here = papers_of(db, jid)                                  # read BEFORE For whom changes: the papers still on R&M
+            _before, ch = update_job(db, jid, fields, owner)
+            left = elsewhere_of(db, jid) if "for_whom" in ch else []
+            if "for_whom" in ch:
+                for _l, b in here:
+                    _place_paper(db, b, ch["for_whom"])
+            sync_safe(db)                                             # S1068
+            db.commit()
+            _state(db)
+            flash(("Saved." if ch else "Saved — nothing changed.") + ((" Not moved (placed elsewhere by a person): %s." %
+                                                                       ", ".join(_stamp(b) for _l, b in left if not any(b["id"] == x["id"] for _y, x in here))) if left else ""))
+        except Refused as e:
+            db.rollback()
+            flash(str(e))
+        return redirect(url_for("s1059_job", jid=jid))
+    v = view_row(db, j)
+    items = {}
+    for _l, b in v["papers"]:
+        ln = db.execute("SELECT item_name, amount FROM bill_items WHERE bill_id=? ORDER BY id LIMIT 12", (b["id"],)).fetchall()
+        items[b["id"]] = " · ".join(("%s %s" % (r[0], rs(r[1])[3:]) if r[1] is not None else r[0]) for r in ln if r[0])
+    hist = [{"at": a["at"], "who": a["who"], "text": _hist_text(a)} for a in
+            db.execute("SELECT * FROM rm_audit WHERE job_id=? ORDER BY id DESC LIMIT 40", (jid,)).fetchall()]
+    mf = _bill(db, j["made_from"]) if j["made_from"] else None
+    nd = due_after(j["work_date"], j["repeat_months"]) if (j["repeat_months"] and j["work_date"]) else None
+    ml = machines(db, owner)
+    if j["asset_id"] and j["asset_id"] not in {a for a, _n in ml}:   # the job's own machine stays offered (review R5)
+        a0 = machine(db, j["asset_id"])
+        if a0 is not None and (owner or a0["id"] in {a for a, _n in machines(db, True)} and not a0["hidden"]):
+            ml = ml + [(a0["id"], a0["name"])]
+    return AR.page(JOB_TPL, v=v, d=j, again=None, paper=None, pr=v["printed"], plist=people(db), mlist=ml, next_due=nd,
+                   loose=loose_papers(db, owner), cts=(contacts(db, j["person_id"]) if j["person_id"] else []), hist=hist, items=items,
+                   elsewhere=elsewhere_of(db, jid),
+                   made_from=_stamp(mf) if mf else "", **_ctx())
+
+
+def _place_paper(db, b, fw):
+    """A job's For whom changed on its card -> its papers move as the desk would place them (sorting_desk's S1059 helper)."""
+    sd = sys.modules.get("sorting_desk")
+    if sd is None or not hasattr(sd, "_s1059_lane"):
+        raise Refused("The sorting desk is not mounted — the papers cannot follow For whom now.")
+    try:
+        sd._s1059_lane(db, b, fw, b["status"])
+    except Exception as ex:                                          # noqa: BLE001 -- the desk's DeskError: a refusal, never a 500
+        if type(ex).__name__ == "DeskError":
+            raise Refused(str(ex))
+        raise
+    b2 = _bill(db, b["id"])
+    cp = sys.modules.get("clinic_papers")
+    if (fw == "clinic" and cp is not None and b2["status"] == "draft" and (b2["doc_kind"] or "") not in NOT_JOB
+            and not ((b2["doc_kind"] or "") == "challan" and (b2["challan_state"] or "awaiting") != "final")):
+        try:
+            cp._accept(db, b2["id"], _who() or "system")              # as the desk's Save accepts a clinic group's paper
+        except Exception as ex:                                      # noqa: BLE001
+            print("S1059 accept after For whom: %s" % ex, file=sys.stderr)
+
+
+def post_join():
+    db = AR.get_db()
+    owner = _owner()
+    jid = _int(request.form.get("job") or "", 1)
+    j = job(db, jid or 0)
+    if not visible(j, owner):
+        abort(404)
+    try:
+        b = next((x for x in loose_papers(db, owner) if x["id"] == _int(request.form.get("paper") or "", 1)), None)
+        if b is None:
+            raise Refused("That paper is not waiting on Repair & maintenance.")
+        if (j["for_whom"] or "") != "clinic":
+            _place_paper(db, b, j["for_whom"])
+        role = request.form.get("role") or "bill"
+        link_paper(db, jid, b, role if role in ROLE_WORD else "paper")
+        db.commit()
+        flash("Joined %s." % _stamp(b))
+    except Refused as e:
+        db.rollback()
+        flash(str(e))
+    return redirect(url_for("s1059_job", jid=jid))
+
+
+def _person_rows(db, owner, trade=""):
+    allj = jobs(db, owner)
+    out = []
+    for p in people(db):
+        if trade and trade not in (p["trades"] or "").split(","):
+            continue
+        mine = [v for v in allj if v["j"]["person_id"] == p["id"]]
+        cs = contacts(db, p["id"])
+        out.append({"p": p, "trades": ", ".join(TRADE_WORD[t] for t in (p["trades"] or "").split(",") if t in TRADE_WORD) or "—",
+                    "nc": len(cs), "roles": ", ".join(c["role"].lower() for c in cs if c["role"]), "n": len(mine),
+                    "paid": sum(v["spend"] for v in mine if v["paid"]), "unpaid": sum(v["spend"] for v in mine if not v["paid"]),
+                    "last": max((v["j"]["work_date"] or "" for v in mine), default="")})
+    return out
+
+
+def _save_contacts(db, pid, form, existing=None):
+    ids = form.getlist("c_id") if existing is not None else [""] * len(form.getlist("c_name"))
+    names, rls, phs = form.getlist("c_name"), form.getlist("c_role"), form.getlist("c_phone")
+    have = {c["id"]: c for c in (existing or [])}
+    n = 0
+    for i in range(min(len(ids), len(names), len(rls), len(phs))):
+        nm, rl = _txt(names[i], 60), _txt(rls[i], 40)
+        ph = phone(phs[i])
+        cid = _int(ids[i], 1) if ids[i] else None
+        if cid and cid in have:
+            c = have[cid]
+            if not nm and not ph:
+                db.execute("UPDATE rm_contact SET active=0 WHERE id=?", (cid,))
+                _audit(db, None, "contact_removed", {"person": pid, "contact": cid})
+            elif (c["name"], c["role"], c["phone"]) != (nm, rl, ph):
+                db.execute("UPDATE rm_contact SET name=?, role=?, phone=? WHERE id=?", (nm, rl, ph, cid))
+                _audit(db, None, "contact_changed", {"person": pid, "contact": cid, "name": nm, "role": rl, "phone": "changed" if c["phone"] != ph else "same"})
+        elif nm or ph:
+            srt = (db.execute("SELECT COALESCE(MAX(sort),0) FROM rm_contact WHERE person_id=?", (pid,)).fetchone()[0] or 0) + 1
+            c2 = db.execute("INSERT INTO rm_contact(person_id, name, role, phone, sort, added_by, added_at) VALUES(?,?,?,?,?,?,?)",
+                            (pid, nm, rl, ph, srt, _who() or "system", _now())).lastrowid
+            _audit(db, None, "contact_added", {"person": pid, "contact": c2, "name": nm, "role": rl})
+            n += 1
+    return n
+
+
+def page_people():
+    db = AR.get_db()
+    owner = _owner()
+    if request.method == "POST":
+        try:
+            pid = add_person(db, request.form.get("name"), request.form.getlist("trades"), request.form.get("does"),
+                             request.form.get("usual"), request.form.get("note"))
+            _save_contacts(db, pid, request.form)
+            db.commit()
+            flash("Added %s." % _txt(request.form.get("name"), 80))
+            return redirect(url_for("s1059_person", pid=pid))
+        except Refused as e:
+            db.rollback()
+            flash(str(e))
+    ft = request.args.get("trade", "")
+    return AR.page(PEOPLE_TPL, rows=_person_rows(db, owner, ft), ft=ft, **_ctx())
+
+
+def msg_text(key, j=None, who=""):
+    what = (j["title"] or j["what"] or TRADE_WORD.get(j["trade"], "")) if j is not None else ""
+    what = what or "kaam"
+    sign = (" — " + who) if who else ""
+    if key == "call":
+        return "%s: %s ke liye aapko bulana hai%s. Kab aa sakte hain?%s" % (CLINIC_NAME, what, (" (%s)" % j["place"]) if (j is not None and j["place"]) else "", sign)
+    if key == "due":
+        due = (due_after(j["work_date"], j["repeat_months"]) or "") if (j is not None and j["work_date"] and j["repeat_months"]) else ""
+        return "%s: %s ki service due hai%s. Kab aa sakte hain?%s" % (CLINIC_NAME, what, (" (%s)" % dmy(due)) if due else "", sign)
+    if key == "paid":
+        amt = spend(j, printed(AR.get_db(), j["id"])) if j is not None else 0
+        return "%s: %s%s ka payment %s ho gaya hai. Dhanyavaad.%s" % (CLINIC_NAME, what, (" (%s)" % dmy(j["work_date"])) if (j is not None and j["work_date"]) else "",
+                                                                     rs(amt) if amt else "", sign)
+    return ""
+
+
+def page_person(pid):
+    db = AR.get_db()
+    owner = _owner()
+    p = person(db, pid)
+    if p is None or not p["active"]:
+        abort(404)
+    if request.method == "POST":
+        try:
+            name = _txt(request.form.get("name"), 80)
+            if not name:
+                raise Refused("The name cannot be empty.")
+            trs = [t for t in request.form.getlist("trades") if t in TRADE_WORD]
+            new = (name, ",".join(trs), _txt(request.form.get("does"), 200), _txt(request.form.get("usual"), 200), _txt(request.form.get("note"), 400))
+            if new != (p["name"], p["trades"], p["does"], p["usual_for"], p["note"]):
+                db.execute("UPDATE rm_person SET name=?, trades=?, does=?, usual_for=?, note=?, changed_by=?, changed_at=? WHERE id=?",
+                           new + (_who(), _now(), pid))
+                _audit(db, None, "person_changed", {"person": pid, "name": name, "trades": trs})
+            _save_contacts(db, pid, request.form, contacts(db, pid))
+            db.commit()
+            flash("Saved.")
+        except Refused as e:
+            db.rollback()
+            flash(str(e))
+        return redirect(url_for("s1059_person", pid=pid))
+    rows = [v for v in jobs(db, owner) if v["j"]["person_id"] == pid]
+    return AR.page(PERSON_TPL, p=p, cts=contacts(db, pid), rows=rows, total=sum(v["spend"] for v in rows), mine=(p["trades"] or "").split(","),
+                   tradelist=TRADES, trades=", ".join(TRADE_WORD[t] for t in (p["trades"] or "").split(",") if t in TRADE_WORD),
+                   example=msg_text("call", None, "Reception"), **{k: v for k, v in _ctx().items() if k != "trades"})
+
+
+def post_tap():
+    """A Call / WhatsApp tap: recorded (who, when, which contact, job and message), then the tapping phone's own tel: / wa.me.
+    Nothing is sent by the server."""
+    db = AR.get_db()
+    owner = _owner()
+    c = db.execute("SELECT * FROM rm_contact WHERE id=? AND active=1", (_int(request.form.get("contact") or "", 1) or 0,)).fetchone()
+    if c is None or not c["phone"]:
+        abort(404)
+    jid = _int(request.form.get("job") or "", 1)
+    j = job(db, jid) if jid else None
+    if jid and not visible(j, owner):
+        abort(404)
+    ch = "call" if request.form.get("channel") == "call" else "wa"
+    key = request.form.get("msg") or ""
+    key = key if key in MSG_WORD else ("call" if ch == "wa" else "")
+    if ch == "wa":
+        href = wa_href(c["phone"], msg_text(key, j, _who()))
+        if not href:
+            abort(400)
+    else:
+        href, key = tel_href(c["phone"]), ""
+    db.execute("INSERT INTO rm_msg(at, who, person_id, contact_id, job_id, msg, channel) VALUES(?,?,?,?,?,?,?)",
+               (_now(), _who(), c["person_id"], c["id"], jid, key, ch))
+    _audit(db, jid, "tap", {"contact": c["id"], "name": c["name"], "channel": ch, "msg": key})
+    db.commit()
+    return redirect(href)
+
+
+PERIODS = (("fy", "This FY"), ("12m", "Last 12 months"), ("lm", "Last month"))
+
+
+def page_view():
+    db = AR.get_db()
+    per = request.args.get("p") if request.args.get("p") in dict(PERIODS) else "fy"
+    clinic = request.args.get("clinic") == "1"
+    t = _today()
+    if per == "fy":
+        start, end = datetime.date(t.year if t.month >= 4 else t.year - 1, 4, 1).isoformat(), "9999"
+        pword = "this FY (Apr %d →)" % (t.year if t.month >= 4 else t.year - 1)
+    elif per == "12m":
+        start, end, pword = add_months(t.isoformat(), -12), "9999", "last 12 months"
+    else:
+        lm = t.replace(day=1) - datetime.timedelta(days=1)
+        start, end, pword = lm.replace(day=1).isoformat(), t.replace(day=1).isoformat(), _ym_word(lm.strftime("%Y-%m"))
+    allj = [v for v in jobs(db, True) if not (clinic and v["j"]["for_whom"] == "mk")]
+    rows = [v for v in allj if start <= (v["j"]["work_date"] or (v["j"]["made_at"] or "")[:10]) < end]
+    unpaid = [v for v in allj if not v["paid"]]
+    up = upkeep(db, True, allj)
+    tt = {"spend": sum(v["spend"] for v in rows), "n": len(rows), "unpaid": sum(v["spend"] for v in unpaid), "unpaid_n": len(unpaid),
+          "oldest": min((v["j"]["work_date"] for v in unpaid if v["j"]["work_date"]), default=""), "overdue": len([u for u in up if u["due"] < t.isoformat()]),
+          "next": ("%s %s" % (up[0]["title"], dmy(up[0]["due"]))) if up else ""}
+    for k in ("clinic", "mk", "nk"):
+        tt[k] = sum(v["spend"] for v in rows if v["j"]["for_whom"] == k)
+
+    def agg(keyf):
+        d = {}
+        for v in rows:
+            k = keyf(v)
+            x = d.setdefault(k, {"s": 0.0, "n": 0, "u": 0.0, "last": "", "c": 0.0, "m": 0.0, "nk": 0.0})
+            x["s"] += v["spend"]
+            x["n"] += 1
+            x["u"] += 0 if v["paid"] else v["spend"]
+            x["last"] = max(x["last"], v["j"]["work_date"] or "")
+            x[{"clinic": "c", "mk": "m", "nk": "nk"}.get(v["j"]["for_whom"], "c")] += v["spend"]
+        return d
+    bm = agg(lambda v: v["month"])
+    bt = agg(lambda v: v["trade"] or "to fill")
+    bp = agg(lambda v: v["person"]["name"] if v["person"] else "to fill")
+    bmc = agg(lambda v: v["machine"]["name"] if v["machine"] else "")
+    bpl = agg(lambda v: v["j"]["place"] or "to fill")
+    nxt = {}
+    for u in up:
+        if u["machine"]:
+            nxt.setdefault(u["machine"]["name"], "%s %s" % (u["title"], dmy(u["due"])))
+    blocks = [("By month", ("Month", "Spend", "Jobs", "Clinic · Dr MK · NK"),
+               [(_ym_word(k), rs(x["s"]), x["n"], "%s · %s · %s" % (rs(x["c"])[3:], rs(x["m"])[3:], rs(x["nk"])[3:])) for k, x in sorted(bm.items(), reverse=True)]),
+              ("By trade", ("Trade", "Spend", "Jobs", "Last"), [(k, rs(x["s"]), x["n"], dmy(x["last"])) for k, x in sorted(bt.items(), key=lambda kv: -kv[1]["s"])]),
+              ("By contractor / technician", ("Person", "Spend", "Jobs", "Unpaid", "Last"),
+               [(k, rs(x["s"]), x["n"], rs(x["u"]) if x["u"] else "—", dmy(x["last"])) for k, x in sorted(bp.items(), key=lambda kv: -kv[1]["s"])]),
+              ("By machine", ("Machine", "Repairs & service", "Next upkeep"),
+               [(k, "%s · %d job%s" % (rs(x["s"]), x["n"], "" if x["n"] == 1 else "s"), nxt.get(k, "—")) for k, x in sorted(bmc.items(), key=lambda kv: -kv[1]["s"]) if k]),
+              ("By place", ("Place", "Spend", "Jobs"), [(k, rs(x["s"]), x["n"]) for k, x in sorted(bpl.items(), key=lambda kv: -kv[1]["s"])])]
+    return AR.page(VIEW_TPL, t=tt, blocks=blocks, per=per, periods=PERIODS, clinic=clinic, pword=pword, rs=rs, dmy=dmy)
+
+
+def console_line(db):
+    """For the parent's console (K4 asks the parent to show it): 'R&M: 1 open · Rs 5,200 unpaid · next upkeep ...'. '' on any error."""
+    try:
+        rows = jobs(db, True)
+        un = [v for v in rows if not v["paid"]]
+        up = upkeep(db, True, rows)
+        return "R&M: %d open · %s unpaid%s" % (len(un), rs(sum(v["spend"] for v in un)),
+                                              (" · next upkeep %s %s" % (up[0]["title"], dmy(up[0]["due"]))) if up else "")
+    except Exception:                                                # noqa: BLE001
+        return ""
+
+
+def menu_items(role):
+    """The scan app's bar: 'Repair & maintenance' -- the owner; a manager while rm.on is ON. Nothing for anyone else."""
+    try:
+        if role == "owner" or (role == "manager" and switch_on(AR.get_db())):
+            return [("s1059_rm", "Repair & maintenance", url_for("s1059_rm"))]
+    except Exception:                                                # noqa: BLE001
+        pass
+    return []
+
+
+# ---------------------------------------------------------------------------------------------- the first entries (data step)
+FIRST = {"stamp": "B-0368", "vendor_word": "agarwal associates", "printed": 5593.0, "final": "5200", "machine": "Genset — Eicher 15 kVA",
+         "machine_note": "Generator room · its battery place is asset 20 (Generator battery) on the Batteries page · made by S1059 (his word 08:22 02-Dec-2026)",
+         "person": "Agarwal Associates", "person_does": "genset service, repairs, spares (Eicher)", "person_usual": "Genset service — every 6 months",
+         "person_note": "Paid on estimate — no bill comes.", "title": "Genset service",
+         "what": "oil + diesel filters, coolant, pipe, lub oil 7.5 L", "place": "Generator room", "repeat": "6",
+         "note": "Estimate slip; final settled at Rs 5,200 on the side of the paper."}
+
+
+def _first_why(db, b):
+    """'' when B-0368 is exactly as read on 02-Dec -- else why not (cold review M3: its lane, its group, any person's tap since)."""
+    st = FIRST["stamp"]
+    if b is None:
+        return "%s is not on this database" % st
+    if FIRST["vendor_word"] not in re.sub(r"\s+", " ", (b["vendor"] or "").lower()):
+        return "%s's supplier is not as read on 02-Dec" % st
+    if b["total_amount"] is None or abs(float(b["total_amount"]) - FIRST["printed"]) >= 0.5:
+        return "%s's printed total is not as read on 02-Dec" % st
+    if ((b["lane"] or "clinic") != "other_doc" or (b["subgroup"] or "") or (b["doc_kind"] or "") != "challan" or b["status"] == "rejected"
+            or b["page_of"] or b["dup_of"]):
+        return "%s has been placed or set aside since 02-Dec (a person's place stands)" % st
+    if db.execute("SELECT 1 FROM bill_audit WHERE bill_id=? AND action IN ('relane','subgroup','desk_saved','doc_kind') LIMIT 1", (b["id"],)).fetchone():
+        return "%s has been placed by a person since 02-Dec (a person's place stands)" % st
+    if job_on_paper(db, b["id"]) is not None:
+        return "%s is already on a job" % st
+    if db.execute("SELECT COUNT(*) FROM rm_job").fetchone()[0]:
+        return "a job already exists -- RM-0001 would not be its number"
+    return ""
+
+
+def first_entries(db_path, dry=False):
+    """Once, on his server line (done-key rm.first_s1059). Through the desk's OWN Save (sorting_desk.save) under an owner's
+    identity, so B-0368 is placed exactly as a desk tap would place it. Returns one line for the installer."""
+    ar = AR
+    if ar is None:
+        return "first entries NOT made: the scan app is not loaded -- nothing written"
+    sd = sys.modules.get("sorting_desk")
+    db = sqlite3.connect(db_path, timeout=20)
+    db.row_factory = sqlite3.Row
+    try:
+        ensure(db)
+        if _setting(db, FIRST_KEY, ""):
+            return "first entries: already made (%s)" % _setting(db, FIRST_KEY, "")
+        if sd is None or not hasattr(sd, "save"):
+            return "first entries NOT made: the sorting desk is not mounted -- nothing written"
+        import os
+        if os.path.realpath(ar.DB_PATH) != os.path.realpath(db_path):
+            return "first entries NOT made: the app's database is not %s -- nothing written" % db_path
+        b = db.execute("SELECT * FROM bills WHERE upper(stamp_no)=?", (FIRST["stamp"],)).fetchone()
+        why = _first_why(db, b)
+        if b is None:
+            why = "%s is not on this database" % FIRST["stamp"]
+        elif FIRST["vendor_word"] not in re.sub(r"\s+", " ", (b["vendor"] or "").lower()):
+            why = "%s's supplier is not as read on 02-Dec" % FIRST["stamp"]
+        elif b["total_amount"] is None or abs(float(b["total_amount"]) - FIRST["printed"]) >= 0.5:
+            why = "%s's printed total is not as read on 02-Dec" % FIRST["stamp"]
+        if why:
+            return "first entries NOT made: %s -- nothing written; make it on the desk if wanted" % why
+        if dry:
+            return "first entries: ready (dry run, nothing written)"
+        u = db.execute("SELECT * FROM users WHERE role='owner' AND active=1 ORDER BY id LIMIT 1").fetchone()
+        if u is None:
+            return "first entries NOT made: no owner login on this database -- nothing written"
+        with ar.app.test_request_context("/rm/first"):
+            g.user = {"id": u["id"], "username": u["username"], "role": "owner", "display_name": "S1059 first entries (his word 08:22 02-Dec)"}
+            ar_db = ar.get_db()
+            try:
+                ar_db.execute("BEGIN IMMEDIATE")
+                again_why = _first_why(ar_db, ar_db.execute("SELECT * FROM bills WHERE upper(stamp_no)=?", (FIRST["stamp"],)).fetchone())
+                if again_why:
+                    raise Refused(again_why)
+                ent = ar_db.execute("SELECT id FROM entities WHERE name=?", ("Dr Manoj Clinic",)).fetchone()
+                loc = ar.entity_default_location_id("Dr Manoj Clinic")
+                if loc is None:
+                    loc = ar_db.execute("SELECT id FROM locations ORDER BY id LIMIT 1").fetchone()[0]
+                aid = ar_db.execute("INSERT INTO assets(name, location_id, category, status, contract_type, notes, created_by, entity_id, kind) "
+                                    "VALUES(?,?,?,'Active','None',?,?,?,'Asset')",
+                                    (FIRST["machine"], loc, "Electrical (Battery/Inverter/Stabilizer)", FIRST["machine_note"], u["id"],
+                                     ent[0] if ent else None)).lastrowid
+                _audit(ar_db, None, "first_machine", {"asset": aid, "name": FIRST["machine"]})
+                pid = add_person(ar_db, FIRST["person"], ["machine"], FIRST["person_does"], FIRST["person_usual"], FIRST["person_note"])
+                p = {"id": b["id"], "kind": "estimate", "dest": "rm",
+                     "rm": {"trade": "machine", "place": FIRST["place"], "person": str(pid), "machine": str(aid), "final": FIRST["final"],
+                            "fw": "clinic", "paid": "", "join": ""}}
+                res = sd.save(ar_db, b["id"], p)
+                jid = job_on_paper(ar_db, b["id"])
+                if jid != 1:
+                    raise Refused("the desk's Save did not make RM-0001 (%s)" % res.get("message"))
+                update_job(ar_db, jid, {"title": FIRST["title"], "what": FIRST["what"], "repeat_months": int(FIRST["repeat"]), "note": FIRST["note"]}, True)
+                sync_safe(ar_db)                                      # S1068 (when its kit is live): Genset service on the Renewals list
+                ar_db.execute("INSERT OR REPLACE INTO settings(key, value) VALUES(?,?)", (FIRST_KEY, "%s RM-0001 asset %d person %d" % (_now(), aid, pid)))
+                ar_db.commit()
+                b2 = _bill(ar_db, b["id"])
+                return "first entries made: RM-0001 from %s (%s, lane %s, group %s, %s) . machine record %d . contractor %d" % (
+                    FIRST["stamp"], b2["doc_kind"], b2["lane"], b2["subgroup"], b2["status"], aid, pid)
+            except Exception as ex:                                  # noqa: BLE001
+                ar_db.rollback()
+                return "first entries NOT made: %s -- nothing written" % (str(ex)[:160] or type(ex).__name__)
+    finally:
+        db.close()
+
+
+# ---------------------------------------------------------------------------------------------- the mount
+def init(ar):
+    """Called once, at the foot of asset_register.py (the S1059 block)."""
+    global AR, MOUNTED
+    AR = ar
+    if not ensure_at_mount(ar.DB_PATH):                               # its tables not made (the database stayed locked): not mounted --
+        return VERSION                                                # the app runs exactly as before until the next start
+    app, cr = ar.app, ar.checker_required
+    try:                                                              # S1068: at start, the Renewals list brought level (idempotent)
+        _c = sqlite3.connect(ar.DB_PATH, timeout=3)
+        _c.row_factory = sqlite3.Row
+        try:
+            if _ro() is not None and sync_safe(_c):
+                _c.commit()
+        finally:
+            _c.close()
+    except Exception as _ex:                                          # noqa: BLE001 -- 'locked' at a busy start: the next save levels it
+        print("S1068 start sync: %s" % _ex, file=sys.stderr)
+    app.add_url_rule("/rm", "s1059_rm", cr(_gate(page_main)))
+    app.add_url_rule("/rm/job/new", "s1059_job_new", cr(_gate(page_job_new)), methods=["GET", "POST"])
+    app.add_url_rule("/rm/job/<int:jid>", "s1059_job", cr(_gate(page_job)), methods=["GET", "POST"])
+    app.add_url_rule("/rm/join", "s1059_join", cr(_gate(post_join)), methods=["POST"])
+    app.add_url_rule("/rm/job/<int:jid>/void", "s1059_void", cr(_gate(_owner_only(post_void))), methods=["POST"])
+    app.add_url_rule("/rm/people", "s1059_people", cr(_gate(page_people)), methods=["GET", "POST"])
+    app.add_url_rule("/rm/people/<int:pid>", "s1059_person", cr(_gate(page_person)), methods=["GET", "POST"])
+    app.add_url_rule("/rm/tap", "s1059_tap", cr(_gate(post_tap)), methods=["POST"])
+    app.add_url_rule("/rm/view", "s1059_view", cr(_gate(_owner_only(page_view))))
+    MOUNTED = True
+    return VERSION
+
+
+if __name__ == "__main__":
+    # the installer's data steps:  python3 rm.py --ensure <assets.db>   |   python3 rm.py --first <assets.db> [--dry]
+    if len(sys.argv) >= 3 and sys.argv[1] == "--ensure":
+        c = sqlite3.connect(sys.argv[2], timeout=20)
+        try:
+            ensure(c)
+        finally:
+            c.close()
+        print("rm %s: tables ready (%s)" % (VERSION, ", ".join(TABLES)))
+    elif len(sys.argv) >= 3 and sys.argv[1] == "--sync":
+        # the installer's step: run beside the app (the real app loaded, so renewals_one is mounted), the Renewals list brought level
+        import os
+        os.environ["ASSETS_DB"] = sys.argv[2]
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import asset_register as _a                                   # noqa: F401
+        M = sys.modules.get("rm")
+        if M is None or not getattr(M, "MOUNTED", False) or M._ro() is None:
+            print("renewals sync NOT run: rm.py or renewals_one.py not mounted")
+        else:
+            c = sqlite3.connect(sys.argv[2], timeout=20)
+            c.row_factory = sqlite3.Row
+            try:
+                M.ensure(c)
+                k = M.sync_safe(c)
+                c.commit()
+                M._state(c)
+                n = c.execute("SELECT COUNT(*) FROM rm_renewal r JOIN renewal_item i ON i.id=r.item_id WHERE r.voided_at='' AND i.closed=0").fetchone()[0]
+                print("renewals sync: %d made or renewed now . %d R&M upkeep item(s) open on the Renewals list" % (k, n))
+            finally:
+                c.close()
+    elif len(sys.argv) >= 3 and sys.argv[1] == "--first":
+        # run beside the app (cwd /root/assetapp, ASSETS_DB = the database): the REAL app is loaded, which mounts the module
+        # 'rm' (this file) with every part -- its first_entries runs, not this __main__ copy
+        import os
+        os.environ["ASSETS_DB"] = sys.argv[2]                       # the app opens exactly the database the checks read
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import asset_register                                         # noqa: F401
+        M = sys.modules.get("rm")
+        if M is None or not getattr(M, "MOUNTED", False):
+            print("first entries NOT made: rm.py is not mounted in the app -- nothing written")
+        else:
+            print(M.first_entries(sys.argv[2], dry="--dry" in sys.argv))
+    else:
+        print(__doc__)
