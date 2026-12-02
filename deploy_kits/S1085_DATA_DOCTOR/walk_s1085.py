@@ -69,7 +69,14 @@ chk("W04", len(d3) == 3 and any("TYNOR XL" in x for x in d3) and any("IMMOBILISE
 chk("W05", [f["item"] for f in by("CLIPPED")] == ["MADE UP CLIPPED BELT L / MADE UP CLIPPED BELT M"], "CLIPPED: %s" % [f["item"] for f in by("CLIPPED")])
 chk("W06", [f["item"] for f in by("LEDGER_GHOST")] == ["L S BELT CONT GRAY UNISON L"], "LEDGER_GHOST (a gone name with 0 stays quiet): %s" % [f["item"] for f in by("LEDGER_GHOST")])
 fc = sorted(f["item"] for f in by("FALSE_CARRY"))
-chk("W07", fc == ["C2CALZ", "CALFLIP CQ", "XEPOD 200"], "FALSE_CARRY (the copy's carries the flow reads settled): %s" % fc)
+import order_flow as OF, order_sheet as OS   # noqa: E402 -- the walk's own reading of the flow, beside the doctor's
+gr = OF.groups(con, OS.now(), with_bills=False)
+con.row_factory = sqlite3.Row
+st = {int(l["id"]): (g, str(l.get("state") or "")) for g in OF.GROUPS for rr in gr.get(g) or [] for l in rr.get("lines") or []}
+want = sorted(c[1] for c in con.execute("SELECT id, item, from_line_id FROM order_carry WHERE done_at IS NULL AND dropped_at IS NULL")
+              if st.get(int(c[2] or 0)) and st[int(c[2] or 0)][1] not in ("short", "part", "oos", "sub")
+              and not (st[int(c[2] or 0)][1] in ("open", "awaiting") and st[int(c[2] or 0)][0] in ("late", "gap")))
+chk("W07", fc == want, "FALSE_CARRY = the open carries the flow does not read as short (%d): %s" % (len(want), fc))
 chk("W08", not by("CHECK_FAILED"), "no check failed: %s" % [f["detail"][:60] for f in by("CHECK_FAILED")])
 after = {t: con.execute("SELECT COUNT(*) FROM \"%s\"" % t).fetchone()[0] for t in before}
 chk("W09", after == before, "no business table touched (%d tables, row counts equal)" % len(before))
