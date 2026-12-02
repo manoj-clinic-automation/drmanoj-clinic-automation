@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S600 close** (the Sanjeevni chat), 02-Dec-2026, midday — the Sanjeevni sections refreshed here (KC-1 – KC-3 live; F-1931 next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S602 close** (the Sanjeevni chat), 02-Dec-2026, afternoon — the Sanjeevni sections refreshed here (four kits live; F-1946 next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S600 close** (the Sanjeevni chat), 02-Dec-2026, midday — the Sanjeevni sections refreshed here (KC-1 – KC-3 live; F-1931 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S598 close** (the parent, Opus 5.5, full EOS), 02-Dec-2026, morning — the parent's sections refreshed here (five changes live; Bhati's finger waits you); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S599 close** (the Sanjeevni chat), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (K6 and K7 live; KC-2 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S596 close** (the Sanjeevni chat), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (the purchase pages K1a – K5 live; K6 / K7 next); the other projects' sections as their closes left them.
@@ -1923,20 +1924,28 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S600 close (02-Dec, 12:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S602 close (02-Dec, 15:4x)
 
 1. **Publish the records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Ask Amir on his next visit:** enter R-0001 (purchase return to L.K. Drug House, NEWTEL H 40, 3 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (both on his card).
-3. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+2. **Ask Amir on his next visit:** enter R-0001 (L.K. Drug House, NEWTEL H 40), R-0003 (Shivaaz, VFER 500, 12 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (all on his card).
+3. **Salary (your automations chat):** a December advance for Darpan (₹6,070) and Shivani (₹3,370) to recover November's shortfall.
+4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S600 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S602 close
 
-1. Session 602: the duty list's late orders checked against your orders page (F-1931) — a fix only if they differ.
-2. Watch FLEMCORT 6's first shelf count and the last arrival line.
+1. Session 603: the one count the installer read differently from the live order page (F-1946).
+2. Tomorrow's confirmations of today's eight changed files; the staff order lines kept fresh.
 3. Each session: the K-C study; after Monday 14-Dec one recommendation.
+
+## ✅ DONE AT THE S602 CLOSE — 02-Dec-2026 (the Sanjeevni project)
+
+- Reception's and Shavez's order lines on Aaj ka kaam count from your orders page.
+- Darpan removes a dealer from today's order himself; his returns box shows the returns picked up.
+- DOLONEX (and any medicine printed without its strength, when it is the only one) matches its bill; 80 on the shelf.
+- Darpan's OK is no longer blocked by bills of goods that came without an order; such bills are flagged, never "galat".
 
 ## ✅ DONE AT THE S600 CLOSE — 02-Dec-2026 (the Sanjeevni project)
 
