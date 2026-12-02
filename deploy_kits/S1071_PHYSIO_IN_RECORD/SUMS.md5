@@ -1,0 +1,12 @@
+0318e0e1ed508875b47ec1fb0eb3369f  KIT_ID.txt
+5406e395737b3356e89b48a793c1f824  README.md
+c0b93449575fa1ff1ad5f7f8a3c6a936  TO_PINS.md5
+e14e1a67958153be97b46672a56fa064  blocks/patient_events.block.py
+95bb8e03de38243787caf851f74c54b5  blocks/records.block.py
+f7ca0e14146ee470940571c1fb78cf51  to/patient_events.py
+12893b8d2c6cb4fa6c7fea5739996868  to/records.py
+cfc86a0733548250f4bcbaba64b47fc8  make_s1071.py
+165045e68f1898b30cd5cd24e90dfc86  walk_s1071.py
+ac0df6ea83150b3ae8e0ee57223928a2  install_S1071_PHYSIO_IN_RECORD.sh
+1623ea375456401467879761e22af41a  undo_s1071.sh
+ad0f9cdb2c338eb652e4532e3eaff3f6  rehearse_s1071.sh
