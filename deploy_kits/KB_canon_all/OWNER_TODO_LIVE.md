@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S596 close** (the Sanjeevni chat), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (the purchase pages K1a – K5 live; K6 / K7 next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S598 close** (the parent, Opus 5.5, full EOS), 02-Dec-2026, morning — the parent's sections refreshed here (five changes live; Bhati's finger waits you); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S599 close** (the Sanjeevni chat), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (K6 and K7 live; KC-2 next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S596 close** (the Sanjeevni chat), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (the purchase pages K1a – K5 live; K6 / K7 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S593 close** (the parent, Opus 5.5, EOS-light), 02-Dec-2026, morning — the parent's sections refreshed here (the physio plan waits your go); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S595 close** (the Scan App chat, EOS-light), 02-Dec-2026, morning — the Scan App sections refreshed here (the R&M section final; the build by Opus in 597); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S594 close** (the Sanjeevni chat), 02-Dec-2026, morning — the Sanjeevni sections refreshed here (the final purchase-pages plan; the build on Opus next; the console repairs after it); the other projects' sections as their closes left them.
@@ -623,7 +625,7 @@ https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S593 close (02-Dec, 08:3x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S598 close (02-Dec, 11:xx)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -725,7 +727,9 @@ https://followup.dr-manoj.in/finance/slips/revenue
 
 **1a61 · THE MORNING MATCH, STUCK X-RAYS AND THE BACKLOG — LIVE, NOTHING TO DO.** Installed by you 09:35, 10:07, 10:22 and 10:58 (01-Dec): a refund written in the register's 'Cash wapas diye' is no longer counted twice (30-Nov now matches); a stuck X-ray filing is looked for in Drive every half hour before anyone is asked — Shavez only when the photo is nowhere; X-rays with no photo before 1-Oct are closed as 'old, not chased' (undoable), the rest from 1-Oct on Shavez's list; small fixes (a re-uploaded photo clears its stuck item; English refusals on your day check; the evening message names Report baaki's total).
 
-**1a66 · THE PHYSIO PLAN — WAITS YOUR 'GO'.** The plan you passed (mock-up, 7 screens: https://claude.ai/artifact/Fc1vwQDRhswyrK8gBv17Fd) is final and nothing is built. Say 'go' for step 1 (Bhati's screens + your day-by-day report). Later, one thing only you can do: register Bhati's fingerprint on the reception machine (a one-card guide comes with step 5). Bhati then clears his pending Oct / Nov days (~Rs 47,740).
+**1a67 · BHATI'S FINGERPRINT ON THE RECEPTION MACHINE — YOURS.** The physio screens are live (his day sheet, days still to enter, Home visit; your report; the record page; the Sunday box from 06-Dec). The last step — his attendance from the biometric — needs his finger enrolled on the reception machine; a one-card guide comes when you want it. Bhati clears his October / November days on 'Baaki din'; his duty line stays until he is up to date.
+
+**1a66 · THE PHYSIO PLAN — BUILT 02-DEC (steps 1 – 4 live), nothing to do.**
 
 **1a65 · 'SIRF X-RAY' ON RECEPTION'S LIST, THE NO-ID X-RAY PARCHI'S PHOTO — LIVE, NOTHING TO DO.** Installed 19:50 and 20:55 (01-Dec): a 'Sirf X-ray' case is off reception's Aaj ka kaam X-ray line too; a photo of an X-ray-only patient's parchi (no clinic ID, her name only) closes by itself when the system is certain, else the parchi sits on top of the photo card for one tap. The 01-Dec 16:08 photo waits for Shavez's tap ('Parchi 1637 · ID nahi' → 'Haan, daalein'): nine registered patients share that first name, so the system did not guess. Next for your look: the parchi desk's X-ray form mock-up.
 
@@ -894,6 +898,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S598 CLOSE — 02-Dec-2026 (the parent, Opus 5.5)
+
+- **Packs page:** each credit card shows when its statement is due and how late it is. Yesterday's bank statements were only late; Raghav's account kept aside.
+- **Physio:** Bhati's day sheet, days still to enter, one-tap Home visit, your report; reception's Sunday box (from 06-Dec); physio on the patient's record.
+- **Day check:** a parchi without a Docterz ID is joined to the matching unexplained money by itself (01-Dec: all matched).
+- **Card SMS:** your macro made; the reader and the 'No spends — no statement' button after the first real card SMS (~04-Dec).
 
 ## ✅ DONE AT THE S593 CLOSE — 02-Dec-2026 (the parent, Opus 5.5)
 
@@ -1911,21 +1922,26 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S596 close (02-Dec, 10:2x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S599 close (02-Dec, 10:5x)
 
 1. **Publish the records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Open session 599 on Opus** — the Purchase orders page re-laid (K6), then Stock check with a stock list (K7); your look after each.
+2. **Open session 600** — FLACORT 6 → FLEMCORT 6 and the old arrival lines (KC-2); your look at the desk's close before it is built.
 3. **Ask Amir to enter R-0001 in Marg** on his next visit — a purchase return to L.K. Drug House, NEWTEL H 40, 3 strips (his card names it).
 4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S596 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S599 close
 
-1. Session 599 (Opus): K6 the Purchase orders page re-laid → K7 Stock check with a stock list (and the FLACORT 6 / FLEMCORT 6 arrival line closed).
+1. Session 600: KC-2 — FLACORT 6's 50-day arrival line closed as the substitute FLEMCORT 6, FLEMCORT 6 on Darpan's count list, a one-tap close for old arrival lines (the six Yuvika orthotics).
 2. Then your console's feed: KC-1 (the orders line), KC-3 (the month page — the parent's file, PLANNED first).
 3. Each session: the K-C study; after Monday 14-Dec one recommendation.
+
+## ✅ DONE AT THE S599 CLOSE — 02-Dec-2026 (the Sanjeevni project)
+
+- Purchase orders re-laid: the status line first, each state one folded line; held items, returns and the match folded at the bottom (18,017 → 3,606 px).
+- Stock check: a Stock list of all 397 medicines with search and filters; the sections in four folded groups with their counts (7,934 → 1,143 px).
 
 ## ✅ DONE AT THE S596 CLOSE — 02-Dec-2026 (the Sanjeevni project)
 
