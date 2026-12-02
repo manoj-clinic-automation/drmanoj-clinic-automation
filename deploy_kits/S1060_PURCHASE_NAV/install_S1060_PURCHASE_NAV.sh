@@ -18,7 +18,7 @@ ROOT="${ROOT:-/root}"; LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"
 FIN_PORT="${FIN_PORT:-8106}"; FSVC="${FSVC:-clinic-finance}"; SYSTEMCTL="${SYSTEMCTL:-systemctl}"
 LIVE_DB="${LIVE_DB:-$ROOT/finance/finance.db}"; LIVE_SPINE="${LIVE_SPINE:-$ROOT/finance/spine/spine.db}"
 FILES=("finance/order_flow.py 6549936c")
-WALK_MIN="${WALK_MIN:-6}"
+WALK_MIN="${WALK_MIN:-5}"   # 6 where node is present (W06), 5 on the server (no node)
 STAMP="$(date +%Y%m%d_%H%M%S)"; SCR="${TMPW:-/tmp}/s1060_inst_$STAMP"; TOOK_LOCK=0; PLACING=0
 m5() { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
 p8() { m5 "$1" | cut -c1-8; }
