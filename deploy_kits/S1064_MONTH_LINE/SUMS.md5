@@ -1,0 +1,10 @@
+e25a9c66f554588f2f7dd8039d34d1bf  order_flow.py
+302c239f0d4d2bf705c5ba6b6511ad06  order_d1053_msg.py
+73f6ceead06d60a3c10f2b02a17b2799  purchase_month_line.py
+4fe664c627382a129738c791e8942b15  walk_s1064.py
+30c0c7040539ec5ee02d8be93d7e0a2e  install_S1064_MONTH_LINE.sh
+bbc5eb699acd80a662a468b62c4e07f5  undo_s1064.sh
+929cf2118da834bf72eb9fcc3d4e36e6  rehearse_s1064.sh
+662e38827858f0cc0b200234557f680c  KIT_ID.txt
+647898d12202d29c6190032447e2d295  TO_PINS.md5
+6d61f1b07d72ba1a2ca80bf78d0fb1e8  README.md
