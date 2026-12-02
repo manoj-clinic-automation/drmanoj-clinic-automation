@@ -1,0 +1,136 @@
+# -*- coding: utf-8 -*-
+"""order_flow_due.py -- kit S1080_DUTY_FROM_FLOW (02-Dec-2026, Sanjeevni session 602) · F-1931 · his 'YES' 12:57 IST.
+
+The two staff duties that follow purchase orders -- reception.order_arrival ("Order ka maal nahi aaya -- supplier ko call kijiye")
+and shavez.order_followup ("Purchase orders ka haal") -- are counted from order_flow.groups(), THE one reading of the purchase flow
+(the same reading his Purchase orders page, reception's strip and the console use), never from a second SQL of their own.
+
+The duty map's due_sql is read on read-only connections and on copies (aaj_kaam, owner_console), so the count is written here into
+ONE small table that the map's SQL reads:
+    order_flow_due(duty TEXT PRIMARY KEY, n INTEGER, since TEXT, at TEXT, ids TEXT, kit TEXT)
+  reception.order_arrival : the LATE orders (nothing came by the due day) -- the strip's only call row; since = the oldest order day.
+  shavez.order_followup   : the late orders + the orders whose medicines came short / came less (a line short or part), once their
+                            due day has passed -- arrived (not yet in Marg) or in Marg; out of stock / substitute wait for the
+                            doctor's word and are not Shavez's to chase. since = the oldest such order day.
+  Orders dated before the staff's floor (setting aaj.from, else 2026-10-01 -- aaj_kaam.staff_floor's rule) are never counted.
+
+  python3 order_flow_due.py write   -> recompute both rows from groups() and write them (cron, every 5 minutes, 07-22 IST)
+  python3 order_flow_due.py show    -> print the two rows as stored (read only)
+  python3 order_flow_due.py calc    -> print what write would store, writing nothing but the table's creation (walks)
+Fail-soft: any fault in groups() leaves the stored rows as they were and prints the fault (the cron log); nothing else is written.
+"""
+import datetime as dt
+import json
+import os
+import re
+import sqlite3
+import sys
+
+KIT = "S1080_DUTY_FROM_FLOW"
+VERSION = "1.0"
+DB = os.environ.get("FINANCE_DB", "/root/finance/finance.db")
+DUTIES = ("reception.order_arrival", "shavez.order_followup")
+FLOOR_DEFAULT = "2026-10-01"
+DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+DDL = ("CREATE TABLE IF NOT EXISTS order_flow_due (duty TEXT PRIMARY KEY, n INTEGER NOT NULL, since TEXT, at TEXT NOT NULL, "
+       "ids TEXT, kit TEXT)")
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+
+def ensure(con):
+    con.execute(DDL)
+
+
+def staff_floor(con):
+    """aaj_kaam.staff_floor's rule: the setting aaj.from when it is a date, else 01-Oct-2026."""
+    try:
+        r = con.execute("SELECT value FROM setting WHERE key='aaj.from'").fetchone()
+    except sqlite3.Error:
+        r = None
+    v = str((r[0] if r else "") or "").strip()[:10]
+    return v if DAY_RE.match(v) else FLOOR_DEFAULT
+
+
+def _due_passed(r, now):
+    d = r.get("due_at")
+    return isinstance(d, dt.datetime) and now > d
+
+
+def calc(con, now=None):
+    """-> {duty: dict(n, since, ids)} from groups(). Raises on a fault (write() keeps the old rows then)."""
+    import order_flow as OF                                   # noqa: PLC0415 -- beside this file
+    now = now or dt.datetime.now()
+    rf = con.row_factory
+    try:
+        G = OF.groups(con, now, with_bills=False)
+    finally:
+        con.row_factory = rf
+    floor = staff_floor(con)
+    keep = lambda r: str(r.get("day") or "") >= floor and r.get("id")      # noqa: E731
+    late = [r for r in G["late"] if keep(r)]
+    short = []
+    for g in ("arr", "gap"):
+        for r in G[g]:
+            if keep(r) and _due_passed(r, now) and [l for l in (r.get("missing") or []) if l.get("state") in ("short", "part")]:
+                short.append(r)
+    def pack(rows):
+        rows = sorted({int(r["id"]): r for r in rows}.values(), key=lambda r: (str(r["day"]), int(r["id"])))
+        return dict(n=len(rows), since=(min(str(r["day"]) for r in rows) if rows else None), ids=[int(r["id"]) for r in rows])
+    return {"reception.order_arrival": pack(late), "shavez.order_followup": pack(late + short)}
+
+
+def write(db=DB, now=None):
+    con = sqlite3.connect(db, timeout=30)
+    try:
+        ensure(con)
+        con.commit()
+        res = calc(con, now)
+        at = (now or dt.datetime.now()).strftime("%Y-%m-%d %H:%M:%S")
+        with con:
+            for duty in DUTIES:
+                x = res[duty]
+                con.execute("INSERT INTO order_flow_due (duty, n, since, at, ids, kit) VALUES (?,?,?,?,?,?) "
+                            "ON CONFLICT(duty) DO UPDATE SET n=excluded.n, since=excluded.since, at=excluded.at, ids=excluded.ids, kit=excluded.kit",
+                            (duty, int(x["n"]), x["since"], at, ",".join(str(i) for i in x["ids"]), KIT))
+        return dict(at=at, **{d: dict(n=res[d]["n"], since=res[d]["since"]) for d in DUTIES})
+    finally:
+        con.close()
+
+
+def show(db=DB):
+    con = sqlite3.connect("file:%s?mode=ro" % db, uri=True, timeout=30)
+    try:
+        return [dict(duty=r[0], n=r[1], since=r[2], at=r[3]) for r in
+                con.execute("SELECT duty, n, since, at FROM order_flow_due ORDER BY duty")]
+    finally:
+        con.close()
+
+
+def main(argv):
+    cmd = argv[1] if len(argv) > 1 else "show"
+    if cmd == "write":
+        try:
+            print(json.dumps(write()))
+            return 0
+        except Exception as e:                                # noqa: BLE001 -- the stored rows stay as they were
+            print("%s write failed at %s: %r" % (KIT, dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), e))
+            return 1
+    if cmd == "calc":
+        con = sqlite3.connect(DB, timeout=30)
+        try:
+            ensure(con)
+            r = calc(con)
+            print(json.dumps({d: dict(n=r[d]["n"], since=r[d]["since"]) for d in DUTIES}))
+        finally:
+            con.close()
+        return 0
+    if cmd == "show":
+        print(json.dumps(show()))
+        return 0
+    print("usage: order_flow_due.py write|calc|show")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
