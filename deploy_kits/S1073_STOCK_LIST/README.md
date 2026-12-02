@@ -1,0 +1,10 @@
+# S1073_STOCK_LIST — K7: Stock check, a Stock list first (Sanjeevni S599, 02-Dec-2026)
+
+**What changes for him** on https://followup.dr-manoj.in/finance/stockcheck/ : under the title, a **Stock list** — every item of the one stock of record with its stock now, Marg's figure, its last count and its state; a search box; four filters (All · Need a look · Waiting for Marg · At zero, by the page's own rules). Then the page's bands in **four folded groups**, each with its counts on its line: *Yours to do* (the desk's summary, your list, today's counts, Darpan's counts) · *Waiting on Amir / others* (your write-offs with Amir, other corrections on their way, deliveries waiting for Marg) · *Need a look* (need a look, Marg behind a bill, no shelf figure yet) · *For reference* (consumables, the items that agree, the reports, Marg's vouchers). A chip pointing into a folded group opens it. The old "← Sanjeevni Hub" link goes (the bar carries the Hub and Back).
+
+**How:** read only. The list is drawn from the rows the page already reads (`/finance/stockcheck/api/rows`) — no new door, no new read. Nothing in the page is moved: its script redraws its two boxes wholesale and keys its guards on them, so the groups are laid by CSS only. The stock of record, `stock_figure.carried()` and `porders.detect_supplies` are not touched. KC-2 (FLACORT 6 → FLEMCORT 6, the aged arrival lines) is the next kit, not this one.
+
+**Files:** NEW `/root/finance/stock_list_page.py` · `/root/finance/order_flow.py` f6de053c → TO_PINS (an appended S1073 block on the bar's hook, after S1070).
+
+**Proof:** walk 6/6 — his real page drawn by stock_check's own route through a test Flask app, old files against new; the page's own markup and scripts byte-equal under the dress; control 3/3 red. jsdom 10/10 on the copy's desk and vouchers answers with 12 stand-in rows (the spine is out of reach in the VM): filters = the page's rules, each group opens only its own sections, chips open their group, no script error; control 9/10 red. 3 mutants killed.
+Rehearsal 10/10 (install · again · undo · FROM mismatch · forced red at [4/6] and [5/6] · DRY).
