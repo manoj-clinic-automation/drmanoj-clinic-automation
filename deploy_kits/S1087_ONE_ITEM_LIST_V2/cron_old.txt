@@ -1,0 +1,1 @@
+*/10 8-23 * * * cd /root/finance/spine && flock -n /tmp/spine.lock sh -c '/root/wa/venv/bin/python3 -B spine_evidence.py && /root/wa/venv/bin/python3 -B spine_build.py --readings readings --out spine.db --finance-db /root/finance/finance.db' >> /root/finance/spine/spine.log 2>&1 # S331_SPINE
