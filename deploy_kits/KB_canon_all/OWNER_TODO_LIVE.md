@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S601 close** (the parent, Opus 5.5, full EOS), 02-Dec-2026, evening — the parent's sections refreshed here (one change live; the salary flow waits your word); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S604 close** (the Sanjeevni chat), 03-Dec-2026, morning — the Sanjeevni sections refreshed here (the consolidation plan FINAL; its review on Fable next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S601 close** (the parent, Opus 5.5, full EOS), 02-Dec-2026, evening — the parent's sections refreshed here (one change live; the salary flow waits your word); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S597 close** (the Scan App chat), 02-Dec-2026, evening — the Scan App sections refreshed here (the R&M section live; first proofs and F-1956 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S603 close** (the Sanjeevni chat), 02-Dec-2026, evening — the Sanjeevni sections refreshed here (two kits live; step 2 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S602 close** (the Sanjeevni chat), 02-Dec-2026, afternoon — the Sanjeevni sections refreshed here (four kits live; F-1946 next); the other projects' sections as their closes left them.
@@ -1957,20 +1958,27 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S603 close (02-Dec, 20:2x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S604 close (03-Dec, 08:1x)
 
 1. **Publish the records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Ask Amir on his next visit:** enter R-0001 (L.K. Drug House, NEWTEL H 40), R-0003 (Shivaaz, VFER 500, 12 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (all on his card).
-3. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+2. **Next Sanjeevni session on Fable:** it reviews the consolidation plan before anything is built.
+3. **Ask Amir on his next visit:** enter R-0001 (L.K. Drug House, NEWTEL H 40), R-0003 (Shivaaz, VFER 500, 12 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (all on his card).
+4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S603 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S604 close
 
-1. Session 604: one item list — renames picked up from Marg's closing by themselves; old names out of the item ledger; the 3 doubled braces on Stock check joined.
-2. Then: one reader for order states (the 11 false "carried forward" lines); then the clean rewrite of the five most-patched files.
-3. Each session: the nightly check's report first; the K-C study; after Monday 14-Dec one recommendation.
+1. Session 607 (Fable): review `S604_CONSOLIDATION_PLAN.md` against the live data and code; settle it.
+2. Then step 2: one clean item list in the spine — Marg's names exactly, renames joined, the one-time list for you and Amir.
+3. Then the stock record, the order reader, the clean rewrites — in that order, nothing new in between.
+
+## ✅ DONE AT THE S604 CLOSE — 03-Dec-2026 (the Sanjeevni project)
+
+- The full consolidation plan written and saved (`S604_CONSOLIDATION_PLAN.md`), with the rules that keep every session on it.
+- The first nightly check read: 3 double rows, 5 ghost rows, 10 old names with old figures, 11 false carries — nothing grew.
+- Last night's bundle confirmed every Sanjeevni kit installed since 02-Dec.
 
 ## ✅ DONE AT THE S603 CLOSE — 02-Dec-2026 (the Sanjeevni project)
 
