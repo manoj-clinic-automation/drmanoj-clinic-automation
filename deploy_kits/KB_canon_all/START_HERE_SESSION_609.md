@@ -1,0 +1,11 @@
+# START HERE — SESSION 609 — written at the S608 close (the Sanjeevni chat), 03-Dec-2026 20:4x IST
+
+**Project: Sanjeevni — Pharmacy & Marg. Session 609 is RESERVED for this chat. The work: STEP 2 PART B of `S607_CONSOLIDATION_PLAN_v2.md` — 2f, the sale money per item read from the one item list.** Counters at this close: `D1242 · F-1965 · A-D214 · kit S1088 · session 610`. The session number is the chat's FIRST act (read the counter by field; pinned write — never a second whole read of `_numbers`, F-1964).
+
+0. **The open:** `OPEN_ROUTINE_v1` — the three folders; the day page (`python D:\Downloads\_kbtools\day_open.py --read`; re-run if not today's or a publish landed); a RED gate row re-read before believed (F-1940). D713 once.
+1. **First proofs (04-Dec):** the nightly report (00:20) — DOUBLE_ROW 0; UNSURE_RENAME · FLAG_OPEN · SALE_NO_ITEM 0; GHOST 2 / LEDGER_GHOST 8 expected (step 3). The 04-Dec bundle: `item_name.py` 8cf1987d · `spine/spine_build.py` 402a4d7a · `data_doctor.py` a493747c · crontab `# S331_SPINE S1087`. The spine log: `S1087 item_name join … joined 0` on every run after the first. The hold: `sysorder.on` 0 (D1240) — the system order stays off until step 4 and his word.
+2. **Read:** plan v2 §2f; `S607_PLAN_REVIEW.md` §2; `sale_attribution.py` (357 lines; build() uses `marg_spine.Spine.resolve` and `marg_item_discount` keyed by marg item_id); `item_name.py` (the reader).
+3. **The kit S1088 (2f):** `sale_attribution.py` resolves a sale line through the evidence spine (`sp_sale_line.k20` / `item_name.key_of`) and his rulings through the key of each ruled item (90 of 93 map directly; KNEE IMMOBILISER UNISON M / KNEE IMMOBILIZER UNISON L / XL through the rename memory); the old and new attribution compared on a copy (only the expected lines differ); the S229 nightly build kept one week, then off by a setting; the walk, control, mutants, rehearsal as S1087's (`03_WORKING_PAPERS\S608\S1087\` — reuse its layout and harness).
+4. **Then:** step 3 (one stock record — the item ledger on `current_name`) → step 4 (one order reader, F-1963; then the system-order restart on his word) → step 5.
+
+**Close:** `CLOSE_ROUTINE_v1` — copy `03_WORKING_PAPERS\S608\close_parts\mk_close_s608.py` and change what changed; `close_build.py` with `TZ=Asia/Kolkata`; `--place`; one board batch; project knowledge by file; the publish named once.

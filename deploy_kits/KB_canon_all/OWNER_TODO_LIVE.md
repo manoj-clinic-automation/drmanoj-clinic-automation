@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S607 close** (the Sanjeevni chat), 03-Dec-2026, morning — the Sanjeevni sections refreshed here (plan v2 FINAL on his OK; step 2 on Opus next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S608 close** (the Sanjeevni chat), 03-Dec-2026, evening — the Sanjeevni sections refreshed here (the system order held; step 2 part A live); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S607 close** (the Sanjeevni chat), 03-Dec-2026, morning — the Sanjeevni sections refreshed here (plan v2 FINAL on his OK; step 2 on Opus next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S604 close** (the Sanjeevni chat), 03-Dec-2026, morning — the Sanjeevni sections refreshed here (the consolidation plan FINAL; its review on Fable next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S601 close** (the parent, Opus 5.5, full EOS), 02-Dec-2026, evening — the parent's sections refreshed here (one change live; the salary flow waits your word); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S597 close** (the Scan App chat), 02-Dec-2026, evening — the Scan App sections refreshed here (the R&M section live; first proofs and F-1956 next); the other projects' sections as their closes left them.
@@ -1959,20 +1960,27 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S607 close (03-Dec, 09:3x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S608 close (03-Dec, 20:4x)
 
 1. **Publish the records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Next Sanjeevni session on Opus:** step 2 of the plan (one clean item list). It will bring you the three-line list (PREDNOSIS 8 · THIO Q AP TAB · I-FER 500 TAB) with suggested answers — nothing to do before then.
-3. **Ask Amir on his next visit:** enter R-0001 (L.K. Drug House, NEWTEL H 40), R-0003 (Shivaaz, VFER 500, 12 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (all on his card).
-4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+2. **In Marg, when convenient:** rename METHYL PREDNOSIS 8 back to PREDNOSIS 8 (your word 19:5x); the next closing settles it.
+3. **System orders are on hold** — nothing to do; Darpan orders from his Marg sheet. You will be asked only for the restart.
+4. **Ask Amir on his next visit:** enter R-0001 (L.K. Drug House, NEWTEL H 40), R-0003 (Shivaaz, VFER 500, 12 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (all on his card).
+5. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S607 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S608 close
 
-1. Session 608 (Opus): step 2 on plan v2 — the spine's current-name table and one name reader; the self-join; the three-line list and the morning flag; the second name register retired; the nightly counts.
-2. Then the stock record, the order reader, the clean rewrites — in that order, nothing new in between.
+1. Session 609: step 2 part B — the sale money per item read from the one item list; the old name register retired after a week.
+2. Then the stock record (the ledger and Stock check on Marg's current names), the order reader (then the system-order restart on your word), the clean rewrites — in that order.
+
+## ✅ DONE AT THE S608 CLOSE — 03-Dec-2026 (the Sanjeevni project)
+
+- Darpan's "random" print and reception's old lines explained: three separate system orders were running.
+- System orders held on your Yes; Darpan's Marg sheet road back (live 19:02).
+- One item list, part one, live (20:10): renames in Marg joined by the system itself; the three 10-Oct renames joined; your three answers kept.
 
 ## ✅ DONE AT THE S607 CLOSE — 03-Dec-2026 (the Sanjeevni project)
 
