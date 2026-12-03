@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S604 close** (the Sanjeevni chat), 03-Dec-2026, morning — the Sanjeevni sections refreshed here (the consolidation plan FINAL; its review on Fable next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S607 close** (the Sanjeevni chat), 03-Dec-2026, morning — the Sanjeevni sections refreshed here (plan v2 FINAL on his OK; step 2 on Opus next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S604 close** (the Sanjeevni chat), 03-Dec-2026, morning — the Sanjeevni sections refreshed here (the consolidation plan FINAL; its review on Fable next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S601 close** (the parent, Opus 5.5, full EOS), 02-Dec-2026, evening — the parent's sections refreshed here (one change live; the salary flow waits your word); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S597 close** (the Scan App chat), 02-Dec-2026, evening — the Scan App sections refreshed here (the R&M section live; first proofs and F-1956 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S603 close** (the Sanjeevni chat), 02-Dec-2026, evening — the Sanjeevni sections refreshed here (two kits live; step 2 next); the other projects' sections as their closes left them.
@@ -1958,21 +1959,26 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S604 close (03-Dec, 08:1x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S607 close (03-Dec, 09:3x)
 
 1. **Publish the records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Next Sanjeevni session on Fable:** it reviews the consolidation plan before anything is built.
+2. **Next Sanjeevni session on Opus:** step 2 of the plan (one clean item list). It will bring you the three-line list (PREDNOSIS 8 · THIO Q AP TAB · I-FER 500 TAB) with suggested answers — nothing to do before then.
 3. **Ask Amir on his next visit:** enter R-0001 (L.K. Drug House, NEWTEL H 40), R-0003 (Shivaaz, VFER 500, 12 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (all on his card).
 4. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S604 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S607 close
 
-1. Session 607 (Fable): review `S604_CONSOLIDATION_PLAN.md` against the live data and code; settle it.
-2. Then step 2: one clean item list in the spine — Marg's names exactly, renames joined, the one-time list for you and Amir.
-3. Then the stock record, the order reader, the clean rewrites — in that order, nothing new in between.
+1. Session 608 (Opus): step 2 on plan v2 — the spine's current-name table and one name reader; the self-join; the three-line list and the morning flag; the second name register retired; the nightly counts.
+2. Then the stock record, the order reader, the clean rewrites — in that order, nothing new in between.
+
+## ✅ DONE AT THE S607 CLOSE — 03-Dec-2026 (the Sanjeevni project)
+
+- The consolidation plan reviewed against the live code and a spine rebuilt from your own Marg archive; four corrections found and written in.
+- Plan v2 made final on your OK (09:24) — it now governs every pharmacy build until step 5 closes.
+- Today's 392 names checked: no 20-letter clash, no long name hiding a size; the one-time list is three lines.
 
 ## ✅ DONE AT THE S604 CLOSE — 03-Dec-2026 (the Sanjeevni project)
 
