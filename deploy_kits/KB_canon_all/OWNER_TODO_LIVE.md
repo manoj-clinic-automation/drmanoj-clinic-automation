@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S610 close** (the Sanjeevni chat), 04-Dec-2026, morning — the Sanjeevni sections refreshed here (step 3 live; step 4 planned, Fable reviews); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S611 close** (the Sanjeevni chat), 04-Dec-2026, morning — the Sanjeevni sections refreshed here (step 4 plan v2 final; K4a next on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S610 close** (the Sanjeevni chat), 04-Dec-2026, morning — the Sanjeevni sections refreshed here (step 3 live; step 4 planned, Fable reviews); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S609 close** (the Sanjeevni chat), 03-Dec-2026, night — the Sanjeevni sections refreshed here (step 2f live; step 3 analysed); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S608 close** (the Sanjeevni chat), 03-Dec-2026, evening — the Sanjeevni sections refreshed here (the system order held; step 2 part A live); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S607 close** (the Sanjeevni chat), 03-Dec-2026, morning — the Sanjeevni sections refreshed here (plan v2 FINAL on his OK; step 2 on Opus next); the other projects' sections as their closes left them.
@@ -1962,21 +1963,27 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S610 close (04-Dec, 08:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S611 close (04-Dec, 09:5x)
 
 1. **Publish the records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **System orders are on hold** — nothing to do; Darpan orders from his Marg sheet. You will be asked only for the restart (after step 4).
-3. **Next session (Fable):** the review of the step 4 plan; your OK on it before any build.
+2. **System orders are on hold** — nothing to do; Darpan orders from his Marg sheet. You will be asked only for the restart (K4d, after the book is on the pages).
+3. **Next session (Opus, today):** step 4's K4a — the shadow order book. Your look at board v2 only if a screen changes from v1.
 4. **Ask Amir on his next visit:** enter R-0001 (L.K. Drug House, NEWTEL H 40), R-0003 (Shivaaz, VFER 500, 12 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (all on his card).
 5. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S610 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S611 close
 
-1. Session 611 (Fable): review `S610_STEP4_PLAN.md`; the plan final on your word. The first session after 05-Dec 03:30 reads step 3's proof (the nightly check).
-2. Then step 4 (one order book) by Opus, a mock-up of the screens first; then the system-order restart on your word; then step 5 (the clean rewrites).
+1. Session 612 (Opus): K4a on `S611_STEP4_PLAN_v2.md` — the shadow book, proven on a copy, installed read-only. The first session after 05-Dec 03:30 reads step 3's proof; nothing past K4a before it reads 0.
+2. Then K4b-1 (your screens, rule 12 included) → K4b-2 (duties, console) → K4c (questions, writers, extra taps go) → K4d (the restart on your word); then step 5.
+
+## ✅ DONE AT THE S611 CLOSE — 04-Dec-2026 (the Sanjeevni project)
+
+- The step 4 plan reviewed against the data; six corrections; plan v2 final on your OK (09:41).
+- Your 09:27 asks analysed and placed as rule 12 (stock on every order line; Darpan adds by search with stock and auto dealer; a Marg sheet merges into the one list).
+- The board of the four screens published for your look.
 
 ## ✅ DONE AT THE S610 CLOSE — 04-Dec-2026 (the Sanjeevni project)
 
