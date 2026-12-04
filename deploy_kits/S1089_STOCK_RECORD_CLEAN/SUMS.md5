@@ -1,0 +1,11 @@
+02756d8a19d2786c081abc39bb5a9457  KIT_ID.txt
+0f04abfa91022adad6677cb4da760b5e  TO_PINS.md5
+923ab72ee9335411b4c6ae8f157919c2  FROM_PINS.md5
+e68d89631cc389296815960b73073451  stock_record.py
+0b33b25400a74b056d1fb0deeb82b1ca  item_ledger.py
+cff4423d8d457d786cfa1e1b00742227  data_doctor.py
+d653abed1e9adb6bce4543fbff9788bb  walk_s1089.py
+ba9bbc856e1d254b3ee9a8514a14d140  install_S1089_STOCK_RECORD_CLEAN.sh
+7d8dbdc3f542fe77bc6c93d03461eabb  undo_s1089.sh
+3e86d91e5150b15fd6d3825b3e4f3cb6  rehearse_s1089.sh
+e26d0ed22706e7e067af18cb1306bc1d  README.md

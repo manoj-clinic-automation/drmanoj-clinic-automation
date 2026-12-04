@@ -1,0 +1,12 @@
+# START HERE — SESSION 610 — written at the S609 close (the Sanjeevni chat), 03-Dec-2026 21:2x IST
+
+**Project: Sanjeevni — Pharmacy & Marg. Session 610 is RESERVED for this chat. The work: STEP 3 of `S607_CONSOLIDATION_PLAN_v2.md` — one clean stock record — on `S609_STEP3_PLAN.md`.** Counters at this close: `D1243 · F-1967 · A-D215 · kit S1089 · session 611`. The session number is the chat's FIRST act (one read of `_numbers`; every later write pinned to the version you wrote — F-1964).
+
+0. **The open:** `OPEN_ROUTINE_v1` — the three folders; the day page (`python D:\Downloads\_kbtools\day_open.py --read`; re-run if not today's or a publish landed); a RED gate row re-read before believed (F-1940). D713 once.
+1. **First proofs (04-Dec) — they decide whether step 3 may be built (rule 0.1):** the nightly report (00:20): DOUBLE_ROW 0 · UNSURE_RENAME 0 · FLAG_OPEN 0 · SALE_NO_ITEM 0 → step 2 CLOSED (write it in the records). GHOST_ROW / LEDGER_GHOST are step 3's. The 04-Dec bundle: `item_name.py` 8cf1987d · `spine/spine_build.py` 402a4d7a · `data_doctor.py` a493747c · `sale_attribution.py` S1088 TO · crontab `# S331_SPINE S1087`. `sale_attrib_run.notes` 'v2.0 S1088' on the 23:55 run. PREDNOSIS 8 live in the 04-Dec closing, METHYL PREDNOSIS 8 gone at 0. The hold: `sysorder.on` 0 (D1240).
+2. **Read:** `S609_STEP3_PLAN.md` (the yardstick, the reader census, K3a – K3d); plan v2 §3; `stock_record.py` (820 lines, v1.3 + one S1040 wrapper); `item_ledger.py` (1,755 lines; find() / item() lines 229 – 258 are the two spots his screen shows).
+3. **First, his look:** a one-board mock-up of the item ledger's search result and the old-names history line (rule 0.9) — his OK before K3b.
+4. **Kits:** K3a `stock_record.py` v2.0 clean → K3b the item ledger clean → K3c the Hub arrival panel + the order list's stock on the record → K3d the nightly PAGE_FIGURE count. Each proven side by side on a copy (every agreeing item identical; the shop's total identical), walk / control / mutants / rehearsal as S1088's (`03_WORKING_PAPERS\S609\S1088\` — the layout and harness to reuse; the VM spine is rebuilt from the PC's MargArchive with `spine_evidence.py --source`).
+5. **Then:** step 4 (one order reader, F-1963; the system-order restart on his word) → step 5 (F-1965 with it).
+
+**Close:** `CLOSE_ROUTINE_v1` — copy `03_WORKING_PAPERS\S609\close_parts\mk_close_s609.py` and change what changed; `close_build.py` with `TZ=Asia/Kolkata`; `--place`; one board batch; project knowledge by file; the publish named once.
