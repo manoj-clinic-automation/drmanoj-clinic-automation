@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S609 close** (the Sanjeevni chat), 03-Dec-2026, night — the Sanjeevni sections refreshed here (step 2f live; step 3 analysed); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S610 close** (the Sanjeevni chat), 04-Dec-2026, morning — the Sanjeevni sections refreshed here (step 3 live; step 4 planned, Fable reviews); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S609 close** (the Sanjeevni chat), 03-Dec-2026, night — the Sanjeevni sections refreshed here (step 2f live; step 3 analysed); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S608 close** (the Sanjeevni chat), 03-Dec-2026, evening — the Sanjeevni sections refreshed here (the system order held; step 2 part A live); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S607 close** (the Sanjeevni chat), 03-Dec-2026, morning — the Sanjeevni sections refreshed here (plan v2 FINAL on his OK; step 2 on Opus next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S604 close** (the Sanjeevni chat), 03-Dec-2026, morning — the Sanjeevni sections refreshed here (the consolidation plan FINAL; its review on Fable next); the other projects' sections as their closes left them.
@@ -1961,21 +1962,27 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S609 close (03-Dec, 21:2x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S610 close (04-Dec, 08:5x)
 
 1. **Publish the records:** double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **System orders are on hold** — nothing to do; Darpan orders from his Marg sheet. You will be asked only for the restart.
-3. **Next session:** one small mock-up of the item ledger (search result + old-names line) for your OK.
+2. **System orders are on hold** — nothing to do; Darpan orders from his Marg sheet. You will be asked only for the restart (after step 4).
+3. **Next session (Fable):** the review of the step 4 plan; your OK on it before any build.
 4. **Ask Amir on his next visit:** enter R-0001 (L.K. Drug House, NEWTEL H 40), R-0003 (Shivaaz, VFER 500, 12 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (all on his card).
 5. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S609 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S610 close
 
-1. Session 610: step 3 — one clean stock record; the item ledger and Stock check on Marg's current names; the Hub and the order list reading the record (after the 00:20 check confirms step 2).
-2. Then the order reader (then the system-order restart on your word), the clean rewrites — in that order.
+1. Session 611 (Fable): review `S610_STEP4_PLAN.md`; the plan final on your word. The first session after 05-Dec 03:30 reads step 3's proof (the nightly check).
+2. Then step 4 (one order book) by Opus, a mock-up of the screens first; then the system-order restart on your word; then step 5 (the clean rewrites).
+
+## ✅ DONE AT THE S610 CLOSE — 04-Dec-2026 (the Sanjeevni project)
+
+- Step 2 closed (the item list): confirmed by the night check.
+- Step 3 live (07:37): the clean stock record; the item ledger on Marg's current names with "N purchased (Marg entry pending)" — as your mock-up.
+- The ordering system reviewed in full; the step 4 plan written with your rulings (`S610_STEP4_PLAN.md`).
 
 ## ✅ DONE AT THE S609 CLOSE — 03-Dec-2026 (the Sanjeevni project)
 
