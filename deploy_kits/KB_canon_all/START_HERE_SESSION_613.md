@@ -1,0 +1,12 @@
+# START HERE — SESSION 613 — written at the S612 close (the Sanjeevni chat), 04-Dec-2026 20:4x IST
+
+**Project: Sanjeevni — Pharmacy & Marg. Session 613 is RESERVED for this chat. The work: step 3's proof (only after 05-Dec 03:30 IST), then the order book's first full day read on the 05-Dec copy — F-1978 first. Nothing past K4a until both are clean.** Counters at this close: `D1249 · F-1980 · A-D218 · kit S1095 · session 614`. The session number is the chat's FIRST act (one read of `_numbers`; every later write pinned to the version you wrote — F-1964).
+
+0. **The open:** `OPEN_ROUTINE_v1` — the three folders; the day page (`python D:\Downloads\_kbtools\day_open.py --read`; re-run if not today's or a publish landed); a RED gate row re-read before believed (F-1940). D713 once.
+1. **Step 3's proof (after 05-Dec 03:30):** the 05-Dec database copy (device VM, D656): `doctor_run` newest — GHOST_ROW 0 · LEDGER_GHOST 0 · PAGE_FIGURE 0 → step 3 CLOSED (write it in the records); GONE_HOLDS read and judged. The 05-Dec bundle: `stock_record.py` e68d8963 · `item_ledger.py` 0b33b254 · `data_doctor.py` 9d8b4383 · NEW `order_book.py` f6b68487 · `scan_register.py` 4b3647f8 · crontab `# S1090_ORDER_BOOK` → CONFIRMED.
+2. **The book's first day** (`order_book_line` / `order_book_event` / `order_book_run` on the copy): **F-1978** — line 341 VOLITRA (order 137) reads on the way though B-0373 lists it: find which event the book missed; the 18 flags one by one; ORDER_AGREE 13 line by line (which page is wrong, which the book); NO_REASON 0; FALSE_CARRY 6. A book fault → a K4a fix kit (number from `_numbers`), walked on the real papers first (F-1974: read the paper before the test).
+3. **Then step 4 on `S611_STEP4_PLAN_v2.md`, each on his word:** board v2 only if a screen changes; K4b-1 · K4b-2 (PLANNED lines first) · K4c · K4d (D1240).
+4. **Row 7 (light):** Mannat's reply or corrected summary; the reminders begin 07-Dec.
+5. **Read:** `S611_STEP4_PLAN_v2.md` · `S611_STEP4_REVIEW.md` · `S610_STEP4_ANALYSIS.md` · the Book §15DQ (S1090 – S1094) · `S607_CONSOLIDATION_PLAN_v2.md` rules 0.1 – 0.9.
+
+**Close:** `CLOSE_ROUTINE_v1` — copy `03_WORKING_PAPERS\S612\close_parts\mk_close_s612.py` (full EOS with kits and the Book) and change what changed; `close_build.py` with `TZ=Asia/Kolkata`; `--place`; one board batch; project knowledge by file; the publish named once. A long proof in the device VM in steps of one call each (F-1967).
