@@ -276,7 +276,7 @@ def ev_scans(con, since, assets=True):
                             continue
                         if any(str(w).startswith("probably already in Marg") for w in (x.get("why") or [])):
                             continue
-                        lines = [(str(l.get("name") or ""), l.get("qty")) for l in (x.get("lines") or []) if str(l.get("name") or "").strip()]
+                        lines = [(str(l.get("name") or ""), _qf(l)) for l in (x.get("lines") or []) if str(l.get("name") or "").strip()]
                         if not lines:
                             continue
                         sid = int(x["id"])
@@ -304,6 +304,45 @@ def ev_scans(con, since, assets=True):
                 continue
             unread.append(dict(order_id=int(oid), scan_id=int(sid), stamp=str(stamp or ""), at=str(sat or tat or "")[:19]))
     return read, unread
+
+
+def _qf(l):
+    """A read line's packs: the quantity plus the free goods (the bill's two columns; Marg's lines are counted the same way)."""
+    try:
+        q = float(l.get("qty")) if l.get("qty") not in (None, "") else None
+    except (TypeError, ValueError):
+        return None
+    try:
+        f = float(l.get("free") or 0)
+    except (TypeError, ValueError):
+        f = 0.0
+    return None if q is None else q + max(0.0, f)
+
+
+SIZES = {"XS", "S", "M", "L", "XL", "XXL", "XXXL", "2XL", "3XL", "4XL", "UNI", "UNIVERSAL", "LEFT", "RIGHT", "LT", "RT"}
+
+
+def near(read, item):
+    """The book's second scan-name test, for a read line the estate's matcher left unpaired: med_names.loose (0.9 and above), else -- for a
+    printed orthotic name -- the brand in brackets dropped, every word a prefix (3 letters at least) of a word of the other name, at least two
+    such words, and the sizes and numbers exactly equal ('(Unison) Knee Supp Hinged M' = KNEE SUPPORT M HINGED; never its XL)."""
+    try:
+        import med_names as MN                                   # noqa: PLC0415
+        if MN.loose(read, item) >= 0.9:
+            return True
+    except Exception:                                             # noqa: BLE001
+        pass
+    def split(t):
+        t = re.sub(r"\([^)]*\)|<[^>]*>", " ", str(t or "").upper())
+        ws = [w for w in re.split(r"[^A-Z0-9]+", t) if w]
+        return [w for w in ws if w not in SIZES and not re.search(r"\d", w)], sorted(w for w in ws if w in SIZES or re.search(r"\d", w))
+    a, sa = split(read)
+    b, sb = split(item)
+    if sa != sb or len(a) < 2 or len(b) < 2:
+        return False
+    small, big = (a, b) if len(a) <= len(b) else (b, a)
+    hits = [w for w in small if len(w) >= 3 and any(x.startswith(w) or w.startswith(x) for x in big if len(x) >= 3)]
+    return len(hits) == len(small) and len(hits) >= 2
 
 
 def ev_oos(con):
@@ -461,6 +500,9 @@ def _build(con, now, today, since, K, assets, scans):
             ks = K.keyset(r["item"])
             hit = [x for x in xs if pairs.get(x["line_id"]) == j]
             hit += [x for x in xs if x not in hit and x["line_id"] not in pairs and x["keys"] & ks]
+            if not hit:                                           # a second batch of a paired item, or a printed name the matcher missed
+                nr = [x for x in xs if room(x, day) > 0 and near(r["item"], x["item"])]
+                hit = nr if len({x["item"] for x in nr}) == 1 else []
             left = give(r, hit, "scan %s %s" % (r.get("stamp") or sid, ddmm(day))) if hit else r["qty"]
             if not hit or (left and left > 0 and j not in taken):
                 loose.append(dict(r, qty=left))                   # only a scan's line can flag: the flag clears when the bill is in Marg

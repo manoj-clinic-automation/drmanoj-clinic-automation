@@ -99,10 +99,11 @@ def has(lid, stamp):
     """the line came on that scan -- or, once Amir has entered the bill, on its Marg bill"""
     v = lines.get(str(lid))
     return bool(v) and (stamp in v[1] or "on bill" in v[1])
-ok4 = has(363, "B-0373") and lines.get("363", [""])[0] == "came" and has(364, "B-0382") and has(365, "B-0382") and has(366, "B-0382") \
-    and has(368, "B-0399") and lines.get("368", [""])[0] in ("came", "still_to_come")
-say(ok4, "W04", "the mis-tied scans: POWERGESIC (o147) %s . KNEE SUPPORT M / L S BELT XXL / XXXL (o148) %s . DYNAPAR (o150) %s"
-    % ((lines.get("363") or ["-", "-"])[1][:60], (lines.get("364") or ["-", "-"])[1][:60], (lines.get("368") or ["-", "-"])[1][:70]))
+ok4 = has(363, "B-0373") and lines.get("363", [""])[0] == "came" and has(364, "B-0382") and lines.get("364", [""])[0] == "came" \
+    and lines.get("365", [""])[0] == "came" and lines.get("366", [""])[0] == "came" and has(368, "B-0399") and lines.get("368", [""])[0] in ("came", "still_to_come")
+say(ok4, "W04", "the mis-tied scans: POWERGESIC (o147) %s . KNEE SUPPORT M (o148) %s (its belts: %s) . DYNAPAR (o150) %s"
+    % ((lines.get("363") or ["-", "-"])[1][:60], (lines.get("364") or ["-", "-"])[1][:60], (lines.get("365") or ["-", "-"])[1][:40],
+       (lines.get("368") or ["-", "-"])[1][:70]))
 
 # ---- W05 I-1: the order list's finished lines read finished; the two the data still argues printed
 fin5 = {k: (lines.get(k) or ["-"])[0] for k in ("289", "298", "361")}
@@ -136,21 +137,29 @@ con = sqlite3.connect(sys.argv[1])
 read = [dict(src='scan', sn='JANTA PHARMACEUTICALS', bill_no='W7', day='2026-12-01', at='2026-12-01T18:37:00', item='VOLITRA APS SPRAY', qty=10.0, scan_id=-7, stamp='B-W07'),
         dict(src='scan', sn='JANTA PHARMACEUTICALS', bill_no='W7', day='2026-12-01', at='2026-12-01T18:37:00', item='POWERGESIC 100 PATCH', qty=5.0, scan_id=-7, stamp='B-W07'),
         dict(src='scan', sn='JANTA PHARMACEUTICALS', bill_no='W7', day='2026-12-01', at='2026-12-01T18:37:00', item='ZZWALK MADEUP 9', qty=3.0, scan_id=-7, stamp='B-W07'),
-        dict(src='scan', sn='BASS PHARMA DISTRIBUTORS PVT LTD', bill_no='W7b', day='2026-12-03', at='2026-12-03T18:47:00', item='DYNAPAR QPS PLUS', qty=20.0, scan_id=-8, stamp='B-W08')]
+        dict(src='scan', sn='BASS PHARMA DISTRIBUTORS PVT LTD', bill_no='W7b', day='2026-12-03', at='2026-12-03T18:47:00', item='DYNAPAR QPS PLUS', qty=11.0, scan_id=-8, stamp='B-W08'),
+        dict(src='scan', sn='BASS PHARMA DISTRIBUTORS PVT LTD', bill_no='W7b', day='2026-12-03', at='2026-12-03T18:47:00', item='DYNAPAR QPS PLUS <Lot>', qty=3.0, scan_id=-8, stamp='B-W08'),
+        dict(src='scan', sn='YUVIKA SURGICALS', bill_no='W7c', day='2026-12-02', at='2026-12-02T17:38:00', item='(Unison) Knee Supp Hinged M', qty=2.0, scan_id=-9, stamp='B-W09'),
+        dict(src='scan', sn='YUVIKA SURGICALS', bill_no='W7c', day='2026-12-02', at='2026-12-02T17:38:00', item='(Unison) Knee Supp Hinged XL', qty=1.0, scan_id=-9, stamp='B-W09')]
 R = B.build(con, assets=False, scans=(read, []))
 L = {l['line_id']: l for l in R['lines']}
 print(json.dumps(dict(v341=[L[341]['state'], L[341]['reason']], v363=[L[363]['state'], L[363]['reason']], v361=[L[361]['state'], L[361]['reason']],
-                      v368=[L[368]['state'], L[368]['reason']], flags=R['flags'])))
+                      v368=[L[368]['state'], L[368]['reason']], v364=[L[364]['state'], L[364]['reason']], v360=[L[360]['state'], L[360]['reason']],
+                      flags=R['flags'], qf=B._qf(dict(qty='10', free='1')), near=[B.near('(Unison) Knee Supp Hinged XL', 'KNEE SUPPORT M HINGED'),
+                      B.near('DYNAPAR QPS PLUS <Lot>', 'DYNAPAR QPS PLUS')])))
 """
 b7, e7 = py(FIN, d1, INJ, (d1,))
 b7 = b7 or {}
 f7 = [f for f in b7.get("flags") or [] if f.get("item") == "ZZWALK MADEUP 9"]
 ok7 = bool(b7) and b7["v341"][0] == "came" and "B-W07" in b7["v341"][1] and b7["v363"][0] == "came" and "B-W07" in b7["v363"][1] \
-    and b7["v361"][0] == "dropped" and "ordered again" in b7["v361"][1] and b7["v368"][0] == "came" and "B-W08" in b7["v368"][1] and len(f7) == 1
+    and b7["v361"][0] == "dropped" and "ordered again" in b7["v361"][1] and b7["v368"][0] == "still_to_come" and "14 of 20" in b7["v368"][1] \
+    and "B-W08" in b7["v368"][1] and b7["v364"][0] == "came" and "B-W09" in b7["v364"][1] and b7["v360"][0] == "came" and "B-W09" in b7["v360"][1] and len(f7) == 1 \
+    and b7.get("qf") == 11.0 and b7.get("near") == [False, True]
 if not ok7:
     print("   W07 detail: %s" % json.dumps(b7)[:600])
-say(ok7, "W07", "read lines: VOLITRA o137 + POWERGESIC o147 from one Janta scan (%s / %s); Bass DYNAPAR to o150, never the superseded o145 (%s); "
-    "a medicine nobody ordered flags once (%s)" % ((b7.get("v341") or ["-"])[0], (b7.get("v363") or ["-"])[0], (b7.get("v361") or ["-", "-"])[1][:30],
+say(ok7, "W07", "read lines: VOLITRA o137 + POWERGESIC o147 from one Janta scan (%s / %s); Bass DYNAPAR's two batches + free to o150 (%s), never the "
+    "superseded o145 (%s); a printed '(Unison) Knee Supp Hinged M / XL' to o148 / o144 only by size; a medicine nobody ordered flags once (%s)"
+    % ((b7.get("v341") or ["-"])[0], (b7.get("v363") or ["-"])[0], (b7.get("v368") or ["-", "-"])[1][:14], (b7.get("v361") or ["-", "-"])[1][:30],
                                                  (f7[0]["why"][:50] if f7 else "no flag %s" % (e7 or "")[-120:])))
 
 # ---- W08 the switches: book.on 0 and ALL_OFF -> nothing built (the tables as they were)

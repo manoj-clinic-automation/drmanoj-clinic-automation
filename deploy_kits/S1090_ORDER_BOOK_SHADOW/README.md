@@ -19,5 +19,7 @@ Cron `# S1090_ORDER_BOOK`: the book every 10 minutes 08:00–22:50 and at 00:12 
 **Undo:** `bash /tmp/s1090kit/undo_s1090.sh` — the two crontab lines out, data_doctor.py back to cff4423d, order_book.py set aside.
 
 **Proven (device VM, the 04-Dec 03:20 copy + a spine rebuilt from the PC's MargArchive, no assets.db):** walk 12/12 · control 11/12 red ·
-4 mutants killed · rehearsal on a made-up root. The scan READ path is proven on made-up read lines (W07) and on the server's real scans by the
-installer's own walk on a copy of the live data.
+5 mutants killed · rehearsal 9/9 on a made-up root. The first server run (10:55 IST) stopped itself at [3/6], nothing installed: the real B-0382
+reads "(Unison) Knee Supp Hinged M" (no matcher paired it) and B-0399 carries two batches + 1 free. Fixed: near() (brand dropped, sizes exact)
+and free goods counted; W04 asks only what the paper shows (the o148 belts came with reception's tap, not on B-0382). The server's own walk on a
+copy of the live data, with the real scans, is the proof of the read path.
