@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S613 close** (the Sanjeevni chat), 05-Dec-2026, morning — the Sanjeevni sections refreshed here (the feeds restored; step 3 closed; tonight's review on Fable); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S615 close** (the Sanjeevni chat), 05-Dec-2026, evening — the Sanjeevni sections refreshed here (November's bills on their papers; tonight's coordinated review on Fable); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S605 close** (the Scan App chat), 05-Dec-2026, evening — the Scan App sections refreshed here (S1091 live; the fault list; 616 Fable's correction plan); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S613 close** (the Sanjeevni chat), 05-Dec-2026, morning — the Sanjeevni sections refreshed here (the feeds restored; step 3 closed; tonight's review on Fable); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S612 close** (the Sanjeevni chat), 04-Dec-2026, evening — the Sanjeevni sections refreshed here (K4a live; row 7 put right; the dealer WhatsApp; Bass linked); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S611 close** (the Sanjeevni chat), 04-Dec-2026, morning — the Sanjeevni sections refreshed here (step 4 plan v2 final; K4a next on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S610 close** (the Sanjeevni chat), 04-Dec-2026, morning — the Sanjeevni sections refreshed here (step 3 live; step 4 planned, Fable reviews); the other projects' sections as their closes left them.
@@ -397,9 +399,9 @@
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S597 close (02-Dec, 20:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S605 close (05-Dec, 18:0x)
 
-*Detail: `S597_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_605.md`.*
+*Detail: `S605_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_616.md` (Fable — the correction plan, no build).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -447,14 +449,28 @@ https://followup.dr-manoj.in/scanapp/desk?open=318
 https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 ```
 
-**8 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
+**8 · One folder to delete when convenient:** a leftover Python cache I could not delete.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S597 close
+```
+D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
+```
 
-**Every build follows `BUILD_NORM_v1` (D704).**
+**9 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-1. **First proofs** — the 03-Dec bundle confirms the five R&M pins; the first real refill read live.
-2. **F-1956** — an R&M job's "Paid?" and the desk's payment mark for the same bill: one truth (a mock-up first if your screen changes).
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S605 close
+
+**Every build follows `BUILD_NORM_v1` (D704) and Rule 0: its readers in every lane named and walked before the install.**
+
+1. **Session 616 (Fable): the analysis and the correction plan** — one duplicate rule (F-1985); the paper's kind at the desk, incl. a pharmacy dealer's summary and an estimate (F-1986, a mock-up first); the "second scan" of a re-issue (owner named); the 29-Sep misreads; a nightly read copy of the scan app's database. No build.
+2. **Then the build, on your OK** — kit by kit, in the plan's order.
+3. **Carried:** the R&M first proofs (the first real refill read live) · F-1956 (R&M "Paid?" and the desk's payment mark — one truth).
+
+## ✅ DONE AT THE S605 CLOSE — 04 → 05-Dec-2026 (the Scan App project)
+
+- ~~**The November statements wrongly marked as duplicates (Sanjeevni's find)**~~ — fixed at the root by S1091 (live 12:23 04-Dec): B-0391 and B-0392 back, 12 wrong flags gone, B-0397's dealer L.K. Drug House on your word.
+- ~~**"How did this happen — patched or thorough?"**~~ — answered 04-Dec; the one wrong figure in that answer corrected in the brief.
+- ~~**Sanjeevni's other faults added to the list**~~ — 9 items, the order decided; your hub rule standing.
+- **Corrected on the way, my side:** a drift figure said without reading the record (corrected); the board's numbers document read whole three times; one stale file copy caught by the rehearsal.
 
 ## ✅ DONE AT THE S597 CLOSE — 02-Dec-2026 (the Scan App project)
 
@@ -1965,22 +1981,28 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S613 close (05-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S615 close (05-Dec, evening)
 
-1. **After 10:30 pm tonight:** open a new chat in this project on **Fable** and type `START` — the plan's review and the system hunt (nothing built).
+1. **After 10:30 pm tonight:** open a new chat in this project on **Fable** and type `START` — the review and the hunt, coordinated with the Scan App's own (nothing built).
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Mannat Pharma:** when their corrected summary comes, reception scans it as usual — the line clears by itself.
-4. **System orders are on hold** — nothing to do; you will be asked only for the restart (after step 4).
-5. **Ask Amir on his next visit:** enter R-0001 (L.K. Drug House, NEWTEL H 40), R-0003 (Shivaaz, VFER 500, 12 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (all on his card); Yuvika bill 803 at ₹1,410.
+3. **Ask Amir:** Gunina's bill **103255 → 103225** in Marg (the paper reads 103225); on his next visit, enter R-0001 (L.K., NEWTEL H 40), R-0003 (Shivaaz, V FER 500) and the Tynor ankle binder L bill of 20-Nov.
+4. **Mannat Pharma:** when their corrected summary comes, reception scans it as usual — the line clears by itself.
+5. **System orders are on hold** — nothing to do; you will be asked only for the restart (after step 4).
 6. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S613 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S615 close
 
-1. Tonight (Fable): was anything ordered on Friday 04-Dec; the review of the bill-name map plan; the hunt for faults nothing catches yet — two papers for you.
-2. Then, on your word (Opus): the bill-name map; the order book re-run on it; then step 4's screens one at a time; then step 5.
+1. Tonight (Fable, with the Scan App): who owns each shared rule; A8; the bill-name map plan's review; the hunt with today's findings — papers for you, nothing built.
+2. Then, on your word (Opus): the corrections in the plan's order (the bill-name map; the second-scan rules; the right paths for returns, Marg typos and estimates); then step 4's screens; then step 5.
+
+## ✅ DONE AT THE S615 CLOSE — 05-Dec-2026 (the Sanjeevni project)
+
+- Your three Marg exports read; Yuvika 803 confirmed at Rs 1,410 (the dealer's corrected bill).
+- Yuvika 803 and Saisun's 27-Nov bill moved to their right papers (S1095) — November: every bill matches its paper.
+- December's "With reception" list and the sorting desk read; the faults written for tonight, the desk's sent to the Scan App.
 
 ## ✅ DONE AT THE S613 CLOSE — 05-Dec-2026 (the Sanjeevni project)
 
