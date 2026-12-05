@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S612 close** (the Sanjeevni chat), 04-Dec-2026, evening — the Sanjeevni sections refreshed here (K4a live; row 7 put right; the dealer WhatsApp; Bass linked); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S613 close** (the Sanjeevni chat), 05-Dec-2026, morning — the Sanjeevni sections refreshed here (the feeds restored; step 3 closed; tonight's review on Fable); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S612 close** (the Sanjeevni chat), 04-Dec-2026, evening — the Sanjeevni sections refreshed here (K4a live; row 7 put right; the dealer WhatsApp; Bass linked); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S611 close** (the Sanjeevni chat), 04-Dec-2026, morning — the Sanjeevni sections refreshed here (step 4 plan v2 final; K4a next on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S610 close** (the Sanjeevni chat), 04-Dec-2026, morning — the Sanjeevni sections refreshed here (step 3 live; step 4 planned, Fable reviews); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S609 close** (the Sanjeevni chat), 03-Dec-2026, night — the Sanjeevni sections refreshed here (step 2f live; step 3 analysed); the other projects' sections as their closes left them.
@@ -1964,21 +1965,29 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S612 close (04-Dec, 20:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S613 close (05-Dec, morning)
 
-1. **Publish the records:** double-click on manojz — nothing follows it.
+1. **After 10:30 pm tonight:** open a new chat in this project on **Fable** and type `START` — the plan's review and the system hunt (nothing built).
+2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-2. **Mannat Pharma:** the WhatsApp with the three bills went 14:20. When their corrected summary comes, reception scans it as usual — the line clears by itself.
-3. **System orders are on hold** — nothing to do; Darpan orders from his Marg sheet. You will be asked only for the restart (after step 4).
-4. **Ask Amir on his next visit:** enter R-0001 (L.K. Drug House, NEWTEL H 40), R-0003 (Shivaaz, VFER 500, 12 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (all on his card); Yuvika bill 803 at ₹1,410.
-5. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+3. **Mannat Pharma:** when their corrected summary comes, reception scans it as usual — the line clears by itself.
+4. **System orders are on hold** — nothing to do; you will be asked only for the restart (after step 4).
+5. **Ask Amir on his next visit:** enter R-0001 (L.K. Drug House, NEWTEL H 40), R-0003 (Shivaaz, VFER 500, 12 strips) and the Tynor ankle binder L bill of 20-Nov in Marg (all on his card); Yuvika bill 803 at ₹1,410.
+6. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S612 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S613 close
 
-1. Session 613: step 3's proof (the 05-Dec night check); then the order book's first full day read line by line (VOLITRA first) — a fix before anything else if the book is wrong.
-2. Then step 4's screens on the book, one at a time, each on your word; then the system-order restart on your word; then step 5 (the clean rewrites, scan_register.py among them).
+1. Tonight (Fable): was anything ordered on Friday 04-Dec; the review of the bill-name map plan; the hunt for faults nothing catches yet — two papers for you.
+2. Then, on your word (Opus): the bill-name map; the order book re-run on it; then step 4's screens one at a time; then step 5.
+
+## ✅ DONE AT THE S613 CLOSE — 05-Dec-2026 (the Sanjeevni project)
+
+- The three Marg feeds (sale bills, purchases, stock) restored after three dead days; all green 22:35 on 04-Dec.
+- The stock-record clean-up (step 3) proven and closed.
+- The order book's first day read line by line; the two wrongly closed orders and the 14 false warnings traced to one root.
+- The plan for one bill-name list written for tonight's review.
 
 ## ✅ DONE AT THE S612 CLOSE — 04-Dec-2026 (the Sanjeevni project)
 
