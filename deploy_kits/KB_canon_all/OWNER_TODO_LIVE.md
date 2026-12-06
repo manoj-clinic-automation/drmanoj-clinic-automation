@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S617 close** (the Sanjeevni chat), 06-Dec-2026, night — the Sanjeevni sections refreshed here (the build sequence final; session 618 on Opus builds SJ-0 first); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S616 close** (06-Dec-2026, 06:3x IST, the Scan App chat, EOS-light) — the Scan App's ⭐0 / ⭐1 / ✅ rewritten; every other project's section as it stood.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S617 close** (the Sanjeevni chat), 06-Dec-2026, night — the Sanjeevni sections refreshed here (the build sequence final; session 618 on Opus builds SJ-0 first); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S615 close** (the Sanjeevni chat), 05-Dec-2026, evening — the Sanjeevni sections refreshed here (November's bills on their papers; tonight's coordinated review on Fable); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S605 close** (the Scan App chat), 05-Dec-2026, evening — the Scan App sections refreshed here (S1091 live; the fault list; 616 Fable's correction plan); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S613 close** (the Sanjeevni chat), 05-Dec-2026, morning — the Sanjeevni sections refreshed here (the feeds restored; step 3 closed; tonight's review on Fable); the other projects' sections as their closes left them.
@@ -400,9 +401,9 @@
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S605 close (05-Dec, 18:0x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S616 close (06-Dec, 06:3x)
 
-*Detail: `S605_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_616.md` (Fable — the correction plan, no build).*
+*Detail: `S616_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_619.md` (Opus — the build, K1 first).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -458,13 +459,22 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **9 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S605 close
+**Nothing else is yours on the correction plan:** the mock-up is final (00:47), B-0100's word is given; each kit of the build asks only your publish and one pasted line.
 
-**Every build follows `BUILD_NORM_v1` (D704) and Rule 0: its readers in every lane named and walked before the install.**
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S616 close
 
-1. **Session 616 (Fable): the analysis and the correction plan** — one duplicate rule (F-1985); the paper's kind at the desk, incl. a pharmacy dealer's summary and an estimate (F-1986, a mock-up first); the "second scan" of a re-issue (owner named); the 29-Sep misreads; a nightly read copy of the scan app's database. No build.
-2. **Then the build, on your OK** — kit by kit, in the plan's order.
-3. **Carried:** the R&M first proofs (the first real refill read live) · F-1956 (R&M "Paid?" and the desk's payment mark — one truth).
+**Every build follows `BUILD_NORM_v1` (D704) and Rule 0: its readers in every lane named and walked before the install. The specification is `S616_SCANAPP_CORRECTION_PLAN.md` v1.3 FINAL; the order between the projects is `S617_BUILD_SEQUENCE.md`.**
+
+1. **K1 — one duplicate rule** (`same_paper()` in the shared checks; the image amber held until the paper is read; the one-time pass with its ids on the board first) — session 619, Opus.
+2. **K2 — the paper's kind in every lane** (estimate from the reading; the desk's hint; summaries recognised and moved in every lane; not-read first) — on the final mock-up v1.1.
+3. **K3 — the 29-Sep readings** (B-0086's lines; B-0100 to the desk; the digits-only guard; `claude_reading` too).
+4. **K4 — assets.db on the PC** (the Drive slot from the chat; the parent's step-A line).
+5. **Behind K1–K4, a mock-up first each:** the bike & scooty R&M like the Genset (your board note 05-Dec 13:04); a way to tell the system a renewal is done (your note 15:44).
+6. **Carried:** the R&M first proofs (the first real refill read live) · F-1956 (R&M "Paid?" and the desk's payment mark — one truth).
+
+## ✅ DONE AT THE S616 CLOSE — 06-Dec-2026 (the Scan App project)
+
+- The correction plan v1.3 FINAL (one duplicate rule; the paper's kind in every lane; the 29-Sep readings; assets.db on the PC), with Sanjeevni's six review points folded in; the desk mock-up v1.1 final on your word; B-0100's word; F-1974 corrected (the scan app's database IS backed up nightly to Drive). Nothing built; no live file changed.
 
 ## ✅ DONE AT THE S605 CLOSE — 04 → 05-Dec-2026 (the Scan App project)
 
