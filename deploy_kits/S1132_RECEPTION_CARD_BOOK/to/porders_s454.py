@@ -4590,19 +4590,19 @@ def s736_plan(con, now=None, facts=None):                     # noqa: F811 -- S1
 # ---- S1122 end --------------------------------------------------------------------------------------------------------------------------
 
 
-# ---- S1131_RECEPTION_CARD_BOOK (06-Dec-2026, Sanjeevni session 630; plan v2 step 4 K4b-1, page 'reception'; board v2.1 screen 2, rule 9) ----
+# ---- S1132_RECEPTION_CARD_BOOK (06-Dec-2026, Sanjeevni session 630; plan v2 step 4 K4b-1, page 'reception'; board v2.1 screen 2, rule 9) ----
 #  Reception's order screen as ONE LINE PER DEALER when setting book.pages names 'reception' and Darpan's flow is live: Darpan's OK with its
 #  time; "KEDAR — 6 दवा + 1 pending (30-11-2026)" with how it went (WhatsApp गया hh:mm / अभी नहीं गया / WhatsApp लाइन में); a call dealer
 #  with "List dekho ▾" (the numbers and the medicines to read out) and "Call ho gaya" (the existing call order); "WhatsApp सब को भेजो" (the
 #  existing confirm screen) and "माल आया — bill साथ नहीं आया" (the existing Maal aaya? screen); earlier days' un-arrived orders in a closed
 #  fold. No message text on the screen. reception_book.py beside this file draws it. The screen before this kit is built first (its reads
 #  and writes as before); off, not live, frozen, or any fault: that screen, exactly.
-KIT_S1131 = "S1131_RECEPTION_CARD_BOOK"
-_s1131_order_list_before = order_list
+KIT_S1132 = "S1132_RECEPTION_CARD_BOOK"
+_s1132_order_list_before = order_list
 
 
-def order_list():                                             # noqa: F811 -- S1131: one line per dealer on the order book
-    r = _s1131_order_list_before()
+def order_list():                                             # noqa: F811 -- S1132: one line per dealer on the order book
+    r = _s1132_order_list_before()
     try:
         if not (isinstance(r, tuple) and len(r) > 1 and r[1] == 200 and isinstance(r[0], str)):
             return r
@@ -4615,6 +4615,6 @@ def order_list():                                             # noqa: F811 -- S1
             return r
         return page
     except Exception as e:                                    # noqa: BLE001 -- the screen as it was
-        print("S1131 reception screen failed: %r" % (e,), file=sys.stderr)
+        print("S1132 reception screen failed: %r" % (e,), file=sys.stderr)
         return r
-# ---- S1131 end ------------------------------------------------------------------------------------------------------------------------------
+# ---- S1132 end ------------------------------------------------------------------------------------------------------------------------------

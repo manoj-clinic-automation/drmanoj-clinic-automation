@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""S1131_RECEPTION_CARD_BOOK walk: python walk_s1131.py FIN_DIR OLD_FIN_DIR FINANCE_DB_COPY [--control] -> each check, then 'S1131 walk n/m'
+"""S1132_RECEPTION_CARD_BOOK walk: python walk_s1132.py FIN_DIR OLD_FIN_DIR FINANCE_DB_COPY [--control] -> each check, then 'S1132 walk n/m'
 (with --control: 'CONTROL: r/m went red as they must'). Works on COPIES made in a temp folder: the copy is set back to Thu 03-12-2026 13:30,
 Darpan's Marg sheet 17 not yet ordered (that day's orders and their book lines taken out OF THE COPY), a few made-up book lines laid (S1127's
 scene). Reception's screen through a test Flask app with porders' own mount (S1014's fold included). Never on a live path; nothing outside
@@ -8,7 +8,7 @@ import datetime as dt, hashlib, html, json, os, re, shutil, sqlite3, subprocess,
 
 fin, old, src = sys.argv[1], sys.argv[2], sys.argv[3]
 CONTROL = "--control" in sys.argv[4:]
-tmp = tempfile.mkdtemp(prefix="s1131w_")
+tmp = tempfile.mkdtemp(prefix="s1132w_")
 NOW = dt.datetime(2026, 12, 3, 13, 30)
 DAY = "2026-12-03"
 PSN = "SHIVAAZ FORMULATIONS"
@@ -104,6 +104,10 @@ ROLE.update(u="reception")
 out["ok"] = page()
 r = cl.get("/finance/porders/s454/order/whatsapp"); out["confirm"] = r.status_code
 dn = next((e for e in es if e["vendor"].upper().startswith("DAANSHI")), None)
+try:                       # the shared reception login says who is working (S441's cookie), as the picker sets it on the phone
+    cl.set_cookie("clinic_who", "shivani")
+except TypeError:
+    cl.set_cookie("localhost", "clinic_who", "shivani")
 r = cl.post("/finance/porders/api/s454/ordered", json=dict(sn=dn["sn"] if dn else "")); out["called"] = [r.status_code, (r.get_json() or {})]
 out["after"] = page()
 ROLE.update(r="checker", u="manoj"); out["owner"] = page(); ROLE.update(r="maker", u="reception")
@@ -168,10 +172,10 @@ try:
     cards = N.get("cards") or []
     ok("W01 the screen answers on every step", all((N.get(k) or [0])[0] == 200 for k in ("off", "pre", "ok", "after", "owner", "fault", "notlive", "off2")),
        [(k, (N.get(k) or [0])[0]) for k in ("off", "pre", "ok", "after", "owner", "fault", "notlive", "off2")])
-    ok("W02 'reception' off: the screen byte for byte as the live code draws it", h(N.get("off")) and md5(h(N.get("off"))) == md5(h(O.get("off"))) and "s1131" not in h(N.get("off")))
+    ok("W02 'reception' off: the screen byte for byte as the live code draws it", h(N.get("off")) and md5(h(N.get("off"))) == md5(h(O.get("off"))) and "s1132" not in h(N.get("off")))
     ok("W03 on: the new screen (title, no Kholiye, no old card, no message text)", 'आज के ऑर्डर' in pre and "Kholiye" not in pre and 'class="card"' not in pre
        and "Kripya maal" not in pre and 'class="sb nums"' not in pre)
-    ok("W04 before Darpan's OK: the wait line and WhatsApp locked", 'id="s1131wait"' in pre and re.search(r'<button class="big" id="waall" disabled>WhatsApp सब को भेजो \(band\)</button>', pre))
+    ok("W04 before Darpan's OK: the wait line and WhatsApp locked", 'id="s1132wait"' in pre and re.search(r'<button class="big" id="waall" disabled>WhatsApp सब को भेजो \(band\)</button>', pre))
     rs = rows(pre)
     ok("W05 one line per dealer card, every card there", len(cards) >= 3 and sorted(s for s, k, b in rs if k in ("wa", "call", "line")) == sorted(c[0] for c in cards),
        (len(rs), len(cards)))
@@ -185,7 +189,7 @@ try:
        and "Call ho gaya" in b and all(it in b for it in dn[3]) and "<details" in b, k)
     ok("W10 a WhatsApp dealer not sent yet: 'अभी नहीं गया'", any(row_of(pre, c[0])[0] == "wa" and "अभी नहीं गया" in row_of(pre, c[0])[1] for c in cards))
     ok("W11 Darpan's OK made", N.get("final") == [200, True], N.get("final"))
-    ok("W12 after the OK: 'Darpan ka OK · Thu 03-12-2026 13:30 ✓'", 'id="s1131ok">Darpan ka OK · Thu 03-12-2026 13:30 ✓<' in okp and 's1131wait' not in okp)
+    ok("W12 after the OK: 'Darpan ka OK · Thu 03-12-2026 13:30 ✓'", 'id="s1132ok">Darpan ka OK · Thu 03-12-2026 13:30 ✓<' in okp and 's1132wait' not in okp)
     al = (N.get("alive") or [False])[0]
     ok("W13 after the OK: WhatsApp all opens the confirm screen (or says why the phone is off)",
        ('<a class="big" id="waall" href="/finance/porders/s454/order/whatsapp">WhatsApp सब को भेजो</a>' in okp) if al else ('id="waall" disabled' in okp and 'id="waoff"' in okp), al)
@@ -195,17 +199,17 @@ try:
     ok("W16 after the call: that dealer's line says 'Call se order 13:30' with its count", k2 == "sent" and "Call se order" in b2 and ("— %d दवा" % dn[2]) in b2
        and not any(s == dn[0] and kk == "call" for s, kk, _b in rows(aft)), k2)
     ol = N.get("older") or []
-    ok("W17 earlier days' orders not arrived: a closed fold with their count", (not ol and "s1131old" not in pre) or
-       ('<details class="rbold" id="s1131old"><summary>पहले भेजा — माल नहीं आया · %d ▾</summary>' % len(ol)) in pre, ol)
-    ok("W18 माल आया — bill साथ नहीं आया opens the Maal aaya? screen", '<a class="big out" id="s1131maal" href="/finance/porders/s454/maal">माल आया — bill साथ नहीं आया</a>' in aft)
+    ok("W17 earlier days' orders not arrived: a closed fold with their count", (not ol and "s1132old" not in pre) or
+       ('<details class="rbold" id="s1132old"><summary>पहले भेजा — माल नहीं आया · %d ▾</summary>' % len(ol)) in pre, ol)
+    ok("W18 माल आया — bill साथ नहीं आया opens the Maal aaya? screen", '<a class="big out" id="s1132maal" href="/finance/porders/s454/maal">माल आया — bill साथ नहीं आया</a>' in aft)
     ok("W19 the owner reads it in English", 'lang="en"' in own[:200] and "Darpan's OK · Thu 03-12-2026 13:30 ✓" in html.unescape(own) and "Today's orders" in html.unescape(own))
     rt = N.get("returns") or ""
     ok("W20 reception's returns (S941) kept on the new screen", not rt.startswith("ERR") and (rt == "" or rt in pre), rt[:80])
     ok("W21 S1014's wapsi fold kept as before", ("s1014rec" in h(O.get("off"))) == ("s1014rec" in pre))
-    ok("W22 any fault: the screen as before", "s1131" not in h(N.get("fault")) and ("Kholiye" in h(N.get("fault")) or 'class="card"' in h(N.get("fault"))))
-    ok("W23 Darpan's flow not live: the screen as before", "s1131" not in h(N.get("notlive")))
+    ok("W22 any fault: the screen as before", "s1132" not in h(N.get("fault")) and ("Kholiye" in h(N.get("fault")) or 'class="card"' in h(N.get("fault"))))
+    ok("W23 Darpan's flow not live: the screen as before", "s1132" not in h(N.get("notlive")))
     ok("W24 Darpan's tab still answers with its book", N.get("darpan") == [200, True], N.get("darpan"))
-    ok("W25 off again after use: the old screen", "s1131" not in h(N.get("off2")) and "आज के ऑर्डर" not in h(N.get("off2")))
+    ok("W25 off again after use: the old screen", "s1132" not in h(N.get("off2")) and "आज के ऑर्डर" not in h(N.get("off2")))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
@@ -213,4 +217,4 @@ if CONTROL:
     red = sum(1 for x in res if not x)
     print("CONTROL: %d/%d went red as they must" % (red, len(res)))
 else:
-    print("S1131 walk %d/%d" % (sum(res), len(res)))
+    print("S1132 walk %d/%d" % (sum(res), len(res)))

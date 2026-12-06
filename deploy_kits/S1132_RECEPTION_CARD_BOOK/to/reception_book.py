@@ -1,4 +1,4 @@
-"""S1131_RECEPTION_CARD_BOOK (06-Dec-2026, Sanjeevni session 630; plan v2 step 4 K4b-1, page 'reception'; board v2.1 screen 2, rule 9).
+"""S1132_RECEPTION_CARD_BOOK (06-Dec-2026, Sanjeevni session 630; plan v2 step 4 K4b-1, page 'reception'; board v2.1 screen 2, rule 9).
 
 Reception's order screen ("आज के ऑर्डर", /finance/porders/s454/order) as ONE LINE PER DEALER, when setting book.pages names 'reception'
 and Darpan's flow is live (order_d1053.live):
@@ -19,7 +19,7 @@ import sqlite3
 import sys
 from urllib.parse import quote
 
-KIT = "S1131_RECEPTION_CARD_BOOK"
+KIT = "S1132_RECEPTION_CARD_BOOK"
 PAGE = "reception"
 WD = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 CSS = (".rbok{background:#e9f6ec;border:1px solid #9fd0ab;border-radius:12px;padding:10px 14px;font-weight:700;color:#1f6b35;font-size:16px;margin:6px 0}"
@@ -34,7 +34,7 @@ CSS = (".rbok{background:#e9f6ec;border:1px solid #9fd0ab;border-radius:12px;pad
 
 
 def log(where, e):
-    print("S1131 %s: %r" % (where, e), file=sys.stderr)
+    print("S1132 %s: %r" % (where, e), file=sys.stderr)
 
 
 def esc(s):
@@ -276,9 +276,9 @@ def body_html(H, con, en, m):
         log("returns", e)
     if m["ok"]:
         t = ("%s's OK · %s %s ✓" if en else "%s ka OK · %s %s ✓") % (m["ok"]["by"], m["ok"]["day"], m["ok"]["at"])
-        h.append('<div class="rbok" id="s1131ok">%s</div>' % esc(t))
+        h.append('<div class="rbok" id="s1132ok">%s</div>' % esc(t))
     elif m["locked"]:
-        h.append('<div class="rbwait" id="s1131wait">%s</div>' % esc("Darpan's OK not yet · WhatsApp locked, calls open" if en else
+        h.append('<div class="rbwait" id="s1132wait">%s</div>' % esc("Darpan's OK not yet · WhatsApp locked, calls open" if en else
                                                                     "Darpan ka OK baaki · WhatsApp band, call chalu"))
     nwait = H._s605_waiting(con)
     if nwait:
@@ -298,7 +298,7 @@ def body_html(H, con, en, m):
             btn.append('<button class="big" id="waall" disabled>%s</button>' % esc(word))
             waoff = '<div class="mut" id="waoff">%s</div>' % esc(H._s702_waoff(con, en, why))
     if m["older"] or any(r["kind"] == "sent" for r in m["rows"]):
-        btn.append('<a class="big out" id="s1131maal" href="%s/s454/maal">%s</a>' % (P, esc("Goods came — no bill with them" if en else "माल आया — bill साथ नहीं आया")))
+        btn.append('<a class="big out" id="s1132maal" href="%s/s454/maal">%s</a>' % (P, esc("Goods came — no bill with them" if en else "माल आया — bill साथ नहीं आया")))
     if btn:
         h.append('<div class="rbbtn">%s</div>' % "".join(btn))
     h.append(waoff)
@@ -306,7 +306,7 @@ def body_html(H, con, en, m):
         ol = "".join('<div class="ln rbd"><div class="t"><div class="a">%s — %s</div><div class="s %s">%s %s%s</div></div></div>'
                      % (esc(o["short"]), esc(_cnt(o["n"], en)), "amb" if o["late"] else "", esc("sent" if en else "भेजा"), esc(o["day"]),
                         " · Late" if o["late"] else "") for o in m["older"])
-        h.append('<details class="rbold" id="s1131old"><summary>%s · %d ▾</summary>%s</details>'
+        h.append('<details class="rbold" id="s1132old"><summary>%s · %d ▾</summary>%s</details>'
                  % (esc("Sent earlier — goods not come" if en else "पहले भेजा — माल नहीं आया"), len(m["older"]), ol))
     try:
         oo = OS.open_order(con)
