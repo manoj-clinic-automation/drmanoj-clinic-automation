@@ -1,0 +1,11 @@
+60b1adef57166829c4f7a944736a04b5  FROM_PINS.md5
+740914401e03c7a0e2cca1f133234018  KIT_ID.txt
+348d6fdb4eceacf9cecb2d9150dc0678  README.md
+f689e958f8cbd411cb2bf0ef467c4820  TO_PINS.md5
+89cae82fa83dd0862fc036972bd355a7  darpan_kal.html
+3b3744f7a2b4c5035451891c507cffc5  darpan_kal.py
+1fd23daef16dfbfd33bcfdbd1f2579c6  install_S1102_ORDER_DAY_WATCH.sh
+ac5fedbaa3c02f2f5cb2e6bce5cc2038  order_day_watch.py
+5e7baebcceaf97e6ac49b82cd4962b3f  rehearse_s1102.sh
+59541cbacbf5116ebf66ba513837a386  undo_s1102.sh
+407353ff9749ac4e33b9ed5556ed9bde  walk_s1102.py
