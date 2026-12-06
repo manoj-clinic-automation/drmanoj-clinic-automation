@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S618 close** (the Sanjeevni chat), 06-Dec-2026, morning — the Sanjeevni sections refreshed here (SJ-0, SJ-1, SJ-2 live; session 621 on Opus builds SJ-3); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S619 close** (the Scan App chat), 06-Dec-2026, morning — the Scan App sections refreshed here (K1, K2 live; session 623 on Opus builds K3, K4); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S620 close** (the parent, Fable 5.1, EOS-light), 06-Dec-2026, morning — the parent's sections refreshed here (the X-ray and procedure pages plan final, nothing for you now); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S618 close** (the Sanjeevni chat), 06-Dec-2026, morning — the Sanjeevni sections refreshed here (SJ-0, SJ-1, SJ-2 live; session 621 on Opus builds SJ-3); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S606 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, morning — the parent's sections refreshed here (seven changes live; Hemant's number is yours); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S616 close** (06-Dec-2026, 06:3x IST, the Scan App chat, EOS-light) — the Scan App's ⭐0 / ⭐1 / ✅ rewritten; every other project's section as it stood.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S617 close** (the Sanjeevni chat), 06-Dec-2026, night — the Sanjeevni sections refreshed here (the build sequence final; session 618 on Opus builds SJ-0 first); the other projects' sections as their closes left them.
@@ -403,9 +405,9 @@
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S616 close (06-Dec, 06:3x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S619 close (06-Dec, 08:4x)
 
-*Detail: `S616_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_619.md` (Opus — the build, K1 first).*
+*Detail: `S619_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_623.md` (Opus — K3, then K4).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -461,18 +463,21 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **9 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-**Nothing else is yours on the correction plan:** the mock-up is final (00:47), B-0100's word is given; each kit of the build asks only your publish and one pasted line.
+**Nothing else is yours on the correction plan:** K3 needs only your publish and one pasted line (B-0100's word is given); K4 needs nothing from you.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S616 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S619 close
 
-**Every build follows `BUILD_NORM_v1` (D704) and Rule 0: its readers in every lane named and walked before the install. The specification is `S616_SCANAPP_CORRECTION_PLAN.md` v1.3 FINAL; the order between the projects is `S617_BUILD_SEQUENCE.md`.**
+**Every build follows `BUILD_NORM_v1` (D704) and Rule 0: its readers in every lane named and walked before the install. The specification is `S616_SCANAPP_CORRECTION_PLAN.md` v1.3 FINAL.**
 
-1. **K1 — one duplicate rule** (`same_paper()` in the shared checks; the image amber held until the paper is read; the one-time pass with its ids on the board first) — session 619, Opus.
-2. **K2 — the paper's kind in every lane** (estimate from the reading; the desk's hint; summaries recognised and moved in every lane; not-read first) — on the final mock-up v1.1.
-3. **K3 — the 29-Sep readings** (B-0086's lines; B-0100 to the desk; the digits-only guard; `claude_reading` too).
-4. **K4 — assets.db on the PC** (the Drive slot from the chat; the parent's step-A line).
-5. **Behind K1–K4, a mock-up first each:** the bike & scooty R&M like the Genset (your board note 05-Dec 13:04); a way to tell the system a renewal is done (your note 15:44).
-6. **Carried:** the R&M first proofs (the first real refill read live) · F-1956 (R&M "Paid?" and the desk's payment mark — one truth).
+1. **K3 — the 29-Sep readings** (B-0086's lines; B-0100 to the desk; the digits-only guard; `claude_reading` too) — session 623, Opus.
+2. **K4 — assets.db on the PC** (the Drive slot from the chat; the parent's step-A line).
+3. **Behind K3 – K4, a mock-up first each:** the bike & scooty R&M like the Genset (your board note 05-Dec 13:04); a way to tell the system a renewal is done (your note 15:44).
+4. **Carried:** the R&M first proofs (the first real refill read live) · F-1956 (R&M "Paid?" and the desk's payment mark — one truth).
+
+## ✅ DONE AT THE S619 CLOSE — 06-Dec-2026 (the Scan App project)
+
+- **One duplicate rule** (live 07:25): two scans are one paper only when dealer, whole bill number and amount agree; a dealer's corrected re-issue is kept; a person's answer stands. B-0046 and B-0183 put back (08:38).
+- **The paper's kind** (live 08:34): estimates marked from the reading; a pharmacy dealer's month summary scanned on the Clinic lane moves to Pharmacy by itself — B-0403 moved (08:36); an unread paper comes first on the desk with no suggestion.
 
 ## ✅ DONE AT THE S616 CLOSE — 06-Dec-2026 (the Scan App project)
 
@@ -686,7 +691,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S606 close (06-Dec, 08:xx)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S620 close (06-Dec, 08:4x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -787,6 +792,12 @@ https://followup.dr-manoj.in/finance/slips/revenue
 **1a51 · CHECK KAREIN AND THE X-RAY CHECKS — LIVE, NOTHING TO DO.** Installed by you 06:42, 07:08 and 08:05 (01-Dec): the red Check karein bar on the portal home; your console line and the reminders open at the item; WhatsApp off the staff list, a missing X-ray photo Shavez's alone; 'X-ray nahi hua' closes it on Report baaki too; numbers only as clinic IDs; the red 'filing stuck' item says what to do; and since 08:10 the reception PC shows a Hindi box at once for an X-ray photo named without a clinic ID.
 
 **1a61 · THE MORNING MATCH, STUCK X-RAYS AND THE BACKLOG — LIVE, NOTHING TO DO.** Installed by you 09:35, 10:07, 10:22 and 10:58 (01-Dec): a refund written in the register's 'Cash wapas diye' is no longer counted twice (30-Nov now matches); a stuck X-ray filing is looked for in Drive every half hour before anyone is asked — Shavez only when the photo is nowhere; X-rays with no photo before 1-Oct are closed as 'old, not chased' (undoable), the rest from 1-Oct on Shavez's list; small fixes (a re-uploaded photo clears its stuck item; English refusals on your day check; the evening message names Report baaki's total).
+
+**1a73 · YOUR PATIENTS FOLDER AND THE X-RAY FILM LOG — PLAN FINAL, BUILD NEXT, NOTHING FOR YOU NOW.** Your three rulings of 06-Dec are in it: every name on your portal in English, a film count is the morning's opening whenever typed, the slip desk and the check one tile. Six tiles in Patients; Film & stock opens on a day-by-day table of both sizes with your Wasted films entry; Procedures one place. The mock-up you passed:
+
+```
+https://claude.ai/artifact/U4hf4wjTds7xUSCUojT94X
+```
 
 **1a72 · HEMANT MAURYA'S NUMBER — YOURS, ONCE.** Type it in the GST section of the packs page and press Save; it is kept on the server and never shown again. Until then his daily message waits as 'number not set' and your reminder says so.
 
@@ -973,6 +984,10 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S620 CLOSE — 06-Dec-2026 (the parent, Fable 5.1)
+
+- **X-ray and procedure pages:** read whole, reviewed, the plan final (`S620_XRAY_PROC_PAGES_REVIEW_AND_PLAN.md` v1.1), the mock-up passed — the build by Opus next.
 
 ## ✅ DONE AT THE S606 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
 
