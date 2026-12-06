@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S623 close** (the Scan App chat), 06-Dec-2026, morning — the Scan App sections refreshed here (K3, K4 live; the correction plan complete; session 624 the two mock-ups); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S621 close** (the Sanjeevni chat), 06-Dec-2026, morning — the Sanjeevni sections refreshed here (SJ-3 live; session 625 on Opus reads the proofs and moves the last readers); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S623 close** (the Scan App chat), 06-Dec-2026, morning — the Scan App sections refreshed here (K3, K4 live; the correction plan complete; session 624 the two mock-ups); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S619 close** (the Scan App chat), 06-Dec-2026, morning — the Scan App sections refreshed here (K1, K2 live; session 623 on Opus builds K3, K4); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S620 close** (the parent, Fable 5.1, EOS-light), 06-Dec-2026, morning — the parent's sections refreshed here (the X-ray and procedure pages plan final, nothing for you now); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S618 close** (the Sanjeevni chat), 06-Dec-2026, morning — the Sanjeevni sections refreshed here (SJ-0, SJ-1, SJ-2 live; session 621 on Opus builds SJ-3); the other projects' sections as their closes left them.
@@ -2035,23 +2036,31 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S618 close (06-Dec, 08:xx)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S621 close (06-Dec, 10:xx)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START` — SJ-3: the order and bill pages move onto the one reader.
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — tonight's checks, then the last three screens onto the one reader.
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
 3. **Monday 07-Dec is an order day:** Darpan's Marg sheet, or a phone order written on reception's card the same day. At 17:00 you get a notice only if nothing was recorded.
 4. **Ask Amir:** Gunina's bill **103255 → 103225** in Marg; on his next visit, enter R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov.
-5. **The Scan App's desk mock-up** (`https://claude.ai/artifact/2fmQDGMSjdW5Qe7sedoVXS`) and scan B-0100 — as the Scan App asks.
+5. **The Scan App's desk mock-up** and scan B-0100 — as the Scan App asks.
 6. **System orders stay on hold** — you will be asked only for the restart (after step 4's screens).
 7. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S618 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S621 close
 
-1. Read the first proofs (the learner at 18:05 / 00:05, the 00:20 checks, Monday 17:00's watch); settle the two spelling conflicts (F-2005).
-2. `S617_BUILD_SEQUENCE.md` from SJ-3: the readers move to the one reader · SJ-4 row 4's paths · SJ-5/6/7 step 4 K4b-1, K4b-2, K4c · SJ-8 K4d on your word · SJ-9 step 5.
+1. Read tonight's proofs (the 07-Dec copy): VOLITRA / JAKMAC "came", the five real flags, Bass's scans, MAP_CONFLICT 0.
+2. The learner's gate: no learnt pair whose names share nothing but the brand (F-2015).
+3. The item ledger, the Marg bill watch and the staff scan questions onto the one reader; then `S617_BUILD_SEQUENCE.md` from SJ-4.
+
+## ✅ DONE AT THE S621 CLOSE — 06-Dec-2026 (the Sanjeevni project)
+
+- The order book, the order tracker and the bill check read bill lines through the one reader (S1108, S1112): false flags 10 → 0; 55 more lines matched to their orders.
+- Two Marg names of one tablet, and a renamed item, are no longer "a different medicine" (S1114).
+- Bass Pharma's scans always find Bass's orders (S1115).
+- Three wrong learnt names marked Wrong on your items page.
 
 ## ✅ DONE AT THE S618 CLOSE — 06-Dec-2026 (the Sanjeevni project)
 
