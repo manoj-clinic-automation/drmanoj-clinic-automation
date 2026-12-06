@@ -1,0 +1,12 @@
+4fabf35c4f963af7925fc89909a87eaa  KIT_ID.txt
+e704bca3a5aa04b6f812564c3ab92e00  README.md
+5d89e88c0fdab39d013506718759466a  TO_PINS.md5
+f6885144b23b55d0d89d87a40fd52908  block_s1133.py
+6836d5f33f931ba67fbc12d3f4645f2a  install_S1133_PROC_SLIP_INPLACE.sh
+41005dcb2aa58744314eafd4c521e418  live_s1133.py
+3527aa2aec1dc9ccf97e37c5c59d331d  make_s1133.py
+df82fa83bc103d774c3e71f6c6259fca  procroom.py
+c47973b5d2fc3af468f6d668241fc583  rehearse_s1133.sh
+17bb8c9e9eb238fe6f877830c6279fbf  tpl_s1133.txt
+29fcfeb4ebb75a400ceaedcc3e159d3a  undo_s1133.sh
+9c76e75fbbc9f750ee06c2945835a9b7  walk_s1133_app.py
