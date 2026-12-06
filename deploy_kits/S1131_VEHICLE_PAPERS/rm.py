@@ -1,0 +1,3072 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""rm.py -- S1059_RM_CORE (D1217, D1219; the owner's word 08:22 IST 02-Dec-2026: the mock-up v2 is FINAL).
+
+THE OWNER'S RULINGS (S595_RM_FINAL_PLAN s1; mock-up v2 FINAL, six screens)
+    ONE Repair & Maintenance section in the scan app -- every fix and upkeep, every trade. Construction work stays its own
+    section; R&M is never Clinic equipment (that makes an asset purchase). A JOB is one problem attended: trade, where, date,
+    who attended, its paper(s), the FINAL amount beside the printed total (never silently overwritten), paid / unpaid, for
+    whom (Clinic / Dr MK personal / NK Pathology), an optional machine, a note, "repeat every N months". Contractors and
+    technicians: one list for every trade, SEVERAL contacts each, Call and WhatsApp buttons as the films supplier's (wa.me
+    for a ten-digit mobile, Call only for a landline); ready messages open on the tapping phone and the tap is recorded.
+    NO SERVER-SIDE SENDING (the parent's /root/wa is not touched). No back-fill: the section starts at B-0368 (RM-0001).
+
+WHAT THIS FILE IS (K1 of four)
+    A part of the asset app (asset_register.py), mounted by one guarded hook at its foot (the S1059 block): if this file is
+    absent or cannot load, the app runs exactly as before -- the bar's tile and the desk's choice give nothing. Its tables
+    come from its own ensure(db) (additive, idempotent):
+        rm_job          a job: title, trade, place, what was done, date of work, who attended (rm_person), machine (an
+                        assets row, with its created_at fingerprint), for whom, final amount, paid (mode + date), repeat
+                        every N months, the job it is "done again" of, a note, the "to confirm" line, made / changed
+        rm_job_paper    a job's papers: bill id + its created_at fingerprint (S557's rule), role estimate / bill / receipt;
+                        ONE live job per paper (a unique index); a mistake is voided, never deleted
+        rm_person       a contractor / technician: name, trade(s), what they do, usual for, note
+        rm_contact      several per person: name, role, phone (in the database only -- F-185)
+        rm_msg          every Call / WhatsApp tap: who, when, which contact, which job, which message
+        rm_audit        every change
+    THE MONEY: a job's printed total = its bills' totals when it has a bill, else its estimates' (an estimate followed by
+    its bill is counted ONCE); receipts pay, they never count. Its spend = the final amount when one is typed, else the
+    printed total. Diesel is NOT here (K3: fuel, apart).
+    THE PAPER'S PLACE (the desk's Save, sorting_desk's S1059 part): For whom = Clinic -> the clinic lane, group 'rm'
+    (clinic_papers keeps it apart from the consumables); Dr MK personal -> his expense lane; NK Pathology -> the lab lane.
+    The accountants' pack therefore takes them as it takes those lanes today (K4 tells the parent: R&M = clinic repairs).
+    Addresses (the /scanapp prefix is added by the app's middleware):
+        GET  /rm                    the section: open jobs, papers not yet a job, by month, recurring upkeep
+        GET  /rm/job/<id>           the job card;  POST: save it
+        GET  /rm/job/new            a new job (?again=<id>: "Done again -- new job");  POST: make it
+        POST /rm/join               a paper the desk sent to R&M joins a job
+        GET  /rm/people             contractors & technicians;  POST: add a person
+        GET  /rm/people/<id>        a person's page;  POST: edit, a contact added / changed / removed
+        POST /rm/tap                a Call / WhatsApp tap: recorded, then the phone's own tel: / wa.me opens
+        GET  /rm/view               his view (the owner only): by month, trade, person, machine, place
+    Who: the owner sees everything. A manager (Shavez) sees the section WITHOUT the Dr MK personal jobs, and only while the
+    switch rm.on is ON (absent = OFF; a row on the owner's Switches card). Reception never (the app's checker gate). A
+    manager's change of For whom, or a final amount that differs from the paper, carries "to confirm" until the owner saves.
+
+THE FIRST ENTRIES (the installer's data step, once: python3 rm.py --first <assets.db>; done-key rm.first_s1059)
+    The machine record "Genset — Eicher 15 kVA"; RM-0001 from B-0368 through the desk's own Save (estimate slip, Machines &
+    equipment, Generator room, Agarwal Associates, final Rs 5,200, Clinic, not yet paid, repeat 6 months). Made only when
+    B-0368 is exactly as read on 02-Dec (that supplier, printed Rs 5,593, not yet sorted, on no job); else NOTHING is written
+    and the reason is printed. Agarwal Associates goes on the list with NO contact numbers -- he types them (F-185).
+"""
+import datetime
+import json
+import re
+import sqlite3
+import sys
+import time
+import urllib.parse
+
+from flask import abort, flash, g, get_flashed_messages, redirect, render_template_string, request, url_for
+from markupsafe import Markup
+
+VERSION = "S1059"
+K4 = "S1077"                  # S1077_FUEL_PAGE: tank % only, a scan for the slip, English for the owner
+K3 = "S1072"                  # S1072_RM_DIESEL: the genset diesel log (fuel -- never a repair)
+K2 = "S1068"                  # S1068_RM_UPKEEP: a repeating job is ONE item on the Renewals list (renewals_one's own functions)
+AR = None                     # the asset app's module, handed in by init()
+TODAY = None                  # the walk sets a made-up day here
+MOUNTED = False
+SWITCH = "rm.on"
+FIRST_KEY = "rm.first_s1059"
+OFF_LINE = "Repair & maintenance opens for you when Dr Manoj switches it on."
+CLINIC_NAME = "Dr Manoj Agarwal Clinic, Bareilly"
+
+TRADES = (("electrical", "Electrical"), ("plumbing", "Plumbing"), ("carpentry", "Carpentry"), ("painting", "Painting"),
+          ("civil", "Civil / masonry"), ("machine", "Machines & equipment"), ("ac", "AC & cooling"), ("misc", "Miscellaneous"))
+TRADE_WORD = dict(TRADES)
+PLACES = ("Generator room", "OPD", "Procedure room", "Reception", "Waiting area", "Lab (NK Pathology)", "Terrace / outside",
+          "Residence (Dr MK personal)")
+FOR_WHOM = (("clinic", "Clinic"), ("mk", "Dr MK personal"), ("nk", "NK Pathology"))
+FW_WORD = dict(FOR_WHOM)
+PAID = (("", "Not yet"), ("cash", "Paid — cash"), ("bank", "Paid — Bank / UPI"), ("cheque", "Paid — cheque"))
+PAID_WORD = dict(PAID)
+ROLES = (("estimate", "Estimate slip"), ("bill", "Bill"), ("receipt", "Receipt"), ("paper", "Paper"))
+ROLE_WORD = dict(ROLES, credit_note="Credit note")             # a credit note: kept with its job, counted nowhere, pays nothing
+MSGS = (("call", "Bulane ka message"), ("due", "Service due — reminder"), ("paid", "Payment ho gaya"), ("own", "Khud likhein"))
+MSG_WORD = dict(MSGS)
+NOT_JOB = ("receipt", "statement", "credit_note")     # filed with the R&M bill they pay / lower -- never a job of their own, never spend
+
+DDL = (
+    "CREATE TABLE IF NOT EXISTS rm_job(id INTEGER PRIMARY KEY, title TEXT NOT NULL DEFAULT '', trade TEXT NOT NULL DEFAULT '', "
+    "place TEXT NOT NULL DEFAULT '', what TEXT NOT NULL DEFAULT '', work_date TEXT, person_id INTEGER, asset_id INTEGER, "
+    "asset_created_at TEXT NOT NULL DEFAULT '', for_whom TEXT NOT NULL DEFAULT '', final_amount REAL, paid_mode TEXT NOT NULL DEFAULT '', "
+    "paid_on TEXT, repeat_months INTEGER, again_of INTEGER, note TEXT NOT NULL DEFAULT '', confirm TEXT NOT NULL DEFAULT '', "
+    "made_from INTEGER, made_by TEXT, made_at TEXT, changed_by TEXT, changed_at TEXT, voided_at TEXT NOT NULL DEFAULT '', "
+    "voided_by TEXT NOT NULL DEFAULT '')",
+    "CREATE TABLE IF NOT EXISTS rm_job_paper(id INTEGER PRIMARY KEY, job_id INTEGER NOT NULL, bill_id INTEGER NOT NULL, "
+    "bill_created_at TEXT NOT NULL DEFAULT '', role TEXT NOT NULL DEFAULT 'paper', added_by TEXT, added_at TEXT, "
+    "voided_at TEXT NOT NULL DEFAULT '', voided_by TEXT NOT NULL DEFAULT '')",
+    "CREATE UNIQUE INDEX IF NOT EXISTS rm_job_paper_live ON rm_job_paper(bill_id) WHERE voided_at=''",
+    "CREATE TABLE IF NOT EXISTS rm_person(id INTEGER PRIMARY KEY, name TEXT NOT NULL, trades TEXT NOT NULL DEFAULT '', "
+    "does TEXT NOT NULL DEFAULT '', usual_for TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', active INTEGER NOT NULL DEFAULT 1, "
+    "added_by TEXT, added_at TEXT, changed_by TEXT, changed_at TEXT)",
+    "CREATE TABLE IF NOT EXISTS rm_contact(id INTEGER PRIMARY KEY, person_id INTEGER NOT NULL, name TEXT NOT NULL DEFAULT '', "
+    "role TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', sort INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, "
+    "added_by TEXT, added_at TEXT)",
+    "CREATE TABLE IF NOT EXISTS rm_msg(id INTEGER PRIMARY KEY, at TEXT NOT NULL, who TEXT, person_id INTEGER, contact_id INTEGER, "
+    "job_id INTEGER, msg TEXT NOT NULL DEFAULT '', channel TEXT NOT NULL DEFAULT 'wa')",
+    "CREATE TABLE IF NOT EXISTS rm_audit(id INTEGER PRIMARY KEY, at TEXT NOT NULL, who TEXT, job_id INTEGER, action TEXT NOT NULL, detail TEXT)",
+    # S1068: a repeating job <-> its item on the Renewals list (renewal_item); one live link per job; a link moves when the item is renewed
+    "CREATE TABLE IF NOT EXISTS rm_renewal(id INTEGER PRIMARY KEY, job_id INTEGER NOT NULL, item_id INTEGER NOT NULL, made_at TEXT, "
+    "voided_at TEXT NOT NULL DEFAULT '')",
+    "CREATE UNIQUE INDEX IF NOT EXISTS rm_renewal_live ON rm_renewal(job_id) WHERE voided_at=''",
+    # S1072: a diesel refill of a machine (the genset): fuel, NEVER a repair -- its own table, counted apart
+    "CREATE TABLE IF NOT EXISTS rm_fuel(id INTEGER PRIMARY KEY, asset_id INTEGER NOT NULL, asset_created_at TEXT NOT NULL DEFAULT '', "
+    "day TEXT NOT NULL, litres REAL NOT NULL, rupees REAL NOT NULL, tank_before INTEGER, tank_after INTEGER, source TEXT NOT NULL DEFAULT '', "
+    "slip_file TEXT NOT NULL DEFAULT '', by_whom TEXT, by_role TEXT, at TEXT, voided_at TEXT NOT NULL DEFAULT '', voided_by TEXT NOT NULL DEFAULT '')",
+)
+TABLES = ("rm_job", "rm_job_paper", "rm_person", "rm_contact", "rm_msg", "rm_audit", "rm_renewal", "rm_fuel")
+
+
+class Refused(Exception):
+    pass
+
+
+# ---------------------------------------------------------------------------------------------- the database's part
+def ensure(db):
+    """Additive and idempotent ('already exists' from a second gunicorn worker is normal)."""
+    for d in DDL:
+        try:
+            db.execute(d)
+        except sqlite3.OperationalError as ex:
+            if "already exists" not in str(ex).lower():
+                raise
+    db.commit()
+
+
+def ensure_at_mount(db_path, tries=3, wait=1.0, timeout=3):
+    for i in range(max(1, tries)):
+        db = None
+        try:
+            db = sqlite3.connect(db_path, timeout=timeout)
+            ensure(db)
+            return True
+        except sqlite3.OperationalError as ex:
+            if "locked" not in str(ex).lower():
+                raise
+            if i + 1 < tries:
+                time.sleep(wait)
+        finally:
+            if db is not None:
+                db.close()
+    print("rm: the database stayed locked at mount; its tables are left to the installer's data step", file=sys.stderr)
+    return False
+
+
+# ---------------------------------------------------------------------------------------------- small helpers
+def _today():
+    return TODAY or datetime.date.today()
+
+
+def _who():
+    try:
+        return g.user["display_name"] or g.user["username"]
+    except Exception:                                                # noqa: BLE001
+        return ""
+
+
+def _role():
+    try:
+        return g.user["role"] or ""
+    except Exception:                                                # noqa: BLE001
+        return ""
+
+
+def _owner():
+    return _role() == "owner"
+
+
+def _now():
+    try:
+        return AR._now_ist()
+    except Exception:                                                # noqa: BLE001
+        return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _setting(db, key, default):
+    try:
+        r = db.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+        return r[0] if (r and r[0] is not None) else default
+    except sqlite3.Error:
+        return default
+
+
+def switch_on(db):
+    return (_setting(db, SWITCH, "off") or "").strip().lower() == "on"
+
+
+def may_see(db, role=None):
+    """The owner always; a manager only while rm.on is ON; anyone else never."""
+    role = _role() if role is None else role
+    return role == "owner" or (role == "manager" and switch_on(db))
+
+
+def _amount(v):
+    """'5,200' / 'Rs 5200' / '5200.50' -> float; '' -> None; anything else -> Refused."""
+    s = str(v if v is not None else "").strip()
+    s = re.sub(r"(?i)^(rs\.?|inr|₹)\s*", "", s).replace(",", "").strip()
+    if not s:
+        return None
+    try:
+        x = float(s)
+    except ValueError:
+        raise Refused("The amount “%s” is not a number." % str(v)[:20])
+    if x < 0 or x > 10000000:
+        raise Refused("The amount “%s” is out of range." % str(v)[:20])
+    return round(x, 2)
+
+
+def _int(v, lo=0, hi=10 ** 9):
+    try:
+        x = int(str(v).strip())
+    except (TypeError, ValueError):
+        return None
+    return x if lo <= x <= hi else None
+
+
+def iso(s):
+    """dd-mm-yyyy / yyyy-mm-dd / dd/mm/yy -> 'yyyy-mm-dd'; '' -> None; not understood -> Refused."""
+    s = str(s or "").strip()
+    if not s:
+        return None
+    m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})", s)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    else:
+        m = re.match(r"^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2}|\d{4})$", s)
+        if not m:
+            raise Refused("The date “%s” is not understood — write it as dd-mm-yyyy." % s[:20])
+        d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if y < 100:
+            y += 2000
+    try:
+        return datetime.date(y, mo, d).isoformat()
+    except ValueError:
+        raise Refused("The date “%s” is not a real day." % s[:20])
+
+
+def dmy(s):
+    s = str(s or "")[:10]
+    return ("%s-%s-%s" % (s[8:10], s[5:7], s[0:4])) if re.match(r"^\d{4}-\d{2}-\d{2}$", s) else ""
+
+
+def due_after(iso_d, n):
+    """add_months, or None for a date that cannot be read (an old paper's date): such a job shows no due date, never an error."""
+    try:
+        return add_months(iso_d, n)
+    except (ValueError, TypeError):
+        return None
+
+
+def add_months(iso_d, n):
+    d = datetime.date.fromisoformat(iso_d[:10])
+    m = d.month - 1 + int(n)
+    y, m = d.year + m // 12, m % 12 + 1
+    last = [31, 29 if (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]
+    return datetime.date(y, m, min(d.day, last)).isoformat()
+
+
+def rs(x):
+    """Indian grouping, whole rupees: 'Rs 5,200'; None -> '—'."""
+    if x is None:
+        return "—"
+    n = int(round(abs(float(x))))
+    s = str(n)
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        head = re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", head)
+        s = head + "," + tail
+    return ("-" if float(x) < 0 else "") + "Rs " + s
+
+
+def _txt(v, n=200):
+    return re.sub(r"\s+", " ", str(v or "")).strip()[:n]
+
+
+def job_no(jid):
+    return "RM-%04d" % int(jid)
+
+
+def _audit(db, job_id, action, detail):
+    db.execute("INSERT INTO rm_audit(at, who, job_id, action, detail) VALUES(?,?,?,?,?)",
+               (_now(), _who() or "system", job_id, action, json.dumps(detail or {}, ensure_ascii=False)[:1500]))
+
+
+# phones -- the films supplier's own rules (xray_film.py, S688): +91 only before a ten-digit mobile; else dialled as typed
+def phone(v):
+    s = str(v or "").strip()
+    if not s:
+        return ""
+    if not re.match(r"^\+?[\d\s\-()]{6,24}$", s):
+        raise Refused("The number “%s” is not a phone number." % ("x" * min(len(s), 6)))
+    d = re.sub(r"\D", "", s)
+    if len(d) == 12 and d.startswith("91") and d[2] in "6789":
+        d = d[2:]
+    if not 8 <= len(d) <= 13:
+        raise Refused("A phone number has 8 to 13 digits.")
+    return d
+
+
+def is_mobile(d):
+    d = str(d or "")
+    return len(d) == 10 and d.isdigit() and d[0] in "6789"
+
+
+def tel_href(d):
+    return ("tel:+91" + d) if is_mobile(d) else ("tel:" + str(d or ""))
+
+
+def wa_href(d, text=""):
+    if not is_mobile(d):
+        return None
+    return "https://wa.me/91" + d + (("?text=" + urllib.parse.quote(text)) if text else "")
+
+
+# ---------------------------------------------------------------------------------------------- reading
+def _bill(db, bid):
+    return db.execute("SELECT * FROM bills WHERE id=?", (bid,)).fetchone()
+
+
+def _stamp(b):
+    return (b["stamp_no"] if b and b["stamp_no"] else ("#%d" % b["id"])) if b else ""
+
+
+def on_rm_place(b, fw):
+    """Is this paper still where an R&M paper of a job FOR fw sits? Clinic: the clinic lane, group 'rm'; Dr MK: his expense lane,
+    no group; NK: the lab lane, no group. A paper a person has placed elsewhere since is not counted on the job (cold review M2)."""
+    lane, sg = (b["lane"] or "clinic"), (b["subgroup"] or "")
+    return {"clinic": lane == "clinic" and sg == "rm", "mk": lane == "owner_expense" and not sg,
+            "nk": lane == "lab_purchase" and not sg}.get(fw or "", False) and b["status"] != "rejected" and not b["page_of"]
+
+
+def _links(db, jid):
+    out = []
+    for l in db.execute("SELECT * FROM rm_job_paper WHERE job_id=? AND voided_at='' ORDER BY id", (jid,)).fetchall():
+        b = _bill(db, l["bill_id"])
+        if b is not None and (b["created_at"] or "") == (l["bill_created_at"] or ""):
+            out.append((l, b))
+    return out
+
+
+def papers_of(db, jid):
+    """The job's live papers whose fingerprint still matches (S557's rule) AND that are still on R&M: [(link row, bill row)]."""
+    j = db.execute("SELECT for_whom FROM rm_job WHERE id=?", (jid,)).fetchone()
+    fw = j[0] if j else ""
+    return [(l, b) for l, b in _links(db, jid) if on_rm_place(b, fw)]
+
+
+def elsewhere_of(db, jid):
+    """Linked papers a person has placed elsewhere since (shown on the card, never counted)."""
+    j = db.execute("SELECT for_whom FROM rm_job WHERE id=?", (jid,)).fetchone()
+    fw = j[0] if j else ""
+    return [(l, b) for l, b in _links(db, jid) if not on_rm_place(b, fw)]
+
+
+def _s560_paid(db, ids):
+    """A bill of the job paid through the desk's own payment record (S560: a receipt, a statement, 'Paid?' on a bill)."""
+    if not ids:
+        return False
+    try:
+        return db.execute("SELECT 1 FROM paper_payment_bill pb JOIN paper_payment pp ON pp.id=pb.payment_id WHERE pb.bill_id IN (%s) "
+                          "AND pb.voided_at='' AND pp.voided_at='' LIMIT 1" % ",".join("?" * len(ids)), ids).fetchone() is not None
+    except sqlite3.Error:
+        return False
+
+
+def printed(db, jid, papers=None):
+    """The printed total: the bills' when the job has a bill, else the estimates', else any other paper's; receipts never."""
+    ps = papers if papers is not None else papers_of(db, jid)
+    for want in (("bill",), ("estimate",), ("paper",)):
+        sel = [b for l, b in ps if l["role"] in want and b["total_amount"] is not None]
+        if sel:
+            return round(sum(float(b["total_amount"]) for b in sel), 2)
+    return None
+
+
+def spend(j, pr):
+    return float(j["final_amount"]) if j["final_amount"] is not None else (float(pr) if pr is not None else 0.0)
+
+
+def job_on_paper(db, bid):
+    r = db.execute("SELECT l.job_id, l.bill_created_at, b.created_at FROM rm_job_paper l JOIN bills b ON b.id=l.bill_id "
+                   "JOIN rm_job j ON j.id=l.job_id WHERE l.bill_id=? AND l.voided_at='' AND j.voided_at=''", (bid,)).fetchone()
+    return r[0] if (r and (r[1] or "") == (r[2] or "")) else None
+
+
+def job(db, jid):
+    return db.execute("SELECT * FROM rm_job WHERE id=? AND voided_at=''", (jid,)).fetchone()
+
+
+def visible(j, owner):
+    return bool(j) and (owner or (j["for_whom"] or "") != "mk")
+
+
+def person(db, pid):
+    return db.execute("SELECT * FROM rm_person WHERE id=?", (pid,)).fetchone() if pid else None
+
+
+def people(db):
+    return db.execute("SELECT * FROM rm_person WHERE active=1 ORDER BY lower(name)").fetchall()
+
+
+def contacts(db, pid):
+    return db.execute("SELECT * FROM rm_contact WHERE person_id=? AND active=1 ORDER BY sort, id", (pid,)).fetchall()
+
+
+def machine(db, aid, created=None):
+    if not aid:
+        return None
+    a = db.execute("SELECT * FROM assets WHERE id=?", (aid,)).fetchone()
+    if a is None or (created is not None and created != "" and (a["created_at"] or "") != created):
+        return None
+    return a
+
+
+def machines(db, owner):
+    """The machine records this person may see (the app's own rule: a manager sees no hidden / owner-only one)."""
+    real = ("COALESCE(a.status,'Active') NOT IN ('Retired','Sold') AND COALESCE(a.category,'')<>'Document / Licence' "
+            "AND COALESCE(a.kind,'Asset')<>'Consumable'")                  # S1068: real machines only (his 10:0x read: licences were offered)
+    try:
+        if owner:
+            rows = db.execute("SELECT a.id, a.name FROM assets a WHERE " + real + " ORDER BY lower(a.name)").fetchall()
+        else:
+            rows = db.execute("SELECT a.id, a.name FROM assets a JOIN locations l ON l.id=a.location_id WHERE a.hidden=0 "
+                              "AND l.visibility='general' AND " + real + " ORDER BY lower(a.name)").fetchall()
+        return [(r[0], r[1]) for r in rows]
+    except sqlite3.Error:
+        return []
+
+
+def _month(j):
+    return (j["work_date"] or (j["made_at"] or "")[:10] or "")[:7]
+
+
+def view_row(db, j, vis=None):
+    """One job as the pages show it. vis: the machine ids this person may see (None = all)."""
+    ps = papers_of(db, j["id"])
+    pr = printed(db, j["id"], ps)
+    p = person(db, j["person_id"])
+    a = machine(db, j["asset_id"], j["asset_created_at"])
+    if a is not None and vis is not None and a["id"] not in vis:
+        a = None
+    paid = bool(j["paid_mode"]) or any(l["role"] == "receipt" for l, _b in ps) or _s560_paid(db, [b["id"] for _l, b in ps])
+    fill = [w for w, v in (("trade", j["trade"]), ("where", j["place"]), ("who attended", j["person_id"]), ("date", j["work_date"]))
+            if not v]
+    if j["final_amount"] is None and pr is None:
+        fill.append("amount")
+    return {"j": j, "no": job_no(j["id"]), "papers": ps, "printed": pr, "spend": spend(j, pr), "person": p, "machine": a,
+            "title": j["title"] or j["what"] or TRADE_WORD.get(j["trade"], "") or "Job",
+            "trade": TRADE_WORD.get(j["trade"], ""), "fw": FW_WORD.get(j["for_whom"], "to fill"),
+            "paid": paid, "fill": fill, "month": _month(j),
+            "diff": (j["final_amount"] is not None and pr is not None and abs(float(j["final_amount"]) - pr) >= 0.5)}
+
+
+def jobs(db, owner, where="", args=()):
+    rows = db.execute("SELECT * FROM rm_job WHERE voided_at=''" + where + " ORDER BY COALESCE(work_date, substr(made_at,1,10)) DESC, id DESC",
+                      args).fetchall()
+    vis = None if owner else {a for a, _n in machines(db, owner)}
+    return [view_row(db, j, vis) for j in rows if visible(j, owner)]
+
+
+def upkeep(db, owner, rows=None):
+    """Recurring upkeep: a job with 'repeat every N months' and no later job made 'again' of it -> its next due date."""
+    rows = rows if rows is not None else jobs(db, owner)
+    again = {r[0] for r in db.execute("SELECT again_of FROM rm_job WHERE voided_at='' AND again_of IS NOT NULL")}
+    out = []
+    for v in rows:
+        j = v["j"]
+        if j["repeat_months"] and j["id"] not in again and j["work_date"] and due_after(j["work_date"], j["repeat_months"]):
+            out.append(dict(v, every=j["repeat_months"], last=j["work_date"], due=due_after(j["work_date"], j["repeat_months"])))
+    out.sort(key=lambda x: x["due"])
+    return out
+
+
+def loose_papers(db, owner):
+    """A paper on R&M with no job: the clinic lane's group 'rm', not on a live job (the desk makes the job at its Save, so
+    this is a paper put on R&M another way, or whose job was voided)."""
+    rows = db.execute("SELECT b.* FROM bills b WHERE COALESCE(b.lane,'clinic')='clinic' AND COALESCE(b.subgroup,'')='rm' "
+                      "AND b.status<>'rejected' AND b.dup_of IS NULL AND b.page_of IS NULL ORDER BY b.id DESC").fetchall()
+    return [b for b in rows if job_on_paper(db, b["id"]) is None and (b["doc_kind"] or "") not in NOT_JOB]
+
+
+# ---------------------------------------------------------------------------------------------- S1068: upkeep on the Renewals list
+RGROUP = {"clinic": "Clinic", "mk": "Personal", "nk": "NK Pathology"}
+
+
+def _ro():
+    m = sys.modules.get("renewals_one")
+    return m if (m is not None and hasattr(m, "add_item") and hasattr(m, "renew_item")) else None
+
+
+def _open_item(db, iid):
+    """The open item a link leads to: itself, or the one a person's 'Mark renewed' replaced it with (followed, never overruled)."""
+    for _i in range(60):
+        if not iid:
+            return None
+        r = db.execute("SELECT * FROM renewal_item WHERE id=?", (iid,)).fetchone()
+        if r is None:
+            return None
+        if not r["closed"]:
+            return r
+        iid = r["replaced_by"]
+    return None
+
+
+def _close_item(ro, db, it, why):
+    db.execute("UPDATE renewal_item SET closed=1, closed_at=? WHERE id=? AND closed=0", (ro.now_s(), it["id"]))
+    _audit(db, None, "renewal_closed", {"item": it["id"], "why": why})
+
+
+def sync_renewals(db):
+    """A job with 'repeat every N months', a date of work and no live 'Done again' job after it = ONE open item on the Renewals list:
+    what = the job's name, group Clinic / Personal (Dr MK) / NK Pathology, expires on the next due date, every N months, source 'rm'.
+    A 'Done again' job renews its predecessor's item (renewals_one.renew_item: the old row closed as history, a new one opened). A
+    'Mark renewed' a person taps on the Renewals page is followed -- its date stands. Repeat removed, or the job voided -> the item
+    R&M made is closed. Idempotent; no commit (the caller's transaction). Returns the number of items made or renewed."""
+    ro = _ro()
+    if ro is None:
+        return 0
+    n = 0
+    live = {j["id"]: j for j in db.execute("SELECT * FROM rm_job WHERE voided_at=''").fetchall()}
+    succ = {}
+    for j in live.values():
+        if j["again_of"] and j["work_date"]:                         # a 'Done again' job not yet dated supersedes nothing (review R1)
+            succ.setdefault(j["again_of"], []).append(j["id"])
+    want = {jid: j for jid, j in live.items() if j["repeat_months"] and j["work_date"] and jid not in succ}
+    links = {r["job_id"]: r for r in db.execute("SELECT * FROM rm_renewal WHERE voided_at=''").fetchall()}
+    for jid, l in links.items():                                     # 1. a link no longer wanted
+        if jid in want or any(x in want for x in succ.get(jid, [])):
+            continue                                                 #    (a 'Done again' job wanted after it takes the item over)
+        it = _open_item(db, l["item_id"])
+        if it is not None and (it["source"] or "") == "rm":
+            _close_item(ro, db, it, "%s: no repeat now, voided, or done again without repeat" % job_no(jid))
+        db.execute("UPDATE rm_renewal SET voided_at=? WHERE id=?", (_now(), l["id"]))
+    for jid, j in sorted(want.items(), key=lambda kv: (kv[1]["work_date"] or "", kv[0])):   # 2. every wanted job: its one open item
+        try:
+            due = add_months(j["work_date"], j["repeat_months"])
+        except (ValueError, TypeError):                              # an unreadable date on one job never stops the others (review R3)
+            print("S1068 note: %s has an unreadable date of work -- no Renewals item for it" % job_no(jid), file=sys.stderr)
+            continue
+        title = (j["title"] or j["what"] or TRADE_WORD.get(j["trade"], "") or "Upkeep")
+        try:
+            title_m = ro.mask(title)[:ro.WHAT_MAX]
+        except Exception:                                            # noqa: BLE001
+            title_m = title[:120]
+        grp = RGROUP.get(j["for_whom"] or "", "Clinic")
+        l = links.get(jid)
+        if l is not None:
+            it = _open_item(db, l["item_id"])
+            if it is not None:
+                if it["id"] != l["item_id"]:                         # a person's 'Mark renewed' on the Renewals page: follow it
+                    db.execute("UPDATE rm_renewal SET item_id=? WHERE id=?", (it["id"], l["id"]))
+                elif (it["source"] or "") == "rm" and (it["expires_on"], int(it["every_months"] or 0), it["grp"], it["what"]) != (due, int(j["repeat_months"]), grp, title_m):
+                    db.execute("UPDATE renewal_item SET expires_on=?, every_months=?, grp=?, what=? WHERE id=? AND closed=0",
+                               (due, int(j["repeat_months"]), grp, title_m, it["id"]))      # the job card's date / repeat / For whom / name changed
+                    _audit(db, jid, "renewal_changed", {"item": it["id"], "expires_on": due, "every": j["repeat_months"], "grp": grp, "what": title_m})
+                continue
+            db.execute("UPDATE rm_renewal SET voided_at=? WHERE id=?", (_now(), l["id"]))
+        prev = (db.execute("SELECT * FROM rm_renewal WHERE job_id=? AND voided_at=''", (j["again_of"],)).fetchone()
+                if j["again_of"] else None)                          # read now: a second 'Done again' of the same job never shares it (R2)
+        pit = _open_item(db, prev["item_id"]) if prev is not None else None
+        who = "R&M %s" % job_no(jid)
+        if pit is not None and due >= ro.today().isoformat():
+            nid = ro.renew_item(db, pit["id"], due, who=who, source="rm", renewed_on=j["work_date"])
+            if (pit["grp"], int(pit["every_months"] or 0)) != (grp, int(j["repeat_months"])):
+                db.execute("UPDATE renewal_item SET grp=?, every_months=? WHERE id=?", (grp, int(j["repeat_months"]), nid))
+            what = "renewed"
+        else:
+            if pit is not None:                                      # the next due is already past: the old row closed, a new one opened
+                _close_item(ro, db, pit, "%s done again (its next due already past)" % job_no(jid))
+            nid = ro.add_item(db, title, grp, due,
+                              every_months=int(j["repeat_months"]),
+                              note="Repair & maintenance %s%s" % (job_no(jid), (" · " + j["place"]) if j["place"] else ""), source="rm", who=who)
+            if pit is not None:
+                db.execute("UPDATE renewal_item SET replaced_by=? WHERE id=?", (nid, pit["id"]))
+            what = "added"
+        if prev is not None:
+            db.execute("UPDATE rm_renewal SET voided_at=? WHERE id=? AND voided_at=''", (_now(), prev["id"]))
+        db.execute("INSERT INTO rm_renewal(job_id, item_id, made_at) VALUES(?,?,?)", (jid, nid, _now()))
+        _audit(db, jid, "renewal_" + what, {"item": nid, "expires_on": due, "grp": grp})
+        n += 1
+    return n
+
+
+def sync_safe(db):
+    """sync_renewals inside a savepoint: a failure undoes only its own writes and never refuses the save around it."""
+    try:
+        db.execute("SAVEPOINT rm_s1068")
+    except sqlite3.Error:
+        return 0
+    try:
+        n = sync_renewals(db)
+        db.execute("RELEASE SAVEPOINT rm_s1068")
+        return n
+    except Exception as ex:                                          # noqa: BLE001
+        try:
+            db.execute("ROLLBACK TO SAVEPOINT rm_s1068")
+            db.execute("RELEASE SAVEPOINT rm_s1068")
+        except sqlite3.Error:
+            pass
+        print("S1068 renewals sync: %s" % ex, file=sys.stderr)
+        return 0
+
+
+def _state(db):
+    """After a commit: the health page's renewals file refreshed, as renewals_one does at every change (best effort)."""
+    ro = _ro()
+    try:
+        if ro is not None and hasattr(ro, "write_state"):
+            ro.write_state(db)
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1068 renewals state: %s" % ex, file=sys.stderr)
+
+
+def renewal_of(db, jid):
+    l = db.execute("SELECT item_id FROM rm_renewal WHERE job_id=? AND voided_at=''", (jid,)).fetchone()
+    return _open_item(db, l[0]) if l else None
+
+
+# ---------------------------------------------------------------------------------------------- writing a job
+def _clean(db, f, owner, old=None):
+    """The job's fields from a form or the desk's panel. An empty field stays empty ('to fill') -- nothing guessed (D664)."""
+    out = {}
+    if "title" in f:
+        out["title"] = _txt(f.get("title"), 120)
+    if "trade" in f:
+        t = str(f.get("trade") or "").strip()
+        if t and t not in TRADE_WORD:
+            raise Refused("Choose a trade from the list.")
+        out["trade"] = t
+    if "place" in f:
+        out["place"] = _txt(f.get("place"), 80)
+    if "what" in f:
+        out["what"] = _txt(f.get("what"), 400)
+    if "work_date" in f:
+        out["work_date"] = iso(f.get("work_date"))
+    if "person" in f:
+        pv = str(f.get("person") or "").strip()
+        if pv:
+            pid = _int(pv, 1)
+            if not pid or person(db, pid) is None:
+                raise Refused("That contractor is not on the list.")
+            out["person_id"] = pid
+        else:
+            out["person_id"] = None
+    if "machine" in f:
+        mv = str(f.get("machine") or "").strip()
+        if not mv and old is not None and old["asset_id"] and not owner and old["asset_id"] not in {a for a, _n in machines(db, owner)}:
+            pass                                                      # a machine hidden from a manager stays as the owner set it
+        elif mv:
+            aid = _int(mv, 1)
+            ok = {a for a, _n in machines(db, owner)}
+            if not aid or aid not in ok:
+                raise Refused("That machine is not on the list.")
+            out["asset_id"] = aid
+            out["asset_created_at"] = db.execute("SELECT created_at FROM assets WHERE id=?", (aid,)).fetchone()[0] or ""
+        else:
+            out["asset_id"], out["asset_created_at"] = None, ""
+    if "for_whom" in f:
+        fw = str(f.get("for_whom") or "").strip()
+        if fw not in FW_WORD:
+            raise Refused("Choose for whom: Clinic, Dr MK personal or NK Pathology.")
+        out["for_whom"] = fw
+    if "final" in f:
+        out["final_amount"] = _amount(f.get("final"))
+    if "paid" in f:
+        pm = str(f.get("paid") or "").strip()
+        if pm not in PAID_WORD:
+            raise Refused("Choose how it was paid.")
+        out["paid_mode"] = pm
+        if pm:
+            out["paid_on"] = iso(f.get("paid_on")) if str(f.get("paid_on") or "").strip() else ((old["paid_on"] if old and old["paid_mode"] else None) or _today().isoformat())
+        else:
+            out["paid_on"] = None
+    if "repeat" in f:
+        rv = str(f.get("repeat") or "").strip()
+        if rv:
+            n = _int(rv, 1, 120)
+            if not n:
+                raise Refused("Repeat every 1 to 120 months — or leave it empty.")
+            out["repeat_months"] = n
+        else:
+            out["repeat_months"] = None
+    if "note" in f:
+        out["note"] = _txt(f.get("note"), 600)
+    return out
+
+
+def _confirm_line(db, jid, before, after, owner):
+    """A manager's For whom change, or a final amount that differs from the paper -> 'to confirm' until the owner saves."""
+    if owner:
+        return ""
+    why = []
+    if before is not None and (before["for_whom"] or "") != (after.get("for_whom", before["for_whom"]) or ""):
+        why.append("for whom")
+    fin = after.get("final_amount", before["final_amount"] if before is not None else None)
+    pr = printed(db, jid) if jid else None
+    if fin is not None and pr is not None and abs(float(fin) - pr) >= 0.5:
+        why.append("the final amount")
+    old = (before["confirm"] if before is not None else "") or ""
+    return "; ".join(sorted(set([x for x in old.split("; ") if x] + why)))
+
+
+def make_job(db, fields, owner, made_from=None, again_of=None):
+    now, who = _now(), _who() or "system"
+    cols = dict(fields)
+    cols.update(made_by=who, made_at=now, made_from=made_from, again_of=again_of)
+    ks = list(cols)
+    jid = db.execute("INSERT INTO rm_job(%s) VALUES(%s)" % (",".join(ks), ",".join("?" * len(ks))), [cols[k] for k in ks]).lastrowid
+    _audit(db, jid, "job_made", {"from": made_from, "again_of": again_of, **{k: v for k, v in fields.items() if k != "asset_created_at"}})
+    return jid
+
+
+def update_job(db, jid, fields, owner):
+    before = job(db, jid)
+    if before is None:
+        raise Refused("There is no such job.")
+    ch = {k: v for k, v in fields.items() if before[k] != v}
+    conf = _confirm_line(db, jid, before, fields, owner) if not owner else ""
+    if (before["confirm"] or "") != conf:
+        ch["confirm"] = conf
+    if not ch:
+        return before, {}
+    ch.update(changed_by=_who() or "system", changed_at=_now())
+    db.execute("UPDATE rm_job SET %s WHERE id=?" % ",".join("%s=?" % k for k in ch), list(ch.values()) + [jid])
+    _audit(db, jid, "job_changed", {"from": {k: before[k] for k in ch if k not in ("changed_by", "changed_at")},
+                                    "to": {k: v for k, v in ch.items() if k not in ("changed_by", "changed_at")}})
+    return before, ch
+
+
+def link_paper(db, jid, b, role):
+    have = job_on_paper(db, b["id"])
+    if have == jid:
+        return False
+    if have is not None:
+        raise Refused("%s is already on %s — open that job's card." % (_stamp(b), job_no(have)))
+    db.execute("INSERT INTO rm_job_paper(job_id, bill_id, bill_created_at, role, added_by, added_at) VALUES(?,?,?,?,?,?)",
+               (jid, b["id"], b["created_at"] or "", role if role in ROLE_WORD else "paper", _who() or "system", _now()))
+    _audit(db, jid, "paper_joined", {"bill": b["id"], "stamp": _stamp(b), "role": role})
+    return True
+
+
+def add_person(db, name, trades=(), does="", usual="", note=""):
+    name = _txt(name, 80)
+    if not name:
+        raise Refused("Type the name.")
+    for t in trades:
+        if t not in TRADE_WORD:
+            raise Refused("Choose the trade(s) from the list.")
+    pid = db.execute("INSERT INTO rm_person(name, trades, does, usual_for, note, added_by, added_at) VALUES(?,?,?,?,?,?,?)",
+                     (name, ",".join(trades), _txt(does, 200), _txt(usual, 200), _txt(note, 400), _who() or "system", _now())).lastrowid
+    _audit(db, None, "person_added", {"person": pid, "name": name, "trades": list(trades)})
+    return pid
+
+
+def person_by_name(db, name):
+    k = re.sub(r"[^a-z0-9]+", " ", str(name or "").lower()).strip()
+    if not k:
+        return None
+    for p in people(db):
+        if re.sub(r"[^a-z0-9]+", " ", p["name"].lower()).strip() == k:
+            return p["id"]
+    return None
+
+
+# ---------------------------------------------------------------------------------------------- the desk's part (sorting_desk S1059)
+def desk_offer(db, b, owner):
+    """paper_json's R&M panel: the lists, the paper's supplier (known or not), its job if it is already on one."""
+    on = job_on_paper(db, b["id"])
+    oj = job(db, on) if on else None
+    if not visible(oj, owner):
+        on, oj = None, None                                           # a job this person may not see is never named or pre-chosen
+    open_jobs = [(v["j"]["id"], "%s · %s · %s" % (v["no"], v["title"], v["fw"])) for v in jobs(db, owner)
+                 if (not v["paid"] or v["fill"] or v["j"]["confirm"] or v["j"]["id"] == on)][:80]
+    vend = (b["vendor"] or "").strip()
+    return {"rm": {"trades": [list(t) for t in TRADES], "places": list(PLACES), "fw_list": [list(x) for x in FOR_WHOM],
+                   "paid_list": [list(x) for x in PAID], "people": [[p["id"], p["name"]] for p in people(db)],
+                   "machines": [list(m) for m in machines(db, owner)], "jobs": open_jobs,
+                   "vendor": vend, "vendor_known": person_by_name(db, vend) or 0,
+                   "printed_word": rs(b["total_amount"]) if b["total_amount"] is not None else "nothing",
+                   "on_job": on or 0, "on_job_word": ("On %s — its card holds the rest." % job_no(on)) if oj else "",
+                   "fw": (oj["for_whom"] if oj else "")}}
+
+
+def desk_for_whom(db, b, prm, owner):
+    """For whom, before the paper is placed: its own job's (a re-save), else the joined job's, else the panel's (required --
+    never guessed)."""
+    prm = prm if isinstance(prm, dict) else {}
+    jv = str(prm.get("join") or "").strip()
+    on = job_on_paper(db, b["id"])
+    if on is not None and (not jv or _int(jv, 1) == on):
+        oj = job(db, on)
+        if not visible(oj, owner):
+            raise Refused("Repair & maintenance is not open to you for this paper.")
+        return oj["for_whom"] or "clinic"
+    if jv:
+        j = job(db, _int(jv, 1) or 0)
+        if not visible(j, owner):
+            raise Refused("That job is not open to you.")
+        return j["for_whom"] or "clinic"
+    fw = str(prm.get("fw") or "").strip()
+    if fw not in FW_WORD:
+        raise Refused("Repair & maintenance: choose for whom — Clinic, Dr MK personal or NK Pathology.")
+    return fw
+
+
+def receipt_filed(db, b, p, owner):
+    """A receipt / statement / credit note filed with an R&M bill (the desk's S560 / S835): it joins that bill's job as its
+    receipt -- no job of its own, never counted as spend. Returns the desk's message lines."""
+    if job_on_paper(db, b["id"]) is not None:
+        return []
+    src = None
+    for k in ("receipt", "cn"):
+        v = p.get(k) if isinstance(p.get(k), dict) else {}
+        x = str(v.get("pays") or v.get("against") or "").strip()
+        if x.isdigit():
+            src = int(x)
+            break
+    jid = job_on_paper(db, src) if src else None
+    j = job(db, jid) if jid else None
+    if not visible(j, owner):
+        return []
+    link_paper(db, jid, b, "credit_note" if str(p.get("kind") or "") == "credit_note" else "receipt")
+    return ["Filed with %s." % job_no(jid)]
+
+
+def left_rm(db, bid, owner=True):
+    """After a desk Save that put the paper somewhere other than R&M: if it is no longer where its job's papers sit, its link is
+    voided (kept, audited) so the job never counts it. A Dr MK / NK paper re-saved on its own lane stays on its job."""
+    on = job_on_paper(db, bid)
+    if on is None:
+        return []
+    j = job(db, on)
+    b = _bill(db, bid)
+    if j is None or b is None or on_rm_place(b, j["for_whom"]):
+        return []
+    db.execute("UPDATE rm_job_paper SET voided_at=?, voided_by=? WHERE bill_id=? AND voided_at=''", (_now(), _who() or "system", bid))
+    _audit(db, on, "paper_left", {"bill": bid, "stamp": _stamp(b), "lane": b["lane"], "group": b["subgroup"]})
+    return ["Off %s (placed elsewhere)." % job_no(on)] if visible(j, owner) else []
+
+
+def from_desk(db, b, prm, kind, owner):
+    """After the desk placed the paper: a new job made from it, or it joins an open job. Returns (message, job id)."""
+    prm = prm if isinstance(prm, dict) else {}
+    role = kind if kind in ("estimate", "bill", "receipt") else "paper"
+    on = job_on_paper(db, b["id"])
+    jv = str(prm.get("join") or "").strip()
+    if on is not None and (not jv or _int(jv, 1) == on):
+        return "Still on %s." % job_no(on), on
+    if jv:
+        jid = _int(jv, 1)
+        j = job(db, jid or 0)
+        if not visible(j, owner):
+            raise Refused("That job is not open to you.")
+        link_paper(db, jid, b, role)
+        return "Joined to %s." % job_no(jid), jid
+    pv = str(prm.get("person") or "").strip()
+    if not pv and prm.get("addv") and (b["vendor"] or "").strip():
+        pv = str(person_by_name(db, b["vendor"]) or add_person(db, b["vendor"], [prm.get("trade")] if prm.get("trade") in TRADE_WORD else []))
+    f = {"trade": prm.get("trade"), "place": prm.get("place"), "person": pv, "machine": prm.get("machine"),
+         "for_whom": prm.get("fw"), "final": prm.get("final"), "paid": prm.get("paid") or ""}
+    fields = _clean(db, f, owner)
+    fields["work_date"] = (b["bill_date"] or None)          # the paper's own date (read, not guessed); changed on the card
+    jid = make_job(db, fields, owner, made_from=b["id"])
+    link_paper(db, jid, b, role)
+    conf = _confirm_line(db, jid, None, fields, owner)
+    if conf:
+        db.execute("UPDATE rm_job SET confirm=? WHERE id=?", (conf, jid))
+    return "Job %s made." % job_no(jid), jid
+
+
+# ---------------------------------------------------------------------------------------------- pages
+CSS = """<style>
+#rm1059 .tot{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 14px}
+#rm1059 .tot div{background:#fff;border:1px solid #DEDED8;border-radius:10px;padding:10px 16px;min-width:160px}
+#rm1059 .tot b{display:block;font-size:22px;font-weight:600}
+#rm1059 section{background:#fff;border:1px solid #DEDED8;border-radius:10px;overflow:hidden;margin:0 0 16px}
+#rm1059 section .gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:#EDEDE8;border-bottom:1px solid #DEDED8}
+#rm1059 section h3{margin:0;font-size:17px;font-weight:600;color:#1C1C1A}
+#rm1059 .scroll{overflow-x:auto}
+#rm1059 table{width:100%;border-collapse:collapse;font-size:14px}
+#rm1059 th{text-align:left;font-weight:500;color:#4A4A45;padding:8px 12px}
+#rm1059 td{padding:8px 12px;border-top:1px solid #ECECE6;vertical-align:top}
+#rm1059 .sub{font-size:12px;color:#5A5A55}
+#rm1059 .bdg{font-size:12px;padding:2px 7px;border-radius:6px;white-space:nowrap;display:inline-block;margin:1px 2px 1px 0}
+#rm1059 .bdg.ok{background:#E6F2EE;color:#0E5A45}#rm1059 .bdg.amber{background:#FFF1D6;color:#7A4E00}#rm1059 .bdg.none{background:#EEF0F2;color:#5A5A55}
+#rm1059 a.btn,#rm1059 button.btn{display:inline-block;font-size:13px;padding:6px 11px;border-radius:8px;border:1px solid #0B5F5F;color:#0B5F5F;background:#fff;text-decoration:none;white-space:nowrap;cursor:pointer}
+#rm1059 .btn.wa{border-color:#1f7a3d;color:#1f7a3d}
+#rm1059 .note{border-radius:8px;padding:10px 12px;font-size:14px;margin:6px 0}
+#rm1059 .note.amber{background:#FFF1D6;color:#7A4E00}#rm1059 .note.green{background:#E6F2EE;color:#0E5A45}
+#rm1059 form.job{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:end}
+#rm1059 form.job .full{grid-column:1/-1}
+#rm1059 form.job label{display:flex;flex-direction:column;gap:3px;font-size:14px;margin:0}
+#rm1059 form.job input,#rm1059 form.job select,#rm1059 form.job textarea{padding:6px 8px;margin:0;max-width:none;width:100%;box-sizing:border-box}
+#rm1059 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px}
+#rm1059 .filters select{padding:4px 6px;margin:0}
+#rm1059 .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+#rm1059 .box{background:#fff;border:1px solid #DEDED8;border-radius:10px;padding:12px 16px;margin:0 0 14px}
+@media (max-width:820px){ #rm1059 .two{grid-template-columns:1fr} #rm1059 form.job{grid-template-columns:1fr}}
+</style>"""
+
+FLASH = """{% for fm in get_flashed_messages() %}<div class="note {{'green' if fm.startswith(('Saved','Job','Added','Joined','Recorded')) else 'amber'}}">{{fm}}</div>{% endfor %}"""
+
+STATE = """{% macro state(v) %}{% if v.paid %}<span class="bdg ok">Paid</span>{% else %}<span class="bdg amber">Unpaid</span>{% endif %}<span class="bdg none">{{v.fw}}</span>{% if v.j.confirm %}<span class="bdg amber">to confirm: {{v.j.confirm}}</span>{% endif %}{% if v.fill %}<span class="bdg none">to fill: {{v.fill|join(', ')}}</span>{% endif %}{% endmacro %}"""
+
+MAIN_TPL = CSS + STATE + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('dashboard')}}">Scan app ›</a></p>
+<h2 style="margin:0 0 4px">Repair &amp; Maintenance</h2>
+<p class=muted style="margin:0 0 10px">fixes and upkeep — every trade, every place · Construction work stays its own section</p>
+<p style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><a class=btn href="{{url_for('s1059_people')}}">Contractors &amp; technicians</a>{% if is_owner %} <a class=btn href="{{url_for('s1059_view')}}">Your view</a>{% endif %} <a class=btn href="{{url_for('s1059_job_new')}}">+ New job</a> <a class=btn href="{{url_for('s1059_rm')}}/vehicles">Vehicles</a></p>
+""" + FLASH + """
+<div class=tot><div><b>{{tot.open_n}}</b>Open jobs · unpaid {{rs(tot.unpaid)}}</div><div><b>{{rs(tot.this)}}</b>This month ({{tot.this_word}}) · {{tot.this_n}} job{{'' if tot.this_n==1 else 's'}}</div>
+<div><b>{{rs(tot.last)}}</b>{{tot.last_word}} · {{tot.last_n}} job{{'' if tot.last_n==1 else 's'}}</div>
+<div><b>{{tot.next_word}}</b>Upkeep due next{% if tot.next_sub %} · {{tot.next_sub}}{% endif %}</div>
+{% if tot.diesel is not none %}<div><b>{{rs(tot.diesel[0])}}</b>Genset diesel ({{tot.this_word}}) · {{'%g' % tot.diesel[1]}} L{% if tot.gen_href %} · <a href="{{tot.gen_href}}">fuel by month</a>{% endif %}<div class=sub>fuel — apart from the repairs</div></div>{% endif %}</div>
+<form class=filters method=get><span>Show:</span>
+<select name=trade><option value="">All trades</option>{% for k, w in trades %}<option value="{{k}}"{{' selected' if f.trade==k}}>{{w}}</option>{% endfor %}</select>
+<select name=person><option value="">Any person</option>{% for p in plist %}<option value="{{p.id}}"{{' selected' if f.person==p.id|string}}>{{p.name}}</option>{% endfor %}</select>
+<select name=machine><option value="">Any machine</option>{% for a, n in mlist %}<option value="{{a}}"{{' selected' if f.machine==a|string}}>{{n}}</option>{% endfor %}</select>
+<select name=place><option value="">Any place</option>{% for p in places %}<option{{' selected' if f.place==p}}>{{p}}</option>{% endfor %}</select>
+{% if is_owner %}<label style="display:flex;gap:4px;align-items:center"><input type=checkbox name=clinic value=1{{' checked' if f.clinic}} style="width:auto"> Clinic only (hide Dr MK personal)</label>{% endif %}
+<button class=btn>Show</button>{% if f.any %} <a href="{{url_for('s1059_rm')}}">clear</a>{% endif %}</form>
+<section id=rmopen><div class=gh><h3>Open — waiting on something ({{open|length}})</h3><span class=sub>unpaid · a field still to fill · a figure to confirm</span></div><div class=scroll>
+<table><tr><th>Date</th><th>Trade</th><th>What · where</th><th>Who attended</th><th>Paper</th><th>Amount</th><th>State</th></tr>
+{% for v in open %}<tr><td style="white-space:nowrap">{{dmy(v.j.work_date) or '—'}}</td><td>{{v.trade or '—'}}</td>
+<td><a href="{{url_for('s1059_job', jid=v.j.id)}}" style="font-weight:500">{{v.title}}</a>{% if v.j.what and v.j.what!=v.title %} — {{v.j.what}}{% endif %}<div class=sub>{{v.no}}{% if v.j.place %} · {{v.j.place}}{% endif %}{% if v.machine %} · machine: {{v.machine.name}}{% endif %}{% if v.j.repeat_months %} · repeats every {{v.j.repeat_months}} months{% endif %}</div></td>
+<td>{{v.person.name if v.person else '—'}}</td><td>{% for l, b in v.papers %}<div>{{b.stamp_no or ('#%d' % b.id)}} {{roles.get(l.role, '')|lower}}{% if b.total_amount is not none %} · printed {{rs(b.total_amount)}}{% endif %}</div>{% else %}—{% endfor %}</td>
+<td style="white-space:nowrap">{{rs(v.spend)}}{% if v.diff %}<div class=sub>final (your word)</div>{% endif %}</td><td>{{state(v)}}</td></tr>
+{% else %}<tr><td colspan=7 class=muted>Nothing open.</td></tr>{% endfor %}</table></div></section>
+<section id=rmloose><div class=gh><h3>Papers not yet made into a job ({{loose|length}})</h3><span class=sub>a paper put on Repair &amp; maintenance with no job card yet</span></div>
+{% if loose %}<div class=scroll><table><tr><th>Paper</th><th>Supplier</th><th>Date</th><th>Printed</th><th></th></tr>{% for b in loose %}<tr><td>{{b.stamp_no or ('#%d' % b.id)}}</td><td>{{b.vendor or '—'}}</td><td>{{dmy(b.bill_date) or '—'}}</td><td>{{rs(b.total_amount)}}</td>
+<td style="text-align:right"><a class=btn href="{{url_for('s1059_job_new', paper=b.id)}}">Make its job</a></td></tr>{% endfor %}</table></div>
+{% else %}<p class=muted style="margin:10px 16px">Nothing waiting. (When Shavez picks “Repair &amp; maintenance” on the desk, its Save makes the job card.)</p>{% endif %}</section>
+<section id=rmmonths><div class=gh><h3>By month</h3><span class=sub>every job, newest first · the month's total on its line</span></div>
+{% for m in months %}<div style="padding:8px 16px;background:#F7F7F4;border-top:1px solid #ECECE6;font-size:14px"><b>{{m.word}}</b> · {{m.n}} job{{'' if m.n==1 else 's'}} · {{rs(m.total)}}{% if is_owner %} · Clinic {{rs(m.clinic)}} · Dr MK {{rs(m.mk)}} · NK {{rs(m.nk)}}{% endif %}</div>
+<div class=scroll><table>{% for v in m.rows %}<tr><td style="white-space:nowrap;width:70px">{{dmy(v.j.work_date)[:5] or '—'}}</td><td>{{v.trade or '—'}}</td><td><a href="{{url_for('s1059_job', jid=v.j.id)}}">{{v.title}}</a>{% if v.j.place %} · {{v.j.place}}{% endif %}</td><td>{{v.person.name if v.person else '—'}}</td>
+<td>{% for l, b in v.papers %}{{b.stamp_no or ('#%d' % b.id)}} {% endfor %}</td><td style="white-space:nowrap">{{rs(v.spend)}}</td><td>{{state(v)}}</td></tr>{% endfor %}</table></div>
+{% else %}<p class=muted style="margin:10px 16px">No job recorded yet. Older repairs are not back-filled by the system — add one only if you want it counted.</p>{% endfor %}</section>
+<section id=rmupkeep><div class=gh><h3>Recurring upkeep ({{up|length}})</h3><span class=sub>a job with “repeat every N months” · “Done again — new job” moves it forward</span></div>
+{% if up %}<div class=scroll><table><tr><th>Upkeep</th><th>Machine / place</th><th>Every</th><th>Last done</th><th>Next due</th><th>Usual person</th><th></th></tr>
+{% for u in up %}<tr><td><a href="{{url_for('s1059_job', jid=u.j.id)}}">{{u.title}}</a></td><td>{{u.machine.name if u.machine else ''}}{% if u.machine and u.j.place %} · {% endif %}{{u.j.place}}</td><td>{{u.every}} months</td>
+<td>{{dmy(u.last)}} ({% for l, b in u.papers %}{{b.stamp_no}}{% endfor %})</td><td><b>{{dmy(u.due)}}</b>{% if u.due < today %} <span class="bdg amber">overdue</span>{% endif %}{% if ren.get(u.j.id) %}<div class=sub>on Renewals{% if ren[u.j.id].expires_on != u.due %} — Mark renewed there: {{dmy(ren[u.j.id].expires_on)}}{% endif %}</div>{% endif %}</td><td>{{u.person.name if u.person else '—'}}</td>
+<td style="text-align:right"><a class=btn href="{{url_for('s1059_job_new', again=u.j.id)}}">Done again — new job</a></td></tr>{% endfor %}</table></div>
+{% else %}<p class=muted style="margin:10px 16px">None yet. Set “Repeat every N months” on a job card.</p>{% endif %}
+<p class=sub style="margin:8px 16px">Each line is also one item on the <a href="{{url_for('renewals')}}">Renewals</a> list; a new job of the same kind moves its date forward. Add upkeep (water-tank cleaning, AC service, fire-extinguisher refill …): <a href="{{url_for('s1059_job_new')}}">+ New job</a> with “Repeat every N months”.</p></section>
+<p class=sub>Who sees this page: Dr Manoj, whole. Shavez: the same page without the Dr MK personal jobs, when its switch is on. Reception: not this page.</p>
+</div>"""
+
+JOB_TPL = CSS + STATE + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('s1059_rm')}}">‹ Repair &amp; Maintenance</a></p>
+{% if v %}<h2 style="margin:0 0 4px">Job · {{v.title}}</h2>
+<p style="margin:0 0 4px">{% if v.trade %}<span class="bdg none">{{v.trade}}</span>{% endif %}{{state(v)}}</p>
+<p class=sub style="margin:0 0 10px">job no. {{v.no}}{% if v.j.made_from %} · made from {{made_from}}{% endif %} on {{dmy(v.j.made_at)}} by {{v.j.made_by}}</p>
+{% else %}<h2 style="margin:0 0 8px">{{'New job — done again' if again else 'New job'}}</h2>{% endif %}
+""" + FLASH + """
+<div class=two><div>
+<div class=box><b>The job</b> <span class=sub>what you type here is the record; the paper is its proof</span>
+<form class=job method=post style="margin-top:8px">{% if again %}<input type=hidden name=again value="{{again}}">{% endif %}{% if paper %}<input type=hidden name=paper value="{{paper.id}}">{% endif %}
+<label class=full>Job (a short name)<input name=title value="{{d.title}}" placeholder="e.g. Genset service"></label>
+<label>Trade<select name=trade><option value="">— to fill —</option>{% for k, w in trades %}<option value="{{k}}"{{' selected' if d.trade==k}}>{{w}}</option>{% endfor %}</select></label>
+<label>Where (place)<select name=place><option value="">— to fill —</option>{% for p in places %}<option{{' selected' if d.place==p}}>{{p}}</option>{% endfor %}{% if d.place and d.place not in places %}<option selected>{{d.place}}</option>{% endif %}</select></label>
+<label class=full>What was done<input name=what value="{{d.what}}"></label>
+<label>Date of work<input name=work_date value="{{dmy(d.work_date)}}" placeholder="dd-mm-yyyy"></label>
+<label>Who attended<select name=person><option value="">— to fill —</option>{% for p in plist %}<option value="{{p.id}}"{{' selected' if d.person_id==p.id}}>{{p.name}}</option>{% endfor %}</select><span class=sub><a href="{{url_for('s1059_people', add=1)}}">add a new contractor / technician</a></span></label>
+<label>Machine (optional)<select name=machine><option value="">— none —</option>{% for a, n in mlist %}<option value="{{a}}"{{' selected' if d.asset_id==a}}>{{n}}</option>{% endfor %}</select></label>
+<label>For whom<select name=for_whom><option value="">— choose —</option>{% for k, w in fws %}<option value="{{k}}"{{' selected' if d.for_whom==k}}>{{w}}</option>{% endfor %}</select></label>
+<label>Final amount (Rs)<input name=final inputmode=decimal value="{{'' if d.final_amount is none else ('%g' % d.final_amount)}}"><span class=sub>{% if pr is not none %}paper printed {{rs(pr)}} — the difference is kept visible, never silently overwritten{% else %}no printed total yet{% endif %}</span></label>
+<label>Paid?<select name=paid>{% for k, w in paids %}<option value="{{k}}"{{' selected' if (d.paid_mode or '')==k}}>{{w}}</option>{% endfor %}</select></label>
+<label>Paid on<input name=paid_on value="{{dmy(d.paid_on)}}" placeholder="dd-mm-yyyy (today if empty)"></label>
+<label>Repeat every … months<input name=repeat inputmode=numeric value="{{d.repeat_months or ''}}" placeholder="empty = no repeat"><span class=sub>{% if v and v.j.repeat_months and v.j.work_date %}next due {{dmy(next_due)}} — a “Done again” job moves it forward{% else %}a repeat shows under Recurring upkeep{% endif %}</span></label>
+<label class=full>Note<textarea name=note rows=2>{{d.note}}</textarea></label>
+<div class=full><button class=btn style="background:#0B5F5F;color:#fff">Save</button>{% if v and not is_owner %} <span class=sub>Shavez can fill and save; “For whom” and the final amount are Dr Manoj's to confirm when they differ from the paper.</span>{% endif %}</div>
+</form></div>
+{% if v %}<div class=box><b>Papers on this job</b>
+{% for l, b in v.papers %}<div style="border-top:1px solid #ECECE6;padding:8px 0;font-size:14px"><b>{{b.stamp_no or ('#%d' % b.id)}}</b> · {{b.vendor or 'supplier not read'}}{% if b.bill_no %} · no. {{b.bill_no}}{% endif %}{% if b.bill_date %} · {{dmy(b.bill_date)}}{% endif %}
+{% if b.source_stored %} · <a href="{{url_for('bill_file', bid=b.id)}}" target=_blank>scan</a>{% endif %}
+<div class=sub>{{roles.get(l.role, 'Paper')}} · printed total {{rs(b.total_amount)}}{% if items[b.id] %} · read lines: {{items[b.id]}}{% endif %}</div></div>
+{% else %}<p class=muted>No paper yet.</p>{% endfor %}
+{% if loose %}<form method=post action="{{url_for('s1059_join')}}" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px"><input type=hidden name=job value="{{v.j.id}}"><span class=sub>Bill came — join it:</span>
+<select name=paper>{% for b in loose %}<option value="{{b.id}}">{{b.stamp_no}} · {{b.vendor or ''}} · {{rs(b.total_amount)}}</option>{% endfor %}</select>
+<select name=role>{% for k, w in roleopts %}<option value="{{k}}">{{w}}</option>{% endfor %}</select><button class=btn>Join</button></form>{% endif %}
+{% for l, b in elsewhere %}<div class=sub style="margin-top:6px">{{b.stamp_no or ('#%d' % b.id)}} — placed elsewhere since by a person; not counted here.</div>{% endfor %}
+<p class=sub style="margin:8px 0 0">An estimate followed by a bill: scan the bill, pick “Repair &amp; maintenance” on the desk and choose this job — the two sit together, counted once.</p></div>
+{% if is_owner %}<form method=post action="{{url_for('s1059_void', jid=v.j.id)}}" onsubmit="return confirm('Void {{v.no}}? It is kept on record, out of every total; its papers wait under “Papers not yet made into a job”.')" style="margin:0 0 14px"><button class=btn style="border-color:#8F2D0E;color:#8F2D0E">Void this job (a mistake)</button></form>{% endif %}{% endif %}
+</div><div>
+{% if v and v.person %}<div class=box><b>{{v.person.name}}</b> <a class=sub href="{{url_for('s1059_person', pid=v.person.id)}}">their page ›</a>
+{% if cts %}{% for c in cts %}<div style="margin-top:8px;font-size:14px">{{c.name or v.person.name}}{% if c.role %} · {{c.role}}{% endif %}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+<form method=post action="{{url_for('s1059_tap')}}" target=_blank style="margin:0"><input type=hidden name=contact value="{{c.id}}"><input type=hidden name=job value="{{v.j.id}}"><input type=hidden name=channel value=call><button class=btn>Call</button></form>
+{% if mobile(c.phone) %}{% for k, w in msgs %}<form method=post action="{{url_for('s1059_tap')}}" target=_blank style="margin:0"><input type=hidden name=contact value="{{c.id}}"><input type=hidden name=job value="{{v.j.id}}"><input type=hidden name=msg value="{{k}}"><input type=hidden name=channel value=wa><button class="btn wa" title="WhatsApp">{{w}}</button></form>{% endfor %}{% endif %}
+</div></div>{% endfor %}{% else %}<p class=sub>No contact yet — add one on their page.</p>{% endif %}
+<p class=sub style="margin:8px 0 0">WhatsApp opens on the phone that taps, with a ready message for this job; the tap is recorded.</p></div>{% endif %}
+{% if v and v.machine %}<div class=box><b>{{v.machine.name}}</b> <a class=sub href="{{url_for('asset_view', aid=v.machine.id)}}">machine page ›</a>
+<div class=sub style="margin-top:4px">{{v.j.place}}{% if v.j.repeat_months %} · every {{v.j.repeat_months}} months · last {{dmy(v.j.work_date)}}{% if next_due %} · next {{dmy(next_due)}}{% endif %}{% endif %}</div></div>{% endif %}
+{% if v %}<div class=box><b>History</b>{% for h in hist %}<div class=sub style="margin-top:4px">{{h.at[:16]}} — {{h.who}} — {{h.text}}</div>{% else %}<div class=sub>—</div>{% endfor %}</div>{% endif %}
+</div></div></div>"""
+
+PEOPLE_TPL = CSS + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('s1059_rm')}}">‹ Repair &amp; Maintenance</a></p>
+<h2 style="margin:0 0 4px">Contractors &amp; technicians</h2>
+<p class=muted style="margin:0 0 10px">one list for every trade · a person's page shows their jobs, what was paid, the last visit</p>
+""" + FLASH + """
+<form class=filters method=get><select name=trade><option value="">All trades</option>{% for k, w in trades %}<option value="{{k}}"{{' selected' if ft==k}}>{{w}}</option>{% endfor %}</select><button class=btn>Show</button></form>
+<section><div class=gh><h3>Everyone ({{rows|length}})</h3></div><div class=scroll>
+<table><tr><th>Name</th><th>Trade(s)</th><th>Contacts</th><th>Jobs</th><th>Paid in all</th><th>Last job</th><th>Open</th><th></th></tr>
+{% for r in rows %}<tr><td><a href="{{url_for('s1059_person', pid=r.p.id)}}" style="font-weight:500">{{r.p.name}}</a>{% if r.p.does %}<div class=sub>{{r.p.does}}</div>{% endif %}</td><td>{{r.trades}}</td>
+<td>{{r.nc}}{% if r.roles %} · {{r.roles}}{% endif %}</td><td>{{r.n}}</td><td>{{rs(r.paid)}}</td><td>{{dmy(r.last) or '—'}}</td><td>{% if r.unpaid %}{{rs(r.unpaid)}} unpaid{% else %}—{% endif %}</td>
+<td style="text-align:right"><a class=btn href="{{url_for('s1059_person', pid=r.p.id)}}">Page</a></td></tr>
+{% else %}<tr><td colspan=8 class=muted>Nobody yet.</td></tr>{% endfor %}</table></div></section>
+<p class=sub>Names come in two ways: typed here, or offered by the desk when a repair paper carries a name the list does not have (one tap, never added by itself).</p>
+<div class=box id=rmadd><b>Add a person</b>
+<form class=job method=post style="margin-top:8px"><input type=hidden name=do value=add>
+<label class=full>Name<input name=name></label>
+<div class=full><span style="font-size:14px">Trade(s)</span><div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px">{% for k, w in trades %}<label style="flex-direction:row;gap:4px"><input type=checkbox name=trades value="{{k}}" style="width:auto"> {{w}}</label>{% endfor %}</div></div>
+<label>Does<input name=does placeholder="e.g. genset service, repairs, spares"></label><label>Usual for<input name=usual placeholder="e.g. genset service — every 6 months"></label>
+{% for i in range(3) %}<label>Contact {{i+1}} — name<input name=c_name></label><label>Role · mobile<span style="display:flex;gap:6px"><input name=c_role placeholder="Owner / Mechanic"><input name=c_phone inputmode=tel placeholder="10 digits"></span></label>{% endfor %}
+<label class=full>Note<input name=note></label>
+<div class=full><button class=btn style="background:#0B5F5F;color:#fff">Save</button> <span class=sub>Contacts are shown whole to Dr Manoj and Shavez; a landline gets Call only.</span></div></form></div>
+</div>"""
+
+PERSON_TPL = CSS + STATE + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('s1059_people')}}">‹ Contractors &amp; technicians</a></p>
+<h2 style="margin:0 0 4px">{{p.name}}</h2><p class=muted style="margin:0 0 10px">{{trades}}</p>
+""" + FLASH + """
+<div class=two><div>
+<div class=box><b>Contacts</b> <span class=sub>as many as needed; the first is the one the job card messages</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:14px" id=rmmsgs>Ready message:
+{% for k, w in msgs %}<label style="display:flex;gap:4px;align-items:center"><input type=radio name=rmmsg value="{{k}}"{{' checked' if loop.first}} style="width:auto"> {{w}}</label>{% endfor %}</div>
+<p class=sub style="margin:0 0 6px">e.g. “{{example}}”</p>
+<table><tr><th>Who</th><th>Role</th><th>Number</th><th></th></tr>
+{% for c in cts %}<tr><td>{{c.name or '—'}}</td><td>{{c.role or '—'}}</td><td>{{c.phone or '—'}}</td><td style="white-space:nowrap">
+{% if c.phone %}<form method=post action="{{url_for('s1059_tap')}}" target=_blank style="display:inline;margin:0"><input type=hidden name=contact value="{{c.id}}"><input type=hidden name=channel value=call><button class=btn>Call</button></form>
+{% if mobile(c.phone) %}<form method=post action="{{url_for('s1059_tap')}}" target=_blank style="display:inline;margin:0" class=rmwa><input type=hidden name=contact value="{{c.id}}"><input type=hidden name=channel value=wa><input type=hidden name=msg value=call><button class="btn wa">WhatsApp</button></form>{% endif %}{% endif %}</td></tr>
+{% else %}<tr><td colspan=4 class=muted>No contact yet.</td></tr>{% endfor %}</table>
+<p class=sub>WhatsApp opens on whichever phone taps — yours, Shavez's, reception's; the tap is recorded.</p></div>
+<div class=box><b>Edit</b>
+<form class=job method=post style="margin-top:8px"><input type=hidden name=do value=edit>
+<label class=full>Name<input name=name value="{{p.name}}"></label>
+<div class=full><div style="display:flex;flex-wrap:wrap;gap:10px;font-size:14px">{% for k, w in tradelist %}<label style="flex-direction:row;gap:4px"><input type=checkbox name=trades value="{{k}}"{{' checked' if k in mine}} style="width:auto"> {{w}}</label>{% endfor %}</div></div>
+<label>Does<input name=does value="{{p.does}}"></label><label>Usual for<input name=usual value="{{p.usual_for}}"></label>
+<label class=full>Note<input name=note value="{{p.note}}"></label>
+{% for c in cts %}<input type=hidden name=c_id value="{{c.id}}"><label>Contact — name<input name=c_name value="{{c.name}}"></label><label>Role · number<span style="display:flex;gap:6px"><input name=c_role value="{{c.role}}"><input name=c_phone value="{{c.phone}}" inputmode=tel></span></label>{% endfor %}
+<input type=hidden name=c_id value=""><label>New contact — name<input name=c_name></label><label>Role · number<span style="display:flex;gap:6px"><input name=c_role><input name=c_phone inputmode=tel placeholder="10 digits"></span></label>
+<div class=full><button class=btn style="background:#0B5F5F;color:#fff">Save</button> <span class=sub>Empty a contact's name and number to remove it (kept on record). <a href="{{url_for('s1059_job_new', person=p.id)}}">+ New job with them</a></span></div></form></div>
+</div><div>
+<div class=box><b>Their jobs ({{rows|length}} · {{rs(total)}})</b>
+<table>{% for v in rows %}<tr><td style="white-space:nowrap">{{dmy(v.j.work_date) or '—'}}</td><td><a href="{{url_for('s1059_job', jid=v.j.id)}}">{{v.title}}</a>{% for l, b in v.papers %} · {{b.stamp_no}}{% endfor %}</td><td>{{rs(v.spend)}}</td><td>{{state(v)}}</td></tr>
+{% else %}<tr><td class=muted>None yet.</td></tr>{% endfor %}</table></div>
+</div></div>
+<script>(function(){function set(){var r=document.querySelector('input[name=rmmsg]:checked');var v=r?r.value:'call';Array.prototype.forEach.call(document.querySelectorAll('form.rmwa input[name=msg]'),function(i){i.value=v;});}
+document.addEventListener('change',function(e){if(e.target&&e.target.name=='rmmsg'){set();}});set();})();</script>
+</div>"""
+
+VIEW_TPL = CSS + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('s1059_rm')}}">‹ Repair &amp; Maintenance</a></p>
+<h2 style="margin:0 0 4px">Your view</h2><p class=muted style="margin:0 0 10px">you only · each block folds · every figure opens to its jobs</p>
+<form class=filters method=get>{% for k, w in periods %}<label style="display:flex;gap:4px;align-items:center"><input type=radio name=p value="{{k}}"{{' checked' if per==k}} style="width:auto" onchange="this.form.submit()"> {{w}}</label>{% endfor %}
+<label style="display:flex;gap:4px;align-items:center"><input type=checkbox name=clinic value=1{{' checked' if clinic}} style="width:auto" onchange="this.form.submit()"> Clinic only</label></form>
+<div class=tot><div><b>{{rs(t.spend)}}</b>Repairs &amp; upkeep, {{pword}} · {{t.n}} job{{'' if t.n==1 else 's'}}<div class=sub>Clinic {{rs(t.clinic)}} · Dr MK {{rs(t.mk)}} · NK {{rs(t.nk)}}</div></div>
+<div><b>{{rs(t.unpaid)}}</b>Unpaid now · {{t.unpaid_n}} job{{'' if t.unpaid_n==1 else 's'}}{% if t.oldest %} · oldest {{dmy(t.oldest)[:5]}}{% endif %}</div>
+<div><b>{{t.overdue}}</b>Upkeep overdue{% if t.next %}<div class=sub>next: {{t.next}}</div>{% endif %}</div>
+<div><b>{{rs(t.diesel_rs)}}</b>Genset diesel, {{pword}}<div class=sub>{{'%g' % t.diesel_l}} L · shown apart — fuel, not a repair</div></div></div>
+{% for title, head, rows in blocks %}<details class=box open><summary style="cursor:pointer;font-weight:600">{{title}}</summary><div class=scroll><table><tr>{% for h in head %}<th>{{h}}</th>{% endfor %}</tr>
+{% for r in rows %}<tr>{% for c in r %}<td>{{c}}</td>{% endfor %}</tr>{% else %}<tr><td class=muted colspan={{head|length}}>Nothing yet.</td></tr>{% endfor %}</table></div></details>{% endfor %}
+<p class=sub>Months with no job show nothing — the section starts from its first entry; older repairs are not back-filled unless you add them.</p>
+</div>"""
+
+
+# ---------------------------------------------------------------------------------------------- S1072: the genset diesel log
+DIESEL_SWITCH = "rm.diesel_on"
+GENSET_KEY = "rm.genset_asset"
+TANKS = (("0", "Khali"), ("25", "¼"), ("50", "½"), ("75", "¾"), ("100", "Full"))
+TANK_WORD = {0: "Khali", 25: "¼", 50: "½", 75: "¾", 100: "Full"}
+SOURCES = (("pump", "Petrol pump — jerry can"), ("drum", "Drum (ghar se)"), ("tanker", "Tanker / home delivery"))
+SOURCE_WORD = dict(SOURCES)
+SLIP_EXT = (".jpg", ".jpeg", ".png", ".webp", ".heic", ".pdf")
+SLIP_MAX = 12 * 1024 * 1024
+
+
+def diesel_on(db):
+    return (_setting(db, DIESEL_SWITCH, "off") or "").strip().lower() == "on"
+
+
+def may_fuel(db, role=None):
+    """The refill screen: the owner always; Shavez (manager) while rm.diesel_on is ON. No reception door (his word, 02-Dec)."""
+    role = _role() if role is None else role
+    return role == "owner" or (role == "manager" and diesel_on(db))
+
+
+def genset(db):
+    """The machine the refill screen fills: the setting rm.genset_asset (laid by the installer from the first entries)."""
+    v = str(_setting(db, GENSET_KEY, "") or "").strip()
+    aid = _int(v, 1) if v else None
+    if not aid:
+        return None
+    return db.execute("SELECT * FROM assets WHERE id=?", (aid,)).fetchone()
+
+
+def tank_word(p):
+    if p is None:
+        return "—"
+    return "%d%%" % int(p)                                            # S1077: the tank in % only (his word)
+
+
+def fuel_rows(db, aid, start="", end="9999"):
+    a = db.execute("SELECT created_at FROM assets WHERE id=?", (aid,)).fetchone()
+    if a is None:
+        return []
+    return db.execute("SELECT * FROM rm_fuel WHERE asset_id=? AND asset_created_at=? AND voided_at='' AND day>=? AND day<? "
+                      "ORDER BY day DESC, id DESC", (aid, a["created_at"] or "", start, end)).fetchall()
+
+
+def fuel_months(rows):
+    out = {}
+    for r in rows:
+        m = out.setdefault(r["day"][:7], {"ym": r["day"][:7], "n": 0, "litres": 0.0, "rupees": 0.0, "tanks": [], "slips": 0})
+        m["n"] += 1
+        m["litres"] += float(r["litres"])
+        m["rupees"] += float(r["rupees"])
+        m["tanks"].append("%s → %s" % (tank_word(r["tank_before"]), tank_word(r["tank_after"])))
+        m["slips"] += 1 if r["slip_file"] else 0
+    for m in out.values():
+        m["rpl"] = (m["rupees"] / m["litres"]) if m["litres"] else None
+        m["word"] = _ym_word(m["ym"])
+    return sorted(out.values(), key=lambda m: m["ym"], reverse=True)
+
+
+def fuel_total(db, start="", end="9999"):
+    """All diesel (every machine) in a period: (rupees, litres, refills) -- shown APART, never in a repair total."""
+    try:
+        r = db.execute("SELECT COALESCE(SUM(rupees),0), COALESCE(SUM(litres),0), COUNT(*) FROM rm_fuel WHERE voided_at='' AND day>=? AND day<?",
+                       (start, end)).fetchone()
+        return float(r[0]), float(r[1]), int(r[2])
+    except sqlite3.Error:
+        return 0.0, 0.0, 0
+
+
+def _num(v):
+    """'20' / '20.5' / 'Rs 1,860' -> float > 0; anything else -> None (the staff screen says it in Hinglish)."""
+    try:
+        x = _amount(v)
+    except Refused:
+        return None
+    return x if (x is not None and x > 0) else None
+
+
+def _pct(v, word="Tank % 0 se 100 ke beech likhein."):
+    s = str(v if v is not None else "").strip().rstrip("%").strip()
+    if not s:
+        return None
+    x = _int(s, 0, 100)
+    if x is None:
+        raise Refused(word)
+    return x
+
+
+# S1077: the refill screen's words -- English for the owner (his word 12:13 02-Dec), Roman Hinglish for Shavez
+FUEL_WORDS = {
+    "en": {"lang": "en", "sub": "log a refill here", "day": "Date filled", "litres": "Litres", "rupees": "Amount (Rs)",
+           "before": "Tank before the refill (%)", "after": "Tank after the refill (%)", "source": "Where from", "choose": "— choose —",
+           "sources": (("pump", "Petrol pump — jerry can"), ("drum", "Drum (from home)"), ("tanker", "Tanker / home delivery")),
+           "file": "Fuel slip — choose a file (photo / PDF)", "noslip": "No slip? It saves without one, marked “no slip”.",
+           "save": "Save", "savescan": "Save, then scan the slip", "last": "Last", "pehle": "before", "baad": "after", "noslipw": "no slip",
+           "notset": "The genset is not set yet.", "page": "The genset's page — fuel by month",
+           "saved": "Saved — %s L, %s, %s.", "slip_on": " Slip attached.",
+           "e_future": "A date ahead of today cannot be taken.", "e_litres": "Enter the litres (for example 20).",
+           "e_rupees": "Enter the amount (for example 1860).", "e_pct": "Tank % must be between 0 and 100.",
+           "e_before": "Enter the tank % before the refill.", "e_after": "Enter the tank % after the refill.",
+           "e_type": "Only a photo or a PDF can be the slip.", "e_big": "The slip file is too big (up to 12 MB).",
+           "scan_title": "Scan the fuel slip"},
+    "hi": {"lang": "hi", "sub": "tank bhara to yahan likhein", "day": "Kab bhara? (date)", "litres": "Kitna litre", "rupees": "Kitne rupaye",
+           "before": "Bharne se PEHLE tank kitna tha (%)", "after": "Bharne ke BAAD tank (%)", "source": "Kahan se (pump / drum)",
+           "choose": "— chunein —", "sources": SOURCES,
+           "file": "Fuel slip — file chunein (photo / PDF)", "noslip": "slip nahi hai? — bina slip bhi save hoga, “no slip” likha rahega",
+           "save": "Save", "savescan": "Save karke slip scan karein", "last": "Pichhla", "pehle": "pehle", "baad": "baad",
+           "noslipw": "no slip", "notset": "Genset abhi set nahi hai — Dr sahab ko batayein.", "page": "Genset ka page — mahine ka fuel",
+           "saved": "Save ho gaya — %s L, %s, %s.", "slip_on": " Slip lag gayi.",
+           "e_future": "Aage ki date nahi chalegi.", "e_litres": "Litre sahi likhein (jaise 20).", "e_rupees": "Rupaye sahi likhein (jaise 1860).",
+           "e_pct": "Tank % 0 se 100 ke beech likhein.", "e_before": "Bharne se pehle tank kitne % tha — likhein.",
+           "e_after": "Bharne ke baad tank kitne % hai — likhein.", "e_type": "Slip ki photo ya PDF hi chalegi.",
+           "e_big": "Slip ki file bahut badi hai (12 MB tak).", "scan_title": "Fuel slip scan karein"},
+}
+
+
+def fuel_words(role=None):
+    role = _role() if role is None else role
+    return FUEL_WORDS["en" if role == "owner" else "hi"]
+
+
+def _save_slip(f, w=None):
+    import os as _os
+    import uuid as _uuid
+    w = w or FUEL_WORDS["hi"]
+    if f is None or not (f.filename or "").strip():
+        return ""
+    ext = _os.path.splitext(f.filename.lower())[1]
+    if ext not in SLIP_EXT:
+        raise Refused(w["e_type"])
+    data = f.read(SLIP_MAX + 1)
+    if not data:
+        return ""
+    if len(data) > SLIP_MAX:
+        raise Refused(w["e_big"])
+    d = _os.path.join(AR.UPLOAD_DIR, "rm_fuel")
+    _os.makedirs(d, exist_ok=True)
+    name = "rm_fuel/%s%s" % (_uuid.uuid4().hex, ext)
+    with open(_os.path.join(AR.UPLOAD_DIR, name), "wb") as fh:
+        fh.write(data)
+    return name
+
+
+FUEL_TPL = """<!doctype html><html lang={{w.lang}}><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Genset diesel</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#F4F4F0;color:#1C1C1A}.w{max-width:440px;margin:0 auto;padding:14px}
+h2{margin:4px 0}.sub{font-size:13px;color:#5A5A55}label{display:block;margin:10px 0 0;font-size:15px}input,select{display:block;width:100%;box-sizing:border-box;font-size:17px;padding:9px;margin-top:4px;border:1px solid #CFCFC8;border-radius:8px;background:#fff}
+.two{display:flex;gap:10px}.two label{flex:1}
+button{width:100%;font-size:18px;padding:12px;margin:14px 0 0;border:0;border-radius:10px;background:#0B5F5F;color:#fff}button.alt{background:#fff;color:#0B5F5F;border:2px solid #0B5F5F}
+.note{border-radius:8px;padding:10px 12px;margin:8px 0;font-size:15px}.ok{background:#E6F2EE;color:#0E5A45}.bad{background:#FDE8E1;color:#8F2D0E}</style></head>
+<body><div class=w><h2>Genset diesel</h2><p class=sub>{{gname}} · {{w.sub}}</p>
+{% if msg %}<div class="note {{cls}}">{{msg}}</div>{% endif %}
+{% if not gid %}<div class="note bad">{{w.notset}}</div>{% else %}
+<form method=post enctype=multipart/form-data>
+<label>{{w.day}}<input type=date name=day value="{{f.day}}" max="{{today}}" required></label>
+<div class=two><label>{{w.litres}}<input name=litres inputmode=decimal value="{{f.litres}}" required></label>
+<label>{{w.rupees}}<input name=rupees inputmode=numeric value="{{f.rupees}}" required></label></div>
+<div class=two><label>{{w.before}}<input name=before_pct type=number min=0 max=100 step=1 inputmode=numeric value="{{f.before_pct}}" required></label>
+<label>{{w.after}}<input name=after_pct type=number min=0 max=100 step=1 inputmode=numeric value="{{f.after_pct}}" required></label></div>
+<label>{{w.source}}<select name=source><option value="">{{w.choose}}</option>{% for k, x in w.sources %}<option value="{{k}}"{{' selected' if f.source==k}}>{{x}}</option>{% endfor %}</select></label>
+<label>{{w.file}}<input type=file name=slip accept="image/*,application/pdf"></label>
+<p class=sub>{{w.noslip}}</p>
+<button name=go value=save>{{w.save}}</button>
+<button name=go value=scan class=alt>📷 {{w.savescan}}</button></form>{% endif %}
+{% if last %}<p class=sub>{{w.last}}: {{last}}</p>{% endif %}
+{% if owner_link %}<p class=sub><a href="{{owner_link}}">{{w.page}}</a></p>{% endif %}</div></body></html>"""
+
+FUEL_BLANK = {"day": "", "litres": "", "rupees": "", "before_pct": "", "after_pct": "", "source": ""}
+
+
+def _may_slip(db, r):
+    """A refill's slip may be added later by the owner, or by the person who entered it, while it has none."""
+    return r is not None and not r["voided_at"] and not r["slip_file"] and (_owner() or (r["by_whom"] or "") == (_who() or "?"))
+
+
+def page_fuel():
+    db = AR.get_db()
+    if not may_fuel(db):
+        return "Yeh screen Dr sahab ke switch on karne par khulegi.", 403
+    w = fuel_words()
+    g0 = genset(db)
+    today = _today()
+    f = dict(FUEL_BLANK, day=today.isoformat())
+    msg, cls = "", ""
+    sv = _int(request.args.get("saved") or "", 1)
+    if request.method == "GET" and sv:                                    # back from the slip scan (or a Save)
+        r = db.execute("SELECT * FROM rm_fuel WHERE id=? AND voided_at=''", (sv,)).fetchone()
+        if r is not None:
+            msg, cls = (w["saved"] % ("%g" % r["litres"], rs(r["rupees"]), dmy(r["day"]))) + (w["slip_on"] if r["slip_file"] else ""), "ok"
+    if request.method == "POST" and g0 is not None:
+        fm = request.form
+        f.update({k: (fm.get(k) or "").strip() for k in FUEL_BLANK})
+        try:
+            day = iso(f["day"]) or today.isoformat()
+            if day > today.isoformat():
+                raise Refused(w["e_future"])
+            lit = _num(f["litres"])
+            if not lit or lit > 1000:
+                raise Refused(w["e_litres"])
+            rup = _num(f["rupees"])
+            if not rup or rup > 1000000:
+                raise Refused(w["e_rupees"])
+            before = _pct(f["before_pct"], w["e_pct"])
+            if before is None:
+                raise Refused(w["e_before"])
+            after = _pct(f["after_pct"], w["e_pct"])
+            if after is None:
+                raise Refused(w["e_after"])
+            src = f["source"] if f["source"] in SOURCE_WORD else ""
+            slip = _save_slip(request.files.get("slip"), w)
+            fid = db.execute("INSERT INTO rm_fuel(asset_id, asset_created_at, day, litres, rupees, tank_before, tank_after, source, slip_file, "
+                             "by_whom, by_role, at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                             (g0["id"], g0["created_at"] or "", day, lit, rup, before, after, src, slip, _who() or "?", _role(), _now())).lastrowid
+            _audit(db, None, "fuel_added", {"fuel": fid, "asset": g0["id"], "day": day, "litres": lit, "rupees": rup, "slip": bool(slip)})
+            db.commit()
+            if fm.get("go") == "scan" and not slip:
+                return redirect(url_for("s1077_scan", fid=fid))
+            msg, cls = (w["saved"] % (("%g" % lit), rs(rup), dmy(day))) + (w["slip_on"] if slip else ""), "ok"
+            f = dict(FUEL_BLANK, day=today.isoformat())
+        except Refused as e:
+            db.rollback()
+            msg, cls = str(e), "bad"
+    last = ""
+    if g0 is not None:
+        lr = fuel_rows(db, g0["id"])
+        if lr:
+            r = lr[0]
+            last = "%s · %g L · %s · %s %s → %s %s%s" % (dmy(r["day"]), r["litres"], rs(r["rupees"]), w["pehle"], tank_word(r["tank_before"]),
+                                                       w["baad"], tank_word(r["tank_after"]), "" if r["slip_file"] else " · " + w["noslipw"])
+    return render_template_string(FUEL_TPL, f=f, w=w, msg=msg, cls=cls, today=today.isoformat(), last=last,
+                                  gid=g0["id"] if g0 is not None else None, gname=(g0["name"] if g0 is not None else ""),
+                                  owner_link=(url_for("asset_view", aid=g0["id"]) if (g0 is not None and _role() in ("owner", "manager")) else ""))
+
+
+def fuel_scan(fid):
+    """The slip of a refill just saved, through the scan app's own scanner (scanner_widget.js, used as the asset pages use it)."""
+    db = AR.get_db()
+    r = db.execute("SELECT * FROM rm_fuel WHERE id=?", (fid,)).fetchone()
+    if not may_fuel(db) or r is None:
+        abort(404)
+    if not _may_slip(db, r):
+        return redirect(url_for("s1072_fuel") + "?saved=%d" % fid)
+    w = fuel_words()
+    cfg = {"title": w["scan_title"], "uploadUrl": url_for("s1077_slip", fid=fid), "fileField": "file", "uploadFields": {},
+           "nameBase": "Diesel_slip_" + (r["day"] or ""), "backUrl": url_for("s1072_fuel") + "?saved=%d" % fid,
+           "allowIdCard": False, "allowBatch": False}
+    widget_url = url_for("scanner_widget_js") + "?v=" + str(AR._widget_version())
+    return AR.page(AR.SCAN_TPL, config=cfg, widget_url=widget_url)
+
+
+def fuel_slip_add(fid):
+    """The scanner's upload (or any later slip) for a refill with none: kept as the refill's slip."""
+    db = AR.get_db()
+    r = db.execute("SELECT * FROM rm_fuel WHERE id=?", (fid,)).fetchone()
+    if not may_fuel(db) or r is None:
+        abort(404)
+    back = url_for("s1072_fuel") + "?saved=%d" % fid
+    if not _may_slip(db, r):
+        return redirect(back)
+    try:
+        name = _save_slip(request.files.get("file"), fuel_words())
+    except Refused:
+        return redirect(back)
+    if name:
+        n = db.execute("UPDATE rm_fuel SET slip_file=? WHERE id=? AND slip_file='' AND voided_at=''", (name, fid)).rowcount
+        if n:
+            _audit(db, None, "fuel_slip_added", {"fuel": fid})
+        db.commit()
+    return redirect(back)
+
+
+def fuel_slip(fid):
+    import os as _os
+    from flask import send_file
+    db = AR.get_db()
+    r = db.execute("SELECT * FROM rm_fuel WHERE id=?", (fid,)).fetchone()
+    if r is None or not r["slip_file"] or ".." in r["slip_file"]:
+        abort(404)
+    p = _os.path.join(AR.UPLOAD_DIR, r["slip_file"])
+    if not _os.path.isfile(p):
+        abort(404)
+    return send_file(p)
+
+
+def fuel_void(fid):
+    db = AR.get_db()
+    r = db.execute("SELECT * FROM rm_fuel WHERE id=? AND voided_at=''", (fid,)).fetchone()
+    if r is None:
+        abort(404)
+    db.execute("UPDATE rm_fuel SET voided_at=?, voided_by=? WHERE id=? AND voided_at=''", (_now(), _who() or "owner", fid))
+    _audit(db, None, "fuel_voided", {"fuel": fid})
+    db.commit()
+    flash("Refill of %s voided (kept on record)." % dmy(r["day"]))
+    return redirect(url_for("asset_view", aid=r["asset_id"]))
+
+
+FOLDS_TPL = """<details class=card id=s1072service open><summary style="cursor:pointer;font-weight:600">Service &amp; repairs <span class=muted style="font-weight:400">— {{jobs|length}} job{{'' if jobs|length==1 else 's'}} · {{rs(jtotal)}}</span> <a href="{{url_for('s1059_rm')}}" style="font-weight:400;font-size:13px">the R&amp;M section ›</a></summary>
+{% if up %}<p class=muted style="margin:6px 0">{{up.title}} every {{up.every}} months · last {{dmy(up.last)}} · next <b>{{dmy(up.due)}}</b></p>{% endif %}
+<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left">Date</th><th style="text-align:left">Job</th><th style="text-align:left">Who</th><th style="text-align:left">Amount</th><th style="text-align:left">State</th></tr>
+{% for v in jobs %}<tr><td>{{dmy(v.j.work_date) or '—'}}</td><td><a href="{{url_for('s1059_job', jid=v.j.id)}}">{{v.title}}</a>{% for l, b in v.papers %} · {{stamp(b)}}{% endfor %}</td><td>{{v.person.name if v.person else '—'}}</td><td>{{rs(v.spend)}}</td><td>{{'Paid' if v.paid else 'Unpaid'}}</td></tr>
+{% else %}<tr><td colspan=5 class=muted>No R&amp;M job on this machine yet.</td></tr>{% endfor %}</table></details>
+{% if fuel_shown %}<details class=card id=s1072fuel open><summary style="cursor:pointer;font-weight:600">Fuel — by month <span class=muted style="font-weight:400">— diesel this FY {{rs(fy_rs)}} · {{'%g' % fy_l}} L · tank now {{tank_now}}</span></summary>
+<p class=muted style="margin:6px 0">litres · rupees · Rs per litre · refills · tank before → after. Diesel is a running cost, not a repair: counted here as fuel, apart from the R&amp;M jobs' total.</p>
+<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left">Month</th><th style="text-align:left">Refills</th><th style="text-align:left">Litres</th><th style="text-align:left">Rupees</th><th style="text-align:left">Rs / L</th><th style="text-align:left">Tank before → after</th><th style="text-align:left">Slips</th></tr>
+{% for m in months %}<tr><td>{{m.word}}</td><td>{{m.n}}</td><td>{{'%g' % m.litres}}</td><td>{{rs(m.rupees)}}</td><td>{{rs(m.rpl) if m.rpl else '—'}}</td><td>{{m.tanks|join(', ')}}</td><td>{{m.slips}}</td></tr>
+{% else %}<tr><td colspan=7 class=muted>No refill logged yet.</td></tr>{% endfor %}</table>
+<p style="margin:10px 0 4px"><b>Every refill</b> {% if fuel_link %}<a class="btn small" href="{{fuel_link}}">+ Refill</a>{% endif %}</p>
+<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left">Date</th><th style="text-align:left">Litres</th><th style="text-align:left">Rupees</th><th style="text-align:left">Before → after</th><th style="text-align:left">From</th><th style="text-align:left">Slip</th><th style="text-align:left">Entered by</th><th></th></tr>
+{% for r in rows %}<tr><td>{{dmy(r.day)}}</td><td>{{'%g' % r.litres}}</td><td>{{rs(r.rupees)}}</td><td>{{tw(r.tank_before)}} → {{tw(r.tank_after)}}</td><td>{{srcw.get(r.source, '—')}}</td>
+<td>{% if r.slip_file %}<a href="{{url_for('s1072_slip', fid=r.id)}}" target=_blank>slip</a>{% else %}no slip{% endif %}</td><td>{{r.by_whom}}</td>
+<td>{% if owner %}<form method=post action="{{url_for('s1072_void', fid=r.id)}}" style="margin:0" onsubmit="return confirm('Void this refill? It is kept on record, out of every total.')"><button class="btn small">void</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan=8 class=muted>None yet.</td></tr>{% endfor %}</table></details>{% endif %}"""
+
+
+def machine_folds(a):
+    """For the machine page (asset_machine's S1072 hook): Service & repairs (this machine's R&M jobs) and, for the genset or any
+    machine with a refill, Fuel by month and every refill. '' for anyone who may not see R&M."""
+    db = AR.get_db()
+    owner = _owner()
+    if not may_see(db):
+        return ""
+    jl = [v for v in jobs(db, owner) if v["j"]["asset_id"] == a["id"] and (v["j"]["asset_created_at"] or "") == (a["created_at"] or "")]
+    ups = [u for u in upkeep(db, owner, jl)]
+    g0 = genset(db)
+    rows = fuel_rows(db, a["id"])
+    fuel_shown = bool(rows) or (g0 is not None and g0["id"] == a["id"])
+    if not jl and not fuel_shown:
+        return ""
+    t = _today()
+    fy = datetime.date(t.year if t.month >= 4 else t.year - 1, 4, 1).isoformat()
+    fyr = [r for r in rows if r["day"] >= fy]
+    return render_template_string(FOLDS_TPL, jobs=jl, jtotal=sum(v["spend"] for v in jl), up=(ups[0] if ups else None), rs=rs, dmy=dmy, stamp=_stamp,
+                                  fuel_shown=fuel_shown, months=fuel_months(rows), rows=rows, tw=tank_word, srcw=SOURCE_WORD, owner=owner,
+                                  fy_rs=sum(float(r["rupees"]) for r in fyr), fy_l=sum(float(r["litres"]) for r in fyr),
+                                  tank_now=(tank_word(rows[0]["tank_after"]) if rows else "—"),
+                                  fuel_link=(url_for("s1072_fuel") if may_fuel(db) else ""))
+
+
+def setup_genset(db):
+    """The installer's data step: rm.genset_asset from the first entries' record ('... asset N ...'), once; never overwritten."""
+    if str(_setting(db, GENSET_KEY, "") or "").strip():
+        return "genset already set (machine %s)" % _setting(db, GENSET_KEY, "")
+    v = str(_setting(db, FIRST_KEY, "") or "")
+    m = re.search(r"\basset (\d+)\b", v)
+    if not m:
+        return "genset NOT set: the first entries' record names no machine -- nothing written"
+    aid = int(m.group(1))
+    a = db.execute("SELECT id, name FROM assets WHERE id=?", (aid,)).fetchone()
+    if a is None or "genset" not in (a["name"] or "").lower():
+        return "genset NOT set: machine %d is not the genset -- nothing written" % aid
+    db.execute("INSERT OR REPLACE INTO settings(key, value) VALUES(?,?)", (GENSET_KEY, str(aid)))
+    _audit(db, None, "genset_set", {"asset": aid})
+    return "genset set: machine %d (%s)" % (aid, a["name"])
+
+
+def _gate(fn):
+    def w(*a, **k):
+        if not may_see(AR.get_db()):
+            return OFF_LINE, 403
+        return fn(*a, **k)
+    w.__name__ = fn.__name__
+    return w
+
+
+def _owner_only(fn):
+    def w(*a, **k):
+        if not _owner():
+            abort(403)
+        return fn(*a, **k)
+    w.__name__ = fn.__name__
+    return w
+
+
+def _ym_word(ym):
+    try:
+        return datetime.date(int(ym[:4]), int(ym[5:7]), 1).strftime("%B %Y")
+    except (ValueError, TypeError):
+        return "No date"
+
+
+def _ctx():
+    return dict(rs=rs, dmy=dmy, trades=TRADES, places=PLACES, fws=FOR_WHOM, paids=PAID, roles=ROLE_WORD, msgs=MSGS,
+                roleopts=[r for r in ROLES if r[0] != "paper"], mobile=is_mobile, today=_today().isoformat(),
+                get_flashed_messages=get_flashed_messages)
+
+
+def page_main():
+    db = AR.get_db()
+    owner = _owner()
+    a = request.args
+    f = {"trade": a.get("trade", ""), "person": a.get("person", ""), "machine": a.get("machine", ""), "place": a.get("place", ""),
+         "clinic": owner and a.get("clinic") == "1"}
+    f["any"] = any(f.values())
+    allrows = jobs(db, owner)
+    rows = [v for v in allrows if (not f["trade"] or v["j"]["trade"] == f["trade"]) and (not f["person"] or str(v["j"]["person_id"]) == f["person"])
+            and (not f["machine"] or str(v["j"]["asset_id"]) == f["machine"]) and (not f["place"] or v["j"]["place"] == f["place"])
+            and (not f["clinic"] or v["j"]["for_whom"] != "mk")]
+    t = _today()
+    this, last = t.strftime("%Y-%m"), (t.replace(day=1) - datetime.timedelta(days=1)).strftime("%Y-%m")
+    up = upkeep(db, owner, rows)
+    tot = {"open_n": len([v for v in rows if not v["paid"]]), "unpaid": sum(v["spend"] for v in rows if not v["paid"]),
+           "this": sum(v["spend"] for v in rows if v["month"] == this), "this_n": len([v for v in rows if v["month"] == this]),
+           "this_word": t.strftime("%b"), "last": sum(v["spend"] for v in rows if v["month"] == last),
+           "last_n": len([v for v in rows if v["month"] == last]), "last_word": _ym_word(last).split(" ")[0],
+           "next_word": dmy(up[0]["due"]) if up else "—", "next_sub": up[0]["title"] if up else ""}
+    g0 = genset(db)                                                   # S1072: the month's diesel, apart
+    if g0 is not None:
+        _d = fuel_total(db, this + "-01", (t.replace(day=28) + datetime.timedelta(days=4)).replace(day=1).isoformat())
+        tot.update(diesel=(_d[0], _d[1]), gen_href=url_for("asset_view", aid=g0["id"]))
+    else:
+        tot.update(diesel=None, gen_href="")
+    months = {}
+    for v in rows:
+        m = months.setdefault(v["month"], {"ym": v["month"], "word": _ym_word(v["month"]), "rows": [], "total": 0.0, "n": 0,
+                                           "clinic": 0.0, "mk": 0.0, "nk": 0.0})
+        m["rows"].append(v)
+        m["total"] += v["spend"]
+        m["n"] += 1
+        if v["j"]["for_whom"] in ("clinic", "mk", "nk"):
+            m[v["j"]["for_whom"]] += v["spend"]
+    opn = [v for v in rows if (not v["paid"]) or v["fill"] or v["j"]["confirm"]]
+    ren = {}
+    for u in up:
+        try:
+            it = renewal_of(db, u["j"]["id"])
+        except sqlite3.Error:
+            it = None
+        if it is not None:
+            ren[u["j"]["id"]] = it
+    return AR.page(MAIN_TPL, tot=tot, open=opn, months=sorted(months.values(), key=lambda m: m["ym"], reverse=True), up=up, ren=ren,
+                   loose=loose_papers(db, owner), f=f, plist=people(db), mlist=machines(db, owner), **_ctx())
+
+
+def _job_form_defaults(db, owner):
+    a = request.args
+    d = {"title": "", "trade": "", "place": "", "what": "", "work_date": None, "person_id": None, "asset_id": None, "for_whom": "",
+         "final_amount": None, "paid_mode": "", "paid_on": None, "repeat_months": None, "note": ""}
+    again = _int(a.get("again") or request.form.get("again") or "", 1)
+    if again:
+        o = job(db, again)
+        if visible(o, owner):
+            d.update({k: o[k] for k in ("title", "trade", "place", "person_id", "asset_id", "for_whom", "repeat_months")})
+        else:
+            again = None
+    pid = _int(a.get("person") or "", 1)
+    if pid and person(db, pid):
+        d["person_id"] = pid
+    paper = None
+    pv = _int(a.get("paper") or request.form.get("paper") or "", 1)
+    if pv:
+        paper = next((b for b in loose_papers(db, owner) if b["id"] == pv), None)
+        if paper is not None:
+            d["work_date"] = paper["bill_date"]
+            d["for_whom"] = "clinic"                                  # a loose R&M paper is on the clinic lane: its place says Clinic
+            d["person_id"] = d["person_id"] or person_by_name(db, paper["vendor"])
+    return d, again, paper
+
+
+def _form_fields(form):
+    keys = ("title", "trade", "place", "what", "work_date", "person", "machine", "for_whom", "final", "paid", "paid_on", "repeat", "note")
+    return {k: form.get(k, "") for k in keys}
+
+
+def page_job_new():
+    db = AR.get_db()
+    owner = _owner()
+    d, again, paper = _job_form_defaults(db, owner)
+    if request.method == "POST":
+        try:
+            fields = _clean(db, _form_fields(request.form), owner)
+            if paper is not None and fields.get("for_whom") != "clinic":
+                raise Refused("%s is on the clinic lane — its job is a Clinic job. (Move the paper on the desk to change that.)" % _stamp(paper))
+            jid = make_job(db, fields, owner, made_from=(paper["id"] if paper is not None else None), again_of=again)
+            if paper is not None:
+                dk = paper["doc_kind"] or "bill"
+                link_paper(db, jid, paper, "estimate" if dk == "estimate" else ("bill" if dk == "bill" else ("receipt" if dk in NOT_JOB else "paper")))
+            conf = _confirm_line(db, jid, None, fields, owner)
+            if conf:
+                db.execute("UPDATE rm_job SET confirm=? WHERE id=?", (conf, jid))
+            sync_safe(db)                                             # S1068
+            db.commit()
+            _state(db)
+            flash("Job %s made." % job_no(jid))
+            return redirect(url_for("s1059_job", jid=jid))
+        except Refused as e:
+            db.rollback()
+            flash(str(e))
+            fm = request.form
+            d.update({k: fm.get(k) for k in ("title", "trade", "place", "what", "for_whom", "note") if k in fm})
+            d.update(person_id=_int(fm.get("person") or "", 1), asset_id=_int(fm.get("machine") or "", 1), paid_mode=fm.get("paid") or "",
+                     repeat_months=_int(fm.get("repeat") or "", 1, 120))
+            for k, src in (("work_date", "work_date"), ("paid_on", "paid_on")):
+                try:
+                    d[k] = iso(fm.get(src))
+                except Refused:
+                    d[k] = None
+            try:
+                d["final_amount"] = _amount(fm.get("final"))
+            except Refused:
+                d["final_amount"] = None
+    return AR.page(JOB_TPL, v=None, d=d, again=again, paper=paper, pr=(paper["total_amount"] if paper is not None else None),
+                   plist=people(db), mlist=machines(db, owner), next_due=None, loose=[], cts=[], hist=[], items={}, made_from="", elsewhere=[], **_ctx())
+
+
+def post_void(jid):
+    """The owner voids a job made by mistake: kept on record (voided_at), out of every total and list; its paper links voided too,
+    so its papers wait under 'Papers not yet made into a job'. Nothing is deleted; the papers are not moved."""
+    db = AR.get_db()
+    j = job(db, jid)
+    if j is None:
+        abort(404)
+    now, who = _now(), _who() or "system"
+    db.execute("UPDATE rm_job SET voided_at=?, voided_by=? WHERE id=? AND voided_at=''", (now, who, jid))
+    db.execute("UPDATE rm_job_paper SET voided_at=?, voided_by=? WHERE job_id=? AND voided_at=''", (now, who, jid))
+    _audit(db, jid, "job_voided", {})
+    sync_safe(db)                                                     # S1068: its Renewals item closed
+    db.commit()
+    _state(db)
+    flash("%s voided (kept on record)." % job_no(jid))
+    return redirect(url_for("s1059_rm"))
+
+
+def _hist_text(a):
+    try:
+        d = json.loads(a["detail"] or "{}")
+    except ValueError:
+        d = {}
+    if a["action"] == "job_made":
+        return "job made" + ((" from paper %s" % d.get("from")) if d.get("from") else "") + ((" (done again of %s)" % job_no(d["again_of"])) if d.get("again_of") else "")
+    if a["action"] == "job_changed":
+        to = d.get("to") or {}
+        return "changed: " + ", ".join("%s → %s" % (k.replace("_", " "), "" if v is None else v) for k, v in to.items() if k != "asset_created_at")
+    if a["action"] == "paper_joined":
+        return "paper %s joined (%s)" % (d.get("stamp", ""), ROLE_WORD.get(d.get("role"), ""))
+    if a["action"] == "tap":
+        return "%s to %s%s" % ("Call" if d.get("channel") == "call" else "WhatsApp", d.get("name") or "contact", (" — " + MSG_WORD.get(d.get("msg"), "")) if d.get("msg") else "")
+    return a["action"].replace("_", " ")
+
+
+def page_job(jid):
+    db = AR.get_db()
+    owner = _owner()
+    j = job(db, jid)
+    if not visible(j, owner):
+        abort(404)
+    if request.method == "POST":
+        try:
+            fields = _clean(db, _form_fields(request.form), owner, old=j)
+            here = papers_of(db, jid)                                  # read BEFORE For whom changes: the papers still on R&M
+            _before, ch = update_job(db, jid, fields, owner)
+            left = elsewhere_of(db, jid) if "for_whom" in ch else []
+            if "for_whom" in ch:
+                for _l, b in here:
+                    _place_paper(db, b, ch["for_whom"])
+            sync_safe(db)                                             # S1068
+            db.commit()
+            _state(db)
+            flash(("Saved." if ch else "Saved — nothing changed.") + ((" Not moved (placed elsewhere by a person): %s." %
+                                                                       ", ".join(_stamp(b) for _l, b in left if not any(b["id"] == x["id"] for _y, x in here))) if left else ""))
+        except Refused as e:
+            db.rollback()
+            flash(str(e))
+        return redirect(url_for("s1059_job", jid=jid))
+    v = view_row(db, j)
+    items = {}
+    for _l, b in v["papers"]:
+        ln = db.execute("SELECT item_name, amount FROM bill_items WHERE bill_id=? ORDER BY id LIMIT 12", (b["id"],)).fetchall()
+        items[b["id"]] = " · ".join(("%s %s" % (r[0], rs(r[1])[3:]) if r[1] is not None else r[0]) for r in ln if r[0])
+    hist = [{"at": a["at"], "who": a["who"], "text": _hist_text(a)} for a in
+            db.execute("SELECT * FROM rm_audit WHERE job_id=? ORDER BY id DESC LIMIT 40", (jid,)).fetchall()]
+    mf = _bill(db, j["made_from"]) if j["made_from"] else None
+    nd = due_after(j["work_date"], j["repeat_months"]) if (j["repeat_months"] and j["work_date"]) else None
+    ml = machines(db, owner)
+    if j["asset_id"] and j["asset_id"] not in {a for a, _n in ml}:   # the job's own machine stays offered (review R5)
+        a0 = machine(db, j["asset_id"])
+        if a0 is not None and (owner or a0["id"] in {a for a, _n in machines(db, True)} and not a0["hidden"]):
+            ml = ml + [(a0["id"], a0["name"])]
+    return AR.page(JOB_TPL, v=v, d=j, again=None, paper=None, pr=v["printed"], plist=people(db), mlist=ml, next_due=nd,
+                   loose=loose_papers(db, owner), cts=(contacts(db, j["person_id"]) if j["person_id"] else []), hist=hist, items=items,
+                   elsewhere=elsewhere_of(db, jid),
+                   made_from=_stamp(mf) if mf else "", **_ctx())
+
+
+def _place_paper(db, b, fw):
+    """A job's For whom changed on its card -> its papers move as the desk would place them (sorting_desk's S1059 helper)."""
+    sd = sys.modules.get("sorting_desk")
+    if sd is None or not hasattr(sd, "_s1059_lane"):
+        raise Refused("The sorting desk is not mounted — the papers cannot follow For whom now.")
+    try:
+        sd._s1059_lane(db, b, fw, b["status"])
+    except Exception as ex:                                          # noqa: BLE001 -- the desk's DeskError: a refusal, never a 500
+        if type(ex).__name__ == "DeskError":
+            raise Refused(str(ex))
+        raise
+    b2 = _bill(db, b["id"])
+    cp = sys.modules.get("clinic_papers")
+    if (fw == "clinic" and cp is not None and b2["status"] == "draft" and (b2["doc_kind"] or "") not in NOT_JOB
+            and not ((b2["doc_kind"] or "") == "challan" and (b2["challan_state"] or "awaiting") != "final")):
+        try:
+            cp._accept(db, b2["id"], _who() or "system")              # as the desk's Save accepts a clinic group's paper
+        except Exception as ex:                                      # noqa: BLE001
+            print("S1059 accept after For whom: %s" % ex, file=sys.stderr)
+
+
+def post_join():
+    db = AR.get_db()
+    owner = _owner()
+    jid = _int(request.form.get("job") or "", 1)
+    j = job(db, jid or 0)
+    if not visible(j, owner):
+        abort(404)
+    try:
+        b = next((x for x in loose_papers(db, owner) if x["id"] == _int(request.form.get("paper") or "", 1)), None)
+        if b is None:
+            raise Refused("That paper is not waiting on Repair & maintenance.")
+        if (j["for_whom"] or "") != "clinic":
+            _place_paper(db, b, j["for_whom"])
+        role = request.form.get("role") or "bill"
+        link_paper(db, jid, b, role if role in ROLE_WORD else "paper")
+        db.commit()
+        flash("Joined %s." % _stamp(b))
+    except Refused as e:
+        db.rollback()
+        flash(str(e))
+    return redirect(url_for("s1059_job", jid=jid))
+
+
+def _person_rows(db, owner, trade=""):
+    allj = jobs(db, owner)
+    out = []
+    for p in people(db):
+        if trade and trade not in (p["trades"] or "").split(","):
+            continue
+        mine = [v for v in allj if v["j"]["person_id"] == p["id"]]
+        cs = contacts(db, p["id"])
+        out.append({"p": p, "trades": ", ".join(TRADE_WORD[t] for t in (p["trades"] or "").split(",") if t in TRADE_WORD) or "—",
+                    "nc": len(cs), "roles": ", ".join(c["role"].lower() for c in cs if c["role"]), "n": len(mine),
+                    "paid": sum(v["spend"] for v in mine if v["paid"]), "unpaid": sum(v["spend"] for v in mine if not v["paid"]),
+                    "last": max((v["j"]["work_date"] or "" for v in mine), default="")})
+    return out
+
+
+def _save_contacts(db, pid, form, existing=None):
+    ids = form.getlist("c_id") if existing is not None else [""] * len(form.getlist("c_name"))
+    names, rls, phs = form.getlist("c_name"), form.getlist("c_role"), form.getlist("c_phone")
+    have = {c["id"]: c for c in (existing or [])}
+    n = 0
+    for i in range(min(len(ids), len(names), len(rls), len(phs))):
+        nm, rl = _txt(names[i], 60), _txt(rls[i], 40)
+        ph = phone(phs[i])
+        cid = _int(ids[i], 1) if ids[i] else None
+        if cid and cid in have:
+            c = have[cid]
+            if not nm and not ph:
+                db.execute("UPDATE rm_contact SET active=0 WHERE id=?", (cid,))
+                _audit(db, None, "contact_removed", {"person": pid, "contact": cid})
+            elif (c["name"], c["role"], c["phone"]) != (nm, rl, ph):
+                db.execute("UPDATE rm_contact SET name=?, role=?, phone=? WHERE id=?", (nm, rl, ph, cid))
+                _audit(db, None, "contact_changed", {"person": pid, "contact": cid, "name": nm, "role": rl, "phone": "changed" if c["phone"] != ph else "same"})
+        elif nm or ph:
+            srt = (db.execute("SELECT COALESCE(MAX(sort),0) FROM rm_contact WHERE person_id=?", (pid,)).fetchone()[0] or 0) + 1
+            c2 = db.execute("INSERT INTO rm_contact(person_id, name, role, phone, sort, added_by, added_at) VALUES(?,?,?,?,?,?,?)",
+                            (pid, nm, rl, ph, srt, _who() or "system", _now())).lastrowid
+            _audit(db, None, "contact_added", {"person": pid, "contact": c2, "name": nm, "role": rl})
+            n += 1
+    return n
+
+
+def page_people():
+    db = AR.get_db()
+    owner = _owner()
+    if request.method == "POST":
+        try:
+            pid = add_person(db, request.form.get("name"), request.form.getlist("trades"), request.form.get("does"),
+                             request.form.get("usual"), request.form.get("note"))
+            _save_contacts(db, pid, request.form)
+            db.commit()
+            flash("Added %s." % _txt(request.form.get("name"), 80))
+            return redirect(url_for("s1059_person", pid=pid))
+        except Refused as e:
+            db.rollback()
+            flash(str(e))
+    ft = request.args.get("trade", "")
+    return AR.page(PEOPLE_TPL, rows=_person_rows(db, owner, ft), ft=ft, **_ctx())
+
+
+def msg_text(key, j=None, who=""):
+    what = (j["title"] or j["what"] or TRADE_WORD.get(j["trade"], "")) if j is not None else ""
+    what = what or "kaam"
+    sign = (" — " + who) if who else ""
+    if key == "call":
+        return "%s: %s ke liye aapko bulana hai%s. Kab aa sakte hain?%s" % (CLINIC_NAME, what, (" (%s)" % j["place"]) if (j is not None and j["place"]) else "", sign)
+    if key == "due":
+        due = (due_after(j["work_date"], j["repeat_months"]) or "") if (j is not None and j["work_date"] and j["repeat_months"]) else ""
+        return "%s: %s ki service due hai%s. Kab aa sakte hain?%s" % (CLINIC_NAME, what, (" (%s)" % dmy(due)) if due else "", sign)
+    if key == "paid":
+        amt = spend(j, printed(AR.get_db(), j["id"])) if j is not None else 0
+        return "%s: %s%s ka payment %s ho gaya hai. Dhanyavaad.%s" % (CLINIC_NAME, what, (" (%s)" % dmy(j["work_date"])) if (j is not None and j["work_date"]) else "",
+                                                                     rs(amt) if amt else "", sign)
+    return ""
+
+
+def page_person(pid):
+    db = AR.get_db()
+    owner = _owner()
+    p = person(db, pid)
+    if p is None or not p["active"]:
+        abort(404)
+    if request.method == "POST":
+        try:
+            name = _txt(request.form.get("name"), 80)
+            if not name:
+                raise Refused("The name cannot be empty.")
+            trs = [t for t in request.form.getlist("trades") if t in TRADE_WORD]
+            new = (name, ",".join(trs), _txt(request.form.get("does"), 200), _txt(request.form.get("usual"), 200), _txt(request.form.get("note"), 400))
+            if new != (p["name"], p["trades"], p["does"], p["usual_for"], p["note"]):
+                db.execute("UPDATE rm_person SET name=?, trades=?, does=?, usual_for=?, note=?, changed_by=?, changed_at=? WHERE id=?",
+                           new + (_who(), _now(), pid))
+                _audit(db, None, "person_changed", {"person": pid, "name": name, "trades": trs})
+            _save_contacts(db, pid, request.form, contacts(db, pid))
+            db.commit()
+            flash("Saved.")
+        except Refused as e:
+            db.rollback()
+            flash(str(e))
+        return redirect(url_for("s1059_person", pid=pid))
+    rows = [v for v in jobs(db, owner) if v["j"]["person_id"] == pid]
+    return AR.page(PERSON_TPL, p=p, cts=contacts(db, pid), rows=rows, total=sum(v["spend"] for v in rows), mine=(p["trades"] or "").split(","),
+                   tradelist=TRADES, trades=", ".join(TRADE_WORD[t] for t in (p["trades"] or "").split(",") if t in TRADE_WORD),
+                   example=msg_text("call", None, "Reception"), **{k: v for k, v in _ctx().items() if k != "trades"})
+
+
+def post_tap():
+    """A Call / WhatsApp tap: recorded (who, when, which contact, job and message), then the tapping phone's own tel: / wa.me.
+    Nothing is sent by the server."""
+    db = AR.get_db()
+    owner = _owner()
+    c = db.execute("SELECT * FROM rm_contact WHERE id=? AND active=1", (_int(request.form.get("contact") or "", 1) or 0,)).fetchone()
+    if c is None or not c["phone"]:
+        abort(404)
+    jid = _int(request.form.get("job") or "", 1)
+    j = job(db, jid) if jid else None
+    if jid and not visible(j, owner):
+        abort(404)
+    ch = "call" if request.form.get("channel") == "call" else "wa"
+    key = request.form.get("msg") or ""
+    key = key if key in MSG_WORD else ("call" if ch == "wa" else "")
+    if ch == "wa":
+        href = wa_href(c["phone"], msg_text(key, j, _who()))
+        if not href:
+            abort(400)
+    else:
+        href, key = tel_href(c["phone"]), ""
+    db.execute("INSERT INTO rm_msg(at, who, person_id, contact_id, job_id, msg, channel) VALUES(?,?,?,?,?,?,?)",
+               (_now(), _who(), c["person_id"], c["id"], jid, key, ch))
+    _audit(db, jid, "tap", {"contact": c["id"], "name": c["name"], "channel": ch, "msg": key})
+    db.commit()
+    return redirect(href)
+
+
+PERIODS = (("fy", "This FY"), ("12m", "Last 12 months"), ("lm", "Last month"))
+
+
+def page_view():
+    db = AR.get_db()
+    per = request.args.get("p") if request.args.get("p") in dict(PERIODS) else "fy"
+    clinic = request.args.get("clinic") == "1"
+    t = _today()
+    if per == "fy":
+        start, end = datetime.date(t.year if t.month >= 4 else t.year - 1, 4, 1).isoformat(), "9999"
+        pword = "this FY (Apr %d →)" % (t.year if t.month >= 4 else t.year - 1)
+    elif per == "12m":
+        start, end, pword = add_months(t.isoformat(), -12), "9999", "last 12 months"
+    else:
+        lm = t.replace(day=1) - datetime.timedelta(days=1)
+        start, end, pword = lm.replace(day=1).isoformat(), t.replace(day=1).isoformat(), _ym_word(lm.strftime("%Y-%m"))
+    allj = [v for v in jobs(db, True) if not (clinic and v["j"]["for_whom"] == "mk")]
+    rows = [v for v in allj if start <= (v["j"]["work_date"] or (v["j"]["made_at"] or "")[:10]) < end]
+    unpaid = [v for v in allj if not v["paid"]]
+    up = upkeep(db, True, allj)
+    tt = {"spend": sum(v["spend"] for v in rows), "n": len(rows), "unpaid": sum(v["spend"] for v in unpaid), "unpaid_n": len(unpaid),
+          "oldest": min((v["j"]["work_date"] for v in unpaid if v["j"]["work_date"]), default=""), "overdue": len([u for u in up if u["due"] < t.isoformat()]),
+          "next": ("%s %s" % (up[0]["title"], dmy(up[0]["due"]))) if up else ""}
+    for k in ("clinic", "mk", "nk"):
+        tt[k] = sum(v["spend"] for v in rows if v["j"]["for_whom"] == k)
+    _d = fuel_total(db, start, end)                                   # S1072: diesel apart
+    tt["diesel_rs"], tt["diesel_l"] = _d[0], _d[1]
+
+    def agg(keyf):
+        d = {}
+        for v in rows:
+            k = keyf(v)
+            x = d.setdefault(k, {"s": 0.0, "n": 0, "u": 0.0, "last": "", "c": 0.0, "m": 0.0, "nk": 0.0})
+            x["s"] += v["spend"]
+            x["n"] += 1
+            x["u"] += 0 if v["paid"] else v["spend"]
+            x["last"] = max(x["last"], v["j"]["work_date"] or "")
+            x[{"clinic": "c", "mk": "m", "nk": "nk"}.get(v["j"]["for_whom"], "c")] += v["spend"]
+        return d
+    bm = agg(lambda v: v["month"])
+    bt = agg(lambda v: v["trade"] or "to fill")
+    bp = agg(lambda v: v["person"]["name"] if v["person"] else "to fill")
+    bmc = agg(lambda v: v["machine"]["name"] if v["machine"] else "")
+    bpl = agg(lambda v: v["j"]["place"] or "to fill")
+    nxt = {}
+    for u in up:
+        if u["machine"]:
+            nxt.setdefault(u["machine"]["name"], "%s %s" % (u["title"], dmy(u["due"])))
+    blocks = [("By month", ("Month", "Spend", "Jobs", "Clinic · Dr MK · NK"),
+               [(_ym_word(k), rs(x["s"]), x["n"], "%s · %s · %s" % (rs(x["c"])[3:], rs(x["m"])[3:], rs(x["nk"])[3:])) for k, x in sorted(bm.items(), reverse=True)]),
+              ("By trade", ("Trade", "Spend", "Jobs", "Last"), [(k, rs(x["s"]), x["n"], dmy(x["last"])) for k, x in sorted(bt.items(), key=lambda kv: -kv[1]["s"])]),
+              ("By contractor / technician", ("Person", "Spend", "Jobs", "Unpaid", "Last"),
+               [(k, rs(x["s"]), x["n"], rs(x["u"]) if x["u"] else "—", dmy(x["last"])) for k, x in sorted(bp.items(), key=lambda kv: -kv[1]["s"])]),
+              ("By machine", ("Machine", "Repairs & service", "Next upkeep"),
+               [(k, "%s · %d job%s" % (rs(x["s"]), x["n"], "" if x["n"] == 1 else "s"), nxt.get(k, "—")) for k, x in sorted(bmc.items(), key=lambda kv: -kv[1]["s"]) if k]),
+              ("By place", ("Place", "Spend", "Jobs"), [(k, rs(x["s"]), x["n"]) for k, x in sorted(bpl.items(), key=lambda kv: -kv[1]["s"])])]
+    return AR.page(VIEW_TPL, t=tt, blocks=blocks, per=per, periods=PERIODS, clinic=clinic, pword=pword, rs=rs, dmy=dmy)
+
+
+def console_line(db):
+    """For the parent's console (K4 asks the parent to show it): 'R&M: 1 open · Rs 5,200 unpaid · next upkeep ...'. '' on any error."""
+    try:
+        rows = jobs(db, True)
+        un = [v for v in rows if not v["paid"]]
+        up = upkeep(db, True, rows)
+        return "R&M: %d open · %s unpaid%s" % (len(un), rs(sum(v["spend"] for v in un)),
+                                              (" · next upkeep %s %s" % (up[0]["title"], dmy(up[0]["due"]))) if up else "")
+    except Exception:                                                # noqa: BLE001
+        return ""
+
+
+def menu_items(role):
+    """The scan app's bar: 'Repair & maintenance' -- the owner; a manager while rm.on is ON. Nothing for anyone else."""
+    try:
+        if role == "owner" or (role == "manager" and switch_on(AR.get_db())):
+            return [("s1059_rm", "Repair & maintenance", url_for("s1059_rm"))]
+    except Exception:                                                # noqa: BLE001
+        pass
+    return []
+
+
+# ---------------------------------------------------------------------------------------------- the first entries (data step)
+FIRST = {"stamp": "B-0368", "vendor_word": "agarwal associates", "printed": 5593.0, "final": "5200", "machine": "Genset — Eicher 15 kVA",
+         "machine_note": "Generator room · its battery place is asset 20 (Generator battery) on the Batteries page · made by S1059 (his word 08:22 02-Dec-2026)",
+         "person": "Agarwal Associates", "person_does": "genset service, repairs, spares (Eicher)", "person_usual": "Genset service — every 6 months",
+         "person_note": "Paid on estimate — no bill comes.", "title": "Genset service",
+         "what": "oil + diesel filters, coolant, pipe, lub oil 7.5 L", "place": "Generator room", "repeat": "6",
+         "note": "Estimate slip; final settled at Rs 5,200 on the side of the paper."}
+
+
+def _first_why(db, b):
+    """'' when B-0368 is exactly as read on 02-Dec -- else why not (cold review M3: its lane, its group, any person's tap since)."""
+    st = FIRST["stamp"]
+    if b is None:
+        return "%s is not on this database" % st
+    if FIRST["vendor_word"] not in re.sub(r"\s+", " ", (b["vendor"] or "").lower()):
+        return "%s's supplier is not as read on 02-Dec" % st
+    if b["total_amount"] is None or abs(float(b["total_amount"]) - FIRST["printed"]) >= 0.5:
+        return "%s's printed total is not as read on 02-Dec" % st
+    if ((b["lane"] or "clinic") != "other_doc" or (b["subgroup"] or "") or (b["doc_kind"] or "") != "challan" or b["status"] == "rejected"
+            or b["page_of"] or b["dup_of"]):
+        return "%s has been placed or set aside since 02-Dec (a person's place stands)" % st
+    if db.execute("SELECT 1 FROM bill_audit WHERE bill_id=? AND action IN ('relane','subgroup','desk_saved','doc_kind') LIMIT 1", (b["id"],)).fetchone():
+        return "%s has been placed by a person since 02-Dec (a person's place stands)" % st
+    if job_on_paper(db, b["id"]) is not None:
+        return "%s is already on a job" % st
+    if db.execute("SELECT COUNT(*) FROM rm_job").fetchone()[0]:
+        return "a job already exists -- RM-0001 would not be its number"
+    return ""
+
+
+def first_entries(db_path, dry=False):
+    """Once, on his server line (done-key rm.first_s1059). Through the desk's OWN Save (sorting_desk.save) under an owner's
+    identity, so B-0368 is placed exactly as a desk tap would place it. Returns one line for the installer."""
+    ar = AR
+    if ar is None:
+        return "first entries NOT made: the scan app is not loaded -- nothing written"
+    sd = sys.modules.get("sorting_desk")
+    db = sqlite3.connect(db_path, timeout=20)
+    db.row_factory = sqlite3.Row
+    try:
+        ensure(db)
+        if _setting(db, FIRST_KEY, ""):
+            return "first entries: already made (%s)" % _setting(db, FIRST_KEY, "")
+        if sd is None or not hasattr(sd, "save"):
+            return "first entries NOT made: the sorting desk is not mounted -- nothing written"
+        import os
+        if os.path.realpath(ar.DB_PATH) != os.path.realpath(db_path):
+            return "first entries NOT made: the app's database is not %s -- nothing written" % db_path
+        b = db.execute("SELECT * FROM bills WHERE upper(stamp_no)=?", (FIRST["stamp"],)).fetchone()
+        why = _first_why(db, b)
+        if b is None:
+            why = "%s is not on this database" % FIRST["stamp"]
+        elif FIRST["vendor_word"] not in re.sub(r"\s+", " ", (b["vendor"] or "").lower()):
+            why = "%s's supplier is not as read on 02-Dec" % FIRST["stamp"]
+        elif b["total_amount"] is None or abs(float(b["total_amount"]) - FIRST["printed"]) >= 0.5:
+            why = "%s's printed total is not as read on 02-Dec" % FIRST["stamp"]
+        if why:
+            return "first entries NOT made: %s -- nothing written; make it on the desk if wanted" % why
+        if dry:
+            return "first entries: ready (dry run, nothing written)"
+        u = db.execute("SELECT * FROM users WHERE role='owner' AND active=1 ORDER BY id LIMIT 1").fetchone()
+        if u is None:
+            return "first entries NOT made: no owner login on this database -- nothing written"
+        with ar.app.test_request_context("/rm/first"):
+            g.user = {"id": u["id"], "username": u["username"], "role": "owner", "display_name": "S1059 first entries (his word 08:22 02-Dec)"}
+            ar_db = ar.get_db()
+            try:
+                ar_db.execute("BEGIN IMMEDIATE")
+                again_why = _first_why(ar_db, ar_db.execute("SELECT * FROM bills WHERE upper(stamp_no)=?", (FIRST["stamp"],)).fetchone())
+                if again_why:
+                    raise Refused(again_why)
+                ent = ar_db.execute("SELECT id FROM entities WHERE name=?", ("Dr Manoj Clinic",)).fetchone()
+                loc = ar.entity_default_location_id("Dr Manoj Clinic")
+                if loc is None:
+                    loc = ar_db.execute("SELECT id FROM locations ORDER BY id LIMIT 1").fetchone()[0]
+                aid = ar_db.execute("INSERT INTO assets(name, location_id, category, status, contract_type, notes, created_by, entity_id, kind) "
+                                    "VALUES(?,?,?,'Active','None',?,?,?,'Asset')",
+                                    (FIRST["machine"], loc, "Electrical (Battery/Inverter/Stabilizer)", FIRST["machine_note"], u["id"],
+                                     ent[0] if ent else None)).lastrowid
+                _audit(ar_db, None, "first_machine", {"asset": aid, "name": FIRST["machine"]})
+                pid = add_person(ar_db, FIRST["person"], ["machine"], FIRST["person_does"], FIRST["person_usual"], FIRST["person_note"])
+                p = {"id": b["id"], "kind": "estimate", "dest": "rm",
+                     "rm": {"trade": "machine", "place": FIRST["place"], "person": str(pid), "machine": str(aid), "final": FIRST["final"],
+                            "fw": "clinic", "paid": "", "join": ""}}
+                res = sd.save(ar_db, b["id"], p)
+                jid = job_on_paper(ar_db, b["id"])
+                if jid != 1:
+                    raise Refused("the desk's Save did not make RM-0001 (%s)" % res.get("message"))
+                update_job(ar_db, jid, {"title": FIRST["title"], "what": FIRST["what"], "repeat_months": int(FIRST["repeat"]), "note": FIRST["note"]}, True)
+                sync_safe(ar_db)                                      # S1068 (when its kit is live): Genset service on the Renewals list
+                ar_db.execute("INSERT OR REPLACE INTO settings(key, value) VALUES(?,?)", (FIRST_KEY, "%s RM-0001 asset %d person %d" % (_now(), aid, pid)))
+                ar_db.commit()
+                b2 = _bill(ar_db, b["id"])
+                return "first entries made: RM-0001 from %s (%s, lane %s, group %s, %s) . machine record %d . contractor %d" % (
+                    FIRST["stamp"], b2["doc_kind"], b2["lane"], b2["subgroup"], b2["status"], aid, pid)
+            except Exception as ex:                                  # noqa: BLE001
+                ar_db.rollback()
+                return "first entries NOT made: %s -- nothing written" % (str(ex)[:160] or type(ex).__name__)
+    finally:
+        db.close()
+
+
+# ---------------------------------------------------------------------------------------------- the mount
+def init(ar):
+    """Called once, at the foot of asset_register.py (the S1059 block)."""
+    global AR, MOUNTED
+    AR = ar
+    if not ensure_at_mount(ar.DB_PATH):                               # its tables not made (the database stayed locked): not mounted --
+        return VERSION                                                # the app runs exactly as before until the next start
+    app, cr = ar.app, ar.checker_required
+    try:                                                              # S1068: at start, the Renewals list brought level (idempotent)
+        _c = sqlite3.connect(ar.DB_PATH, timeout=3)
+        _c.row_factory = sqlite3.Row
+        try:
+            if _ro() is not None and sync_safe(_c):
+                _c.commit()
+        finally:
+            _c.close()
+    except Exception as _ex:                                          # noqa: BLE001 -- 'locked' at a busy start: the next save levels it
+        print("S1068 start sync: %s" % _ex, file=sys.stderr)
+    app.add_url_rule("/rm", "s1059_rm", cr(_gate(page_main)))
+    app.add_url_rule("/rm/job/new", "s1059_job_new", cr(_gate(page_job_new)), methods=["GET", "POST"])
+    app.add_url_rule("/rm/job/<int:jid>", "s1059_job", cr(_gate(page_job)), methods=["GET", "POST"])
+    app.add_url_rule("/rm/join", "s1059_join", cr(_gate(post_join)), methods=["POST"])
+    app.add_url_rule("/rm/job/<int:jid>/void", "s1059_void", cr(_gate(_owner_only(post_void))), methods=["POST"])
+    app.add_url_rule("/rm/people", "s1059_people", cr(_gate(page_people)), methods=["GET", "POST"])
+    app.add_url_rule("/rm/people/<int:pid>", "s1059_person", cr(_gate(page_person)), methods=["GET", "POST"])
+    app.add_url_rule("/rm/tap", "s1059_tap", cr(_gate(post_tap)), methods=["POST"])
+    app.add_url_rule("/rm/view", "s1059_view", cr(_gate(_owner_only(page_view))))
+    app.add_url_rule("/rm/fuel", "s1072_fuel", cr(page_fuel), methods=["GET", "POST"])     # S1072: owner / Shavez; gated inside (may_fuel)
+    app.add_url_rule("/rm/fuel/slip/<int:fid>", "s1072_slip", cr(_gate(fuel_slip)))
+    app.add_url_rule("/rm/fuel/<int:fid>/void", "s1072_void", cr(_gate(_owner_only(fuel_void))), methods=["POST"])
+    app.add_url_rule("/rm/fuel/<int:fid>/scan", "s1077_scan", cr(fuel_scan))                                   # S1077: the slip by the scanner
+    app.add_url_rule("/rm/fuel/<int:fid>/slip", "s1077_slip", cr(fuel_slip_add), methods=["POST"])
+
+    MOUNTED = True
+    return VERSION
+
+
+# ====================================================================================================== S1120_VEHICLES_CORE
+# V1 of S624_VEHICLES_RENEWALS_PLAN (his word "final" 10:52 IST 06-Dec-2026 on mock-up v2: Vehicles list + one vehicle's page).
+# Five vehicles as machine records (Scooty, Bike, Wagon R, VW Vento, Kia Carnival -- the Nile out); everything counts from
+# 01-12-2026, nothing earlier filled in. Km per vehicle from its own source: the scooty's tracker mail (the door is V3), the
+# bike's morning meter (the staff screen is V2), a car's odometer noted at a refuel (optional). Fuel apart from repairs (as the
+# genset's diesel); a service or repair is an ordinary R&M job with the vehicle as its machine. The papers (RC, insurance, PUC)
+# are READ from the Renewals list (renewal_item, renewals_one's own rows -- Done and the scan link are V4); the battery is READ
+# from the Batteries page (battery_place + battery_fit through batteries.place_view -- one record, shown in both places).
+# New tables only (rm_vehicle, rm_vreading, rm_vfuel); nothing of the R&M section's own changes meaning -- its trades and places lists
+# stay as they are (a vehicle's job: trade 'Machines & equipment', the vehicle its machine, place 'Vehicle').
+K5 = "S1120"
+VEH_FROM = "2026-12-01"
+VEH_KEY = "rm.vehicles_s1120"
+VEH_DDL = (
+    "CREATE TABLE IF NOT EXISTS rm_vehicle(id INTEGER PRIMARY KEY, vkey TEXT NOT NULL UNIQUE, name TEXT NOT NULL, model TEXT NOT NULL DEFAULT '', "
+    "last4 TEXT NOT NULL DEFAULT '', wheels TEXT NOT NULL DEFAULT 'car', km_source TEXT NOT NULL DEFAULT 'odometer', tracker_dev TEXT NOT NULL DEFAULT '', "
+    "for_whom TEXT NOT NULL DEFAULT 'clinic', battery_place_id INTEGER, asset_id INTEGER, asset_created_at TEXT NOT NULL DEFAULT '', "
+    "words TEXT NOT NULL DEFAULT '', sort INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, made_by TEXT, made_at TEXT)",
+    "CREATE TABLE IF NOT EXISTS rm_vreading(id INTEGER PRIMARY KEY, vehicle_id INTEGER NOT NULL, day TEXT NOT NULL, meter REAL, km REAL, "
+    "source TEXT NOT NULL, by_whom TEXT, by_role TEXT, at TEXT, voided_at TEXT NOT NULL DEFAULT '', voided_by TEXT NOT NULL DEFAULT '')",
+    "CREATE UNIQUE INDEX IF NOT EXISTS rm_vreading_live ON rm_vreading(vehicle_id, day, source) WHERE voided_at=''",
+    "CREATE TABLE IF NOT EXISTS rm_vfuel(id INTEGER PRIMARY KEY, vehicle_id INTEGER NOT NULL, day TEXT NOT NULL, rupees REAL NOT NULL, litres REAL, "
+    "odometer REAL, slip_file TEXT NOT NULL DEFAULT '', by_whom TEXT, by_role TEXT, at TEXT, voided_at TEXT NOT NULL DEFAULT '', "
+    "voided_by TEXT NOT NULL DEFAULT '')",
+)
+TABLES = TABLES + ("rm_vehicle", "rm_vreading", "rm_vfuel")
+# (key, name, model, wheels, km source, for whom, the words that name it on the Renewals list, its battery place: seed key or name, sort)
+VEHICLES = (
+    ("scooty", "Scooty", "Honda Aviator", "two", "tracker", "clinic", r"\b(scooty|scooter|aviator)\b", "vehicles.scooty", 1),
+    ("bike", "Bike", "TVS Star City", "two", "meter", "clinic", r"\b(bike|tvs|star city)\b", "Bike", 2),
+    ("wagonr", "Wagon R", "", "car", "odometer", "mk", r"\bwagon\s*-?\s*r\b", "vehicles.wagon_r", 3),
+    ("vento", "VW Vento", "", "car", "odometer", "mk", r"\bvento\b", "vehicles.vento", 4),
+    ("carnival", "Kia Carnival", "", "car", "odometer", "mk", r"\b(carnival|kia)\b", "vehicles.carnival", 5),
+)
+PAPER_KINDS = (("rc", "RC", r"\b(rc|registration)\b"), ("ins", "Insurance", r"\binsurance\b"), ("puc", "PUC certificate", r"\b(puc|pollution)\b"))
+KM_WORD = {"tracker": "the tracker mail", "meter": "the morning meter", "odometer": "the odometer at refuels"}
+_ensure_s1059 = ensure
+
+
+def ensure(db):
+    """S1059's tables, then the vehicles' own (additive, idempotent)."""
+    _ensure_s1059(db)
+    for d in VEH_DDL:
+        try:
+            db.execute(d)
+        except sqlite3.OperationalError as ex:
+            if "already exists" not in str(ex).lower():
+                raise
+    db.commit()
+
+
+def vtitle(v):
+    return v["name"] + ((" — " + v["model"]) if v["model"] else "") + ((" …" + v["last4"]) if v["last4"] else "")
+
+
+def vehicles(db, owner):
+    """The five, in their order. Shavez (a manager): the two-wheelers only -- the cars are Dr Manoj's own."""
+    try:
+        rows = db.execute("SELECT * FROM rm_vehicle WHERE active=1 ORDER BY sort, id").fetchall()
+    except sqlite3.Error:
+        return []
+    return [v for v in rows if owner or (v["for_whom"] or "") != "mk"]
+
+
+def vehicle_by_key(db, vkey, owner):
+    return next((v for v in vehicles(db, owner) if v["vkey"] == vkey), None)
+
+
+def vmachine(db, v):
+    return machine(db, v["asset_id"], v["asset_created_at"]) if v["asset_id"] else None
+
+
+def _ym_bounds(ym):
+    y, m = int(ym[:4]), int(ym[5:7])
+    a = datetime.date(y, m, 1)
+    b = datetime.date(y + (m == 12), 1 if m == 12 else m + 1, 1)
+    return a.isoformat(), b.isoformat()
+
+
+def _ym_list():
+    t = _today().strftime("%Y-%m")
+    out, ym = [], VEH_FROM[:7]
+    while ym <= t:
+        out.append(ym)
+        ym = (datetime.date(int(ym[:4]), int(ym[5:7]), 28) + datetime.timedelta(days=4)).strftime("%Y-%m")
+    return out or [VEH_FROM[:7]]
+
+
+def _pick_ym(v):
+    ys = _ym_list()
+    return v if v in ys else ys[-1]
+
+
+def vfuel_rows(db, vid, start="", end="9999"):
+    return db.execute("SELECT * FROM rm_vfuel WHERE vehicle_id=? AND voided_at='' AND day>=? AND day<? ORDER BY day, id",
+                      (vid, max(start, VEH_FROM), end)).fetchall()
+
+
+def _points(db, v):
+    """The vehicle's odometer points [(day, reading)] by its own source: the bike's meter readings, or a car's odometer at refuels."""
+    if v["km_source"] == "meter":
+        rows = db.execute("SELECT day, meter FROM rm_vreading WHERE vehicle_id=? AND source='meter' AND voided_at='' AND meter IS NOT NULL "
+                          "AND day>=? ORDER BY day, id", (v["id"], VEH_FROM)).fetchall()
+    else:
+        rows = db.execute("SELECT day, odometer FROM rm_vfuel WHERE vehicle_id=? AND voided_at='' AND odometer IS NOT NULL AND day>=? "
+                          "ORDER BY day, id", (v["id"], VEH_FROM)).fetchall()
+    return [(r[0], float(r[1])) for r in rows]
+
+
+def km_of(db, v, start, end):
+    """(km, note). Tracker: the day's km summed. Meter / odometer: the last reading in the period less the last one before it (or the
+    period's first); none where nothing was noted; a reading that goes DOWN gives no km and a quiet word -- never a guess."""
+    if v["km_source"] == "tracker":
+        r = db.execute("SELECT COALESCE(SUM(km),0), COUNT(*) FROM rm_vreading WHERE vehicle_id=? AND source='tracker' AND voided_at='' "
+                       "AND day>=? AND day<?", (v["id"], max(start, VEH_FROM), end)).fetchone()
+        return (float(r[0]) if r[1] else None), ("" if r[1] else "no tracker mail yet")
+    pts = _points(db, v)
+    inside = [p for p in pts if start <= p[0] < end]
+    if not inside:
+        return None, ("no meter reading yet" if v["km_source"] == "meter" else "no odometer noted at a refuel")
+    before = [p for p in pts if p[0] < start]
+    base = before[-1][1] if before else inside[0][1]
+    km = inside[-1][1] - base
+    if km < 0 or any(b[1] < a[1] for a, b in zip(pts, pts[1:])):
+        return None, "a reading is lower than the one before it -- check the entries"
+    return km, ""
+
+
+def _paper_rows(db, v):
+    """The vehicle's papers on the Renewals list (open rows naming it), by kind: [(key, word, rows)]. Read only (V4 links them)."""
+    try:
+        items = db.execute("SELECT * FROM renewal_item WHERE closed=0 ORDER BY expires_on, id").fetchall()
+    except sqlite3.Error:
+        return [(k, w, []) for k, w, _r in PAPER_KINDS]
+    mine = [r for r in items if re.search(v["words"] or r"(?!)", (r["what"] or "") + " " + (r["note"] or ""), re.I)]
+    return [(k, w, [r for r in mine if re.search(rx, r["what"] or "", re.I)]) for k, w, rx in PAPER_KINDS]
+
+
+def _paper_state(r):
+    try:
+        d = (datetime.date.fromisoformat(r["expires_on"][:10]) - _today()).days
+    except (TypeError, ValueError):
+        return None, "none"
+    rem = int(r["remind_days"] or 45)
+    return d, ("red" if d < 0 else ("amber" if d <= rem else "ok"))
+
+
+def _s1131_pid(db, item_id):
+    """S1131: the id of the paper kept with a Renewals row (renewals_one.paper_of, S1130) -- read only; None when none or not mounted."""
+    ro = sys.modules.get("renewals_one")
+    try:
+        p = ro.paper_of(db, item_id) if (ro is not None and hasattr(ro, "paper_of")) else None
+        return p["id"] if p is not None else None
+    except Exception:                                                # noqa: BLE001
+        return None
+
+
+def papers(db, v):
+    out = []
+    for k, w, rows in _paper_rows(db, v):
+        if rows:
+            r = rows[0]
+            d, st = _paper_state(r)
+            out.append({"key": k, "word": w, "row": r, "till": r["expires_on"], "days": d, "state": st, "more": len(rows) - 1,
+                        "pid": _s1131_pid(db, r["id"])})
+        else:
+            out.append({"key": k, "word": w, "row": None, "till": None, "days": None, "state": "none", "more": 0, "pid": None})
+    return out
+
+
+def battery(db, v):
+    """The Batteries page's own view of the vehicle's place (batteries.place_view) -- read only. None when it cannot be read."""
+    bm = sys.modules.get("batteries")
+    if bm is None or not hasattr(bm, "place_view") or not v["battery_place_id"]:
+        return None
+    try:
+        p = db.execute("SELECT * FROM battery_place WHERE id=? AND active=1", (v["battery_place_id"],)).fetchone()
+        if p is None:
+            return None
+        pv = bm.place_view(db, dict(p))
+        cur = pv.get("cur") or {}
+        till = pv.get("till")
+        return {"pid": p["id"], "battery": pv.get("battery") or "—", "fitted": pv.get("fitted"), "till": till,
+                "months": cur.get("warranty_months"), "supplier": (cur.get("supplier") or p["supplier"] or ""),
+                "in_warranty": bool(till and till >= _today()), "badge": (pv.get("badge") or ("", ""))[0], "recorded": bool(cur)}
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1120 battery: %s" % ex, file=sys.stderr)
+        return None
+
+
+def vjobs(db, v, owner):
+    a = vmachine(db, v)
+    if a is None:
+        return [], []
+    jl = [x for x in jobs(db, owner) if x["j"]["asset_id"] == a["id"] and (x["j"]["asset_created_at"] or "") == (a["created_at"] or "")]
+    return jl, upkeep(db, owner, jl)
+
+
+def vsummary(db, v, ym, owner):
+    start, end = _ym_bounds(ym)
+    fl = vfuel_rows(db, v["id"], start, end)
+    fuel = sum(float(r["rupees"]) for r in fl)
+    km, knote = km_of(db, v, start, end)
+    jl, up = vjobs(db, v, owner)
+    t = _today()
+    fy = datetime.date(t.year if t.month >= 4 else t.year - 1, 4, 1).isoformat()
+    svc = [x for x in jl if x["j"]["repeat_months"] or "service" in (x["title"] or "").lower()]
+    return {"v": v, "title": vtitle(v), "km": km, "knote": knote, "fuel": fuel, "fuel_n": len(fl),
+            "rpk": (fuel / km) if (km and fuel) else None, "jobs": jl, "up": (up[0] if up else None),
+            "month_jobs": sum(x["spend"] for x in jl if start <= (x["j"]["work_date"] or "") < end),
+            "year_jobs": sum(x["spend"] for x in jl if (x["j"]["work_date"] or "") >= fy),
+            "last_service": max((x["j"]["work_date"] or "" for x in svc), default=""),
+            "entered": {"tracker": "tracker km · staff fuel", "meter": "staff, morning meter", "odometer": "you, at refuels"}.get(v["km_source"], ""),
+            "machine": vmachine(db, v)}
+
+
+def _rpk(x):
+    return ("Rs %.2f" % x) if x is not None else "—"
+
+
+VEH_TPL = CSS + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('s1059_rm')}}">‹ Repair &amp; Maintenance</a></p>
+<h2 style="margin:0 0 4px">Repair &amp; maintenance — Vehicles</h2>
+<p class=muted style="margin:0 0 10px">One place for the vehicles: running, fuel, service and repairs{% if is_owner %}, the three papers (RC, insurance, PUC) and the battery{% endif %}. Everything counts from <b>01-12-2026</b>; nothing earlier is filled in.</p>
+""" + FLASH + """
+<form class=filters method=get><span>Month:</span><select name=ym onchange="this.form.submit()">{% for y in yms %}<option value="{{y}}"{{' selected' if y==ym}}>{{ymw(y)}}</option>{% endfor %}</select></form>
+{% if not rows %}<div class="note amber">The vehicles are not set up yet (their first entries come with the installer).</div>{% endif %}
+<div class=two style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
+{% for s in rows %}<div class=box style="margin:0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font-size:16px">{{s.title}}</b><a class=btn href="{{url_for('s1120_vehicle', vkey=s.v.vkey)}}">Open →</a></div>
+<div style="font-size:14px;margin-top:6px">{{ymw(ym)}}: {% if s.v.km_source != 'odometer' %}<b>{{km(s.km)}}</b> ({{kmw[s.v.km_source]}}){% if s.knote %} <span class=sub>— {{s.knote}}</span>{% endif %} · fuel <b>{{rs(s.fuel)}}</b>{% else %}fuel <b>{{rs(s.fuel)}}</b> (you enter) · <b>{{km(s.km)}}</b> between refuels, where you wrote the odometer{% endif %} · <b>{{rpk(s.rpk)}}/km</b></div>
+<div style="font-size:14px;margin-top:4px">Service: last {{dmy(s.last_service) or '—'}} · next <b>{{dmy(s.up.due) if s.up else '—'}}</b> · repairs this year {{rs(s.year_jobs)}}</div>
+{% if is_owner %}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">{% for p in s.papers %}<span class="bdg {{ {'ok':'ok','amber':'amber','red':'amber','none':'none'}[p.state] }}"{% if p.state=='red' %} style="background:#FDE8E1;color:#8F2D0E"{% endif %}>{{p.word if p.key!='puc' else 'PUC'}} · {{dmy(p.till) or 'not on the list'}}</span>{% endfor %}</div>
+<div class=sub style="margin-top:4px">Battery: {% if s.bat and s.bat.recorded %}{{s.bat.battery}} · fitted {{dmy(s.bat.fitted.isoformat()) if s.bat.fitted else '—'}}{% if s.bat.months %} · warranty {{s.bat.months}} months{% endif %}{% if s.bat.supplier %} · {{s.bat.supplier}}{% endif %}{% elif s.bat %}not recorded yet on the Batteries page{% else %}—{% endif %}</div>{% endif %}
+</div>{% endfor %}
+{% if is_owner and cars %}<div class=box style="margin:0;border-style:dashed"><b>Add for a car (yours only)</b>
+<form class=job method=post action="{{url_for('s1120_add')}}" enctype=multipart/form-data style="margin-top:8px">
+<label>Car<select name=vkey>{% for c in cars %}<option value="{{c.vkey}}">{{c.name}}</option>{% endfor %}</select></label>
+<label>What<select name=what><option value=fuel>Fuel</option><option value=service>Service</option><option value=repair>Repair</option></select></label>
+<label>Date<input type=date name=day value="{{today}}" min="{{vfrom}}" max="{{today}}" required></label>
+<label>Rs<input name=rupees inputmode=decimal placeholder="Rs" required></label>
+<label>Odometer (optional)<input name=odometer inputmode=numeric placeholder="skip if not noted"></label>
+<label>Fuel slip (optional)<input type=file name=slip accept="image/*,application/pdf"></label>
+<div class=full><button class=btn style="background:#0B5F5F;color:#fff">Save</button> <span class=sub>A service or repair opens its job card, where its bill (scanned on the desk) is joined. Chips: green valid · amber inside its reminder time · red expired · grey no paper yet.</span></div></form></div>{% endif %}
+</div>
+{{ staff_box }}
+<section style="margin-top:16px"><div class=gh><h3>{{ymw(ym)}} — side by side</h3><span class=sub>fuel apart from repairs (as the genset's diesel)</span></div><div class=scroll>
+<table><tr><th>Vehicle</th><th>Km</th><th>Fuel</th><th>Rs/km</th><th>Service &amp; repairs</th><th>Entered by</th></tr>
+{% for s in rows %}<tr><td><a href="{{url_for('s1120_vehicle', vkey=s.v.vkey)}}">{{s.v.name}}</a></td><td>{{km(s.km)}}</td><td>{{rs(s.fuel)}}</td><td>{{rpk(s.rpk)}}</td><td>{{rs(s.month_jobs)}}</td><td>{{s.entered}}</td></tr>{% endfor %}</table></div></section>
+<p class=sub>A repair is an ordinary R&amp;M job with the vehicle as its machine.{% if not is_owner %} The cars are Dr Manoj's own and are not shown here.{% endif %}</p>
+</div>"""
+
+VONE_TPL = CSS + STATE + """<div id=rm1059>
+<p style="margin:0 0 2px"><a href="{{url_for('s1120_vehicles', ym=ym)}}">‹ Vehicles</a></p>
+<h2 style="margin:0 0 4px">{{s.title}}</h2>
+<p class=muted style="margin:0 0 10px">Km from {{kmw[v.km_source]}}{% if v.km_source=='meter' %} (any time of the day; a day may be skipped — when a tracker is fitted, its mail takes over){% elif v.km_source=='odometer' %}, when noted{% endif %}. From 01-12-2026.</p>
+""" + FLASH + """
+<form class=filters method=get><span>Month:</span><select name=ym onchange="this.form.submit()">{% for y in yms %}<option value="{{y}}"{{' selected' if y==ym}}>{{ymw(y)}}</option>{% endfor %}</select></form>
+{% if is_owner %}<div class=two style="grid-template-columns:1fr 1fr">
+<div class=box><b>Papers</b>
+<table style="margin-top:6px"><tr><th>Paper</th><th>Valid till</th><th>Scan</th><th></th></tr>
+{% for p in s.papers %}<tr{% if p.state=='amber' %} style="background:#FFF4E5"{% elif p.state=='red' %} style="background:#FDE8E1"{% endif %}><td>{{p.word}}</td>
+<td>{% if p.till %}{{dmy(p.till)}}{% if p.days is not none %} · {{p.days}} day{{'' if p.days in (1,-1) else 's'}}{% if p.days < 0 %} ago{% endif %}{% endif %}{% if p.more %}<div class=sub>{{p.more}} more row{{'' if p.more==1 else 's'}} on the list name it</div>{% endif %}{% else %}<span class=sub>not on the Renewals list</span>{% endif %}</td>
+<td>{% if p.pid %}<a href="{{url_for('s1130_paper_file', pid=p.pid)}}" target=_blank rel=noopener>Open</a>{% else %}<span class=sub>not on file</span>{% endif %}</td><td>{% if p.row %}<a href="{{url_for('renewals', all=1)}}#s1130x{{p.row.id}}" style="font-weight:600">Done ✓</a>{% else %}<a href="{{url_for('renewals')}}">Renewals ›</a>{% endif %}</td></tr>{% endfor %}</table>
+<div class=sub style="margin-top:6px">The dates are the Renewals list's own rows. “Done ✓” opens that row on the Renewals list; a paper kept with it opens here.</div></div>
+<div class=box><b>Battery</b>{% if s.bat and s.bat.recorded %}
+<div style="font-size:14px;margin-top:6px">{{s.bat.battery}} · fitted <b>{{dmy(s.bat.fitted.isoformat()) if s.bat.fitted else '—'}}</b>{% if s.bat.months %} · warranty <b>{{s.bat.months}} months</b>{% if s.bat.till %} (to {{dmy(s.bat.till.isoformat())[3:]}}){% endif %}{% endif %}</div>
+{% if s.bat.supplier %}<div style="font-size:14px">From {{s.bat.supplier}}</div>{% endif %}
+<div style="font-size:14px">Status: <b style="color:{{'#1f6b3a' if s.bat.in_warranty else '#4A4A45'}}">{{'in warranty' if s.bat.in_warranty else (s.bat.badge or 'recorded')}}</b></div>
+{% elif s.bat %}<div class=sub style="margin-top:6px">No battery recorded yet for this place.</div>{% else %}<div class=sub style="margin-top:6px">—</div>{% endif %}
+{% if s.bat %}<div class=sub style="margin-top:6px">Read from the <a href="{{url_for('s571_place', pid=s.bat.pid)}}">Batteries page</a> — one record, shown in both places; a new battery is fitted there as today.</div>{% endif %}</div>
+</div>{% endif %}
+<section><div class=gh><h3>Running &amp; fuel — {{ymw(ym)}}</h3><span class=sub>from 01-12-2026</span></div>
+<div class=tot style="padding:0 16px"><div><b>{{km(s.km)}}</b>Km this month</div><div><b>{{rs(s.fuel)}}</b>Fuel · {{s.fuel_n}} fill{{'' if s.fuel_n==1 else 's'}}</div><div><b>{{rpk(s.rpk)}}</b>Rs per km</div><div><b>{{dmy(last_word) or '—'}}</b>{{last_label}}</div></div>
+{% if s.knote %}<p class=sub style="margin:0 16px 8px">{{s.knote}}</p>{% endif %}
+<div class=scroll><table><tr><th>Date</th><th>{{col_km}}</th><th>Fuel</th><th>By</th><th>Check</th><th></th></tr>
+{% for d in days %}<tr><td>{{dmy(d.day)[:5]}}</td><td>{{d.km}}</td><td>{% for f in d.fuel %}<div>{{rs(f.rupees)}}{% if f.litres %} · {{'%g' % f.litres}} L{% endif %}{% if f.slip_file %} · <a href="{{url_for('s1120_slip', fid=f.id)}}" target=_blank>slip</a>{% endif %}</div>{% else %}—{% endfor %}</td>
+<td>{{d.by}}</td><td style="color:#8a4b00">{{d.check}}</td><td>{% if is_owner %}{% for f in d.fuel %}<form method=post action="{{url_for('s1120_void', fid=f.id)}}" style="margin:0" onsubmit="return confirm('Void this fuel entry? It is kept on record, out of every total.')"><button class="btn" style="font-size:12px;padding:2px 8px">void</button></form>{% endfor %}{% endif %}</td></tr>
+{% else %}<tr><td colspan=6 class=muted>Nothing entered for this month yet.</td></tr>{% endfor %}</table></div>
+<p class=sub style="margin:8px 16px">{% if v.km_source=='tracker' %}Km come from the tracker mail your Apps Script reads each day; a day with no tracker mail is a quiet amber word, never an alarm.{% elif v.km_source=='meter' %}The bike's km come from the meter staff write each morning (their phone screen is the next step).{% else %}A car's km come from the odometer you note at a refuel; none where skipped.{% endif %}</p></section>
+<section><div class=gh><h3>Service &amp; repairs</h3>{% if s.machine %}<a class=sub href="{{url_for('asset_view', aid=s.machine.id)}}">its machine page ›</a>{% endif %}</div><div class=scroll>
+<table><tr><th>Date</th><th>What</th><th>Amount</th><th>State</th></tr>
+{% for x in s.jobs %}<tr><td>{{dmy(x.j.work_date) or '—'}}</td><td><a href="{{url_for('s1059_job', jid=x.j.id)}}">{{x.title}}</a>{% for l, b in x.papers %} · {{b.stamp_no or ('#%d' % b.id)}}{% endfor %}</td><td>{{rs(x.spend)}}</td><td>{{state(x)}}</td></tr>
+{% else %}<tr><td colspan=4 class=muted>No service or repair recorded from 01-12-2026 yet.</td></tr>{% endfor %}</table></div>
+<p style="margin:8px 16px;font-size:14px">Next service: <b>{{dmy(s.up.due) if s.up else '—'}}</b> — one item on Renewals, every 6 months; a service entered here moves the date by itself.</p></section>
+</div>"""
+
+
+def _vctx():
+    c = _ctx()
+    c.update(km=lambda x: ("%s km" % format(int(round(x)), ",")) if x is not None else "—", rpk=_rpk, ymw=_ym_word, kmw=KM_WORD,
+             vfrom=VEH_FROM)
+    return c
+
+
+def page_vehicles():
+    db = AR.get_db()
+    owner = _owner()
+    ym = _pick_ym(request.args.get("ym") or "")
+    rows = []
+    for v in vehicles(db, owner):
+        s = vsummary(db, v, ym, owner)
+        if owner:
+            s.update(papers=papers(db, v), bat=battery(db, v))
+        rows.append(s)
+    return AR.page(VEH_TPL, rows=rows, ym=ym, yms=_ym_list(), cars=[v for v in vehicles(db, owner) if v["wheels"] == "car"] if owner else [],
+                   **_vctx())
+
+
+def _day_rows(db, v, ym):
+    start, end = _ym_bounds(ym)
+    start = max(start, VEH_FROM)
+    stop = min(end, _today().isoformat())
+    fuel = {}
+    for f in vfuel_rows(db, v["id"], start, end):
+        fuel.setdefault(f["day"], []).append(f)
+    out = []
+    if v["km_source"] == "tracker":
+        tr = {r["day"]: r for r in db.execute("SELECT * FROM rm_vreading WHERE vehicle_id=? AND source='tracker' AND voided_at='' AND day>=? AND day<?",
+                                              (v["id"], start, end)).fetchall()}
+        first = db.execute("SELECT MIN(day) FROM rm_vreading WHERE vehicle_id=? AND source='tracker' AND voided_at=''", (v["id"],)).fetchone()[0]
+        d = datetime.date.fromisoformat(start)
+        while d.isoformat() < stop:
+            k = d.isoformat()
+            t = tr.get(k)
+            if t is not None or k in fuel or (first and k >= first):
+                out.append({"day": k, "km": ("%g" % t["km"]) if t is not None else "—", "fuel": fuel.get(k, []),
+                            "by": ", ".join(sorted({f["by_whom"] or "" for f in fuel.get(k, [])})),
+                            "check": "" if (t is not None or not first or k < first) else "no tracker mail that day"})
+            d += datetime.timedelta(days=1)
+        return out
+    rd = {}
+    if v["km_source"] == "meter":
+        for r in db.execute("SELECT * FROM rm_vreading WHERE vehicle_id=? AND source='meter' AND voided_at='' AND day>=? AND day<?",
+                            (v["id"], start, end)).fetchall():
+            rd[r["day"]] = r
+    for k in sorted(set(rd) | set(fuel)):
+        fl = fuel.get(k, [])
+        if v["km_source"] == "meter":
+            kmv = ("%g" % rd[k]["meter"]) if k in rd and rd[k]["meter"] is not None else "—"
+            by = ", ".join(sorted({x for x in [rd[k]["by_whom"] if k in rd else ""] + [f["by_whom"] or "" for f in fl] if x}))
+        else:
+            odo = [f["odometer"] for f in fl if f["odometer"] is not None]
+            kmv = ("odometer %g" % odo[-1]) if odo else "—"
+            by = ", ".join(sorted({f["by_whom"] or "" for f in fl if f["by_whom"]}))
+        out.append({"day": k, "km": kmv, "fuel": fl, "by": by, "check": ""})
+    return out
+
+
+def page_vehicle(vkey):
+    db = AR.get_db()
+    owner = _owner()
+    v = vehicle_by_key(db, vkey, owner)
+    if v is None:
+        abort(404)
+    ym = _pick_ym(request.args.get("ym") or "")
+    s = vsummary(db, v, ym, owner)
+    if owner:
+        s.update(papers=papers(db, v), bat=battery(db, v))
+    if v["km_source"] == "tracker":
+        lw = db.execute("SELECT MAX(day) FROM rm_vreading WHERE vehicle_id=? AND source='tracker' AND voided_at=''", (v["id"],)).fetchone()[0]
+        ll, ck = "Last tracker mail", "Km (tracker)"
+    elif v["km_source"] == "meter":
+        lw = db.execute("SELECT MAX(day) FROM rm_vreading WHERE vehicle_id=? AND source='meter' AND voided_at=''", (v["id"],)).fetchone()[0]
+        ll, ck = "Last meter reading", "Meter (morning)"
+    else:
+        pts = _points(db, v)
+        lw = pts[-1][0] if pts else ""
+        ll, ck = "Last odometer noted", "Odometer"
+    return AR.page(VONE_TPL, v=v, s=s, ym=ym, yms=_ym_list(), days=_day_rows(db, v, ym), last_word=lw or "", last_label=ll, col_km=ck,
+                   **_vctx())
+
+
+def _num_or_none(v, what):
+    s = str(v or "").strip()
+    if not s:
+        return None
+    x = _amount(s)
+    if x is None or x <= 0:
+        raise Refused("The %s must be a number above 0." % what)
+    return x
+
+
+def post_vadd():
+    """'Add for a car' (the owner only): Fuel -> a fuel row (rupees, an optional odometer and slip); Service / Repair -> an ordinary R&M
+    job with the car as its machine (a service repeats every 6 months and moves the Renewals item; the job card takes its bill)."""
+    db = AR.get_db()
+    f = request.form
+    back = url_for("s1120_vehicles")
+    try:
+        v = vehicle_by_key(db, f.get("vkey") or "", True)
+        if v is None or v["wheels"] != "car":
+            raise Refused("Choose one of the cars.")
+        what = f.get("what") or ""
+        if what not in ("fuel", "service", "repair"):
+            raise Refused("Choose Fuel, Service or Repair.")
+        day = iso(f.get("day"))
+        if not day:
+            raise Refused("Type the date.")
+        if day > _today().isoformat():
+            raise Refused("A date ahead of today cannot be taken.")
+        if day < VEH_FROM:
+            raise Refused("Entries start on 01-12-2026 — nothing earlier is filled in.")
+        rup = _num_or_none(f.get("rupees"), "amount")
+        if rup is None:
+            raise Refused("Type the amount in Rs.")
+        odo = _num_or_none(f.get("odometer"), "odometer")
+        if what == "fuel":
+            if odo is not None:
+                for d0, o0 in _points(db, v):
+                    if (d0 <= day and o0 > odo) or (d0 > day and o0 < odo):
+                        raise Refused("The odometer %g does not fit the one noted on %s (%g)." % (odo, dmy(d0), o0))
+            slip = _save_slip(request.files.get("slip"), FUEL_WORDS["en"])
+            fid = db.execute("INSERT INTO rm_vfuel(vehicle_id, day, rupees, odometer, slip_file, by_whom, by_role, at) VALUES(?,?,?,?,?,?,?,?)",
+                             (v["id"], day, rup, odo, slip, _who() or "?", _role(), _now())).lastrowid
+            _audit(db, None, "vfuel_added", {"fuel": fid, "vehicle": v["vkey"], "day": day, "rupees": rup, "odometer": odo, "slip": bool(slip)})
+            db.commit()
+            flash("Saved — %s fuel %s on %s%s." % (v["name"], rs(rup), dmy(day), (", odometer %g" % odo) if odo is not None else ""))
+            return redirect(url_for("s1120_vehicle", vkey=v["vkey"], ym=day[:7]))
+        a = vmachine(db, v)
+        if a is None:
+            raise Refused("%s has no machine record yet." % v["name"])
+        prev = None
+        if what == "service":
+            again = {r[0] for r in db.execute("SELECT again_of FROM rm_job WHERE voided_at='' AND again_of IS NOT NULL")}
+            r = db.execute("SELECT id FROM rm_job WHERE voided_at='' AND asset_id=? AND asset_created_at=? AND repeat_months IS NOT NULL "
+                           "AND work_date IS NOT NULL ORDER BY work_date DESC, id DESC", (a["id"], a["created_at"] or "")).fetchall()
+            prev = next((x[0] for x in r if x[0] not in again), None)
+        fields = {"title": "%s %s" % (v["name"], what), "trade": "machine", "place": "Vehicle", "work_date": day, "asset_id": a["id"],
+                  "asset_created_at": a["created_at"] or "", "for_whom": v["for_whom"] or "mk", "final_amount": rup,
+                  "repeat_months": 6 if what == "service" else None, "note": ("odometer %g" % odo) if odo is not None else ""}
+        jid = make_job(db, fields, True, again_of=prev)
+        sync_safe(db)
+        db.commit()
+        _state(db)
+        flash("Job %s made — %s %s, %s. Join its bill here when it is scanned." % (job_no(jid), v["name"], what, rs(rup)))
+        return redirect(url_for("s1059_job", jid=jid))
+    except Refused as e:
+        db.rollback()
+        flash(str(e))
+        return redirect(back)
+
+
+def vfuel_slip(fid):
+    import os as _os
+    from flask import send_file
+    db = AR.get_db()
+    r = db.execute("SELECT f.*, v.for_whom FROM rm_vfuel f JOIN rm_vehicle v ON v.id=f.vehicle_id WHERE f.id=?", (fid,)).fetchone()
+    if r is None or not r["slip_file"] or ".." in r["slip_file"] or (not _owner() and (r["for_whom"] or "") == "mk"):
+        abort(404)
+    p = _os.path.join(AR.UPLOAD_DIR, r["slip_file"])
+    if not _os.path.isfile(p):
+        abort(404)
+    return send_file(p)
+
+
+def vfuel_void(fid):
+    db = AR.get_db()
+    r = db.execute("SELECT f.*, v.vkey FROM rm_vfuel f JOIN rm_vehicle v ON v.id=f.vehicle_id WHERE f.id=? AND f.voided_at=''", (fid,)).fetchone()
+    if r is None:
+        abort(404)
+    db.execute("UPDATE rm_vfuel SET voided_at=?, voided_by=? WHERE id=? AND voided_at=''", (_now(), _who() or "owner", fid))
+    _audit(db, None, "vfuel_voided", {"fuel": fid})
+    db.commit()
+    flash("Fuel entry of %s voided (kept on record)." % dmy(r["day"]))
+    return redirect(url_for("s1120_vehicle", vkey=r["vkey"], ym=r["day"][:7]))
+
+
+# ---------------------------------------------------------------------------------------------- the first entries (data step)
+def _last4_of(db, words):
+    """The vehicle's last four from its own Renewals rows (renewals_one masks a registration to '…NNNN'): one value, or ''."""
+    try:
+        rows = db.execute("SELECT what FROM renewal_item").fetchall()
+    except sqlite3.Error:
+        return ""
+    got = {m for r in rows if re.search(words, r[0] or "", re.I) for m in re.findall(r"…\s*(\d{4})\b", r[0] or "")}
+    return got.pop() if len(got) == 1 else ""
+
+
+def _battery_place(db, key):
+    try:
+        if key.startswith("vehicles."):
+            r = db.execute("SELECT id FROM battery_place WHERE seed_key=? AND active=1", (key,)).fetchall()
+        else:
+            r = db.execute("SELECT id FROM battery_place WHERE grp='vehicles' AND name=? AND active=1", (key,)).fetchall()
+    except sqlite3.Error:
+        return None
+    return r[0][0] if len(r) == 1 else None
+
+
+def seed_vehicles(db_path, dry=False):
+    """Once per vehicle (idempotent; done-key rm.vehicles_s1120): each of the five gets a machine record (category Other -- never
+    'Vehicle', which would make the Batteries page add a second place) and its rm_vehicle row: its battery place, its last four from its
+    own Renewals rows. Cars on the Personal entity, hidden from staff; the two-wheelers on the clinic's. Returns one line."""
+    ar = AR
+    if ar is None:
+        return "vehicles NOT set up: the scan app is not loaded -- nothing written"
+    import os
+    if os.path.realpath(ar.DB_PATH) != os.path.realpath(db_path):
+        return "vehicles NOT set up: the app's database is not %s -- nothing written" % db_path
+    db0 = sqlite3.connect(db_path, timeout=20)
+    try:
+        ensure(db0)
+    finally:
+        db0.close()
+    u = None
+    with ar.app.test_request_context("/rm/vehicles/first"):
+        adb = ar.get_db()
+        u = adb.execute("SELECT * FROM users WHERE role='owner' AND active=1 ORDER BY id LIMIT 1").fetchone()
+        if u is None:
+            return "vehicles NOT set up: no owner login on this database -- nothing written"
+        g.user = {"id": u["id"], "username": u["username"], "role": "owner", "display_name": "S1120 first entries (his word 10:52 06-Dec)"}
+        made, have, bats, l4s = [], [], 0, 0
+        try:
+            adb.execute("BEGIN IMMEDIATE")
+            for (k, name, model, wheels, ks, fw, words, bkey, srt) in VEHICLES:
+                if adb.execute("SELECT 1 FROM rm_vehicle WHERE vkey=?", (k,)).fetchone():
+                    have.append(name)
+                    continue
+                l4 = _last4_of(adb, words)
+                bp = _battery_place(adb, bkey)
+                bats += 1 if bp else 0
+                l4s += 1 if l4 else 0
+                made.append(name)
+                if dry:
+                    continue
+                ent_name = "Personal" if fw == "mk" else "Dr Manoj Clinic"
+                ent = adb.execute("SELECT id FROM entities WHERE name=?", (ent_name,)).fetchone()
+                loc = ar.entity_default_location_id(ent_name)
+                if loc is None:
+                    raise Refused("no location on this database")
+                aname = name + ((" — " + model) if model else "") + ((" …" + l4) if l4 else "")
+                aid = adb.execute("INSERT INTO assets(name, location_id, category, status, contract_type, notes, hidden, created_by, entity_id, kind) "
+                                  "VALUES(?,?,'Other','Active','None',?,?,?,?,'Asset')",
+                                  (aname, loc, "A vehicle -- its R&M page: Repair & maintenance > Vehicles. Made by S1120 (his word 10:52 06-Dec-2026).",
+                                   1 if fw == "mk" else 0, u["id"], ent[0] if ent else None)).lastrowid
+                ac = adb.execute("SELECT created_at FROM assets WHERE id=?", (aid,)).fetchone()[0] or ""
+                adb.execute("INSERT INTO rm_vehicle(vkey, name, model, last4, wheels, km_source, tracker_dev, for_whom, battery_place_id, asset_id, "
+                            "asset_created_at, words, sort, made_by, made_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                            (k, name, model, l4, wheels, ks, l4 if ks == "tracker" else "", fw, bp, aid, ac, words, srt, "S1120", _now()))
+                _audit(adb, None, "vehicle_made", {"vehicle": k, "asset": aid, "battery_place": bp, "last4": bool(l4)})
+            if not dry and made:
+                adb.execute("INSERT OR REPLACE INTO settings(key, value) VALUES(?,?)", (VEH_KEY, "%s %d made" % (_now(), len(made))))
+            if dry:
+                adb.rollback()
+            else:
+                adb.commit()
+        except Exception as ex:                                      # noqa: BLE001
+            adb.rollback()
+            return "vehicles NOT set up: %s -- nothing written" % (str(ex)[:160] or type(ex).__name__)
+        bits = []
+        for v in vehicles(adb, True):
+            n = sum(1 for p in papers(adb, v) if p["row"] is not None)
+            bits.append("%s %d/3" % (v["name"], n))
+        return "vehicles: %s%d made%s . already there %d . battery places linked %d . last four found %d%s" % (
+            "DRY (nothing written) " if dry else "", len(made), (" (" + ", ".join(made) + ")") if made else "", len(have), bats, l4s,
+            (" . papers on Renewals: " + ", ".join(bits)) if bits else "")
+
+
+# ---------------------------------------------------------------------------------------------- the mount
+_init_s1059 = init
+
+
+def init(ar):
+    """S1059's mount, then the vehicles' pages (only when S1059 mounted)."""
+    v = _init_s1059(ar)
+    if not MOUNTED:
+        return v
+    app, cr = ar.app, ar.checker_required
+    try:
+        app.add_url_rule("/rm/vehicles", "s1120_vehicles", cr(_gate(page_vehicles)))
+        app.add_url_rule("/rm/vehicles/add", "s1120_add", cr(_gate(_owner_only(post_vadd))), methods=["POST"])
+        app.add_url_rule("/rm/vehicles/fuel/slip/<int:fid>", "s1120_slip", cr(_gate(vfuel_slip)))
+        app.add_url_rule("/rm/vehicles/fuel/<int:fid>/void", "s1120_void", cr(_gate(_owner_only(vfuel_void))), methods=["POST"])
+        app.add_url_rule("/rm/vehicles/<vkey>", "s1120_vehicle", cr(_gate(page_vehicle)))
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1120 vehicles NOT mounted: %s" % ex, file=sys.stderr)
+    return v
+# ==================================================================================================== S1120 end
+
+
+# ====================================================================================================== S1124_VEHICLE_STAFF_SCREEN
+# V2 of S624_VEHICLES_RENEWALS_PLAN (mock-up v2 FINAL, board "Bike reading aur petrol"): the staff phone screen -- the bike's MORNING
+# meter (any time of the day; a day may be skipped) and scooty / bike petrol (rupees, the slip scanned through the scan app's own scanner,
+# scanner_widget.js used as the fuel page uses it -- never changed). Roman Hinglish for Shavez, English for the owner. Installed OFF:
+# the switch rm.vehicles_staff_on (absent = OFF) -- one button on the owner's Vehicles page. Only today's date; one meter reading a day
+# (a second one the same day replaces it, the old kept voided); a reading lower than an earlier day's, or 2,000 km past it, is refused.
+# The scooty has no meter here -- its km come from the tracker mail (V3).
+K6 = "S1124"
+STAFF_SWITCH = "rm.vehicles_staff_on"
+STAFF_JUMP = 2000
+
+STAFF_WORDS = {
+    "en": {"lang": "en", "title": "Bike reading and petrol", "off": "Staff screen OFF — Shavez sees it only after you switch it on (Vehicles page).",
+           "sub": "The bike's morning reading — any time of the day. The scooty has no meter here — its km come from the tracker.",
+           "meter": "Bike — morning meter", "meter_ph": "morning reading", "skip": "No reading taken? Leave it empty.",
+           "petrol": "Petrol filled?", "which": "Which vehicle", "none": "— none —", "rupees": "Amount (Rs)", "rupees_ph": "e.g. 200",
+           "save": "Save", "savescan": "Save, then scan the slip", "last": "Last", "nothing": "Nothing typed — fill the meter or the petrol.",
+           "e_meter": "The meter reading must be a number.", "e_low": "The reading %s is lower than %s on %s.",
+           "e_jump": "The reading %s is more than 2,000 km past %s on %s — check it.", "e_rupees": "Type the petrol amount (e.g. 200).",
+           "e_which": "Choose the vehicle for the petrol.", "saved_m": "Bike reading %s saved.", "saved_f": "%s petrol %s saved.",
+           "replaced": " (today's earlier reading %s replaced)", "slip_on": " Slip attached.", "scan_title": "Scan the petrol slip",
+           "page": "Vehicles page"},
+    "hi": {"lang": "hi", "title": "Bike reading aur petrol", "off": "Abhi OFF — Dr sahab ke switch se khulega",
+           "sub": "Bike ki subah ki reading — din mein kabhi bhi likh sakte hain. Scooty ka meter nahi — woh tracker se aata hai.",
+           "meter": "Bike — subah ka meter", "meter_ph": "subah ki reading", "skip": "Reading nahi li? khaali chhod dein — chalega.",
+           "petrol": "Petrol bhara?", "which": "Kaunsi gaadi", "none": "— koi nahi —", "rupees": "Kitne rupaye", "rupees_ph": "jaise 200",
+           "save": "Save", "savescan": "Save karke slip scan karein", "last": "Pichhla", "nothing": "Kuch likha nahi — meter ya petrol bharein.",
+           "e_meter": "Meter ki reading number mein likhein.", "e_low": "Reading %s pichhli %s (%s) se kam hai — dobara dekhein.",
+           "e_jump": "Reading %s pichhli %s (%s) se 2,000 km se zyada hai — dobara dekhein.", "e_rupees": "Petrol ke rupaye likhein (jaise 200).",
+           "e_which": "Petrol kis gaadi mein bhara — chunein.", "saved_m": "Bike reading %s save ho gayi.", "saved_f": "%s petrol %s save ho gaya.",
+           "replaced": " (aaj ki pichhli reading %s badal di)", "slip_on": " Slip lag gayi.", "scan_title": "Petrol slip scan karein",
+           "page": "Gaadiyon ka page"},
+}
+
+
+def staff_on(db):
+    return (_setting(db, STAFF_SWITCH, "off") or "").strip().lower() == "on"
+
+
+def may_log(db, role=None):
+    """The staff screen: the owner always; Shavez (manager) while rm.vehicles_staff_on is ON. Nobody else."""
+    role = _role() if role is None else role
+    return role == "owner" or (role == "manager" and staff_on(db))
+
+
+def staff_words(role=None):
+    role = _role() if role is None else role
+    return STAFF_WORDS["en" if role == "owner" else "hi"]
+
+
+def _two(db):
+    """The two-wheelers the screen fills: the bike (meter + petrol) and the scooty (petrol only)."""
+    return [v for v in vehicles(db, True) if v["wheels"] == "two"]
+
+
+def _meter_bounds(db, v, day):
+    before = db.execute("SELECT day, meter FROM rm_vreading WHERE vehicle_id=? AND source='meter' AND voided_at='' AND meter IS NOT NULL "
+                        "AND day<? ORDER BY day DESC, id DESC LIMIT 1", (v["id"], day)).fetchone()
+    after = db.execute("SELECT day, meter FROM rm_vreading WHERE vehicle_id=? AND source='meter' AND voided_at='' AND meter IS NOT NULL "
+                       "AND day>? ORDER BY day, id LIMIT 1", (v["id"], day)).fetchone()
+    return before, after
+
+
+STAFF_TPL = """<!doctype html><html lang={{w.lang}}><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>{{w.title}}</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#F4F4F0;color:#1C1C1A}.w{max-width:440px;margin:0 auto;padding:14px}
+h2{margin:4px 0}.sub{font-size:13px;color:#5A5A55}label{display:block;margin:10px 0 0;font-size:15px;font-weight:600}input,select{display:block;width:100%;box-sizing:border-box;font-size:17px;font-weight:400;padding:9px;margin-top:4px;border:1px solid #CFCFC8;border-radius:8px;background:#fff;min-height:44px}
+.box{border-top:1px solid #DEDED8;margin-top:12px;padding-top:4px}
+button{width:100%;font-size:18px;padding:12px;margin:14px 0 0;border:0;border-radius:10px;background:#1f3864;color:#fff;min-height:50px}button.alt{background:#fff;color:#1f3864;border:2px solid #1f3864}
+.note{border-radius:8px;padding:10px 12px;margin:8px 0;font-size:15px}.ok{background:#E6F2EE;color:#0E5A45}.bad{background:#FDE8E1;color:#8F2D0E}.off{background:#FFF4E5;color:#8a4b00;font-size:13px}</style></head>
+<body><div class=w>{% if not on %}<div class="note off">{{w.off}}</div>{% endif %}<h2>{{w.title}}</h2><p class=sub>{{w.sub}}</p>
+{% if msg %}<div class="note {{cls}}">{{msg}}</div>{% endif %}
+<form method=post>
+{% if bike %}<label>{{w.meter}}<input name=meter inputmode=numeric value="{{f.meter}}" placeholder="{{w.meter_ph}}"></label><p class=sub>{{w.skip}}</p>{% endif %}
+<div class=box><b>{{w.petrol}}</b>
+<label>{{w.which}}<select name=vkey><option value="">{{w.none}}</option>{% for v in two %}<option value="{{v.vkey}}"{{' selected' if f.vkey==v.vkey}}>{{v.name}}</option>{% endfor %}</select></label>
+<label>{{w.rupees}}<input name=rupees inputmode=numeric value="{{f.rupees}}" placeholder="{{w.rupees_ph}}"></label></div>
+<button name=go value=save>{{w.save}}</button>
+<button name=go value=scan class=alt>📷 {{w.savescan}}</button></form>
+{% for l in last %}<p class=sub>{{w.last}}: {{l}}</p>{% endfor %}
+{% if owner_link %}<p class=sub><a href="{{owner_link}}">{{w.page}} ›</a></p>{% endif %}</div></body></html>"""
+
+
+def page_staff():
+    db = AR.get_db()
+    if not may_log(db):
+        return "Yeh screen Dr sahab ke switch on karne par khulegi.", 403
+    w = staff_words()
+    two = _two(db)
+    bike = next((v for v in two if v["km_source"] == "meter"), None)
+    today = _today().isoformat()
+    f = {"meter": "", "vkey": "", "rupees": ""}
+    msg, cls = "", ""
+    sv = _int(request.args.get("saved") or "", 1)
+    if request.method == "GET" and sv:
+        r = db.execute("SELECT f.*, v.name FROM rm_vfuel f JOIN rm_vehicle v ON v.id=f.vehicle_id WHERE f.id=? AND f.voided_at=''", (sv,)).fetchone()
+        if r is not None:
+            msg, cls = (w["saved_f"] % (r["name"], rs(r["rupees"]))) + (w["slip_on"] if r["slip_file"] else ""), "ok"
+    if request.method == "POST":
+        fm = request.form
+        f = {k: (fm.get(k) or "").strip() for k in f}
+        try:
+            said, fid = [], None
+            if f["meter"] and bike is not None:
+                try:
+                    mt = float(f["meter"].replace(",", ""))
+                except ValueError:
+                    raise Refused(w["e_meter"])
+                if mt < 0 or mt > 9999999:
+                    raise Refused(w["e_meter"])
+                b0, a0 = _meter_bounds(db, bike, today)
+                if b0 is not None and mt < float(b0["meter"]):
+                    raise Refused(w["e_low"] % ("%g" % mt, "%g" % b0["meter"], dmy(b0["day"])))
+                if b0 is not None and mt > float(b0["meter"]) + STAFF_JUMP:
+                    raise Refused(w["e_jump"] % ("%g" % mt, "%g" % b0["meter"], dmy(b0["day"])))
+                old = db.execute("SELECT * FROM rm_vreading WHERE vehicle_id=? AND day=? AND source='meter' AND voided_at=''", (bike["id"], today)).fetchone()
+                if old is not None:
+                    db.execute("UPDATE rm_vreading SET voided_at=?, voided_by=? WHERE id=?", (_now(), _who() or "?", old["id"]))
+                rid = db.execute("INSERT INTO rm_vreading(vehicle_id, day, meter, source, by_whom, by_role, at) VALUES(?,?,?,'meter',?,?,?)",
+                                 (bike["id"], today, mt, _who() or "?", _role(), _now())).lastrowid
+                _audit(db, None, "vmeter_added", {"reading": rid, "vehicle": bike["vkey"], "day": today, "meter": mt,
+                                                  "replaced": old["id"] if old is not None else None})
+                said.append((w["saved_m"] % ("%g" % mt)) + ((w["replaced"] % ("%g" % old["meter"])) if old is not None else ""))
+            if f["vkey"] or f["rupees"]:
+                v = next((x for x in two if x["vkey"] == f["vkey"]), None)
+                if v is None:
+                    raise Refused(w["e_which"])
+                rup = _num(f["rupees"])
+                if not rup or rup > 100000:
+                    raise Refused(w["e_rupees"])
+                fid = db.execute("INSERT INTO rm_vfuel(vehicle_id, day, rupees, slip_file, by_whom, by_role, at) VALUES(?,?,?,'',?,?,?)",
+                                 (v["id"], today, rup, _who() or "?", _role(), _now())).lastrowid
+                _audit(db, None, "vfuel_added", {"fuel": fid, "vehicle": v["vkey"], "day": today, "rupees": rup, "by": "staff screen"})
+                said.append(w["saved_f"] % (v["name"], rs(rup)))
+            if not said:
+                raise Refused(w["nothing"])
+            db.commit()
+            if fm.get("go") == "scan" and fid:
+                return redirect(url_for("s1124_scan", fid=fid))
+            msg, cls = " ".join(said), "ok"
+            f = {"meter": "", "vkey": "", "rupees": ""}
+        except Refused as e:
+            db.rollback()
+            msg, cls = str(e), "bad"
+    last = []
+    if bike is not None:
+        r = db.execute("SELECT day, meter FROM rm_vreading WHERE vehicle_id=? AND source='meter' AND voided_at='' ORDER BY day DESC, id DESC LIMIT 1",
+                       (bike["id"],)).fetchone()
+        if r is not None:
+            last.append("%s %s · %s" % (bike["name"], "%g" % r["meter"], dmy(r["day"])))
+    r = db.execute("SELECT f.day, f.rupees, f.slip_file, v.name FROM rm_vfuel f JOIN rm_vehicle v ON v.id=f.vehicle_id WHERE v.wheels='two' "
+                   "AND f.voided_at='' ORDER BY f.day DESC, f.id DESC LIMIT 1").fetchone()
+    if r is not None:
+        last.append("%s petrol %s · %s%s" % (r["name"], rs(r["rupees"]), dmy(r["day"]), "" if r["slip_file"] else " · no slip"))
+    return render_template_string(STAFF_TPL, w=w, f=f, msg=msg, cls=cls, two=two, bike=bike, last=last, on=staff_on(db),
+                                  owner_link=(url_for("s1120_vehicles") if _owner() or may_see(db) else ""))
+
+
+def _may_vslip(r):
+    return r is not None and not r["voided_at"] and not r["slip_file"] and (_owner() or (r["by_whom"] or "") == (_who() or "?"))
+
+
+def staff_scan(fid):
+    db = AR.get_db()
+    r = db.execute("SELECT * FROM rm_vfuel WHERE id=?", (fid,)).fetchone()
+    if not may_log(db) or r is None:
+        abort(404)
+    back = url_for("s1124_log") + "?saved=%d" % fid
+    if not _may_vslip(r):
+        return redirect(back)
+    w = staff_words()
+    cfg = {"title": w["scan_title"], "uploadUrl": url_for("s1124_slipadd", fid=fid), "fileField": "file", "uploadFields": {},
+           "nameBase": "Petrol_slip_" + (r["day"] or ""), "backUrl": back, "allowIdCard": False, "allowBatch": False}
+    widget_url = url_for("scanner_widget_js") + "?v=" + str(AR._widget_version())
+    return AR.page(AR.SCAN_TPL, config=cfg, widget_url=widget_url)
+
+
+def staff_slip_add(fid):
+    db = AR.get_db()
+    r = db.execute("SELECT * FROM rm_vfuel WHERE id=?", (fid,)).fetchone()
+    if not may_log(db) or r is None:
+        abort(404)
+    back = url_for("s1124_log") + "?saved=%d" % fid
+    if not _may_vslip(r):
+        return redirect(back)
+    try:
+        name = _save_slip(request.files.get("file"), FUEL_WORDS["en" if _owner() else "hi"])
+    except Refused:
+        return redirect(back)
+    if name:
+        if db.execute("UPDATE rm_vfuel SET slip_file=? WHERE id=? AND slip_file='' AND voided_at=''", (name, fid)).rowcount:
+            _audit(db, None, "vfuel_slip_added", {"fuel": fid})
+        db.commit()
+    return redirect(back)
+
+
+def post_staff_switch():
+    db = AR.get_db()
+    on = (request.form.get("on") or "") == "1"
+    db.execute("INSERT OR REPLACE INTO settings(key, value) VALUES(?,?)", (STAFF_SWITCH, "on" if on else "off"))
+    _audit(db, None, "vehicles_staff_switch", {"on": on})
+    db.commit()
+    flash("Saved — the staff screen is %s." % ("ON: Shavez can open it" if on else "OFF"))
+    return redirect(url_for("s1120_vehicles"))
+
+
+def _staff_box():
+    """The Vehicles page's line about the staff screen: the owner's switch, or Shavez's door while it is on."""
+    try:
+        db = AR.get_db()
+        u = url_for("s1124_log")
+        if _owner():
+            on = staff_on(db)
+            return Markup(render_template_string(
+                """<div class=box style="margin:12px 0"><b>Staff phone screen</b> <span class=sub>— the bike's morning meter, scooty / bike petrol, the slip</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px"><span class="bdg {{'ok' if on else 'amber'}}">{{'ON — Shavez can open it' if on else 'OFF — Shavez cannot open it yet'}}</span>
+<form method=post action="{{url_for('s1124_switch')}}" style="margin:0"><input type=hidden name=on value="{{'0' if on else '1'}}"><button class=btn>{{'Switch off' if on else 'Switch on'}}</button></form>
+<a class=btn href="{{u}}">Open the screen ›</a></div><div class=sub style="margin-top:4px">Its address for his phone: https://followup.dr-manoj.in/scanapp/rm/vehicles/log</div></div>""", on=on, u=u))
+        if staff_on(db) and _role() == "manager":
+            return Markup('<div class=box style="margin:12px 0"><a class=btn href="%s">Bike reading aur petrol likhein ›</a></div>' % u)
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1124 staff box: %s" % ex, file=sys.stderr)
+    return Markup("")
+
+
+_vctx_s1120 = _vctx
+
+
+def _vctx():
+    c = _vctx_s1120()
+    c["staff_box"] = _staff_box()
+    return c
+
+
+_menu_s1059 = menu_items
+
+
+def menu_items(role):
+    """The bar: S1059's 'Repair & maintenance', and for Shavez while the staff screen is on, 'Bike reading aur petrol'."""
+    out = list(_menu_s1059(role))
+    try:
+        if role == "manager" and staff_on(AR.get_db()):
+            out.append(("s1124_log", "Bike reading aur petrol", url_for("s1124_log")))
+    except Exception:                                                # noqa: BLE001
+        pass
+    return out
+
+
+_init_s1120 = init
+
+
+def init(ar):
+    """S1120's mount, then the staff screen (only when R&M mounted)."""
+    v = _init_s1120(ar)
+    if not MOUNTED:
+        return v
+    app, cr = ar.app, ar.checker_required
+    try:
+        app.add_url_rule("/rm/vehicles/log", "s1124_log", cr(page_staff), methods=["GET", "POST"])        # owner / Shavez; gated inside
+        app.add_url_rule("/rm/vehicles/fuel/<int:fid>/scan", "s1124_scan", cr(staff_scan))
+        app.add_url_rule("/rm/vehicles/fuel/<int:fid>/slipadd", "s1124_slipadd", cr(staff_slip_add), methods=["POST"])
+        app.add_url_rule("/rm/vehicles/staffswitch", "s1124_switch", cr(_owner_only(post_staff_switch)), methods=["POST"])
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1124 staff screen NOT mounted: %s" % ex, file=sys.stderr)
+    return v
+# ==================================================================================================== S1124 end
+
+
+# ====================================================================================================== S1126_TRACKER_DOOR
+# V3 of S624_VEHICLES_RENEWALS_PLAN: the tracker door. The tracker company mails a daily report to the owner's Gmail; the owner's own
+# Apps Script (the Janitor, Tracker_Feed.gs) reads its Summary.csv and posts each day's km here, one row per device:
+#     POST /rm/vehicles/api/tracker   {"rows": [{"dev": "<last 4 of the device name>", "day": "YYYY-MM-DD", "km": 14.6}, ...]}
+# The token is the renewals door's own (renewals_one._tok_ok: header X-Finance-Renewals or X-Renewals-Token) -- no second secret.
+# A device is the vehicle whose tracker_dev is its last four (or, while tracker_dev is empty, whose own last four it is) AND whose km
+# come from the tracker; any other device (the bike's tracker while its km come from the meter) is counted 'not tracked', never saved.
+# One live row per vehicle, day and source: the same km again changes nothing; a different km replaces it (the old kept, voided).
+# Days before 01-12-2026, days in the future and km outside 0..1500 are refused per row. The last call is kept in rm.tracker_last.
+# Idempotent: the script may post the same days every run. Read by the vehicle page's day rows (S1120): a day with no row after the
+# first one reads 'no tracker mail that day' -- a quiet amber word.
+from flask import jsonify                                              # noqa: E402
+
+K7 = "S1126"
+TRACKER_LAST = "rm.tracker_last"
+TRACKER_MAX_KM = 1500.0
+TRACKER_MAX_ROWS = 400
+
+
+def _dev4(s):
+    t = re.sub(r"[^A-Za-z0-9]", "", str(s or ""))
+    return t[-4:].upper() if len(t) >= 4 else ""
+
+
+def tracker_vehicle(db, dev):
+    """The vehicle a device's last four belongs to, or (None, why)."""
+    d = _dev4(dev)
+    if not d:
+        return None, "no device"
+    for v in db.execute("SELECT * FROM rm_vehicle ORDER BY sort, id").fetchall():
+        mine = (v["tracker_dev"] or "").upper() == d or (not (v["tracker_dev"] or "") and (v["last4"] or "").upper() == d)
+        if mine:
+            return (v, "") if v["km_source"] == "tracker" else (None, "not tracked")
+    return None, "unknown device"
+
+
+def tracker_take(db, rows, who="tracker"):
+    """Save the rows; returns the counts. Never raises on one bad row -- that row is counted and skipped."""
+    n = {"saved": 0, "same": 0, "replaced": 0, "not_tracked": 0, "unknown": 0, "refused": 0}
+    today = _today().isoformat()
+    for r in (rows or [])[:TRACKER_MAX_ROWS]:
+        try:
+            day = str((r or {}).get("day") or "")[:10]
+            datetime.date.fromisoformat(day)
+            km = float(str(r.get("km")).replace(",", ""))
+        except Exception:                                            # noqa: BLE001
+            n["refused"] += 1
+            continue
+        if day < VEH_FROM or day > today or not (0 <= km <= TRACKER_MAX_KM):
+            n["refused"] += 1
+            continue
+        v, why = tracker_vehicle(db, r.get("dev"))
+        if v is None:
+            n["not_tracked" if why == "not tracked" else "unknown"] += 1
+            continue
+        old = db.execute("SELECT * FROM rm_vreading WHERE vehicle_id=? AND day=? AND source='tracker' AND voided_at=''", (v["id"], day)).fetchone()
+        if old is not None and old["km"] is not None and abs(float(old["km"]) - km) < 0.05:
+            n["same"] += 1
+            continue
+        if old is not None:
+            db.execute("UPDATE rm_vreading SET voided_at=?, voided_by=? WHERE id=?", (_now(), who, old["id"]))
+        rid = db.execute("INSERT INTO rm_vreading(vehicle_id, day, km, source, by_whom, by_role, at) VALUES(?,?,?,'tracker',?,'system',?)",
+                         (v["id"], day, km, who, _now())).lastrowid
+        _audit(db, None, "vtracker_added", {"reading": rid, "vehicle": v["vkey"], "day": day, "km": km,
+                                            "replaced": old["id"] if old is not None else None})
+        n["replaced" if old is not None else "saved"] += 1
+    line = "%s rows %d . saved %d . same %d . replaced %d . not tracked %d . unknown %d . refused %d" % (
+        _now(), min(len(rows or []), TRACKER_MAX_ROWS), n["saved"], n["same"], n["replaced"], n["not_tracked"], n["unknown"], n["refused"])
+    db.execute("INSERT OR REPLACE INTO settings(key, value) VALUES(?,?)", (TRACKER_LAST, line))
+    db.commit()
+    return n
+
+
+def api_tracker():
+    ro = sys.modules.get("renewals_one")
+    if ro is None or not hasattr(ro, "_tok_ok") or not ro._token():
+        return jsonify(ok=False, error="not_enabled"), 503
+    if not ro._tok_ok(request.headers.get("X-Finance-Renewals") or request.headers.get("X-Renewals-Token")):
+        return jsonify(ok=False, error="bad_token"), 401
+    body = request.get_json(silent=True) or {}
+    rows = body.get("rows")
+    if not isinstance(rows, list):
+        return jsonify(ok=False, error="no_rows"), 400
+    db = AR.get_db()
+    ensure(db)
+    n = tracker_take(db, rows)
+    return jsonify(ok=True, kit=K7, **n)
+
+
+_init_s1124 = init
+
+
+def init(ar):
+    """S1124's mount, then the tracker door (only when R&M mounted). The door carries no login: the token is its gate."""
+    v = _init_s1124(ar)
+    if not MOUNTED:
+        return v
+    try:
+        ar.app.add_url_rule("/rm/vehicles/api/tracker", "s1126_tracker", api_tracker, methods=["POST"])
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1126 tracker door NOT mounted: %s" % ex, file=sys.stderr)
+    return v
+# ==================================================================================================== S1126 end
+
+
+if __name__ == "__main__":
+    # the installer's data steps:  python3 rm.py --ensure <assets.db>   |   python3 rm.py --first <assets.db> [--dry]
+    if len(sys.argv) >= 3 and sys.argv[1] == "--ensure":
+        c = sqlite3.connect(sys.argv[2], timeout=20)
+        try:
+            ensure(c)
+        finally:
+            c.close()
+        print("rm %s: tables ready (%s)" % (VERSION, ", ".join(TABLES)))
+    elif len(sys.argv) >= 3 and sys.argv[1] == "--genset":
+        c = sqlite3.connect(sys.argv[2], timeout=20)
+        c.row_factory = sqlite3.Row
+        try:
+            ensure(c)
+            print(setup_genset(c))
+            c.commit()
+        finally:
+            c.close()
+    elif len(sys.argv) >= 3 and sys.argv[1] == "--sync":
+        # the installer's step: run beside the app (the real app loaded, so renewals_one is mounted), the Renewals list brought level
+        import os
+        os.environ["ASSETS_DB"] = sys.argv[2]
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import asset_register as _a                                   # noqa: F401
+        M = sys.modules.get("rm")
+        if M is None or not getattr(M, "MOUNTED", False) or M._ro() is None:
+            print("renewals sync NOT run: rm.py or renewals_one.py not mounted")
+        else:
+            c = sqlite3.connect(sys.argv[2], timeout=20)
+            c.row_factory = sqlite3.Row
+            try:
+                M.ensure(c)
+                k = M.sync_safe(c)
+                c.commit()
+                M._state(c)
+                n = c.execute("SELECT COUNT(*) FROM rm_renewal r JOIN renewal_item i ON i.id=r.item_id WHERE r.voided_at='' AND i.closed=0").fetchone()[0]
+                print("renewals sync: %d made or renewed now . %d R&M upkeep item(s) open on the Renewals list" % (k, n))
+            finally:
+                c.close()
+    elif len(sys.argv) >= 3 and sys.argv[1] == "--vehicles":
+        # S1120's data step, beside the app (the REAL app loaded): the five vehicles' records and rows, once each
+        import os
+        os.environ["ASSETS_DB"] = sys.argv[2]
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import asset_register                                         # noqa: F401
+        M = sys.modules.get("rm")
+        if M is None or not getattr(M, "MOUNTED", False) or not hasattr(M, "seed_vehicles"):
+            print("vehicles NOT set up: rm.py is not mounted in the app -- nothing written")
+        else:
+            print(M.seed_vehicles(sys.argv[2], dry="--dry" in sys.argv))
+    elif len(sys.argv) >= 3 and sys.argv[1] == "--first":
+        # run beside the app (cwd /root/assetapp, ASSETS_DB = the database): the REAL app is loaded, which mounts the module
+        # 'rm' (this file) with every part -- its first_entries runs, not this __main__ copy
+        import os
+        os.environ["ASSETS_DB"] = sys.argv[2]                       # the app opens exactly the database the checks read
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import asset_register                                         # noqa: F401
+        M = sys.modules.get("rm")
+        if M is None or not getattr(M, "MOUNTED", False):
+            print("first entries NOT made: rm.py is not mounted in the app -- nothing written")
+        else:
+            print(M.first_entries(sys.argv[2], dry="--dry" in sys.argv))
+    else:
+        print(__doc__)
