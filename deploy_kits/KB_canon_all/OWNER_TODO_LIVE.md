@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S631 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (Renewals Done ✓ live; the publish; the vehicles' missing paper rows); every other section as the last close of its project left it
+# OWNER TO-DO — LIVE · refreshed at the **S630 close** (the Sanjeevni chat), 06-Dec-2026, afternoon — the Sanjeevni sections refreshed here (Darpan's tab and reception's order screen on the order book; session 634 on Opus reads Monday's first live order day, then his Purchase orders page); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S631 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (Renewals Done ✓ live; the publish; the vehicles' missing paper rows); every other section as the last close of its project left it
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S626 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, afternoon — the parent's sections refreshed here (the X-ray film log finished for his asks); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S629 close** (the Scan App chat), 06-Dec-2026, noon — the Scan App sections refreshed here (the vehicles V1 – V3 live; the publish; the vehicles' missing paper rows); every other section as the last close of its project left it
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S628 close** (the Sanjeevni chat), 06-Dec-2026, midday — the Sanjeevni sections refreshed here (SJ-4 live; the dealer's WhatsApp on the order book; session 630 on Opus builds Darpan's tab); the other projects' sections as their closes left them.
@@ -2086,23 +2087,28 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S628 close (06-Dec, 12:xx)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S630 close (06-Dec, 14:xx)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START` — Darpan's order tab.
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — Monday's order read on both screens, then your Purchase orders page.
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Monday 07-Dec is an order day:** Darpan's Marg sheet, or a phone order written on reception's card the same day. At 17:00 you get a notice only if nothing was recorded.
-4. **Amir, next visit:** Gunina's bill number is now on his card (103255 → 103225); Yuvika's 02-Dec bill — paper Knee Support **M**, Marg **L × 2**; enter R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov.
+3. **Monday 07-Dec is an order day — the first on the new screens:** Darpan checks and gives one OK on his tab; reception sends from the one-line-per-dealer screen. At 17:00 you get a notice only if nothing was recorded.
+4. **Amir, next visit:** Gunina's bill number on his card (103255 → 103225); Yuvika's 02-Dec bill — paper Knee Support **M**, Marg **L × 2**; enter R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov.
 5. **System orders stay on hold** — you will be asked only for the restart (after the order pages move).
 6. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S628 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S630 close
 
-1. Darpan's order tab on the book (stock on every line, add by search, his Marg sheet merged, weekday in English) — then reception's card and your Purchase orders page, one page at a time (board v2.1).
-2. Read the 07-Dec proofs: every pin, the first WhatsApp order in the new shape, B-0402's ask gone, Gunina on Amir's card.
-3. Then `S617_BUILD_SEQUENCE.md` SJ-6 onwards.
+1. Read Monday's first live order day on Darpan's tab and reception's screen; confirm every pin in the 07-Dec copy.
+2. Your Purchase orders page on the order book (board screen 4) — the day line, "for your information", "closed today, with why".
+3. Then the Hub arrival panel, the item page, the system order's "on the way", the Expiry watch line, Darpan's print sheet — one at a time.
+
+## ✅ DONE AT THE S630 CLOSE — 06-Dec-2026 (the Sanjeevni project)
+
+- Darpan's order tab on the order book (S1127, S1129): stock, days, on the way and last purchase on every line; earlier orders not yet received with Out of stock; add by search; one OK.
+- Reception's order screen one line per dealer (S1132): Darpan's OK with its time; "List dekho" + "Call ho gaya" for a call dealer; "माल आया — bill साथ नहीं आया".
 
 ## ✅ DONE AT THE S628 CLOSE — 06-Dec-2026 (the Sanjeevni project)
 
