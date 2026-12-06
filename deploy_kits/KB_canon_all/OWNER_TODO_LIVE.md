@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S616 close** (06-Dec-2026, 06:3x IST, the Scan App chat, EOS-light) — the Scan App's ⭐0 / ⭐1 / ✅ rewritten; every other project's section as it stood.
+# OWNER TO-DO — LIVE · refreshed at the **S606 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, morning — the parent's sections refreshed here (seven changes live; Hemant's number is yours); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S616 close** (06-Dec-2026, 06:3x IST, the Scan App chat, EOS-light) — the Scan App's ⭐0 / ⭐1 / ✅ rewritten; every other project's section as it stood.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S617 close** (the Sanjeevni chat), 06-Dec-2026, night — the Sanjeevni sections refreshed here (the build sequence final; session 618 on Opus builds SJ-0 first); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S615 close** (the Sanjeevni chat), 05-Dec-2026, evening — the Sanjeevni sections refreshed here (November's bills on their papers; tonight's coordinated review on Fable); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S605 close** (the Scan App chat), 05-Dec-2026, evening — the Scan App sections refreshed here (S1091 live; the fault list; 616 Fable's correction plan); the other projects' sections as their closes left them.
@@ -684,7 +685,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S601 close (02-Dec, 21:xx)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S606 close (06-Dec, 08:xx)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -785,6 +786,16 @@ https://followup.dr-manoj.in/finance/slips/revenue
 **1a51 · CHECK KAREIN AND THE X-RAY CHECKS — LIVE, NOTHING TO DO.** Installed by you 06:42, 07:08 and 08:05 (01-Dec): the red Check karein bar on the portal home; your console line and the reminders open at the item; WhatsApp off the staff list, a missing X-ray photo Shavez's alone; 'X-ray nahi hua' closes it on Report baaki too; numbers only as clinic IDs; the red 'filing stuck' item says what to do; and since 08:10 the reception PC shows a Hindi box at once for an X-ray photo named without a clinic ID.
 
 **1a61 · THE MORNING MATCH, STUCK X-RAYS AND THE BACKLOG — LIVE, NOTHING TO DO.** Installed by you 09:35, 10:07, 10:22 and 10:58 (01-Dec): a refund written in the register's 'Cash wapas diye' is no longer counted twice (30-Nov now matches); a stuck X-ray filing is looked for in Drive every half hour before anyone is asked — Shavez only when the photo is nowhere; X-rays with no photo before 1-Oct are closed as 'old, not chased' (undoable), the rest from 1-Oct on Shavez's list; small fixes (a re-uploaded photo clears its stuck item; English refusals on your day check; the evening message names Report baaki's total).
+
+**1a72 · HEMANT MAURYA'S NUMBER — YOURS, ONCE.** Type it in the GST section of the packs page and press Save; it is kept on the server and never shown again. Until then his daily message waits as 'number not set' and your reminder says so.
+
+```
+https://followup.dr-manoj.in/finance/packs
+```
+
+**1a71 · SANJEEVNI GST — LIVE, NOTHING ELSE TO DO.** Installed by you 07:24 and 07:31 (06-Dec): CMP-08 each quarter and GSTR-4 each year on the packs page, each with its papers' uploads. From the 7th of the due month (GSTR-4 from 7th April) Hemant gets one WhatsApp a day from the reception phone in your words, and you your own reminder, until you tap 'Done — filed and paid' / 'Done — papers to come' or the department's 'filed' SMS arrives (your macro 'GST SMS to Clinic Server', text contains GSTN). First message 07-Jan-2027 (Oct–Dec).
+
+**1a70 · THE PACKS PAGE AND THE AFTERNOON CHECK — LIVE, NOTHING TO DO.** Installed by you 20:50 (05-Dec) to 06:33 (06-Dec): the afternoon Docterz export is checked too ('Dopahar:'); on the packs page 'Not needed' beside an unplaced file, a send tick on every item (bank and card statements on by default), the tables with pending lines first, the statements on their own cadence every month, and every clinic group's scanned bills with a send tick.
 
 **1a69 · THE SALARY FLOW — PLAN FINAL, WAITS YOUR WORD.** The screens you passed (`https://claude.ai/artifact/SDmhNsALoB5cUoPhjLsF6K`): the ledger close inside the Month-end flow, two taps, the close report in plain words, the lock desk's stop on a salary below zero (carry · forgive fines · forgive an amount), two totals, the new-advance warning. Say when to build.
 
@@ -961,6 +972,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S606 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
+
+- **Afternoon check:** the afternoon Docterz export is judged by the server too.
+- **Packs page:** Not needed · send ticks · tables · cadence statements · every clinic group's scans.
+- **Sanjeevni GST:** CMP-08 / GSTR-4 lines, Hemant's daily WhatsApp and your reminder (GSTR-4 from 7th April), closed by your tick or the department's SMS; your GSTN macro.
 
 ## ✅ DONE AT THE S601 CLOSE — 02-Dec-2026 (the parent, Opus 5.5)
 
