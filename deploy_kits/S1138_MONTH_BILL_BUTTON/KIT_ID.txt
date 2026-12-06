@@ -1,0 +1,1 @@
+S1138_MONTH_BILL_BUTTON (06-Dec-2026, Scan App session 635) -- his month end: a 'Check and save this month's bill' button per photo not saved; the totals line follows his Save
