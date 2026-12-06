@@ -1,0 +1,14 @@
+77f6a7236afaba5cba4872668a1d11b3  KIT_ID.txt
+da5dea1b4ce4c09b314f6407c129898b  README.md
+c30888d411db9c0898ab748818f998c5  TO_PINS.md5
+f72592dd2112e34ecec6a6ba807bb3c5  install_S1111_FILM_DAY_TABLE.sh
+a18114da44b6bc83d05f747b31504d9b  make_s1111.py
+6ef90cd8ed7dd7fbd846d8a5f240144c  walk_s1111.py
+99c8bb39c0d46df5a1e9af3267d25e84  rehearse_s1111.sh
+4af077ce33306264f42277a928ca4d43  blk_film.py
+2081298a7505d9069df8606abe244f00  blk_place.py
+efca61e21d0fada683f997470925e568  blk_lists.py
+d79252bcf245d5e9aef25105ace8e881  to/xray_film.py
+1456d93226e75567c76c3a0fabb9d282  to/xray_place.py
+46efe805b0b00da2495635247a6f1acc  to/clinic_lists.py
+5acdf9a6c0a502cc659b6c8bd4ac6ea6  to/xray_noslip.py
