@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S634 close** (the Sanjeevni chat), 06-Dec-2026, afternoon — the Sanjeevni sections refreshed here (his Purchase orders page on the order book; every build since 03-Dec checked live; session 636 on Opus reads Monday's first live order day on the three screens); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S635 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (the month bill read slip by slip, October and November saved; the publish); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S634 close** (the Sanjeevni chat), 06-Dec-2026, afternoon — the Sanjeevni sections refreshed here (his Purchase orders page on the order book; every build since 03-Dec checked live; session 636 on Opus reads Monday's first live order day on the three screens); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S633 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (his procedure-room note: Yuvika's slips filled in place on his page; one answer on the Stockinette counts; the publish); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S630 close** (the Sanjeevni chat), 06-Dec-2026, afternoon — the Sanjeevni sections refreshed here (Darpan's tab and reception's order screen on the order book; session 634 on Opus reads Monday's first live order day, then his Purchase orders page); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S631 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (Renewals Done ✓ live; the publish; the vehicles' missing paper rows); every other section as the last close of its project left it
@@ -417,12 +418,9 @@
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S633 close (06-Dec, 14:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S635 close (06-Dec, 16:2x)
 
-- **One answer:** your 02-Dec Stockinette counts (10 each, 3" and 2") were read as 10 metres = 1 roll. If you meant 10 rolls, say so.
-- **December's slip B-0402** — open your Procedure room page, fill quantity (and the rate if you know it), Save: https://followup.dr-manoj.in/scanapp/procroom?ym=2026-12
-
-*Detail: `S633_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_635.md` (the desk line, then the mail as a table).*
+*Detail: `S635_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_637.md` (the desk's renewal line, then the mail as a table).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -430,13 +428,19 @@
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
 
-**2 · When a renewal is done:** tap **Done ✓** on its row on the Renewals page — renewed (the new date is filled in), paper to come, or not renewing; add the paper by scan, file or picking its bill. Nothing closes a row but your tap.
+**2 · Each month's bill from Yuvika:** add her WhatsApp photo on the month page, press **Check and save this month's bill**, correct any misread line, press **Save the month bill**.
+
+```
+https://followup.dr-manoj.in/scanapp/procroom/month
+```
+
+**3 · When a renewal is done:** tap **Done ✓** on its row on the Renewals page — renewed (the new date is filled in), paper to come, or not renewing; add the paper by scan, file or picking its bill. Nothing closes a row but your tap.
 
 ```
 https://followup.dr-manoj.in/scanapp/renewals
 ```
 
-**2a · The vehicles' missing papers and battery, when convenient:** PUC for each vehicle, the Wagon R's papers and the RC rows on your Renewals page; the Vento's battery on the Batteries page. The vehicle pages fill in by themselves, with Open and Done ✓ beside each paper.
+**3a · The vehicles' missing papers and battery, when convenient:** PUC for each vehicle, the Wagon R's papers and the RC rows on your Renewals page; the Vento's battery on the Batteries page.
 
 ```
 https://followup.dr-manoj.in/scanapp/renewals
@@ -446,71 +450,60 @@ https://followup.dr-manoj.in/scanapp/renewals
 https://followup.dr-manoj.in/scanapp/batteries
 ```
 
-**3 · The staff phone screen (bike meter, scooty/bike petrol) — when you want it:** press **Switch on** on your Vehicles page. OFF now.
+**4 · The staff phone screen (bike meter, scooty/bike petrol) — when you want it:** press **Switch on** on your Vehicles page. OFF now.
 
 ```
 https://followup.dr-manoj.in/scanapp/rm/vehicles
 ```
 
-**4 · When you want Shavez in R&M:** turn on *Repair & maintenance for Shavez* and/or *Genset diesel for Shavez* on the switch card (the scan app's front page). Both OFF now.
+**5 · When you want Shavez in R&M:** turn on *Repair & maintenance for Shavez* and/or *Genset diesel for Shavez* on the switch card (the scan app's front page). Both OFF now.
 
 ```
 https://followup.dr-manoj.in/scanapp/
 ```
 
-**5 · Log a diesel refill** whenever the genset is filled — tank % before and after, the slip by Choose file or *Save, then scan the slip*.
+**6 · Log a diesel refill** whenever the genset is filled — tank % before and after, the slip by Choose file or *Save, then scan the slip*.
 
 ```
 https://followup.dr-manoj.in/scanapp/rm/fuel
 ```
 
-**6 · When you are ready — for Shavez:** turn on *Credit notes on the desk* and *Go to menu for Shavez* (both OFF for him now).
+**7 · When you are ready — for Shavez:** turn on *Credit notes on the desk* and *Go to menu for Shavez* (both OFF for him now).
 
 ```
 https://followup.dr-manoj.in/scanapp/desk/month#s551switches
 ```
 
-**7 · The opening shelf count and the Fibrecast reorder levels** — Stock now on your Procedure room page, one Save.
+**8 · The opening shelf count and the Fibrecast reorder levels** — Stock now on your Procedure room page, one Save.
 
 ```
 https://followup.dr-manoj.in/scanapp/procroom#s637stock
 ```
 
-**8 · B-0176 (16-Oct) and B-0318 (13-Nov) — Yuvika's dealer challans:** each line's product and quantity on the desk, then Save.
-
-```
-https://followup.dr-manoj.in/scanapp/desk?open=176
-```
-
-```
-https://followup.dr-manoj.in/scanapp/desk?open=318
-```
-
-**9 · October's photo from Yuvika:** each line's product and rate, then Save.
-
-```
-https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
-```
-
-**10 · B-0100** waits on your sorting desk to be placed (a clinic draft):
+**9 · B-0100** waits on your sorting desk to be placed (a clinic draft):
 
 ```
 https://followup.dr-manoj.in/scanapp/desk
 ```
 
-**11 · One folder to delete when convenient:** a leftover Python cache I could not delete.
+**10 · One folder to delete when convenient:** a leftover Python cache I could not delete.
 
 ```
 D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 ```
 
-**12 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
+**11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S633 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S635 close
 
-- **635 (reserved):** the month bill read slip by slip (F-2029) — October and November re-read for your one Save each; then V4b-2 (the desk's renewal line) and V5 (the 08:42 mail as a table).
-- The 07-Dec bundle proofs (procroom df82fa83 and S1131 / S1130 / S1126 / S1109 / S1113 / S1106); a live read of your page with your login.
-- F-1956 · F-2011 (backlog).
+- **637 (reserved):** V4b-2 (the desk's "looks like the X renewal" line — `sorting_desk.py` read whole first) and V5 (the 08:42 mail as a table).
+- The 07-Dec bundle proofs (procroom 4a45254d and S1131 / S1130 / S1126 / S1109 / S1113 / S1106).
+- `procroom.py` read whole before its next kit (drift 4). F-1956 · F-2011 (backlog).
+
+## ✅ DONE AT THE S635 CLOSE — 06-Dec-2026 (the Scan App project)
+
+- The month bill read slip by slip (S1137, 15:2x) and its button (S1138, 16:12): October saved by you — three slips, Rs 5,300; November — two slips, Rs 2,000; nothing waiting on your Procedure room page.
+- Your Stockinette answer (10 metres = 1 roll) — nothing to change. B-0402, B-0176, B-0318 and October's photo — done.
 
 ## ✅ DONE AT THE S633 CLOSE — 06-Dec-2026 (the Scan App project)
 
