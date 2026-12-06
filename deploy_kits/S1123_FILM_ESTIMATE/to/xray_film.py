@@ -2493,6 +2493,21 @@ def s1123_estimate(con, size, today):
                 avg=avg, days=days, due=due, pb=pb)
 
 
+def _s1123_next(con, size, day):
+    """The first morning after `day` with a reading not voided: (day, films left, already a box load) or None."""
+    prev = last_before(con, size, day)
+    seen = set()
+    for d, left, void in con.execute("SELECT day, remaining, void FROM xf_count WHERE size=? AND day>? ORDER BY day, id DESC",
+                                     (size, str(day))).fetchall():
+        if d in seen:
+            continue
+        seen.add(d)
+        if void:
+            continue
+        return d, int(left), bool(prev is not None and int(left) > prev)
+    return None
+
+
 @bp.route(BASE + "/owner/countadd", methods=["POST"])
 def owner_countadd():
     """S1123: his figures for a morning nobody counted -- a past day with no count at all. A day that has one: refused ('exists',
@@ -2504,16 +2519,29 @@ def owner_countadd():
     con = _db()
     _ensure(con)
     day = (request.form.get("day") or "").strip()
-    if not DAY_RE.match(day):
+    try:                                                                 # review M: a real date only (2026-11-31 never)
+        if not DAY_RE.match(day) or dt.date.fromisoformat(day).isoformat() != day:
+            return redirect(BASE + "/log?msg=bad")
+    except ValueError:
         return redirect(BASE + "/log?msg=bad")
     if day >= _today().isoformat():
         return redirect(BASE + "/log?msg=s1123today")
-    if any(day_reading(con, k, day) is not None for k in SIZE_KEYS):
+    if day < str(setting(con, "count.from")):                            # review: before the morning counts began
+        return redirect(BASE + "/log?msg=s1123early")
+    rd = [day_reading(con, k, day) for k in SIZE_KEYS]
+    if any(r is not None and r[1] for r in rd):                          # review: a voided morning -- un-void puts it back
+        return redirect(BASE + "/log?msg=s1123void")
+    if any(r is not None for r in rd):
         return redirect(BASE + "/log?msg=s1123exists")
     got, msg, _what = _figures(con, True, day, request.form)
     if msg:
         return redirect(BASE + "/log?msg=" + msg)
     vals, note = got
+    if not note:                                                         # review: a figure below the next count (no load
+        for k in SIZE_KEYS:                                              # there now) would make one -- a note says it is so
+            nx = _s1123_next(con, k, day)
+            if nx is not None and vals[k] < nx[1] and not nx[2]:
+                return redirect(BASE + "/log?msg=s1123next")
     at, who = _stamp(), _who(u)
     sid = con.execute("INSERT INTO xf_save (day, saved_at, saved_by, kind, note) VALUES (?,?,?,'add',?)", (day, at, who, note)).lastrowid
     for k in SIZE_KEYS:
@@ -2532,7 +2560,11 @@ def _msg(lang):
     m = request.args.get("msg") or ""
     mine = {"s1123exists": ("Us din ki ginti pehle se hai.", "That day already has a count -- use Save correction for it."),
             "s1123today": ("Aaj ki ginti subah ki ginti wale page par.", "Today's count goes on the morning count page -- add only a "
-                                                                          "past morning nobody counted.")}
+                                                                          "past morning nobody counted."),
+            "s1123early": ("Ginti shuru hone se pehle ka din.", "That day is before the morning counts began."),
+            "s1123void": ("Us din ki ginti void hai.", "That morning's count is voided -- tap Un-void to put its figures back."),
+            "s1123next": ("Agle din ki ginti se kam.", "That figure is below the next morning's count, so it would read as a new box "
+                                                       "fitted. Check it -- or add a note if a box really went in.")}
     if m in mine:
         return "<div class='bad'>%s</div>" % (mine[m][0] if lang == "hi" else mine[m][1])
     return _s1123_msg_was(lang)

@@ -41,9 +41,17 @@ def _size_card(con, size, today):
         lv = _level(con, size, dict(st, left=float(e["est"])))
         if lv is not None:
             h = re.sub(r"<i style='width:\d+%'></i>", "<i style='width:%d%%'></i>" % lv, h, count=1)
+        if e["due"] and not st["due"]:                                   # review: the chip and the bar say it too
+            h = h.replace("<span class='xp-chip ok'>%sNo order needed</span>" % _svg("tick", 13, 3),
+                          "<span class='xp-chip bad'>%sOrder may be due</span>" % _svg("bang", 13, 3), 1)
+            h = h.replace("<div class='xp-bar'", "<div class='xp-bar bad'", 1)
         bits = []
         if e["days"] is not None:
             bits.append("About <b>%d day%s</b> left" % (int(e["days"]), "" if int(e["days"]) == 1 else "s"))
+        elif st["why"] == "little":
+            bits.append("Too few mornings counted to say the days left")
+        elif st["why"] == "nouse":
+            bits.append("No films used in the last 30 days")
         sp = e["spare"]
         if sp < 0:
             bits.append(_esc(XF.spare_words(sp, "en")))

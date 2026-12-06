@@ -6,7 +6,7 @@ set -u
 K="$1"; B="$2"; R="$3/rehearse_root"; rm -rf "$R"; mkdir -p "$R/finance" "$R/deploy"
 \cp -p "$B"/finance/*.py "$B"/finance/*.html "$B"/finance/*.json "$R/finance/" 2>/dev/null; : > "$R/finance/finance.db"
 ok200() { echo 200; }; export -f ok200
-walk_ok() { if [ "$1" = new ]; then echo "RESULT S1123 16/16"; else echo "RESULT S1123 6/16"; fi; }; export -f walk_ok
+walk_ok() { if [ "$1" = new ]; then echo "RESULT S1123 19/19"; else echo "RESULT S1123 6/19"; fi; }; export -f walk_ok
 E=(ROOT="$R" FD="$R/finance" APY="$(command -v python3)" LOCK="$R/deploy/.lock" SYSTEMCTL=true WALK_CMD=walk_ok
    HEALTH_CMD=ok200 DOOR_CMD=ok200 NAP=0 LIVE_DB="$R/finance/finance.db" TMPDIR="$3" TMPROOT="$3")
 run() { env "${E[@]}" LOG_CMD="${LOGC:-echo xray_film mounted S1111}" "$@" bash "$K/install_S1123_FILM_ESTIMATE.sh" ${ARG:-} 2>&1 | tail -1; }

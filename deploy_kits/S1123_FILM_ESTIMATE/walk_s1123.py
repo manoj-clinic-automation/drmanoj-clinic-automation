@@ -114,6 +114,41 @@ def half(root, db, stage, now):
         with app.test_request_context("/"):
             con = getdb()
             res["spans_after"] = [{"p": x["p"], "q": x["q"], "gap": x["gap"]} for x in XF.log_spans(con, XF._today())[0] if x["p"] >= "2026-12-03"]
+        # review (S1123 cold review): the refusals that guard the log, then the amber line on a raised order.days
+        import datetime as _dt  # noqa: PLC0415
+        with app.test_request_context("/"):
+            con = getdb()
+            cf = XF.setting(con, "count.from")
+            have = {r[0] for r in con.execute("SELECT DISTINCT day FROM xf_count")}
+        free = [d for d in ((_dt.date(2026, 12, 4) - _dt.timedelta(days=i)).isoformat() for i in range(1, 40)) if d >= cf and d not in have]
+        res["free"] = free[:2]
+        res["bad_date"] = post("manoj", "/finance/slips/film/owner/countadd", {"day": "2026-11-31", "c_8x10": "8", "c_11x14": "109"})
+        res["n_bad"] = nsave("2026-11-31")
+        res["early"] = post("manoj", "/finance/slips/film/owner/countadd", {"day": "2025-01-01", "c_8x10": "8", "c_11x14": "109"})
+        res["n_early"] = nsave("2025-01-01")
+        if len(free) >= 2:
+            res["low"] = post("manoj", "/finance/slips/film/owner/countadd", {"day": free[0], "c_8x10": "1", "c_11x14": "1"})
+            res["n_low"] = nsave(free[0])
+            cw = sqlite3.connect(db)
+            sid = cw.execute("INSERT INTO xf_save (day, saved_at, saved_by, kind) VALUES (?, 'walk', 'walk', 'count')", (free[1],)).lastrowid
+            for k in ("8x10", "11x14"):
+                cw.execute("INSERT INTO xf_count (save_id, day, size, remaining, saved_at, saved_by, void) VALUES (?,?,?,?,'walk','walk',1)",
+                           (sid, free[1], k, 50))
+            cw.commit()
+            cw.close()
+            res["void"] = post("manoj", "/finance/slips/film/owner/countadd", {"day": free[1], "c_8x10": "50", "c_11x14": "50"})
+            res["n_void"] = nsave(free[1])
+        cw = sqlite3.connect(db)
+        rid = cw.execute("INSERT INTO xf_setting (key, value, set_at, set_by) VALUES ('order.days', '200', 'walk', 'walk')").lastrowid
+        cw.commit()
+        code, h = get("manoj", "/finance/slips/xray?tab=today")
+        res["cards_due"] = cards(h)
+        res["due_raw"] = "<span class='xp-chip bad'>" in (CARD.search(h).group(0) if CARD.search(h) else "") and "<div class='xp-bar bad'" in h
+        cw.execute("DELETE FROM xf_setting WHERE id=?", (rid,))
+        cw.commit()
+        cw.close()
+        code, h = get("manoj", "/finance/slips/xray?tab=film&msg=s1123void")
+        res["msg_void"] = "Un-void" in h
     else:
         res["subah"] = post("shavez", "/finance/slips/film/subah", {"c_8x10": "140", "c_11x14": "109", "newbox_8x10": "1"})
         code, h = get("manoj", "/finance/slips/xray?tab=today")
@@ -211,6 +246,17 @@ def main():
         "2026-12-07" in (B.get("loads8") or []) and B.get("spare8") == 0 and
         any(x["p"] == "2026-12-05" and x["q"] == "2026-12-07" and x["machine"].get("8x10") == 18 and x["gap"].get("8x10") == 0 for x in sb),
         "%s %s %s" % (B.get("loads8"), B.get("spare8"), sb))
+    lo = A.get("low") or [0, ""]
+    chk("W17 an impossible date (31-Nov) and a day before the counts began refused, nothing written",
+        (A.get("bad_date") or [0, ""])[1].endswith("msg=bad") and A.get("n_bad") == 0 and
+        (A.get("early") or [0, ""])[1].endswith("msg=s1123early") and A.get("n_early") == 0, "%s %s" % (A.get("bad_date"), A.get("early")))
+    chk("W18 a figure below the next count refused (s1123next); a voided morning refused (s1123void, Un-void named)",
+        len(A.get("free") or []) == 2 and lo[1].endswith("msg=s1123next") and A.get("n_low") == 0 and
+        (A.get("void") or [0, ""])[1].endswith("msg=s1123void") and A.get("n_void") == 1 and A.get("msg_void"),
+        "%s %s %s %s" % (A.get("free"), lo, A.get("void"), A.get("msg_void")))
+    cd = (A.get("cards_due") or {}).get("8×10", "")
+    chk("W19 worked-out figure due, the count not: chip 'Order may be due', the bar red, the amber line",
+        "Order may be due" in cd and "An order may be due" in cd and "No order needed" not in cd and A.get("due_raw"), cd)
     chk("W16 no error at any stage", not (A.get("errs") or B.get("errs")), "%s %s" % (A.get("errs"), B.get("errs")))
     print("RESULT S1123 %d/%d" % (ok, tot))
 

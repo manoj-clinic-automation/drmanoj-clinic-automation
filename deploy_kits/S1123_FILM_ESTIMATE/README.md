@@ -11,8 +11,8 @@ box … the system needs to flag, suggest a new box and update stock accordingly
   worked-out figure says an order is due and the count does not yet, "An order may be due". Nothing is written: the next morning
   count is the record again.
 - **X-rays › Film & stock › Correct a morning count** (his login only): a new button **Add as a missing morning** — his figures for
-  a past day nobody counted. A day that has a count is refused ("use Save correction"); today is refused (the morning count page
-  takes it). A higher figure than the count before needs the new-box tick or a note, as for a correction. Append-only, audited; it
+  a past day nobody counted. A day that has a count is refused ("use Save correction"); a voided morning, today, a day before the counts
+  began and an impossible date are refused; a figure below the next morning's count needs a note. A higher figure than the count before needs the new-box tick or a note, as for a correction. Append-only, audited; it
   reads "added (a missing morning)" in Morning counts saved.
 - Staff pages unchanged.
 
@@ -24,10 +24,10 @@ box … the system needs to flag, suggest a new box and update stock accordingly
 No crontab, no setting, no table (an added morning is ordinary xf_save / xf_count rows, kind 'add'). clinic-finance restarted.
 
 ## Proof
-walk_s1123 16/16 on the 06-Dec database copy: Sun 06-Dec — 8×10 about 140 (17 − 27 → a new box), 11×14 about 109, the rest of the
+walk_s1123 19/19 on the 06-Dec database copy: Sun 06-Dec — 8×10 about 140 (17 − 27 → a new box), 11×14 about 109, the rest of the
 page byte-equal; staff refused; today refused; Sat 05-Dec added (8 / 109) once, a second add refused; Fri→Sat gap 0; Mon 07-Dec —
 Shavez's count 140 with the tick: the card is the count again, the box load on Monday, spare 0, Sat→Mon used 18 = billed 18.
-Control 6/16 red on the live code. Mutant (no box taken as fitted) killed. Rehearsal on a made-up root (dry, install, again, undo,
+Also refused: an impossible date (31-Nov), a day before the counts began, a figure below the next count (it would read as a box fitted -- a note lets it through), a voided morning (Un-void named). Raised order.days: the chip reads 'Order may be due', the bar red, the amber line. Control 6/19 red on the live code. Mutants (no box taken as fitted; no real-date check) killed. Cold review: its MUST (31-Nov saved and broke the pages) and four SHOULDs fixed. Rehearsal on a made-up root (dry, install, again, undo,
 install, undo, red at 5, kill at 4, a traceback in the log, no S1111 mount line, a drifted FROM).
 
 ## Install
