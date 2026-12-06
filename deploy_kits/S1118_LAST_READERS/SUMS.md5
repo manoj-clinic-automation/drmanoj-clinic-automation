@@ -1,0 +1,12 @@
+f4f706bb3bc0401257df819a4e8c6871  to/item_ledger.py
+bd80691579399b6fbdc4cfa25844ffe1  to/marg_billwatch.py
+92bec0a2122b3bf43a7b64d6c9667238  to/scan_ask.py
+af9d16673df06b6337fd8d00e9ba16ba  walk_s1118.py
+7a9164edc5d1803714c675a44028d240  compare_s1118.py
+60531a6f3c1fc43138cdcef9aded7fa3  install_S1118_LAST_READERS.sh
+42a015601be3dc7adb3f4e1ad4ab6aed  undo_s1118.sh
+6a62c586b8edfc2d72aa9347223587a5  rehearse_s1118.sh
+9d58e64e1c0f17822cfa75a2bb09526c  FROM_PINS.md5
+4b7d1bdda2898dfccfb4de156115ae52  TO_PINS.md5
+65e79fa3f075ea558170773164585eb9  KIT_ID.txt
+17bda89f2efa8ede92cfa448873aba5c  README.md

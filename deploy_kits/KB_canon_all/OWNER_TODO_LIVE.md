@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S621 close** (the Sanjeevni chat), 06-Dec-2026, morning — the Sanjeevni sections refreshed here (SJ-3 live; session 625 on Opus reads the proofs and moves the last readers); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S622 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, morning — the parent's sections refreshed here (the X-ray and procedure pages built and live); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S621 close** (the Sanjeevni chat), 06-Dec-2026, morning — the Sanjeevni sections refreshed here (SJ-3 live; session 625 on Opus reads the proofs and moves the last readers); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S623 close** (the Scan App chat), 06-Dec-2026, morning — the Scan App sections refreshed here (K3, K4 live; the correction plan complete; session 624 the two mock-ups); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S619 close** (the Scan App chat), 06-Dec-2026, morning — the Scan App sections refreshed here (K1, K2 live; session 623 on Opus builds K3, K4); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S620 close** (the parent, Fable 5.1, EOS-light), 06-Dec-2026, morning — the parent's sections refreshed here (the X-ray and procedure pages plan final, nothing for you now); the other projects' sections as their closes left them.
@@ -702,7 +703,7 @@ https://followup.dr-manoj.in/scanapp/desk
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S620 close (06-Dec, 08:4x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S622 close (06-Dec, 10:5x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -803,12 +804,6 @@ https://followup.dr-manoj.in/finance/slips/revenue
 **1a51 · CHECK KAREIN AND THE X-RAY CHECKS — LIVE, NOTHING TO DO.** Installed by you 06:42, 07:08 and 08:05 (01-Dec): the red Check karein bar on the portal home; your console line and the reminders open at the item; WhatsApp off the staff list, a missing X-ray photo Shavez's alone; 'X-ray nahi hua' closes it on Report baaki too; numbers only as clinic IDs; the red 'filing stuck' item says what to do; and since 08:10 the reception PC shows a Hindi box at once for an X-ray photo named without a clinic ID.
 
 **1a61 · THE MORNING MATCH, STUCK X-RAYS AND THE BACKLOG — LIVE, NOTHING TO DO.** Installed by you 09:35, 10:07, 10:22 and 10:58 (01-Dec): a refund written in the register's 'Cash wapas diye' is no longer counted twice (30-Nov now matches); a stuck X-ray filing is looked for in Drive every half hour before anyone is asked — Shavez only when the photo is nowhere; X-rays with no photo before 1-Oct are closed as 'old, not chased' (undoable), the rest from 1-Oct on Shavez's list; small fixes (a re-uploaded photo clears its stuck item; English refusals on your day check; the evening message names Report baaki's total).
-
-**1a73 · YOUR PATIENTS FOLDER AND THE X-RAY FILM LOG — PLAN FINAL, BUILD NEXT, NOTHING FOR YOU NOW.** Your three rulings of 06-Dec are in it: every name on your portal in English, a film count is the morning's opening whenever typed, the slip desk and the check one tile. Six tiles in Patients; Film & stock opens on a day-by-day table of both sizes with your Wasted films entry; Procedures one place. The mock-up you passed:
-
-```
-https://claude.ai/artifact/U4hf4wjTds7xUSCUojT94X
-```
 
 **1a72 · HEMANT MAURYA'S NUMBER — YOURS, ONCE.** Type it in the GST section of the packs page and press Save; it is kept on the server and never shown again. Until then his daily message waits as 'number not set' and your reminder says so.
 
@@ -995,6 +990,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S622 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
+
+- **Your Patients folder:** six tiles, every name in English, the new Slip desk (Slips · Check) — live 09:51.
+- **The film log:** Film & stock opens on a day-by-day table of both sizes with your Wasted films entry; a count is the morning's opening whenever typed — live 10:09.
+- **Procedures in one place:** list with a month line, prices & consumables, the Procedure room's own figures — live 10:47.
 
 ## ✅ DONE AT THE S620 CLOSE — 06-Dec-2026 (the parent, Fable 5.1)
 
