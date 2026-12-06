@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S637 close** (the Scan App chat), 06-Dec-2026, evening — the Scan App sections refreshed here (the desk's renewal line; the 08:42 mail as a table; the publish); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S638 close** (the parent, Opus 5.5, EOS-light), 06-Dec-2026, evening — the parent's sections refreshed here (morning entries, the Vehicles tile, Bhati's month table: mock-up v6 FINAL, nothing built); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S637 close** (the Scan App chat), 06-Dec-2026, evening — the Scan App sections refreshed here (the desk's renewal line; the 08:42 mail as a table; the publish); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S632 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, afternoon — the parent's sections refreshed here (Bhati's physio sheet; November's lab files; the lab PC fix built); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S635 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (the month bill read slip by slip, October and November saved; the publish); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S634 close** (the Sanjeevni chat), 06-Dec-2026, afternoon — the Sanjeevni sections refreshed here (his Purchase orders page on the order book; every build since 03-Dec checked live; session 636 on Opus reads Monday's first live order day on the three screens); the other projects' sections as their closes left them.
@@ -751,7 +752,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S632 close (06-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S638 close (06-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -766,6 +767,8 @@ https://claude.ai/artifact/EtwtRpK4nAbmY98KB4yijk
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
+
+**1a75 · MORNING ENTRIES, THE VEHICLES TILE, BHATI'S TABLE — NOTHING TO DO.** You passed mock-up v6 (https://claude.ai/artifact/BwfE3KEc7habmmnAYYwkZ3); the next session builds the three and asks you only for the publish and one server line.
 
 **1a74 · BHATI — ENTER 1 – 5 DECEMBER AGAIN (tell him once).** Since 14:51 (06-Dec) his day sheet keeps every correct line and sends back only the one with a mistake; pressing Save twice makes no double slip. His own month table comes as a mock-up for your look first.
 **1a73 · THE LAB PC — NOTHING TO DO.** November's DTH statement and your two Labmate PDFs are in the clinic Drive, `FromLab\monthly\2026-11`. The fix that keeps the lab PC's helper running by itself goes out next session when the lab PC is online; the NKP and doctor-wise reports will then be made from the Labmate data on the server, checked against November first.
@@ -1040,6 +1043,11 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S638 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
+
+- **Morning entries, the Vehicles tile and Bhati's month table settled on screen** — mock-up v6 FINAL with your corrections; nothing built yet, on your word.
+- **Reception's November bill lines that keep coming back** — the cause found (the month reopens when a bill arrives late, without naming it); the pharmacy chat asked to fix it.
 
 ## ✅ DONE AT THE S632 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
 
