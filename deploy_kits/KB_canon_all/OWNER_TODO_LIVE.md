@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S629 close** (the Scan App chat), 06-Dec-2026, noon — the Scan App sections refreshed here (the vehicles V1 – V3 live; the publish; the vehicles' missing paper rows); every other section as the last close of its project left it
+# OWNER TO-DO — LIVE · refreshed at the **S626 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, afternoon — the parent's sections refreshed here (the X-ray film log finished for his asks); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S629 close** (the Scan App chat), 06-Dec-2026, noon — the Scan App sections refreshed here (the vehicles V1 – V3 live; the publish; the vehicles' missing paper rows); every other section as the last close of its project left it
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S628 close** (the Sanjeevni chat), 06-Dec-2026, midday — the Sanjeevni sections refreshed here (SJ-4 live; the dealer's WhatsApp on the order book; session 630 on Opus builds Darpan's tab); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S625 close** (the Sanjeevni chat), 06-Dec-2026, late morning — the Sanjeevni sections refreshed here (SJ-3 complete; session 628 on Opus builds December row 4); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S624 close** (the Scan App chat), 06-Dec-2026, late morning — the Scan App sections refreshed here (the vehicles and renewal-done mock-ups final; the build V1 – V5, V1 in session 627); the other projects' sections as their closes left them.
@@ -733,7 +734,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S622 close (06-Dec, 10:5x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S626 close (06-Dec, 13:1x)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1020,6 +1021,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S626 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
+
+- **The Today month card:** its three figures over the same mornings — live 11:35.
+- **Films left between counts, a new box flagged, Add as a missing morning** — live 12:28; Saturday's count (8 / 109) added.
+- **Enter safe on your correction form, the staff new-box line, 'first film of a new box'** — live 13:04; Saturday's first-film wastage on Saturday, gap 0.
 
 ## ✅ DONE AT THE S622 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
 

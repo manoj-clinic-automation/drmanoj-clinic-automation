@@ -1,0 +1,11 @@
+5c7f8cbb6038fc7a9628a1e8ad8ae1da  KIT_ID.txt
+3207deda8d8331bf891cb4ba20eed9da  README.md
+85d34ed61ea211593e746014e6fe4bd4  TO_PINS.md5
+d4d99a2766dc67028fb5d85dacc18f7a  block_s1130.py
+001f8d5d822646d5c5b4814354b6eeab  install_S1130_RENEWAL_DONE.sh
+fe2f7830dd3a943b4fc6e8fae2451e31  live_s1130.py
+7c975f6391513e7890f660a86a081ce1  make_s1130.py
+43031ac8e06c6d8d4185d0df81535d39  rehearse_s1130.sh
+ff3a02f124e02d3668a31c515e4616fd  renewals_one.py
+6ef9551b70f794e16bc9a5524e1fc6c6  undo_s1130.sh
+6235365e91e605e04de1091c870cae35  walk_s1130_app.py
