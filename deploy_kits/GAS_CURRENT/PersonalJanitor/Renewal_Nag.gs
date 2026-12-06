@@ -1,205 +1,143 @@
 /** ==========================================================================
- *  Renewal_Nag.gs · v4 · S311 (12-Oct-2026) · PERSONAL account — lives in the
- *  Inbox Janitor project beside Code.gs (it reads the RENEWALS array from
- *  there — GAS merges files into one namespace).
+ *  Renewal_Nag.gs · v5 · S890 (18-Nov-2026, D1017) · PERSONAL account — lives in the Inbox Janitor project beside Code.gs.
  *
- *  v3 — THE OWNER'S RULING (D689; closes F-775): a renewal comes up 45 days
- *  before its REAL EXPIRY and is red only AFTER the expiry. Until v3 the
- *  row's dateISO — an EARLY-ALERT day (the arms licence: 27-Sep for an
- *  expiry of 26-Dec) — was read as the deadline, and the health page called
- *  the arms licence OVERDUE from 27-Sep. An alert day and a deadline are two
- *  fields:
- *    - the expiry is r.expiryISO when a row carries one; otherwise the date
- *      written in the row's own note ("Expiry 26-12-2026", "valid to
- *      26-Dec-2027", "Expires 13-Aug-2029", "Valid 01-Apr-2025 to
- *      31-Mar-2030"); otherwise dateISO itself (the insurance and licence
- *      rows, whose date IS the renewal day). A note's date EARLIER than the
- *      row's dateISO is an old note left behind after a renewal — then
- *      dateISO wins.
- *    - the email: from 45 days before the expiry weekly, inside 21 days
- *      every 3 days, inside 7 days daily; OVERDUE only after the expiry,
- *      and kept for 45 days after it.
- *    - the VPS push carries expiryISO beside dateISO, for every row whose
- *      expiry is inside 50 days or up to 45 days past. The push NEVER
- *      carries the note, and a bracket holding a number is taken out of the
- *      name — an identity-document number does not leave this account.
- *
- *  v4 — THE OWNER'S RULING (D713 (1), 12-Oct-2026): PASSPORTS come up 12 MONTHS
- *  before their expiry again; the 45-day rule stays for every other row. A row
- *  is a passport when its name or its note says "passport". Between 12 months
- *  and 45 days a passport is in the email once a month; from 45 days on it
- *  follows the usual weekly / 3-day / daily steps. The VPS push is unchanged
- *  (the health page's Renewals row still starts 45 days before an expiry).
- *
- *  SETUP: unchanged — the daily nagRenewals trigger (setupRenewalNag() once).
+ *  v5 — THE OWNER'S RULING (21:56 18-Nov-2026): the renewals live WHOLLY ON THE CLINIC SERVER. This script holds NO list any
+ *  more. It does three things, all through the server's token doors (the token = the Script Property RENEWALS_PUSH_TOKEN,
+ *  the same one as before; nothing new to set):
+ *    1. nagRenewals()  (the existing daily 08:42 trigger, unchanged): asks the server for today's due list — the server
+ *       computes every lead time (passport 365 days; vehicle insurance 30; PUC 7; RC 45; everything else 45) and the
+ *       cadence (daily inside 7 days, every 3 inside 21, weekly inside the lead time, a passport monthly before that,
+ *       overdue kept 45 days) — and sends the mail the server composed, from this Gmail, as today. Then tells the server
+ *       the mail went, so the cadence remembers. Document numbers: last 4 only, everywhere.
+ *    2. feedRenewalMail_() (run by nagRenewals right after the mail): looks in this Gmail for renewal-type mails of the
+ *       last 2 days and posts each — sender, date, subject, the first part of the text, attachment names, the Gmail link —
+ *       to the server's "Found in your mail" box. NOTHING is changed by this: the owner taps Apply / Add as new / Not a
+ *       renewal on the page. A posted thread is labelled Renewal-Posted and never posted again.
+ *    3. seedServerOnce(): ONE-TIME. Posts the typed RENEWALS + ANNUAL_RENEWALS of Code.gs to the server with every
+ *       number cut to its last 4 (the server cuts again). Refused by the server once seeded. After the seed is proven
+ *       the typed lists in Code.gs are emptied (var RENEWALS = []; var ANNUAL_RENEWALS = [];).
+ *  The old push (pushRenewalsToVPS) is GONE: the server writes the health page's file from the one list itself.
  *  ========================================================================== */
 
-var NAG_WINDOW_DAYS  = 45;    // start nagging this far before the REAL expiry (D689)
-var NAG_CLOSE_DAYS   = 21;    // inside this: every NAG_EVERY_DAYS
-var NAG_URGENT_DAYS  = 7;     // inside this: daily
-var NAG_EVERY_DAYS   = 3;
-var NAG_WEEKLY_DAYS  = 7;     // between NAG_WINDOW_DAYS and NAG_CLOSE_DAYS: weekly
-var NAG_OVERDUE_KEEP = 45;    // keep shouting this long past the expiry
-var NAG_TO           = 'drmanojkragarwal@gmail.com';
-var PASSPORT_RE          = /passport/i;   // v4 (D713 (1))
-var PASSPORT_WINDOW_DAYS = 365;           // a passport comes up 12 months before its expiry
-var PASSPORT_EARLY_EVERY = 30;            // between 12 months and NAG_WINDOW_DAYS: once a month
+var NAG_TO    = 'drmanojkragarwal@gmail.com';
+var S890_BASE = 'https://followup.dr-manoj.in/scanapp/renewals/one/api';
+var S890_TOKEN_PROP = 'RENEWALS_PUSH_TOKEN';
+var S890_SEEN_LABEL = 'Renewal-Posted';
+var S890_FEED_QUERY = 'newer_than:2d -from:me -label:' + S890_SEEN_LABEL + ' ' +
+  '(renewed OR renewal OR "policy schedule" OR "policy issued" OR licence OR license OR subscription OR domain OR ' +
+  '"valid till" OR "valid upto" OR "valid up to" OR expiry OR expires OR expiring OR "premium receipt" OR membership OR ' +
+  '"registration certificate" OR PUC OR "pollution under control")';
+var S890_EXCERPT = 1500;
 
-/** v4: how far ahead a row comes up -- 12 months for a passport, NAG_WINDOW_DAYS for every other row. */
-function windowOf_(r) {
-  return PASSPORT_RE.test(String(r.vendor || '') + ' ' + String(r.note || '')) ? PASSPORT_WINDOW_DAYS : NAG_WINDOW_DAYS;
+function s890Token_() {
+  return PropertiesService.getScriptProperties().getProperty(S890_TOKEN_PROP) || '';
 }
 
-function setupRenewalNag() {
-  ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === 'nagRenewals') ScriptApp.deleteTrigger(t);
-  });
-  ScriptApp.newTrigger('nagRenewals').timeBased().atHour(8).everyDays(1).create();
-  Logger.log('daily nag trigger installed; first run: ' + nagRenewals());
+function s890Call_(path, method, payload) {
+  var token = s890Token_();
+  if (!token) return { code: 0, body: 'NO TOKEN: Script Property ' + S890_TOKEN_PROP + ' not set' };
+  var opt = { method: method, headers: { 'X-Finance-Renewals': token }, muteHttpExceptions: true };
+  if (payload !== undefined) { opt.contentType = 'application/json'; opt.payload = JSON.stringify(payload); }
+  var resp = UrlFetchApp.fetch(S890_BASE + path, opt);
+  var txt = resp.getContentText();
+  var json = null;
+  try { json = JSON.parse(txt); } catch (e) { json = null; }
+  return { code: resp.getResponseCode(), body: txt.slice(0, 300), json: json };
 }
 
-var RN_MONTHS_ = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
-                   jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
-
-function rnIso_(y, m, d) {
-  var dt = new Date(Date.UTC(y, m - 1, d));
-  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return '';
-  return y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d;
+/** Any run of 5+ digits -> '…' + its last 4; a vehicle registration (UP25AB1234) -> '…1234'. The server does the same again. */
+function s890Mask_(s) {
+  return String(s || '')
+    .replace(/\b([A-Z]{2})[ -]?(\d{1,2})[ -]?([A-Z]{1,3})[ -]?(\d{4})\b/g, function (m, a, b, c, d) { return '…' + d; })
+    .replace(/\d{5,}/g, function (m) { return '…' + m.slice(-4); });
 }
 
-/** The date written in a note after "Expiry/Expires/Expired" or "valid (…) to", as yyyy-MM-dd, or ''. */
-function noteExpiry_(note) {
-  var m = String(note || '').match(
-    /(?:expir\w*|valid\s+(?:[\w-]+\s+)?to)\s*:?\s*(\d{1,2})[-\/. ]([A-Za-z]{3,9}|\d{1,2})[-\/. ](\d{4})/i);
-  if (!m) return '';
-  var mon = /^\d+$/.test(m[2]) ? parseInt(m[2], 10) : RN_MONTHS_[m[2].slice(0, 3).toLowerCase()];
-  if (!mon) return '';
-  return rnIso_(parseInt(m[3], 10), mon, parseInt(m[1], 10));
-}
-
-/** The REAL expiry of a RENEWALS row (see the header), or '' for an undated row. */
-function expiryOf_(r) {
-  if (!r.dateISO || !/^\d{4}-\d{2}-\d{2}$/.test(r.dateISO)) return '';
-  if (r.expiryISO && /^\d{4}-\d{2}-\d{2}$/.test(r.expiryISO)) return r.expiryISO;
-  var n = noteExpiry_(r.note);
-  return (n && n >= r.dateISO) ? n : r.dateISO;
-}
-
-/** Whole days from TODAY IN IST to iso (0 = today, negative = past) — the same answer at any hour. */
-function daysTo_(iso, now) {
-  var t = Utilities.formatDate(now, 'Asia/Kolkata', 'yyyy-MM-dd');
-  return Math.round((Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10))
-                   - Date.UTC(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10))) / 864e5);
-}
-
+/* ---------------------------------------------------------------- 1. the 08:42 mail, from the server's list */
 function nagRenewalsCore() {
-  var now = new Date();
-  var props = PropertiesService.getScriptProperties();
-  var due = [], nagNow = false;
-
-  RENEWALS.forEach(function (r) {
-    var exp = expiryOf_(r);
-    if (!exp) return;
-    var days = daysTo_(exp, now);
-    if (days > windowOf_(r) || days < -NAG_OVERDUE_KEEP) return;
-
-    var key = 'nag_' + exp + '_' + r.vendor.slice(0, 40);
-    var last = props.getProperty(key);
-    var gapNeeded = (days <= NAG_URGENT_DAYS) ? 1
-                  : (days <= NAG_CLOSE_DAYS) ? NAG_EVERY_DAYS
-                  : (days <= NAG_WINDOW_DAYS) ? NAG_WEEKLY_DAYS : PASSPORT_EARLY_EVERY;
-    var lastD = last ? new Date(last) : null;
-    var since = lastD ? Math.floor((now - lastD) / 864e5) : 999;
-    if (since >= gapNeeded) { nagNow = true; props.setProperty(key, now.toISOString()); }
-
-    due.push({ days: days, vendor: r.vendor, note: r.note || '', exp: exp });
-  });
-
-  if (!due.length) return 'quiet: nothing expires within ' + NAG_WINDOW_DAYS + ' days (a passport: 12 months)';
-  if (!nagNow)     return 'due items exist but none needed a nag today';
-
-  due.sort(function (a, b) { return a.days - b.days; });
-  var lines = due.map(function (x) {
-    var when = x.days < 0 ? 'OVERDUE — expired ' + (-x.days) + ' day(s) ago (' + x.exp + ')'
-             : x.days === 0 ? 'EXPIRES TODAY (' + x.exp + ')'
-             : 'expires in ' + x.days + ' day(s) (' + x.exp + ')';
-    return '• ' + when + ' — ' + x.vendor + (x.note ? '\n    ' + x.note : '');
-  });
-  var worst = due[0];
-  var subject = (worst.days < 0 ? 'OVERDUE RENEWAL: ' : 'RENEWAL DUE: ')
-              + worst.vendor.slice(0, 60)
-              + (due.length > 1 ? ' (+' + (due.length - 1) + ' more)' : '');
-  MailApp.sendEmail(NAG_TO, subject,
-    'These will keep arriving until the RENEWALS entry is updated:\n\n'
-    + lines.join('\n') + '\n\n— Renewal nag (Inbox Janitor project). '
-    + 'After renewing, advance the item\'s dateISO in Code.gs and write the '
-    + 'new expiry in its note.');
-  return 'nagged: ' + due.length + ' item(s), nearest ' + worst.days + 'd';
+  var r = s890Call_('/due', 'get');
+  if (r.code !== 200 || !r.json || !r.json.ok) return 'DUE LIST NOT READ: HTTP ' + r.code + ' ' + r.body;
+  var d = r.json;
+  if (!d.items || !d.items.length) return 'quiet: nothing due on the server list';
+  if (!d.nag_now) return 'due items exist (' + d.items.length + ') but none needed a nag today';
+  MailApp.sendEmail(NAG_TO, d.subject, d.text, d.html ? { htmlBody: d.html } : {});      // S1141: the table when the server sends one; the text stays the fallback
+  var s = s890Call_('/due/sent', 'post', { ids: d.ids_to_mark || [] });
+  if (s.code !== 200) { Utilities.sleep(3000); s = s890Call_('/due/sent', 'post', { ids: d.ids_to_mark || [] }); }   // once more, then say so
+  if (s.code !== 200) Logger.log('due/sent not marked: HTTP ' + s.code + ' ' + s.body);
+  return 'nagged: ' + d.items.length + ' item(s), nearest ' + d.items[0].days + 'd; cadence marked: ' + (s.json && s.json.marked);
 }
 
-/** ==========================================================================
- *  The push to the clinic VPS (v2, S196; v3 above). It runs every day, quiet
- *  or not, so the health card can also say "feed stale" the day this script
- *  stops running. The token is the Script Property RENEWALS_PUSH_TOKEN.
- *  ========================================================================== */
-
-var PUSH_URL         = 'https://followup.dr-manoj.in/finance/api/renewals-push';
-var PUSH_WINDOW_DAYS = 50;    // a little beyond the card's 45-day window
-var PUSH_OVERDUE_KEEP= 45;    // and everything past expiry the nag still tracks
-
-function pushName_(vendor) {
-  return String(vendor || '').replace(/\s*\([^)]*\d[^)]*\)/g, '').trim();
-}
-
-function pushRenewalsToVPS() {
-  var now = new Date(), items = [];
-  RENEWALS.forEach(function (r) {
-    var exp = expiryOf_(r);
-    if (!exp) return;
-    var days = daysTo_(exp, now);
-    if (days > PUSH_WINDOW_DAYS || days < -PUSH_OVERDUE_KEEP) return;
-    items.push({ vendor: pushName_(r.vendor), dateISO: r.dateISO, expiryISO: exp, note: '' });
-  });
-  var token = PropertiesService.getScriptProperties()
-                .getProperty('RENEWALS_PUSH_TOKEN');
-  if (!token) return 'NOT PUSHED: RENEWALS_PUSH_TOKEN script property not set';
-  try {
-    var resp = UrlFetchApp.fetch(PUSH_URL, {
-      method: 'post',
-      contentType: 'application/json',
-      headers: { 'X-Finance-Renewals': token },
-      payload: JSON.stringify({ window_days: NAG_WINDOW_DAYS, items: items }),
-      muteHttpExceptions: true
+/* ---------------------------------------------------------------- 2. the feeder: renewal-type mails -> the page's box */
+function feedRenewalMail_() {
+  var label = GmailApp.getUserLabelByName(S890_SEEN_LABEL) || GmailApp.createLabel(S890_SEEN_LABEL);
+  var threads = GmailApp.search(S890_FEED_QUERY, 0, 25);
+  var mails = [], thr = [];
+  threads.forEach(function (t) {
+    var msgs = t.getMessages();
+    var m = msgs[msgs.length - 1];
+    var subj = String(m.getSubject() || '');
+    if (/^(OVERDUE RENEWAL|RENEWAL DUE):/.test(subj)) return;              // our own nag
+    var body = '';
+    try { body = m.getPlainBody() || ''; } catch (e) { body = ''; }
+    body = body.replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').replace(/[ \t]+/g, ' ').trim();
+    var att = [];
+    try { m.getAttachments({ includeInlineImages: false }).forEach(function (a) { att.push(String(a.getName() || '').slice(0, 80)); }); } catch (e) {}
+    mails.push({
+      mail_key: 'gmail:' + m.getId(),
+      received_at: Utilities.formatDate(m.getDate(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm'),
+      sender: s890Mask_(String(m.getFrom() || '').slice(0, 160)),
+      subject: s890Mask_(subj.slice(0, 200)),
+      excerpt: s890Mask_(body.slice(0, S890_EXCERPT)),
+      attachments: att.slice(0, 10),
+      link: 'https://mail.google.com/mail/u/0/#all/' + m.getId()
     });
-    var code = resp.getResponseCode();
-    PropertiesService.getScriptProperties().setProperty(
-      'renewals_last_push', code + ' @ ' + now.toISOString());
-    return code === 200 ? 'pushed: ' + items.length + ' item(s)'
-                        : 'PUSH FAILED: HTTP ' + code + ' ' +
-                          String(resp.getContentText()).slice(0, 120);
-  } catch (e) {
-    return 'PUSH FAILED: ' + e;
-  }
+    thr.push(t);
+  });
+  if (!mails.length) return 'feed: nothing new';
+  var r = s890Call_('/mail', 'post', { mails: mails });
+  if (r.code !== 200) return 'FEED NOT POSTED: HTTP ' + r.code + ' ' + r.body;
+  thr.forEach(function (t) { t.addLabel(label); });
+  return 'feed: ' + mails.length + ' mail(s) posted (' + (r.json && r.json.stored) + ' new, ' + (r.json && r.json.already) + ' already)';
 }
 
-/* The trigger target. The push happens on EVERY daily run, quiet days included. */
+/* The trigger target (the daily 08:42 trigger stays as it is). */
 function nagRenewals() {
   var out = nagRenewalsCore();
-  var pushed = pushRenewalsToVPS();
-  return out + ' | ' + pushed;
+  var fed = '';
+  try { fed = feedRenewalMail_(); } catch (e) { fed = 'FEED ERROR: ' + e; }
+  return out + ' | ' + fed;
 }
 
-/* v3: a dry run, nothing sent and nothing stored — each dated row's alert day, its expiry and where the
-   expiry came from. Safe to run any time from the editor. */
-function renewalsExpiryCheck() {
-  var now = new Date();
-  var out = RENEWALS.map(function (r) {
-    var exp = expiryOf_(r);
-    if (!exp) return 'undated   ' + pushName_(r.vendor);
-    var src = (r.expiryISO && exp === r.expiryISO) ? 'expiryISO'
-            : (exp !== r.dateISO) ? 'note' : 'dateISO';
-    return exp + ' (' + src + ', ' + daysTo_(exp, now) + 'd, comes up ' + windowOf_(r) + 'd ahead)  alert ' + r.dateISO + '  ' + pushName_(r.vendor);
+/* ---------------------------------------------------------------- 3. the one-time seed from the typed lists of Code.gs */
+function s890Last4_(s) { var d = String(s || '').replace(/\D/g, ''); return d ? d.slice(-4) : ''; }
+
+function seedServerOnce() {
+  var rows = [];
+  (typeof RENEWALS !== 'undefined' ? RENEWALS : []).forEach(function (r) {
+    var br = String(r.vendor || '').match(/\(([^)]*\d[^)]*)\)/);
+    rows.push({
+      what: s890Mask_(String(r.vendor || '').replace(/\s*\([^)]*\d[^)]*\)/g, '').trim()),
+      number: br ? s890Last4_(br[1]) : '',
+      dateISO: r.dateISO || '', expiryISO: r.expiryISO || '', cycleMonths: r.cycleMonths || 12,
+      note: s890Mask_(r.note || '')
+    });
   });
+  (typeof ANNUAL_RENEWALS !== 'undefined' ? ANNUAL_RENEWALS : []).forEach(function (r) {
+    rows.push({ what: s890Mask_(String(r.title || '').replace(/^ANNUAL:\s*/, '')), number: '', dateISO: r.firstISO || '',
+                cycleMonths: 12, note: s890Mask_(r.note || '') });
+  });
+  var r = s890Call_('/seed', 'post', { rows: rows });
+  var msg = 'seed: ' + rows.length + ' rows sent -> HTTP ' + r.code + ' ' + r.body;
+  Logger.log(msg);
+  return msg;
+}
+
+/* A dry look at what the seed WOULD send (numbers already cut) — nothing posted. Safe from the editor. */
+function seedPreview() {
+  var out = [];
+  (typeof RENEWALS !== 'undefined' ? RENEWALS : []).forEach(function (r) {
+    out.push((r.expiryISO || r.dateISO) + '  ' + s890Mask_(String(r.vendor || '').replace(/\s*\([^)]*\d[^)]*\)/g, '')));
+  });
+  (typeof ANNUAL_RENEWALS !== 'undefined' ? ANNUAL_RENEWALS : []).forEach(function (r) { out.push(r.firstISO + '  ' + s890Mask_(r.title)); });
   var msg = out.join('\n');
   Logger.log(msg);
   return msg;

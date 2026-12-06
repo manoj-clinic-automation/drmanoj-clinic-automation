@@ -37,3 +37,7 @@ Living copy (D583 rule: every Apps Script change placed in the owner's browser l
   steps; every other row keeps the 45-day rule. The VPS push is unchanged (the health page's Renewals row still starts at 45 days).
   renewalsExpiryCheck() at 08:02 IST: 24 rows (23 dated, 1 undated); 4 passports come up 365 days ahead, 19 rows 45 days ahead.
   Placed by a sub-agent in the owner's signed-in browser pane; no trigger or property touched.
+- 06-Dec-2026 17:2x IST (S637, the Scan App; kit S1141_RENEWAL_MAIL_TABLE, V5): Renewal_Nag.gs -> v6 (sha256 8d4de7eb..., 8,602 chars;
+  v5 of S890, sha256 6131d97c..., confirmed in the editor first; read back after a reload). ONE line: the 08:42 mail is sent with
+  `{htmlBody: d.html}` when the server's api/due carries a table, else as text. This file is now the living copy of v6 (v5 is
+  deploy_kits/S890_RENEWALS_ONE_LIST/Renewal_Nag_v5.gs). Placed in the owner's signed-in built-in browser; no trigger touched.

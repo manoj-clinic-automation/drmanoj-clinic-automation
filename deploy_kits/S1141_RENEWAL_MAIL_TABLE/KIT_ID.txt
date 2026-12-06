@@ -1,0 +1,1 @@
+S1141_RENEWAL_MAIL_TABLE (06-Dec-2026, Scan App session 637) -- V5 of S624_VEHICLES_RENEWALS_PLAN: the 08:42 renewals mail as a table
