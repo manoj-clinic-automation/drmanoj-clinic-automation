@@ -8,7 +8,8 @@
 #   finance/order_track.py  f6a46aec -> TO : match_lines' reader step: the same two rules, so those pairs fall back to the name score.
 #  provisional_s781.py is not changed (it asks bill_name.verdict). clinic-finance is restarted (the pages import these files).
 #  [3/6] = the walk + control on copies, then S1112's and this kit's pairings on the real data side by side; a change the reader's new
-#  word does not explain stops the install.
+#  word does not explain stops the install. Both dumps run with PYTHONHASHSEED=0: order_sheet._resolver picks between same-token dealer
+#  names (BASS ... PVT / PVT LTD) by set order, which differs per process -- the first server run's 2 'unexplained' were that, not this kit.
 #  One line:
 #    cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s1114kit && \cp -rp /root/deploy/repo/deploy_kits/S1114_READER_UNSURE_RENAME /tmp/s1114kit && bash /tmp/s1114kit/install_S1114_READER_UNSURE_RENAME.sh
 #  (DRY=1 before bash: every gate, the walk, the control and the side-by-side on copies; NOTHING written.)
@@ -50,7 +51,7 @@ layout() { local d="$1"; mkdir -p "$d/finance/finance_ui" "$d/finance/spine"
   \cp -p "$ROOT"/finance/finance_ui/*.html "$d/finance/finance_ui/" 2>/dev/null; \cp -p "$ROOT"/shared/*.py "$d/finance/" 2>/dev/null
   \cp -p "$ROOT"/finance/spine/*.py "$ROOT"/finance/spine/*.json "$d/finance/spine/" 2>/dev/null; }
 alltop() { for r in "${FILES[@]}"; do n="${r%% *}"; [ "$(m5 "$ROOT/$n")" = "$(to_of "$n")" ] || return 1; done; }
-walk() { (cd /tmp && TMPDIR="$SCR" PYTHONPYCACHEPREFIX="$SCR/pyc" TZ=Asia/Kolkata timeout 2400 "$VPY" -u -W ignore -B "$KDIR/walk_s1114.py" "$1" "$SCR/copyW.db" "$SCR/spineW.db" "$SCR/assetsW.db" "$SCR/dump_$2.json" ${3:-} 2>&1); }
+walk() { (cd /tmp && TMPDIR="$SCR" PYTHONPYCACHEPREFIX="$SCR/pyc" PYTHONHASHSEED=0 TZ=Asia/Kolkata timeout 2400 "$VPY" -u -W ignore -B "$KDIR/walk_s1114.py" "$1" "$SCR/copyW.db" "$SCR/spineW.db" "$SCR/assetsW.db" "$SCR/dump_$2.json" ${3:-} 2>&1); }
 
 cd "$KDIR" || { say "!! cannot enter the kit folder"; exit 1; }
 md5sum -c SUMS.md5 >/dev/null 2>&1 || { say "!! [1/6] SUMS.md5 gate failed - kit corrupt, nothing installed"; exit 1; }
@@ -78,7 +79,7 @@ case "$R1" in "S1114 walk "*) a=${R1#S1114 walk }; [ "${a%/*}" = "${a#*/}" ] && 
   *) echo "$W1" | tail -4 | cut -c1-220; stop "!! [3/6] the walk did not finish: $R1 - nothing installed";; esac
 say "[3/6] the walk on copies of the live data: $R1; the control on the live files: $R0"
 echo "$W0" | grep "dump:" | sed 's/dump:/live version dump:/'; echo "$W1" | grep "dump:" | sed 's/dump:/this kit dump:    /'
-CMP=$(cd /tmp && PYTHONPYCACHEPREFIX="$SCR/pyc" timeout 900 "$VPY" -W ignore -B "$KDIR/compare_s1114.py" "$SCR/dump_old.json" "$SCR/dump_new.json" "$SCR/new/finance" "$SCR/old/finance" "$SCR/copyW.db" "$SCR/spineW.db" 2>&1)
+CMP=$(cd /tmp && PYTHONPYCACHEPREFIX="$SCR/pyc" PYTHONHASHSEED=0 timeout 900 "$VPY" -W ignore -B "$KDIR/compare_s1114.py" "$SCR/dump_old.json" "$SCR/dump_new.json" "$SCR/new/finance" "$SCR/old/finance" "$SCR/copyW.db" "$SCR/spineW.db" 2>&1)
 echo "$CMP" | grep -v "^COMPARE" | cut -c1-200
 echo "$CMP" | tail -1 | grep -q "^COMPARE CLEAN" || stop "!! [3/6] the side by side on the real data: $(echo "$CMP" | tail -1) - nothing installed. Send a photo of this screen to Claude."
 rm -f "$SCR"/copyW.db "$SCR"/assetsW.db "$SCR"/spineW.db
