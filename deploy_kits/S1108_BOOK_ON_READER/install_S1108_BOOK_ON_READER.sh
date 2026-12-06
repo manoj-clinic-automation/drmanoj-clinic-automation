@@ -20,7 +20,7 @@ ROOT="${ROOT:-/root}"; LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; BOO
 LIVE_DB="${LIVE_DB:-$ROOT/finance/finance.db}"; LIVE_ASSETS="${LIVE_ASSETS:-$ROOT/assetapp/assets.db}"; LIVE_SPINE="${LIVE_SPINE:-$ROOT/finance/spine/spine.db}"
 FILES=("finance/order_book.py f6b68487" "finance/bill_name.py d8472c8f")
 READS=("finance/item_name.py b4a486cf" "finance/item_check.py 2d1b98e3" "finance/data_doctor.py 9d8b4383" "finance/provisional_s781.py 96fe4810")
-WALK_MIN="${WALK_MIN:-9}"; CONTROL_MIN="${CONTROL_MIN:-6}"
+WALK_MIN="${WALK_MIN:-10}"; CONTROL_MIN="${CONTROL_MIN:-6}"
 STAMP="$(date +%Y%m%d_%H%M%S)"; SCR="${TMPW:-/tmp}/s1108_inst_$STAMP"; TOOK_LOCK=0; PLACING=0
 m5() { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
 to_of() { awk -v f="$1" '$2==f{print $1}' "$KDIR/TO_PINS.md5"; }
@@ -69,7 +69,7 @@ case "$W0" in "CONTROL: "*" went red as they must") a=${W0#CONTROL: }; [ "${a%%/
 W1=$(walk "$SCR/new/finance" new); R1=$(echo "$W1" | tail -1)
 case "$R1" in "S1108 walk "*) a=${R1#S1108 walk }; [ "${a%/*}" = "${a#*/}" ] && [ "${a%/*}" -ge "$WALK_MIN" ] || { echo "$W1" | grep -E "^RED" | head -12 | cut -c1-220; stop "!! [3/6] the walk: $R1 - nothing installed"; };;
   *) echo "$W1" | tail -4 | cut -c1-220; stop "!! [3/6] the walk did not finish: $R1 - nothing installed";; esac
-echo "$W1" | grep -E "^ok   W0[1-48]" | cut -c1-200
+echo "$W1" | grep -E "^ok   W(0[1-48]|10)" | cut -c1-200
 say "[3/6] the walk on copies of the live data: $R1; the control on the live files: $W0"
 [ -s "$SCR/real_old.json" ] && [ -s "$SCR/real_new.json" ] && (cd /tmp && "$VPY" -B "$KDIR/diff_real.py" "$SCR/real_old.json" "$SCR/real_new.json")
 rm -f "$SCR"/copyW.db "$SCR"/assetsW.db "$SCR"/spineW.db

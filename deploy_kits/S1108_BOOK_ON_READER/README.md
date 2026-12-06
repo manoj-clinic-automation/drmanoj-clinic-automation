@@ -16,7 +16,7 @@ No page reads the book (K4b-1 does that later). No crontab change, no restart, n
 Data step done live in the chat (his owner door, audited, Undo = "Put back" on /finance/purchase/page/items): YUVIKA "TY ELASTIC WRIST
 SPLINT RT-(L)" was learnt as TYNOR WRIST SPLINT **LF** L ELA (03-Oct, three same-rate lines on bill 571) — struck 09:2x IST 06-Dec.
 
-Proof (VM, 06-Dec copy + spine rebuilt from MargArchive): walk 9/9 · control on the live version 8/9 red · mutant ('likely' as known) killed ·
+Proof (VM, 06-Dec copy + spine rebuilt from MargArchive): walk 10/10 · control on the live version 8/10 red · mutant ('likely' as known) killed ·
 rehearsal 7/7. W03/W04: o136 JAKMAC and o137 VOLITRA read "came" from their scans (the live version dropped both "not supplied").
 W05: '1.00' / '33BRC-06' not flagged (live version flagged both). W08: a 'likely'-only line past its window stays open "came (item likely)".
 W09: with no scans the book is line for line the live version's (323 lines, 0 differ).

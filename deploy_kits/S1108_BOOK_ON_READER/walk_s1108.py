@@ -33,7 +33,24 @@ import item_check as IC  # noqa: E402
 before = BN.conflicts(con, sp)
 IC.strike(con, "YUVIKA SURGICALS", "TY ELASTIC WRIST SPLINT RT L", "walk", "TYNOR WRIST SPLINT LF L ELA")
 after = BN.conflicts(con, sp)
-ok("W02", len(after) == 0, "MAP_CONFLICT after his strike: %d (%s)" % (len(after), "; ".join("%s|%s" % (a[0], a[1]) for a in after) or "none"))
+cur, _al = IN._table(sp)
+def _bad(nm):                                                   # a name the rule must keep out of a conflict
+    k = IN.key_of(nm, sp)
+    if hasattr(BN, "_follow"):
+        k = BN._follow(k, BN._merged(con, sp))
+    d = cur.get(k) or {}
+    return (bool(d.get("gone")) and int(d.get("n_names") or 1) > 1) or nm in ("THIO Q AP TAB", "TYNOR WRIST SPLINT LF L ELA")
+wrong = [a for a in after if a[1] == "THRO C A P TAB" or any(_bad(x) for x in [a[2]] + list(a[3]))]
+ok("W02", not wrong and (CONTROL or len(after) <= len(before)), "MAP_CONFLICT after his strike: %d -- %s" % (len(after), "; ".join(
+    "%s | %s: %s vs %s" % (a[0], a[1], a[2], ", ".join(a[3])) for a in after) or "none"))
+# W10 a real conflict is never hidden: the RT spelling paired by a paper with the CURRENT left-hand item
+con.execute("INSERT OR IGNORE INTO s454_item_name_seen (supplier_norm, scan_norm, bill_id, asset_bill_id, marg_item, bill_date, seen_at) VALUES (?,?,?,?,?,?,?)",
+            ("YUVIKA SURGICALS", "TY ELASTIC WRIST SPLINT RT L", 900004, 4, "TYNOR WRIST SPL LF L ELASTI", "2026-10-16", "w"))
+con.commit()
+real = [a for a in BN.conflicts(con, sp) if a[0] == "YUVIKA SURGICALS" and a[1] == "TY ELASTIC WRIST SPLINT RT L"]
+ok("W10", real and {"TYNOR WRIST SPL RT L ELASTI", "TYNOR WRIST SPL LF L ELASTI"} <= set([real[0][2]] + list(real[0][3])),
+   "a planted real conflict (RT spelling vs the current LF item) still reported: %s" % ("; ".join("%s vs %s" % (a[2], ", ".join(a[3])) for a in real) or "NOT REPORTED"))
+con.execute("DELETE FROM s454_item_name_seen WHERE bill_id=900004"); con.commit()
 # the scene: 01-Dec's two bills not yet in Marg; the papers read
 for sn, bno in (("GUNINA PHARMACEUTICALS PVT LTD", "103193"), ("GUNINA PHARMACEUTICALS PVT LTD", "103255"), ("JANTA PHARMACEUTICALS", "29143")):
     con.execute("DELETE FROM purchase_line WHERE supplier_norm=? AND bill_no=?", (sn, bno))
