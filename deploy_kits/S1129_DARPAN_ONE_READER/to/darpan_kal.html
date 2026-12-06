@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjeevni — Kal ka hisaab</title>
+<style>
+ body{font:16px/1.45 system-ui,sans-serif;margin:0;background:#f6f4f1;color:#1c1c1c;
+      max-width:560px;margin:0 auto;padding:10px 12px 70px}
+ h1{font-size:19px;margin:8px 0 2px}
+ .sub{color:#777;font-size:13px;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+ .tabs{display:flex;gap:6px;margin:6px 0 10px}
+ .tab{flex:1;text-align:center;padding:8px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:14px}
+ .tab.on{background:#2e6b34;color:#fff;border-color:#2e6b34}
+ .tab.off{color:#aaa;background:#f3f3f3}
+ .sec{background:#fff;border:1px solid #e4e0da;border-radius:10px;margin:10px 0;padding:12px 14px}
+ .row{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0}
+ .k{color:#555}.v{font-weight:600;font-variant-numeric:tabular-nums;font-size:18px}
+ .tot{border-top:2px solid #1c1c1c;margin-top:6px;padding-top:6px}
+ .tot .v{font-size:22px}
+ details{margin-top:4px}summary{color:#3c6ac2;font-size:14px;cursor:pointer}
+ table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+ td,th{padding:4px 6px;border-bottom:1px solid #eee;text-align:left}
+ td.n{text-align:right;font-variant-numeric:tabular-nums}
+ .btn{display:inline-block;border:1px solid #bbb;border-radius:8px;padding:10px 14px;
+      margin:4px 6px 2px 0;background:#fafafa;font-size:15px;cursor:pointer}
+ .btn.primary{background:#2e6b34;color:#fff;border-color:#2e6b34}
+ .btn.pick{background:#fff;border-color:#3c6ac2;color:#3c6ac2;min-width:44%}
+ .btn.pick.on{background:#3c6ac2;color:#fff}
+ .btn.reason{display:block;width:100%;text-align:left;box-sizing:border-box;margin:6px 0}
+ .big{width:100%;font-size:24px;padding:10px;border:1px solid #bbb;border-radius:8px;
+      box-sizing:border-box;text-align:right}
+ .ok{color:#2e6b34;font-weight:600}.bad{color:#b3261e;font-weight:600}.amber{color:#b26a00;font-weight:600}
+ .muted{color:#888;font-size:13px}
+ .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:#eee;margin-left:6px}
+ .badge.ok{background:#e4f2e6}.badge.bad{background:#fbe7e5}.badge.amber{background:#fdf1dc}
+ .flag{border-left:4px solid #b26a00;padding-left:10px;margin:8px 0}
+ input[type=date]{font-size:15px;padding:6px;border:1px solid #bbb;border-radius:8px}
+ textarea{width:100%;box-sizing:border-box;font-size:15px;padding:8px;border:1px solid #bbb;border-radius:8px}
+ #msg{position:fixed;bottom:0;left:0;right:0;background:#1c1c1c;color:#fff;padding:10px 14px;font-size:15px;display:none}
+ a{color:#3c6ac2}
+ /* S485 (D677): आज का ऑर्डर */
+ .tab{cursor:pointer}
+ #order{padding-bottom:96px}
+ .ohead{margin:6px 2px 10px}
+ details.osup{background:#fff;border:1px solid #e4e0da;border-radius:10px;margin:10px 0;padding:10px 12px}
+ details.osup>summary{color:#1c1c1c;font-size:16px;padding:4px 0;line-height:1.7}
+ .oln{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eee}
+ .oln.held .oit{opacity:.55}
+ .oit{flex:1;min-width:0;overflow-wrap:anywhere}
+ .oqt{text-align:right;white-space:nowrap}
+ .oq{display:inline-block;min-width:74px;text-align:center;font-size:16px}
+ .btn.pm{min-width:44px;min-height:44px;padding:8px 0;text-align:center;font-size:20px;margin:0 2px;box-sizing:border-box}
+ .btn.sm{padding:11px 10px;font-size:14px;margin:12px 0 0 6px;min-height:44px;box-sizing:border-box}
+ #osheet .row .btn.sm{margin-top:0}
+ .ochips .btn.sm{margin:10px 10px 0 0}
+ .ost{display:inline-block}
+ .opk{width:100%;margin:10px 0 2px;min-height:48px;font-size:17px;box-sizing:border-box}
+ details.oyest{margin:14px 2px}
+ /* S922: what the dealers have still to send, the team list -- read only, phone first */
+ details.oflow{background:#fff;border:1px solid #e4e0da;border-radius:10px;margin:12px 0;padding:8px 12px}
+ details.oflow>summary{font-size:16px;padding:6px 0;line-height:1.6}
+ .ofl{padding:9px 0;border-top:1px solid #eee;overflow-wrap:anywhere}.ofl .badge{margin-left:4px}
+ #obar{position:fixed;left:0;right:0;bottom:0;display:none;gap:8px;padding:8px 12px;background:#f6f4f1;border-top:1px solid #ddd;
+       box-sizing:border-box;max-width:584px;margin:0 auto;z-index:5}
+ #obar .btn{flex:1;text-align:center;min-height:48px;box-sizing:border-box;margin:0;font-size:16px;padding:12px 6px}
+ #msg{z-index:20}
+ body.otab #msg{bottom:66px}
+ #tabs .tab{min-height:44px;box-sizing:border-box;padding:11px 8px}
+ #osheet{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.35);display:none;z-index:10}
+ #osheet .box{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow:auto;background:#fff;border-radius:14px 14px 0 0;
+       padding:14px;max-width:560px;margin:0 auto;box-sizing:border-box}
+ .ohit{padding:10px 4px;border-bottom:1px solid #eee;cursor:pointer}
+ .ochips{margin-top:4px}
+ /* S1005 (D1150): the system's own order under the Marg list */
+ #s1005{margin-top:22px;padding-top:10px;border-top:3px solid #0F5F5F}
+ .btn.arm{background:#b06a12;color:#fff}
+ /* S939 (D1053): the old-line questions, the final */
+ .d53box{background:#fff6e0;border:2px solid #8a5a00;border-radius:12px;padding:10px 12px;margin:10px 0}
+ .d53t{font-size:17px;font-weight:700;color:#6b4500;margin:2px 0 6px}
+ .d53q{background:#fff;border-radius:10px;padding:10px;margin:8px 0}.d53i{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+ .d53said{font-size:13px;font-weight:700;color:#1f5f99}
+ .btn.d53{margin:8px 8px 0 0;font:inherit;font-size:14px}.btn.d53w{border-color:#8a5a00;color:#6b4500;background:#fff}
+ .btn.d53.arm{background:#fff3d6;border-color:#e3a008;color:#6b4500}
+ /* S1010 (D1155 b): the system's order card first; the PC table; the Marg fold */
+ .s10card{background:#fff;border:2px solid #0F5F5F;border-radius:12px;padding:10px 12px}
+ .s10bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+ .s10bar .btn{display:inline-flex;align-items:center;gap:6px;border-radius:22px;min-height:44px;box-sizing:border-box;text-decoration:none;color:#1c1c1c}
+ .s10tw{background:#fff;border:1px solid #e4e0da;border-radius:10px;overflow:auto;margin:10px 0}
+ table.s10t{width:100%;border-collapse:collapse;font-size:15px}
+ table.s10t th{text-align:left;font-weight:600;color:#555;background:#EEF4F4;padding:8px 10px}
+ table.s10t td{padding:6px 10px;border-bottom:1px solid #eee;vertical-align:middle}
+ table.s10t tr.s10g td{background:#f6f5f1;color:#0F5F5F;border-bottom:1px solid #ddd}
+ table.s10t tr.s10o td{background:#f1f4f8}
+ table.s10t tr.held td{opacity:.55}
+ table.s10t .btn.pm{padding:4px 12px}
+ .s10jump{display:block;text-align:center;margin:8px 0;border-color:#e3a008;color:#6b4500;background:#fff3d6}
+</style>
+</head>
+<body>
+<h1 id="ttl">Sanjeevni — Kal ka hisaab</h1>
+<div class="sub"><input type="date" id="pick"> <span id="stat"></span>
+ <a href="/finance/darpan" id="oldLink">din ka card ↗</a></div>
+<div class="tabs" id="tabs">
+ <div class="tab on" id="tabKal">कल का हिसाब</div>
+ <div class="tab" id="tabOrder">आज का ऑर्डर</div>
+ <div class="tab off" id="tabClaim" title="baad mein">Claim (jaldi)</div>
+</div>
+<div id="body">loading…</div>
+<div id="order" style="display:none"></div>
+<div id="obar"><span class="btn" id="oaddbtn" onclick="oaddOpen()">+ दवा जोड़ो</span><span class="btn primary" id="oall" onclick="opakkaAll()">सब पक्का</span></div>
+<div id="osheet" onclick="if(event.target===this)oaddClose()"><div class="box"><div class="row"><b>दवा जोड़ो</b><span class="btn sm" onclick="oaddClose()">बंद करो</span></div>
+ <input class="big" id="oq" style="text-align:left;font-size:20px" placeholder="नाम के पहले 3 अक्षर" autocomplete="off" autocapitalize="characters" oninput="oaddType()">
+ <div class="muted">जैसे मार्ग में लिखते हैं</div><div id="ohits"></div></div></div>
+<div id="msg"></div>
+<script>
+const R=p=>p==null?"—":"₹"+(Math.round(p)/100).toLocaleString("en-IN",{maximumFractionDigits:2});
+const el=id=>document.getElementById(id);
+const esc=s=>(s==null?"":String(s)).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const m=el("msg");m.textContent=t;m.style.display="block";setTimeout(()=>m.style.display="none",4000);}
+function yest(){const d=new Date(Date.now()-864e5);return d.toISOString().slice(0,10);}
+const path=location.pathname.split("/");
+let DATE=(/^\d{4}-\d{2}-\d{2}$/.test(path[path.length-1])?path[path.length-1]:yest());
+const VIEW=new URLSearchParams(location.search).get("view")||"";
+const OWNERVIEW=VIEW!=="staff";   /* S359: the owner lands on his English view; ?view=staff shows Darpan's form */
+el("pick").value=DATE; el("pick").onchange=()=>{DATE=el("pick").value;load();};
+let ME={kind:"staff"}, J=null, HANDED_TO=null, PICKED_REASON=null;
+
+async function post(u,b){const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+ const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw(j.message||j.error||"nahin hua");return j;}
+
+const REASON_HI={home_not_in_print:"घर / प्रोसीजर दवा printout में नहीं थी",
+ online_not_on_pos:"online payment POS पर नहीं दिखा", return_cash:"वापसी (return) नकद दी",
+ carried:"बाकी कल दूँगा / कल दिया था", other:"और कुछ — दो शब्द लिखिए"};
+const ANSWER_HI={slip_checked:"मरीज़ की पर्ची देखी", wrong_bill:"गलत बिल चुना गया", exchange:"बदली थी, पैसे नहीं दिए",
+ doctor_said:"डॉक्टर ने कहा", other:"और कुछ — दो शब्द"};
+const PARTY={dr_manoj:"Dr Manoj", dr_bhawna:"Dr Bhawna"};
+const FLAG_HI={"NEVER BOUGHT":"यह दवा इस मरीज़ ने खरीदी नहीं थी","REFUNDED MORE THAN PAID":"जितना लिया उससे ज़्यादा वापस",
+ "RETURNED MORE THAN SOLD":"जितना बिका उससे ज़्यादा वापस","DISCOUNTED RETURN":"discount वाला बिल पूरा वापस","LARGE RETURN":"बड़ी वापसी"};
+
+function sec(h){return '<div class="sec">'+h+'</div>';}
+/* S565: the bank SMS's time, out of the stand-in's label ('बैंक SMS 07:02' / 'बैंक SMS 16-Oct 07:02'); '' when it has none */
+const smsAt=c=>{const m=String((c.standin&&c.standin.label)||"").match(/(\d{2}-[A-Za-z]{3} )?\d{2}:\d{2}$/);return m?m[0]:"";};
+function bills(list){if(!list.length)return '<div class="muted">कोई नहीं</div>';
+ return '<table>'+list.map(b=>'<tr><td>'+esc(b.bill)+'</td><td class="muted">'+(b.src==="typed"?"typed":"Marg")+'</td><td class="n">'+R(b.amount_p)+'</td></tr>').join("")+'</table>';}
+
+async function load(){
+ el("body").innerHTML="loading…";
+ let r=await fetch("/finance/darpan/kal/api/day?date="+DATE+"&_="+Date.now(),{cache:"no-store"});
+ let j=await r.json().catch(()=>({}));
+ if(!j.ok){el("body").innerHTML=sec('<span class="bad">'+esc(j.message||j.error||"nahin khula")+'</span>');return;}
+ J=j; ME=j.me||ME;
+ if(ME.kind==="recipient"){return renderMine();}
+ if(ME.kind==="owner"&&OWNERVIEW){return renderOwner(j);}
+ renderStaff(j);
+}
+
+function renderStaff(j){
+ const c=j.calc, d=j.day, tol=j.tolerance_p;
+ el("stat").textContent=c.applied?("report आ गई · "+c.bills_n+" bill"):"";
+ let h="";
+ if(!c.applied){
+  h+=sec('<div class="row"><span class="k">कल की बिक्री की report</span><span class="amber">अभी नहीं आई</span></div>'+
+   '<div class="muted">Marg की report server पर आते ही यह पेज भर जाएगा। आप cash का amount अभी भी लिख सकते हैं — हिसाब report आने पर होगा।</div>');
+ }else{
+  h+=sec('<div class="row"><span class="k">कल की बिक्री (Marg)</span><span class="v">'+R(c.net_sale_p)+'</span></div>'+
+   (c.returns_p?'<div class="muted">('+R(c.gross_p)+' बिक्री − '+R(c.returns_p)+' वापसी'+(c.review_p?' + '+R(c.review_p)+' बिना नाम':'')+')</div>':'')+
+   '<div class="row"><span class="k">− घर / प्रोसीजर की दवा</span><span class="v">'+R(c.home_p+c.proc_p)+'</span></div>'+
+   '<details><summary>कौन से बिल</summary>'+bills(c.home_bills.concat(c.proc_bills))+'</details>'+
+   '<div class="row"><span class="k">− Online (UPI / card)'+(c.online_provisional?(c.online_source==="sms"?'<span class="badge amber">'+esc(c.standin&&c.standin.label||"बैंक SMS")+' से — bank की report बाकी</span>':c.online_source==="pos"?'<span class="badge amber">POS total से — bank की report बाकी</span>':'<span class="badge amber">bank की report बाकी</span>'):'<span class="badge ok">bank से</span>')+'</span><span class="v">'+R(c.online_p)+'</span></div>'+
+   (c.online_txns.length?'<details><summary>'+c.online_txns.length+' payment</summary><table>'+c.online_txns.map(t=>'<tr><td>'+esc(t.time||"")+'</td><td class="muted">'+esc(t.mode||"")+'</td><td class="n">'+R(t.amount_p)+'</td></tr>').join("")+'</table></details>':'')+
+   (c.stock_net_p?'<div class="row"><span class="k">'+(c.stock_net_p>0?'−':'+')+' STOCK bill (batch badla — cash नहीं)</span><span class="v">'+R(Math.abs(c.stock_net_p))+'</span></div>':'')+
+   (c.adjust_p?'<div class="row"><span class="k">'+(c.adjust_p>0?'+':'−')+' सुधार (घर / प्रोसीजर की दवा वापस — cash नहीं)</span><span class="v">'+R(Math.abs(c.adjust_p))+'</span></div>':'')+
+   (c.owner_p?'<div class="row"><span class="k">− डॉक्टर साहब की entry (drawer से बाहर)</span><span class="v">'+R(c.owner_p)+'</span></div>':'')+
+   '<div class="row tot"><span class="k">= इतना cash होना चाहिए</span><span class="v">'+R(c.expected_p)+'</span></div>');
+ }
+ // the two inputs
+ const done=d&&d.handed_p!=null;
+ HANDED_TO=done?d.handed_to:HANDED_TO;
+ let ih='<div class="row"><span class="k">कितना cash दिया?</span></div>'+
+  '<input class="big" id="handed" inputmode="numeric" placeholder="₹" value="'+(done?(d.handed_p/100):"")+'"'+(d&&d.received_at?' disabled':'')+'>'+
+  '<div class="row" style="margin-top:8px"><span class="k">किसको दिया?</span></div>'+
+  '<div>'+["dr_manoj","dr_bhawna"].map(p=>'<span class="btn pick'+(HANDED_TO===p?' on':'')+'" onclick="pickParty(\''+p+'\')">'+PARTY[p]+'</span>').join("")+'</div>';
+ if(!(d&&d.received_at)) ih+='<button class="btn primary" style="width:100%;margin-top:8px" onclick="save()">'+(done?"बदल कर लिखिए":"लिख दीजिए")+'</button>';
+ ih+=posField(j.pos_total);   /* S496: the one optional figure, only while the bank's report is missing after its time */
+ h+=sec(ih);
+ // the result
+ if(done){
+  const diff=d.diff_p;
+  let rh="";
+  if(d.state==="waiting_report") rh='<span class="amber">report आने पर हिसाब होगा</span>';
+  else if(diff!=null&&Math.abs(diff)<=tol) rh='<span class="ok">✓ हिसाब मिल गया</span><div class="muted">दिन पूरा। किसी को कुछ नहीं कहना।</div>';
+  else if(diff>0) rh='<span class="ok">✓ लिख लिया</span> <span class="badge amber">'+R(diff)+' ज़्यादा</span><div class="muted">यह रकम आपको वापस मिलेगी — नीचे "आपको वापस" में दिखेगी।</div>';
+  else{
+   rh='<span class="bad">'+R(-diff)+' कम</span>';
+   if(d.state==="open"){
+    rh+='<div class="muted" style="margin:6px 0">वजह चुनिए:</div>'+
+     Object.keys(REASON_HI).map(k=>'<span class="btn reason'+(PICKED_REASON===k?' on':'')+'" onclick="pickReason(\''+k+'\')">'+REASON_HI[k]+'</span>').join("")+
+     '<textarea id="rnote" rows="2" placeholder="दो शब्द (ज़रूरी सिर्फ़ \'और कुछ\' पर)"></textarea>'+
+     '<button class="btn primary" style="width:100%;margin-top:6px" onclick="saveReason()">वजह भेजिए</button>';
+   }else{
+    const V={confirmed:'<span class="badge ok">मिलान हो गया</span>',not_confirmable:'<span class="badge">आपकी बात दर्ज</span>',contradicted:'<span class="badge bad">डॉक्टर साहब देखेंगे</span>'};
+    rh+='<div style="margin-top:6px">वजह: '+esc(REASON_HI[d.reason]||d.reason)+(d.reason_note?' — '+esc(d.reason_note):'')+' '+(V[d.verdict]||"")+'</div>';
+    if(d.owner_decision==="ask"&&d.owner_note) rh+='<div class="flag">डॉक्टर साहब का सवाल: '+esc(d.owner_note)+'</div>';
+   }
+  }
+  if(d.state!=="waiting_report") rh+='<div class="muted" style="margin-top:6px">'+PARTY[d.handed_to]+' को '+R(d.handed_p)+' · '+(d.received_at?'<span class="ok">मिल गया ✓</span>':'<span class="amber">अभी "मिला" नहीं लगा</span>')+'</div>';
+  h+=sec(rh);
+ }
+ // owed back to him
+ if((j.owed||[]).length){
+  h+=sec('<div class="row"><span class="k">आपको वापस मिलना है</span><span class="v">'+R(j.owed.reduce((a,o)=>a+o.amount_p,0))+'</span></div>'+
+   '<table>'+j.owed.map(o=>'<tr><td>'+o.business_date+'</td><td class="n">'+R(o.amount_p)+(o.provisional?' <span class="badge amber">bank बाकी</span>':'')+'</td></tr>').join("")+'</table>');
+ }
+ // returns
+ const rt=j.returns;
+ let vh='<div class="row"><span class="k">कल की वापसी</span><span class="v">'+rt.count+(rt.count?' <span class="muted" style="font-size:14px">('+R(rt.total_p)+')</span>':'')+'</span></div>';
+ if(!rt.flagged.length) vh+='<div class="muted">'+(rt.count?"सब ठीक — कुछ नहीं पूछना।":"कोई वापसी नहीं।")+'</div>';
+ rt.flagged.forEach(f=>{
+  vh+='<div class="flag"><div><b>'+esc(f.bill)+'</b> · '+R(f.amount_p)+' <span class="badge amber">'+esc(FLAG_HI[f.flag]||f.flag)+'</span></div>'+
+   (f.lines.length?'<div class="muted">'+f.lines.map(l=>esc(l.item)+(l.qty?' ×'+esc(l.qty):'')).join(" · ")+'</div>':'');
+  if(f.answered) vh+='<div class="ok">✓ '+esc(ANSWER_HI[f.answered.answer]||f.answered.answer)+(f.answered.note?' — '+esc(f.answered.note):'')+'</div>';
+  else vh+='<div>'+Object.keys(ANSWER_HI).map(k=>'<span class="btn" onclick="answerReturn(\''+esc(f.bill)+'\',\''+k+'\',\''+esc(f.flag)+'\')">'+ANSWER_HI[k]+'</span>').join("")+'</div>';
+  vh+='</div>';
+ });
+ h+=sec(vh);
+ h+=orderSheetSec(j.order_sheet);   /* S454 (D666): Order sheet -- mil gayi / adhoori; the one instruction */
+ h+=orthoShortSec(j.ortho_short);   /* S403 (D618): Orthotic kam hai -- N */
+ h+=ordersTodaySec(j.orders_today); /* S410 (D626): Aaj ke order -- N (M bheja) */
+ h+=orderTrackSec(j.order_track);   /* S619: one read-only line -- the last order day's goods; nothing to tap */
+ h+=amirClaimsSec(j.amir_claims);   /* S446 (D648): Amir ke claim -- two taps, nothing to type */
+ el("body").innerHTML=mwAskSec(j.mw_ask)+h;   /* S815: Doctor sahab ka sawaal -- first on the page */
+}
+/* S454 (D666): his order sheet -- when the newest came, how many medicines and suppliers, that reception has it; or that it was refused.
+   Always the one instruction under it. */
+function orderSheetSec(o){
+ if(!o||!o.ok) return "";
+ let t='<div class="row"><span class="k"><b>Order sheet</b></span></div>';
+ if(o.refused) t+='<div class="bad">Order sheet adhoori thi, system ne nahi li</div><div class="muted">Marg se dobara TEXT mein save kijiye.</div>';
+ else if(o.sheet) t+='<div><b>'+esc(o.sheet.date)+' ki sheet mil gayi</b></div><div class="muted">'+o.sheet.dawa+' dawa · '+o.sheet.suppliers+' supplier · reception ke paas pahunch gayi</div>';
+ t+='<div class="muted" style="margin-top:6px">Marg mein order banane ke baad report ko TEXT mein save kijiye, jaise stock report save hoti hai. Naam badalne ki zaroorat nahi.</div>';
+ return sec(t);
+}
+/* S410 (D626): 'Aaj ke order -- N (M bheja)' -- the count line; opens the Purchase orders screen */
+function ordersTodaySec(o){
+ if(!o||!o.ok||!o.n) return "";
+ return sec('<div class="row"><span class="k">Aaj ke order — <b>'+o.n+'</b> ('+o.sent+' bheja'+(o.unsent?', <span class="amber">'+o.unsent+' baaki</span>':'')+')</span></div>'+
+  (o.text?'<div class="muted">'+esc(o.text)+'</div>':'')+(o.frozen?'<div class="bad">Medicine ordering band hai</div>':'')+
+  '<a class="btn primary" href="'+esc(o.url||"/finance/porders")+'">Purchase orders खोलें ↗</a>');
+}
+/* S619: 'dd-mm ke order: ...' -- order_track.darpan_line, dated (never 'Kal'); read only */
+function orderTrackSec(o){
+ if(!o||!o.ok||!o.text) return "";
+ return sec('<div class="row" id="orderTrack"><span class="k">Order ka maal</span></div>'+(o.lines||[o.text]).map(t=>'<div class="'+(o.state==="late"?"amber":(o.state==="all"?"ok":"muted"))+'">'+esc(t)+'</div>').join(""));
+}
+/* S403 (D618): 'Orthotic kam hai -- N'. S605 (D749): the lines put to him -- हटाओ on each, then हाँ, ऑर्डर में डालो / इस बार नहीं;
+   only the lines he keeps go on the order. After हाँ: one line "✓ ऑर्डर में गया · HH:MM". */
+let ORTHO=[];
+function orthoShortSec(o){
+ if(!o||!o.ok) return "";
+ const n=o.n||0; ORTHO=o.items||[];
+ let h='<div class="row" id="orthoSec"><span class="k">Orthotic kam hai — <b>'+n+'</b>'+(n?' · '+esc(o.who||"")+' ko order?':'')+'</span>'+(n||o.yes_at||o.no_at?'':' <span class="ok">सब ठीक</span>')+'</div>';
+ if(n){
+  h+='<table>'+ORTHO.map((x,i)=>'<tr><td>'+esc(x.item)+'</td><td class="n">'+x.short+' kam'+(x.approx?' <span class="badge amber">approx</span>':'')+
+   ' <span class="btn sm" onclick="orthoAns(\'remove\','+i+')">हटाओ</span></td></tr>').join("")+'</table>'+
+   '<span class="btn primary" id="orthoYes" onclick="orthoAns(\'yes\')">हाँ, ऑर्डर में डालो</span><span class="btn" id="orthoNo" onclick="orthoAns(\'no\')">इस बार नहीं</span>';
+ }
+ if(o.yes_at) h+='<div class="ok" id="orthoDone">✓ ऑर्डर में गया · '+esc(o.yes_at)+'</div>';
+ else if(o.no_at&&!n) h+='<div class="muted" id="orthoNot">इस बार नहीं · '+esc(o.no_at)+'</div>';
+ return sec(h+'<div><a class="btn primary" href="'+esc(o.url||"/finance/porders")+'">Purchase orders खोलें ↗</a></div>');
+}
+async function orthoAns(action,i){
+ const items=(action==="remove")?[ORTHO[i]]:ORTHO;
+ try{await post("/finance/darpan/kal/api/ortho",{action:action,items:items.map(x=>({item:x.item,qty:x.short}))});load();}catch(e){toast(""+e);load();}
+}
+/* S815: Doctor sahab ka sawaal -- the owner's question from the Marg watch; first on the page; one tap, an optional line; no take-back */
+let MWBUSY=0;
+function mwAskSec(a){
+ if(!a||!a.length) return "";
+ return a.map(x=>sec('<div style="border-left:4px solid #d92d20;padding-left:9px"><div class="row"><span class="k"><b>Doctor sahab ka sawaal</b></span></div>'+
+  '<div>'+esc(x.text).split("\n").join("<br>")+'</div></div>'+
+  '<input class="big" id="mwn'+x.id+'" maxlength="300" placeholder="Kuch likhna ho to pehle yahan likhiye (zaroori nahi)" style="font-size:16px;margin:8px 0 2px;width:100%">'+
+  (x.answers||[]).map(c=>'<span class="btn" style="display:block;margin:6px 0 0" onclick="mwAnswer('+x.id+',\''+esc(c.code)+'\')">'+esc(c.label)+'</span>').join(""))).join("");
+}
+async function mwAnswer(id,code){if(MWBUSY)return;MWBUSY=1;const e=el("mwn"+id);
+ try{await post("/finance/darpan/kal/api/mw-ask-answer",{id:id,answer:code,note:(e&&e.value)||""});toast("Jawab chala gaya");}catch(e2){toast(""+e2);}
+ MWBUSY=0;load();}
+/* S446 (D648): Amir ke claim -- his supplier claims, Darpan's queue: supplier, bill, amount, raised when; two taps */
+function amirClaimsSec(c){
+ if(!c||!c.length) return "";
+ return sec('<div class="row"><span class="k">Amir ke claim — <b>'+c.length+'</b></span></div>'+c.map(x=>'<div class="flag" data-claim="'+x.id+'"><div><b>'+esc(x.supplier)+'</b> · bill '+esc(x.bill_no)+' · '+R(x.amount_p||0)+' <span class="badge amber">'+esc(x.reason_hi)+'</span></div>'+
+  '<div class="muted">'+esc(x.raised_at)+' · '+esc(x.raised_by)+(x.contacted?' · '+esc(x.contacted):'')+'</div><div>'+
+  (x.state!=="contacted"?'<span class="btn" onclick="answerClaim('+x.id+',\'baat_hui\')">Supplier se baat ho gayi</span>':'')+
+  '<span class="btn" onclick="answerClaim('+x.id+',\'mil_gaya\')">Credit / maal mil gaya</span></div></div>').join(""));
+}
+async function answerClaim(id,ans){try{await post("/finance/darpan/kal/api/claim-answer",{id:id,answer:ans});load();}catch(e){toast(""+e);}}
+function pickParty(p){HANDED_TO=p;document.querySelectorAll(".btn.pick").forEach(b=>b.classList.toggle("on",b.textContent===PARTY[p]));}
+function pickReason(k){PICKED_REASON=k;document.querySelectorAll(".btn.reason").forEach(b=>b.classList.toggle("on",b.textContent===REASON_HI[k]));}
+/* S496 (the owner, 07-Oct-2026): when the bank's report for the day has not come after its time, the SAME card offers
+   ONE optional figure -- the UPI total read from the POS machine -- in its own tinted box with its own button.
+   It counts only after Dr Manoj confirms it. save() below is untouched. */
+function posField(p){
+ if(!p||!p.ok||!p.show) return "";
+ let t='<div style="margin-top:14px;padding:10px 12px;border:1px dashed #b26a00;border-radius:10px;background:#fffaf0">'+
+  '<div class="row"><span class="k"><b>कल का UPI total — POS मशीन से</b> <span class="badge amber">ज़रूरी नहीं</span></span></div>';
+ if(p.confirmed) return t+'<div class="ok">✓ POS total '+R(p.confirmed.amount_p)+' — डॉक्टर साहब ने हाँ कर दी</div><div class="muted">Bank की report आने तक यही गिना जाएगा।</div></div>';
+ if(p.typed) t+='<div class="amber">POS total '+R(p.typed.amount_p)+' लिखा है — डॉक्टर साहब की हाँ बाकी</div>';
+ else if(p.rejected) t+='<div class="bad">डॉक्टर साहब ने '+R(p.rejected.amount_p)+' वाला total नहीं माना — POS मशीन दोबारा देखकर लिखिए</div>';
+ if(!p.offer) return t+'</div>';
+ if(p.typed) t+='<div class="muted" style="margin:4px 0 6px">गलत लिखा हो तो सही total लिखकर दोबारा भेजिए।</div>';
+ else if(!p.rejected) t+='<div class="muted" style="margin:4px 0 6px">Bank की report अभी नहीं आई। POS मशीन में कल का UPI total देखकर लिख दीजिए। डॉक्टर साहब के हाँ करने पर ही यह गिना जाएगा।</div>';
+ return t+'<input class="big" id="postotal" inputmode="numeric" placeholder="₹" style="font-size:20px" value="'+(p.typed?(p.typed.amount_p/100):"")+'">'+
+  '<button class="btn" style="width:100%;margin:8px 0 0;font:inherit;border-color:#b26a00;color:#7a4a00;background:#fff" onclick="savePos()">'+((p.typed||p.rejected)?"POS total दोबारा भेजिए":"POS total भेजिए")+'</button></div>';
+}
+async function savePos(){
+ const e=el("postotal"), s=((e&&e.value)||"").replace(/[^\d.]/g,""), v=parseFloat(s);
+ if(s===""||!(v>=0)) return toast("POS total ka amount likhiye");
+ try{await post("/finance/darpan/kal/api/pos-total",{date:DATE,amount_p:Math.round(v*100)});toast("POS total likh liya — Dr sahab ki haan baaki");load();}
+ catch(e2){toast(""+e2);}
+}
+async function save(){
+ const v=parseFloat((el("handed").value||"").replace(/[^\d.]/g,""));
+ if(!(v>=0))return toast("Cash ka amount samajh nahin aaya");
+ if(!HANDED_TO)return toast("Kisko diya -- chuniye");
+ try{const j=await post("/finance/darpan/kal/api/handover",{date:DATE,handed_p:Math.round(v*100),handed_to:HANDED_TO});
+  toast(j.state==="complete"?"Hisaab mil gaya ✓":(j.needs_reason?"Farq hai -- wajah chuniye":"Likh liya"));PICKED_REASON=null;load();}
+ catch(e){toast(""+e);}
+}
+async function saveReason(){
+ if(!PICKED_REASON)return toast("Wajah chuniye");
+ const d=J.day;
+ try{const j=await post("/finance/darpan/kal/api/handover",{date:DATE,handed_p:d.handed_p,handed_to:d.handed_to,reason:PICKED_REASON,reason_note:(el("rnote")||{}).value||""});
+  toast(j.verdict==="confirmed"?"Milaan ho gaya ✓":(j.verdict==="contradicted"?"Dr sahab dekhenge":"Aapki baat darj"));PICKED_REASON=null;load();}
+ catch(e){toast(""+e);}
+}
+async function answerReturn(bill,ans,flag){
+ let note="";if(ans==="other"){note=prompt("Do shabd: kya hua?")||"";if(!note)return;}
+ try{await post("/finance/darpan/kal/api/return-answer",{date:DATE,cn_bill:bill,answer:ans,note:note,flag:flag});load();}
+ catch(e){toast(""+e);}
+}
+
+/* ---- Dr Bhawna (or any named recipient): the days handed to her ---- */
+async function renderMine(){
+ document.documentElement.lang="en"; el("ttl").textContent="Cash handed to you"; el("tabs").style.display="none"; el("oldLink").style.display="none";
+ const r=await fetch("/finance/darpan/kal/api/mine?_="+Date.now(),{cache:"no-store"}); const j=await r.json().catch(()=>({}));
+ if(!j.ok){el("body").innerHTML=sec('<span class="bad">'+esc(j.message||j.error)+'</span>');return;}
+ const pend=await pendingHTML();
+ let h='<div class="row"><span class="k">'+PARTY[j.party]+'</span><span class="'+(j.unreceived?'amber':'ok')+'">'+(j.unreceived?j.unreceived+' not yet marked received':'all received')+'</span></div>';
+ if(!j.days.length)h+='<div class="muted">Nothing handed to you yet.</div>';
+ if(pend){el("body").innerHTML=pend+sec(h+'<table>'+j.days.map(d=>'<tr><td>'+d.business_date+'</td><td class="n">'+R(d.handed_p)+'</td><td>'+
+   (d.received_at?'<span class="ok">received ✓</span>':'<span class="btn primary" onclick="received(\''+d.business_date+'\')">मिला · received</span>')+'</td></tr>').join("")+'</table>');return;}
+ h+='<table>'+j.days.map(d=>'<tr><td>'+d.business_date+'</td><td class="n">'+R(d.handed_p)+'</td><td>'+
+   (d.received_at?'<span class="ok">received ✓</span>':'<span class="btn primary" onclick="received(\''+d.business_date+'\')">मिला · received</span>')+'</td></tr>').join("")+'</table>';
+ el("body").innerHTML=sec(h);
+}
+async function received(d){try{await post("/finance/darpan/kal/api/received",{date:d});toast("Marked received");load();}catch(e){toast(""+e);}}
+
+/* S496: under the owner's "online" row -- what the figure rests on, and a typed figure still waiting for him */
+function ownerPos(j){
+ const c=j.calc,p=j.pos_total||{};let t="";
+ if(c.online_source==="sms") t+='<div class="muted">UPI total from the bank\'s settlement SMS of '+esc(smsAt(c))+' — the MPR mail is not in yet.</div>';   /* S565 */
+ if(c.online_source==="pos"&&c.standin) t+='<div class="muted">UPI total read from the POS machine — '+(c.standin.by_owner?'typed by you':'typed by '+esc(c.standin.typed_by)+', confirmed by '+esc(c.standin.confirmed_by))+
+   ' · Marg\'s own non-cash figure '+R(c.marg_online_p)+' · the bank\'s statement takes over automatically when it arrives</div>';
+ if(p.typed) t+='<div class="flag">POS total '+R(p.typed.amount_p)+' typed by '+esc(p.typed.by)+' — waiting for your Confirm on <a href="/finance/approvals">Approvals → Kal ka hisaab</a>. Until then this day stands on Marg\'s own figure.</div>';
+ return t;
+}
+/* ---- the owner's English view of one day ---- */
+function renderOwner(j){
+ document.documentElement.lang="en"; el("ttl").textContent="Darpan — the day"; el("tabClaim").style.display="none"; OWNER_RO=true;   /* S485 */
+ const c=j.calc,d=j.day,tol=j.tolerance_p;
+ let h=sec('<div class="muted"><a href="/finance/darpan/kal/month">Month-wise: sale · UPI · cash · home / procedure ↗</a> · <a href="/finance/darpan/kal/'+DATE+'?view=staff">Darpan\'s form for this day ↗</a></div>')+
+  sec('<div class="row"><span class="k">Day sale (Marg, net of returns)</span><span class="v">'+R(c.net_sale_p)+'</span></div>'+
+  '<div class="row"><span class="k">− home / procedure medicine</span><span class="v">'+R(c.home_p+c.proc_p)+'</span></div><details><summary>bills</summary>'+bills(c.home_bills.concat(c.proc_bills))+'</details>'+
+  '<div class="row"><span class="k">− online '+(c.online_provisional?(c.online_source==="sms"?'<span class="badge amber">provisional — bank SMS '+esc(smsAt(c))+(c.standin&&c.standin.never?', MPR never received':', MPR not in')+'</span>':c.online_source==="pos"?'<span class="badge amber">'+esc((c.standin&&c.standin.label)||"provisional — POS total, bank not in")+'</span>':'<span class="badge amber">Marg modes; bank not in</span>'):'<span class="badge ok">bank</span>')+'</span><span class="v">'+R(c.online_p)+'</span></div>'+
+  ownerPos(j)+
+  ((c.stock_p||c.stock_back_p)?'<div class="row"><span class="k">'+(c.stock_net_p>=0?'−':'+')+' STOCK bills (the batch swap, no cash) <span class="muted">sale '+R(c.stock_p)+' · return '+R(c.stock_back_p)+'</span></span><span class="v">'+R(Math.abs(c.stock_net_p))+'</span></div>':'')+
+  (c.adjust_p?'<div class="row"><span class="k">'+(c.adjust_p>0?'+':'−')+' adjustment (home / procedure medicine returned, no cash)</span><span class="v">'+R(Math.abs(c.adjust_p))+'</span></div>':'')+
+  (c.owner_p?'<div class="row"><span class="k">− your day entries (paid into another account / cash taken out)</span><span class="v">'+R(c.owner_p)+'</span></div>':'')+
+  '<div class="row tot"><span class="k">= expected cash</span><span class="v">'+R(c.expected_p)+'</span></div>'+
+  (c.applied?'':'<div class="amber">report not applied yet</div>'));
+ if(d&&d.handed_p!=null){
+  h+=sec('<div class="row"><span class="k">Handed</span><span class="v">'+R(d.handed_p)+' → '+PARTY[d.handed_to]+'</span></div>'+
+   '<div class="row"><span class="k">Difference</span><span class="'+(d.diff_p==null?'':Math.abs(d.diff_p)<=tol?'ok':'bad')+'">'+(d.diff_p==null?'—':R(d.diff_p))+'</span></div>'+
+   '<div class="row"><span class="k">State</span><span>'+esc(d.state)+(d.verdict?' · '+esc(d.verdict):'')+'</span></div>'+
+   (d.reason&&d.reason!=="none"?'<div>Reason: '+esc(d.reason)+(d.reason_note?' — '+esc(d.reason_note):'')+'</div>':'')+
+   '<div class="muted">'+(d.received_at?'received by '+esc(d.received_by)+' at '+esc(d.received_at):'<span class="amber">not yet marked received</span>')+' · '+(d.landed_movement_id?'landed as cash_movement #'+d.landed_movement_id:'not landed (no day_entry yet)')+'</div>'+
+   (j.checks.length?'<details open><summary>evidence</summary><pre style="font-size:12px;white-space:pre-wrap">'+esc(JSON.stringify(j.checks[0].evidence,null,1))+'</pre></details>':'')+
+   (d.owner_decision?'<div>Your decision: <b>'+esc(d.owner_decision)+'</b>'+(d.owner_note?' — '+esc(d.owner_note):'')+'</div>':
+    '<div><span class="btn" onclick="decide(\'accept\')">accept</span><span class="btn" onclick="decide(\'ask\')">ask Darpan</span><span class="btn" onclick="decide(\'reject\')">reject</span>'+
+    (d.received_at?'':'<span class="btn primary" onclick="received(\''+DATE+'\')">received</span>')+'</div>'));
+ }else h+=sec('<span class="muted">No handover typed for this day.</span>');
+ const rt=j.returns;
+ h+=sec('<div class="row"><span class="k">Returns</span><span class="v">'+rt.count+'</span></div>'+
+  (rt.flagged.length?'<table>'+rt.flagged.map(f=>'<tr><td>'+esc(f.bill)+'</td><td>'+esc(f.flag)+'</td><td class="n">'+R(f.amount_p)+'</td><td>'+(f.answered?esc(f.answered.answer)+(f.answered.note?' — '+esc(f.answered.note):''):'<span class="amber">unanswered</span>')+'</td></tr>').join("")+'</table>':'<div class="muted">nothing flagged</div>')+
+  '<div class="muted" style="margin-top:6px"><a href="/finance/api/day/'+DATE+'/full">every bill of the day ↗</a> · <a href="/finance/approvals#returnsCard">returns card ↗</a></div>');
+ if((j.owed||[]).length) h+=sec('<div class="k">Owed back to Darpan</div><table>'+j.owed.map(o=>'<tr><td>'+o.business_date+'</td><td class="n">'+R(o.amount_p)+'</td><td><span class="btn" onclick="owedBack('+o.id+')">returned to him</span></td></tr>').join("")+'</table>');
+ pendingHTML().then(p=>{el("body").innerHTML=(p||"")+h;});
+}
+
+/* ---- S359: cash received -- the doctors log what Darpan handed (one day, or the whole backlog) ---- */
+let PENDING=null;
+async function pendingHTML(){
+ const r=await fetch("/finance/darpan/kal/api/pending?_="+Date.now(),{cache:"no-store"}); const j=await r.json().catch(()=>({}));
+ if(!j.ok) return "";
+ PENDING=j;
+ const owner=j.me.kind==="owner"; const me=j.me.party;
+ const unl=j.days.filter(d=>d.kind==="unlogged"), unr=j.days.filter(d=>d.kind==="unreceived");
+ if(!unl.length&&!unr.length) return sec('<div class="row"><span class="k">Cash received</span><span class="ok">every day since '+esc(j.log_from)+' is logged and received ✓</span></div>');
+ let h='<div class="row"><span class="k">Cash received</span><span class="'+(unl.length?'amber':'ok')+'">'+unl.length+' day(s) not logged'+(unr.length?' · '+unr.length+' typed by Darpan, not yet received':'')+'</span></div>';
+ h+='<div class="muted">Darpan hands the cash daily. Log what you received: the amount is prefilled with the day\'s expected cash — change it if he gave a different sum. Each log lands as cash out of the drawer to '+(owner?'the doctor named':'you')+'.</div>';
+ if(unr.length){h+='<table>'+unr.map(d=>'<tr><td>'+d.date+'</td><td class="n">'+R(d.handed_p)+'</td><td>→ '+PARTY[d.handed_to]+'</td><td>'+
+   (owner||d.handed_to===me?'<span class="btn primary" onclick="logDay(\''+d.date+'\',null,\''+d.handed_to+'\')">received</span>':'')+'</td></tr>').join("")+'</table>';}
+ if(unl.length){
+  h+='<table>'+unl.map(d=>'<tr><td>'+d.date+(d.applied?'':' <span class="amber">no report</span>')+(d.online_provisional?' <span class="badge amber">bank pending</span>':'')+'</td>'+
+    '<td class="n"><input type="number" id="amt-'+d.date+'" value="'+(d.expected_p==null?'':Math.round(d.expected_p)/100)+'" style="width:96px;font-size:15px;padding:4px"></td>'+
+    '<td>'+(owner?'<span class="btn primary" onclick="logDay(\''+d.date+'\',true,\'dr_manoj\')">to me</span><span class="btn" onclick="logDay(\''+d.date+'\',true,\'dr_bhawna\')">to Dr Bhawna</span>'
+               :'<span class="btn primary" onclick="logDay(\''+d.date+'\',true,\''+me+'\')">received</span>')+'</td></tr>').join("")+'</table>';
+  const can=unl.filter(d=>d.expected_p!=null&&d.applied);
+  h+='<div class="muted">Expected in all: '+R(j.expected_total_p)+' over '+can.length+' day(s) with a report.</div>';
+  h+='<div>'+(owner?'<span class="btn" onclick="logAll(\'dr_manoj\')">log all as expected → to me</span><span class="btn" onclick="logAll(\'dr_bhawna\')">→ to Dr Bhawna</span>'
+                   :'<span class="btn" onclick="logAll(\''+me+'\')">log all as expected → received by me</span>')+'</div>';
+ }
+ return sec(h);
+}
+async function logDay(date,useBox,party){
+ const b={date:date,party:party};
+ if(useBox){const v=parseFloat((el("amt-"+date)||{}).value); if(isNaN(v)||v<0){toast("Amount?");return;} b.amount_p=Math.round(v*100);}
+ try{const j=await post("/finance/darpan/kal/api/log",b); const r=(j.results||[])[0]||{}; toast(r.ok?("Logged "+date+" · "+R(r.handed_p)+" → "+PARTY[r.handed_to]+(r.diff_p&&Math.abs(r.diff_p)>0?" · difference "+R(r.diff_p):"")):(r.message||r.error||"not logged")); load();}catch(e){toast(""+e);}
+}
+async function logAll(party){
+ if(!PENDING) return;
+ const dates=PENDING.days.filter(d=>d.kind==="unlogged"&&d.applied&&d.expected_p!=null).map(d=>d.date);
+ if(!dates.length){toast("Nothing to log");return;}
+ if(!confirm("Log "+dates.length+" day(s) as received exactly as expected, "+R(PENDING.expected_total_p)+" in all, to "+PARTY[party]+"?")) return;
+ try{const j=await post("/finance/darpan/kal/api/log",{dates:dates,as_expected:true,party:party}); toast("Logged "+j.logged+" of "+dates.length); load();}catch(e){toast(""+e);}
+}
+async function decide(dec){let note="";if(dec!=="accept"){note=prompt(dec==="ask"?"What to ask Darpan?":"Why?")||"";if(!note)return;}
+ try{await post("/finance/darpan/kal/api/owner/decide",{date:DATE,decision:dec,note:note});toast("Recorded");load();}catch(e){toast(""+e);}}
+async function owedBack(id){try{await post("/finance/darpan/kal/api/owed/returned",{id:id});toast("Recorded");load();}catch(e){toast(""+e);}}
+
+/* ---- S485 (D677): आज का ऑर्डर -- Darpan reviews the system's list: hold, add, − / +, पक्का. The tab fetches its own API; a failure
+   here never touches कल का हिसाब. No reload on a tap: every answer is the day's list again, and the open blocks stay open. ---- */
+const OU="/finance/darpan/kal/api/order";
+const OWD=["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"];
+let OTAB=false, OJ=null, OOPEN={}, OWNER_RO=false, OADD=null, OFLOW=null, OFLO={a:true,t:null};   /* S922: OFLOW, and his folds as he left them */
+function showTab(order){
+ OTAB=order; el("tabKal").classList.toggle("on",!order); el("tabOrder").classList.toggle("on",order); document.body.classList.toggle("otab",order);
+ el("body").style.display=order?"none":""; el("order").style.display=order?"":"none"; el("pick").style.visibility=order?"hidden":"";
+ if(order) loadOrder(); else el("obar").style.display="none";
+}
+el("tabKal").onclick=()=>showTab(false); el("tabOrder").onclick=()=>showTab(true);
+const oesc=s=>esc(s).replace(/'/g,"&#39;");
+function oqty(q,unit){return q+" "+(unit==="strip"?"पत्ता":"नग");}
+function odate(iso){const d=new Date(iso+"T00:00:00");return OWD[d.getDay()]+" "+iso.slice(8,10)+"-"+iso.slice(5,7)+"-"+iso.slice(0,4);}
+function otime(t){return (t||"").replace(/^0/,"");}
+async function loadOrder(){
+ if(!OJ) el("order").innerHTML=sec('<span class="muted">सूची खुल रही है…</span>');
+ loadFlow();   /* S922: its own fetch -- a fault leaves the list as it is */
+ try{const r=await fetch(OU+"?_="+Date.now(),{cache:"no-store"}); const j=await r.json(); if(!r.ok||!j.ok) throw 0; OJ=j; renderOrder();}
+ catch(e){OJ=null; el("order").innerHTML=sec('<span class="amber">सूची अभी नहीं खुली — थोड़ी देर में फिर देखिए</span>'); el("obar").style.display="none";}
+}
+async function otap(path,body){
+ try{const j=await post(OU+path,body); OJ=j; renderOrder(); return j;}catch(e){toast(""+e); loadOrder(); return null;}
+}
+function oline(l,can){
+ const shelf=l.on_hand_text===""?"":(l.days_left===0?'शेल्फ '+esc(l.on_hand_text)+' · <span class="bad">खत्म</span>':'शेल्फ '+esc(l.on_hand_text)+(l.days_left!=null?' · ~'+l.days_left+' दिन':''));
+ const key=oesc(JSON.stringify({pid:l.pid,item:l.item}));
+ let h='<div class="oln'+(l.held?' held':'')+'"><div class="oit"><b>'+esc(l.item)+'</b> <span class="muted">'+esc(l.packing)+'</span>'+(l.added?' <span class="badge ok">जोड़ी</span>':'')+
+  '<div class="muted">'+(l.held?'इस बार नहीं':shelf)+'</div></div><div class="oqt">';
+ if(l.held) h+=(can?'<span class="btn sm" onclick=\'otap("/hold",Object.assign('+key+',{hold:false}))\'>वापस लो</span>':'');
+ else{
+  h+=(can?'<span class="btn pm" onclick=\'otap("/qty",Object.assign('+key+',{dir:-1}))\'>−</span>':'')+'<b class="oq">'+oqty(l.qty,l.unit)+'</b>'+
+   (can?'<span class="btn pm" onclick=\'otap("/qty",Object.assign('+key+',{dir:1}))\'>+</span>':'');
+  if(can) h+='<div><span class="btn sm" onclick=\'otap("/hold",Object.assign('+key+',{hold:true}))\'>नहीं चाहिए</span></div>';
+ }
+ return h+'</div></div>';
+}
+function sellFirst(j){   /* S638 (D780): the batches Marg stops selling soon -- batch and stock, a do-this line, nothing to tap */
+ const g=j.sell_first||[]; if(!g.length) return "";
+ let s='<div class="ohead s638sf"><b>In batches ko pehle bechein</b>';
+ g.forEach(x=>{s+='<div class="muted" style="margin-top:6px"><b>'+esc(x.label)+'</b></div>';
+  (x.rows||[]).forEach(r=>{s+='<div class="row"><span class="k">'+esc(r.item)+'</span> <span style="font-family:monospace">'+esc(r.batch)+'</span> &middot; <b>'+esc(r.stock)+'</b></div>'})});
+ return s+'</div>';
+}
+function renderOrder(){
+ if(OJ&&OJ.d1053){d1053Render();return;}   /* S939 (D1053): the one list on Marg's sheet */
+ const j=OJ, ro=OWNER_RO||j.me==="owner", can=j.editable&&!ro;   /* the owner reads: the answer says who asked (never the other fetch's timing) */
+ let h=sellFirst(j);
+ if(j.source!=="darpan") h+=sec('<span class="amber">'+(j.source==="marg_sheet"?'अभी मार्ग की शीट से ऑर्डर हो रहा है':'अभी ऑर्डर इस पेज से नहीं हो रहा है')+'</span>');
+ if(j.frozen) h+=sec('<span class="bad">दवा का ऑर्डर अभी बंद है</span>');
+ else if(!j.opened) h+=sec('<div class="row"><span class="k">आज की सूची '+esc(otime(j.list_time))+' बजे आएगी।</span></div>');
+ else if(!j.suppliers.length) h+=sec('<div class="row"><span class="k">आज कोई ऑर्डर नहीं बनता।</span></div>');
+ else{
+  const od=j.order_day_names||[];
+  h+='<div class="ohead"><b>'+esc(odate(j.date))+'</b> · '+j.n_suppliers+' सप्लायर · '+j.n_lines+' दवा'+
+   (od.length?'<div class="muted">'+(od.length<=3?'आज '+esc(od.join(", "))+' का दिन':'आज '+od.length+' सप्लायर का दिन')+'</div>':'')+(j.purchase_upto?'<div class="muted">Marg में खरीद '+esc(j.purchase_upto.slice(8,10)+'-'+j.purchase_upto.slice(5,7))+' के बिल तक चढ़ी है — उसके बाद आया माल इस सूची के स्टॉक में नहीं है</div>':'')+'</div>';
+  if(j.all_pakka) h+=sec('<span class="ok">सब पक्का — रिसेप्शन ऑर्डर करेगी।</span>');
+  j.suppliers.forEach(b=>{
+   const open=b.status==="open", sn=b.supplier_norm;
+   if(!(sn in OOPEN)) OOPEN[sn]=open||ro;   /* a reader sees every block open; Darpan's fold once they are पक्का */
+   h+='<details class="osup" data-sn="'+esc(sn)+'"'+(OOPEN[sn]?' open':'')+' ontoggle="if(this.isConnected)OOPEN[this.dataset.sn]=this.open"><summary><b>'+esc(b.display)+'</b> · '+b.n+' दवा'+
+    (b.order_day?' <span class="badge amber">आज का दिन</span>':'')+
+    (b.status==="darpan_ok"?' <span class="ok ost">✓ पक्का — रिसेप्शन को गया '+esc(b.pakka_at)+'</span>':'')+
+    (b.status==="sent"?' <span class="ok ost">✓ ऑर्डर हो गया '+esc(b.sent_at)+'</span>':'')+
+    (ro&&b.pakka_at?'<div class="muted">Darpan ने पक्का किया '+esc(b.pakka_at)+'</div>':'')+'</summary>'+
+    b.lines.map(l=>oline(l,can&&open)).join("")+
+    (can&&open?'<button class="btn primary opk" onclick=\'opakka('+oesc(JSON.stringify(sn))+')\'>पक्का</button>':'')+'</details>';
+  });
+ }
+ h+=oflowHtml();   /* S922 */
+ const y=j.yesterday||[];
+ if(y.length){
+  const W={arrived:s=>'ऑर्डर हो गया '+esc(s.at)+' · <span class="ok">माल आया ✓</span>',ordered:s=>'ऑर्डर हो गया '+esc(s.at)+' · <span class="amber">अभी नहीं आया</span>',
+   no_answer:s=>'<span class="amber">फ़ोन नहीं उठा — रिसेप्शन फिर करेगी</span>',not_ordered:s=>'<span class="amber">ऑर्डर बाकी</span>'};
+  h+='<details class="oyest"><summary>कल के ऑर्डर — क्या हुआ ('+y.length+')</summary><table>'+y.map(s=>'<tr><td>'+esc(s.display)+'</td><td>'+(W[s.state]||W.ordered)(s)+'</td></tr>').join("")+'</table></details>';
+ }
+ el("order").innerHTML=h;
+ const anyOpen=j.suppliers.some(b=>b.status==="open");
+ el("obar").style.display=(OTAB&&can)?"flex":"none";
+ el("oall").style.display=anyOpen?"":"none";
+}
+/* ---- S922 (D1030): what the dealers have still to send and the team list -- from the purchase flow's one reader, nothing to tap ---- */
+async function loadFlow(){try{const r=await fetch(OU+"/flow?_="+Date.now(),{cache:"no-store"}); const j=await r.json(); if(!r.ok||!j.ok) throw 0; OFLOW=j; if(OJ) renderOrder();}catch(e){OFLOW=null;}}
+function oflowHtml(){
+ const f=OFLOW; if(!f) return "";
+ const B={late:'<span class="badge bad">लेट</span>',arr:'<span class="badge amber">आया, कुछ कम</span>',gap:'<span class="badge bad">दवा बाकी</span>',way:'<span class="badge">रास्ते में</span>'};
+ if(OFLO.t===null) OFLO.t=f.team.length>0;
+ let s='<details class="oflow"'+(OFLO.a?' open':'')+' ontoggle="if(this.isConnected)OFLO.a=this.open"><summary><b>डीलर से अभी आना बाकी ('+f.rows.length+')</b></summary>';
+ if(!f.rows.length) s+='<div class="ofl muted">कुछ बाकी नहीं।</div>';
+ f.rows.forEach(r=>{s+='<div class="ofl"><b>'+esc(r.vendor)+'</b> · ऑर्डर '+esc(r.day)+' '+(B[r.status]||"")+
+  '<div>'+r.items.map(i=>esc(i.item)+(i.qty?' <span class="muted">('+esc(i.qty)+')</span>':'')).join(", ")+'</div></div>';});
+ s+='<div class="muted" style="margin:6px 0">जो दवा अगली शीट में फिर से ऑर्डर होगी, वह यहाँ से अपने आप हट जाएगी।</div></details>';
+ s+='<details class="oflow"'+(OFLO.t?' open':'')+' ontoggle="if(this.isConnected)OFLO.t=this.open"><summary><b>Out of stock / substitute — टीम सूची ('+f.team.length+')</b></summary>';
+ if(!f.team.length) s+='<div class="ofl muted">कोई नहीं।</div>';
+ f.team.forEach(t=>{s+='<div class="ofl"><b>'+esc(t.item)+'</b><div class="muted">'+esc(t.vendor)+(t.qty?' · '+esc(t.qty):'')+' · '+esc(t.at)+'</div>'+
+  '<span class="badge '+(t.kind==="sub"?'ok':'bad')+'">'+(t.kind==="sub"?'substitute आया':'Out of stock')+'</span>'+
+  '<span class="badge amber">'+(t.word?esc(t.word):(t.wait?'डॉक्टर साहब: अगले हफ़्ते ('+esc(t.wait)+')':'डॉक्टर साहब का फ़ैसला बाकी'))+'</span>'+
+  (t.stock?'<div class="muted">Marg स्टॉक '+esc(t.stock)+(t.n>1?' · '+t.n+' बार ऑर्डर':'')+'</div>':'')+'</div>';});   /* S926: his word, the Marg stock */
+ return s+'<div class="muted" style="margin:6px 0">डॉक्टर साहब जो फ़ैसला करेंगे, वह यहाँ दिखेगा — शीट बनाते समय उसी हिसाब से।</div></details>';
+}
+/* the fold is set AFTER the answer: a toggle event of the blocks drawn before the tap can land while the tap is in flight */
+async function opakka(sn){const j=await otap("/pakka",{supplier_norm:sn}); if(j){OOPEN[sn]=false; renderOrder(); toast("✓ पक्का — रिसेप्शन को गया");}}
+async function opakkaAll(){if(!OJ) return; const j=await otap("/pakka",{all:true}); if(j){OJ.suppliers.forEach(b=>{OOPEN[b.supplier_norm]=false;}); renderOrder(); toast("सब पक्का — रिसेप्शन ऑर्डर करेगी।");}}
+/* the add sheet: three letters of a name, then a tap; a medicine never bought asks for its supplier */
+function oaddOpen(){OADD=null; el("osheet").style.display="block"; el("oq").value=""; el("ohits").innerHTML=""; el("oq").focus();}
+function oaddClose(){el("osheet").style.display="none";}
+let OQT=null;
+function oaddType(){clearTimeout(OQT); OQT=setTimeout(oaddFind,250);}
+async function oaddFind(){
+ const q=el("oq").value.trim(); OADD=null;
+ if(q.length<3){el("ohits").innerHTML=""; return;}
+ try{const r=await fetch(OU+"/items?q="+encodeURIComponent(q)+"&_="+Date.now(),{cache:"no-store"}); const j=await r.json(); if(!j.ok) throw 0;
+  window.OCHIPS=j.chips||[];
+  el("ohits").innerHTML=j.hits.length?j.hits.map((x,i)=>'<div class="ohit" id="ohit'+i+'" onclick=\'oaddPick('+i+','+oesc(JSON.stringify(x))+')\'><b>'+esc(x.item)+'</b> <span class="muted">'+esc(x.packing)+'</span>'+
+   '<div class="muted">'+(x.supplier?esc(x.supplier)+' · '+oqty(x.qty,x.unit):'<span class="amber">सप्लायर चुनिए</span>')+'</div><div class="ochips" id="ochips'+i+'"></div></div>').join(""):'<div class="muted">इस नाम की दवा नहीं मिली</div>';
+ }catch(e){el("ohits").innerHTML='<div class="amber">सूची अभी नहीं खुली — थोड़ी देर में फिर देखिए</div>';}
+}
+async function oaddPick(i,x){
+ if(x.supplier_norm){const j=await otap("/add",{item:x.item}); if(j){oaddClose(); OOPEN[j.added.supplier_norm]=true; renderOrder(); toast("जोड़ी — "+x.item);} return;}
+ el("ochips"+i).innerHTML=(window.OCHIPS||[]).map(c=>'<span class="btn sm" onclick=\'event.stopPropagation();oaddWith('+oesc(JSON.stringify(x.item))+','+oesc(JSON.stringify(c.supplier_norm))+')\'>'+esc(c.display)+'</span>').join("");
+}
+async function oaddWith(item,sn){const j=await otap("/add",{item:item,supplier_norm:sn}); if(j){oaddClose(); OOPEN[sn]=true; renderOrder(); toast("जोड़ी — "+item);}}
+/* ---- S939 (D1053): on Marg's sheet this tab is THE ONE LIST -- the old-line questions, reception's raises, सूची पक्की करो, what went.
+   Every decision is two taps (no dialog); every answer is the tab again. ---- */
+let D53ARM=null;
+function d53btn(label,body,cls){return '<button class="btn sm d53 '+(cls||"")+'" onclick=\'d53two(this,'+oesc(JSON.stringify(body))+')\'>'+esc(label)+'</button>';}
+function d53two(b,body){
+ if(b.dataset.busy) return;
+ if(D53ARM!==b){
+  if(D53ARM&&D53ARM.isConnected){D53ARM.textContent=D53ARM.dataset.t;D53ARM.classList.remove("arm");}
+  b.dataset.t=b.dataset.t||b.textContent; b.textContent=b.dataset.t+" — दोबारा दबाइए"; b.classList.add("arm"); D53ARM=b;
+  setTimeout(()=>{if(D53ARM===b){b.textContent=b.dataset.t;b.classList.remove("arm");D53ARM=null;}},4000); return;
+ }
+ D53ARM=null; b.dataset.busy="1"; b.textContent="…"; d53post(body);
+}
+async function d53post(body){
+ try{const j=await post(OU+"/d1053",body); OJ=j; renderOrder(); toast(body.do==="final"?"✓ सूची पक्की — रिसेप्शन WhatsApp भेज सकती है":"✓ हो गया");}
+ catch(e){toast(""+e); loadOrder();}
+}
+function d1053Render(){
+ const j=OJ, d=j.d1053;
+ let S10="";   /* S1010 (F-1824): the system's order FIRST on the tab; the Marg sheet's part folds below it */
+ try{S10=s1005Html(j.sysorder)||"";}catch(e){console.error(e);S10="";}
+ const q10=d.old.length+d.raised.length, live10=(d.sheet.present&&!d.final)||q10>0||((d.wrong||[]).length>0);
+ const k10=(d.sheet.at||'')+'|'+q10+'|'+(d.wrong||[]).length+'|'+(d.final?1:0); if(k10!==S10MKEY){S10MKEY=k10;S10MOPEN=null;}   /* new work: the fold opens again */
+ let h=S10+(S10&&live10?'<a class="btn s10jump" href="#s1010marg" onclick="S10MOPEN=true;var m=document.getElementById(\'s1010marg\');if(m){m.open=true;m.scrollIntoView();}return false;">Marg की सूची — आपका काम बाक़ी ↓</a>':'')+sellFirst(j);
+ if(j.frozen){el("order").innerHTML=sellFirst(j)+sec('<span class="bad">दवा का ऑर्डर अभी बंद है</span>'); el("obar").style.display="none"; return;}
+ const S10at=h.length;
+ if(!d.sheet.present) h+=sec('<span class="muted">आज की Marg सूची अभी नहीं आई।</span>');
+ else h+='<div class="ohead" id="d53head"><b>Marg की सूची '+esc(d.sheet.at)+'</b> · '+d.sheet.suppliers+' सप्लायर · '+d.sheet.count+' दवाएँ</div>';
+ const q=d.old.length+d.raised.length;
+ if(q){
+  let s='<div class="d53t">1 · पुरानी दवा — आपका फ़ैसला ('+q+')</div>';
+  d.old.forEach(o=>{
+   const b={do:"decide",kind:o.kind,ref:o.ref};
+   s+='<div class="d53q" data-kind="'+esc(o.kind)+'" data-ref="'+esc(o.ref)+'"><div class="d53i">'+esc(o.item)+' · '+esc(o.qty)+'</div>'+
+    '<div class="muted">'+esc(o.vendor)+' · ऑर्डर '+esc(o.day)+' · '+o.age+' दिन'+(o.note?' · '+esc(o.note):'')+'</div>'+
+    (o.said?'<div class="d53said">रिसेप्शन ('+esc(o.said.by)+') ने भेजा '+esc(o.said.at)+' — "डीलर के पास नहीं"</div>':'')+
+    '<div>'+d53btn("आज के ऑर्डर में जोड़ो",Object.assign({act:"add"},b),"primary")+d53btn("आउट ऑफ़ स्टॉक → डॉक्टर साहब",Object.assign({act:"na"},b),"d53w")+
+    d53btn("अभी नहीं चाहिए",Object.assign({act:"later"},b),"")+'</div></div>';
+  });
+  d.raised.forEach(r=>{
+   const b={do:"decide",qid:r.id};
+   s+='<div class="d53q" data-qid="'+r.id+'"><div class="d53said">रिसेप्शन ('+esc(r.by)+') ने भेजा · '+esc(r.at)+'</div><div class="d53i">'+esc(r.item)+' · '+esc(r.qty)+'</div>'+
+    '<div class="muted">'+esc(r.vendor)+' ने फ़ोन पर कहा: "अभी नहीं है"</div>'+
+    '<div>'+d53btn("रहने दो, ऑर्डर में",Object.assign({act:"keep"},b),"primary")+d53btn("आउट ऑफ़ स्टॉक → डॉक्टर साहब",Object.assign({act:"na"},b),"d53w")+
+    d53btn("इस बार हटाओ",Object.assign({act:"remove"},b),"")+'</div></div>';
+  });
+  h+='<div class="d53box" id="d53q">'+s+'</div>';
+ }
+ if(d.wrong&&d.wrong.length) h+='<div class="d53box" id="d950wrong"><div class="d53t">बिना ऑर्डर / फ़र्क वाले बिल — देखिए ('+d.wrong.length+')</div>'+   /* S950 (F-1658) */
+   d.wrong.map(w=>'<a class="d53q" style="display:block;color:inherit;text-decoration:none" href="'+esc(w.url)+'"><div class="d53i">'+esc(w.item)+'</div>'+
+    '<div class="muted">'+esc(w.vendor)+' · बिल '+esc(w.stamp)+' · '+esc(w.what)+'</div><div><b>खोलें → रख लो / वापस भेजो</b></div></a>').join("")+'</div>';
+ if(d.came_n||d.transit_n) h+=sec((d.came_n?'<div>✓ '+d.came_n+' पुरानी दवा आ चुकी थीं — बिल/Marg से अपने आप हटीं</div>':'')+
+   (d.transit_n?'<div>✓ '+d.transit_n+' दवा रास्ते में — समय पर नहीं आईं तो यहाँ खुद दिखेंगी</div>':''));
+ if(d.sheet.present){
+  if(d.final) h+=sec('<span class="ok" id="d53final">✓ सूची पक्की '+esc(d.final.at)+' ('+esc(d.final.by)+') — रिसेप्शन WhatsApp भेज सकती है</span>');
+  else h+=sec('<div class="d53t" style="color:#1c1c1c">2 · सूची पक्की करो</div><div class="muted">'+(q?'पहले ऊपर के '+q+' फ़ैसले। ':'')+'पक्की होते ही रिसेप्शन WhatsApp भेज सकेगी।</div>'+
+   (q?'<button class="btn opk" id="d53fin" disabled>सूची पक्की करो ('+q+' फ़ैसले बाक़ी)</button>':d53btn("सूची पक्की करो",{do:"final"},"primary opk d53fin")));
+ }
+ if(d.cards.length){
+  h+='<div class="ohead"><b>आज का ऑर्डर — '+d.cards.length+' सप्लायर</b> <span class="muted">(रिसेप्शन यही ऑर्डर करेगी)</span></div>';
+  d.cards.forEach(c=>{
+   h+='<details class="osup"><summary><b>'+esc(c.vendor)+'</b> · '+c.n+' दवा'+(c.state!=="pending"?' <span class="badge amber">WhatsApp लाइन में</span>':'')+'</summary>'+
+    c.lines.map(l=>'<div class="oln"><div class="oit"><b>'+esc(l.item)+'</b>'+(l.raised?' <span class="badge amber">रिसेप्शन ने भेजा</span>':'')+'</div><div class="oqt"><b class="oq">'+esc(l.qty)+'</b></div></div>').join("")+'</details>';
+  });
+ }
+ if(S10){   /* S1010: the Marg sheet's part -- its header, old-medicine decisions, wrong bills, its final, its cards -- in one fold, open while it holds work */
+  const mp=h.slice(S10at), op=(S10MOPEN===null?live10:S10MOPEN);
+  h=h.slice(0,S10at)+(mp?'<details class="oflow" id="s1010marg" data-d="'+(live10?1:0)+'"'+(op?' open':'')+' ontoggle="if(this.isConnected&&(S10MOPEN!==null||this.open!==(this.dataset.d===\'1\')))S10MOPEN=this.open"><summary><b>Marg की सूची'+(d.sheet.present?' ('+esc(d.sheet.at)+')':'')+'</b> — '+(live10?'आपका काम बाक़ी':(d.final?'पक्की — रिसेप्शन यही ऑर्डर करेगी':'अभी कोई काम नहीं'))+(q10?' · <span class="amber">पुरानी दवा — आपका फ़ैसला ('+q10+')</span>':'')+'</summary>'+mp+'</details>':'');
+ }
+ if(d.sent.length){
+  h+='<details class="oflow" id="d53sent"><summary><b>भेजा गया — माल आने तक ('+d.sent.length+')</b></summary>'+
+   d.sent.map(s=>'<div class="ofl"><b>'+esc(s.vendor)+'</b> · '+s.n+' दवा<div class="ok">'+esc(s.word)+'</div>'+(s.due?'<div class="'+(s.late?'amber':'muted')+'">'+(s.late?'लेट — '+esc(s.due)+' तक आना था':'माल '+esc(s.due)+' शाम तक')+'</div>':'')+'</div>').join("")+'</details>';
+ }
+ h+=oflowHtml();
+ el("order").innerHTML=h; el("obar").style.display="none";
+}
+/* ---- S1005 (D1150, K-B2): the system's own medicine order under the Marg sheet's list -- Darpan changes it and makes it final.
+   Until the switch it is only compared: reception orders from the Marg list above. Two taps for ✕ and पक्की (no dialog). ---- */
+let S5OPEN={}, S5ARM=null, S5ADD=false;
+function s5two(b,body){
+ if(b.dataset.busy) return;
+ if(S5ARM!==b){
+  if(S5ARM&&S5ARM.isConnected){S5ARM.innerHTML=S5ARM.dataset.t;S5ARM.classList.remove("arm");}
+  b.dataset.t=b.dataset.t||b.innerHTML; b.innerHTML=(b.dataset.lab||"दोबारा दबाइए"); b.classList.add("arm"); S5ARM=b;
+  setTimeout(()=>{if(S5ARM===b){b.innerHTML=b.dataset.t;b.classList.remove("arm");S5ARM=null;}},4000); return;
+ }
+ S5ARM=null; b.dataset.busy="1"; s5post(body);
+}
+async function s5post(body){
+ try{const j=await post(OU+"/sys",body); OJ=j; renderOrder(); toast(body.do==="final"?"✓ सिस्टम सूची पक्की":"✓ हो गया");}
+ catch(e){toast(""+e); loadOrder();}
+}
+function s5tags(l){return (l.tags||[]).map(t=>' <span class="badge '+(t.t==="old"?"amber":(t.t==="added"?"ok":""))+'">'+esc(t.text)+'</span>').join("");}
+function s5shelf(l){return l.shelf===""?"":'शेल्फ '+esc(l.shelf)+(l.days_left===0?' · <span class="bad">खत्म</span>':(l.days_left!=null?' · ~'+l.days_left+' दिन':''));}
+function s5line(b,l,can){
+ can=can&&!l.ro; const k={supplier_norm:b.supplier_norm,item:l.item,kind:l.kind};
+ let h='<div class="oln'+(l.ro?' held':'')+'"><div class="oit">'+(l.optional?'<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" checked '+(can?'':'disabled ')+'style="width:22px;height:22px" onchange=\'s5post('+oesc(JSON.stringify({do:"tick",on:false,supplier_norm:b.supplier_norm,item:l.item}))+')\'>':'')+
+  '<b>'+esc(l.item)+'</b>'+(l.optional?'</label>':'')+' <span class="muted">'+esc(l.packing)+'</span>'+s5tags(l)+'<div class="muted">'+s5shelf(l)+'</div></div><div class="oqt">';
+ if(can) h+='<span class="btn pm" onclick=\'s5post('+oesc(JSON.stringify(Object.assign({do:"qty",dir:-1},k)))+')\'>−</span><b class="oq">'+oqty(l.qty,l.unit)+'</b><span class="btn pm" onclick=\'s5post('+oesc(JSON.stringify(Object.assign({do:"qty",dir:1},k)))+')\'>+</span>'+
+  '<div><span class="btn sm" data-lab="हटाओ? दोबारा दबाइए" onclick=\'s5two(this,'+oesc(JSON.stringify(Object.assign({do:"remove"},k)))+')\'>✕ नहीं चाहिए</span></div>';
+ else h+='<b class="oq">'+oqty(l.qty,l.unit)+'</b>';
+ return h+'</div></div>';
+}
+function s5block(b,can){
+ const sn=b.supplier_norm; if(!(sn in S5OPEN)) S5OPEN[sn]=true;   /* S1010: every dealer open -- each line is to be looked at */
+ let h='<details class="osup" data-sn="'+esc(sn)+'"'+(S5OPEN[sn]?' open':'')+' ontoggle="if(this.isConnected)S5OPEN[this.dataset.sn]=this.open"><summary><b>'+esc(b.display)+'</b> · '+b.n+' दवा'+
+  (b.n_opt?' · '+b.n_opt+' ज़रूरी नहीं':'')+(b.stale?' <span class="badge amber">नई सूची में नहीं</span>':'')+(b.held?' <span class="badge">रुका हुआ — गिनती में नहीं</span>':'')+'</summary>';
+ h+=b.lines.map(l=>s5line(b,l,can)).join("");
+ if(b.optional.length){
+  h+='<details class="oflow" style="margin:8px 0 2px"><summary>ज़रूरी नहीं — शेल्फ पर काफ़ी ('+b.optional.length+') · टिक करें तो जाएगी</summary>'+
+   b.optional.map(l=>'<label class="oln" style="justify-content:flex-start;gap:10px"><input type="checkbox" '+(can&&!b.held?'':'disabled ')+'style="width:22px;height:22px" onchange=\'s5post('+oesc(JSON.stringify({do:"tick",on:true,supplier_norm:sn,item:l.item}))+')\'>'+
+    '<span><b>'+esc(l.item)+' · '+esc(oqty(l.qty,l.unit))+'</b> <span class="muted">'+s5shelf(l)+'</span></span></label>').join("")+'</details>';
+ }
+ return h+'</details>';
+}
+/* ---- S1010 (D1155 b, F-1824): the system's order FIRST on the tab; on a wide screen (PC) one table of every line; the order sheet to print ---- */
+const S10WIDE=900;
+let S10MOPEN=null, S10MKEY=null;   /* the Marg fold as Darpan left it (null: open while it holds work) */
+function s10line(b,l,can){
+ can=can&&!l.ro; const k={supplier_norm:b.supplier_norm,item:l.item,kind:l.kind};
+ const nm=(l.optional?'<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" checked '+(can?'':'disabled ')+'style="width:20px;height:20px" onchange=\'s5post('+oesc(JSON.stringify({do:"tick",on:false,supplier_norm:b.supplier_norm,item:l.item}))+')\'>':'')+
+  '<b>'+esc(l.item)+'</b>'+(l.optional?'</label>':'')+s5tags(l);
+ const dl=l.days_left==null?'':(l.days_left===0?'<span class="bad">खत्म</span>':'~'+l.days_left);
+ const q=can?'<span class="btn pm" onclick=\'s5post('+oesc(JSON.stringify(Object.assign({do:"qty",dir:-1},k)))+')\'>−</span> <b class="oq">'+oqty(l.qty,l.unit)+'</b> <span class="btn pm" onclick=\'s5post('+oesc(JSON.stringify(Object.assign({do:"qty",dir:1},k)))+')\'>+</span>':'<b class="oq">'+oqty(l.qty,l.unit)+'</b>';
+ const x=can?'<span class="btn sm" data-lab="हटाओ? दोबारा दबाइए" onclick=\'s5two(this,'+oesc(JSON.stringify(Object.assign({do:"remove"},k)))+')\'>✕</span>':'';
+ return '<tr'+(l.ro?' class="held"':'')+'><td>'+nm+'</td><td class="muted">'+esc(l.packing)+'</td><td>'+esc(l.shelf)+'</td><td>'+dl+'</td><td style="white-space:nowrap">'+q+'</td><td>'+x+'</td></tr>';
+}
+function s10opt(b,l,can){
+ return '<tr class="s10o"><td><label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" '+(can&&!b.held?'':'disabled ')+'style="width:20px;height:20px" onchange=\'s5post('+oesc(JSON.stringify({do:"tick",on:true,supplier_norm:b.supplier_norm,item:l.item}))+')\'><b>'+esc(l.item)+'</b></label> <span class="badge">ज़रूरी नहीं · टिक करें तो जाएगी</span></td><td class="muted">'+esc(l.packing)+'</td><td>'+esc(l.shelf)+'</td><td>'+(l.days_left==null?'':(l.days_left===0?'<span class="bad">खत्म</span>':'~'+l.days_left))+'</td><td class="muted">'+oqty(l.qty,l.unit)+'</td><td></td></tr>';
+}
+function s10table(s,can){
+ let h='<div class="s10tw"><table class="s10t"><thead><tr><th>दवा</th><th>पैकिंग</th><th>शेल्फ</th><th>कितने दिन</th><th>ऑर्डर</th><th></th></tr></thead><tbody>';
+ s.suppliers.forEach(b=>{
+  h+='<tr class="s10g"><td colspan="6"><b>'+esc(b.display)+'</b> · '+b.n+' दवा'+(b.n_opt?' · '+b.n_opt+' ज़रूरी नहीं':'')+(b.stale?' <span class="badge amber">नई सूची में नहीं</span>':'')+(b.held?' <span class="badge">रुका हुआ — गिनती में नहीं</span>':'')+'</td></tr>';
+  h+=b.lines.map(l=>s10line(b,l,can)).join("")+b.optional.map(l=>s10opt(b,l,can)).join("");
+ });
+ return h+'</tbody></table></div>';
+}
+function s10wide(){try{return window.innerWidth>=S10WIDE;}catch(e){return false;}}
+let S10W=s10wide();
+try{window.addEventListener("resize",function(){const w=s10wide(); if(w!==S10W){S10W=w; try{if(OJ&&OJ.sysorder&&el("order").style.display!=="none")renderOrder();}catch(e){}}});}catch(e){}
+function s1005Html(s){
+ if(!s||!s.on||!s.list_exists) return "";
+ if(!s.opened) return sec('<div class="row"><span class="k">सिस्टम की सूची '+esc(s.list_time)+' बजे आएगी।</span></div>');
+ const can=s.can_edit&&!(OWNER_RO||OJ.me==="owner");
+ let h='<div class="ohead s10card" id="s1005"><b style="font-size:17px">सिस्टम मेडिसिन ऑर्डर — दिनांक '+esc(s.ddmmyyyy)+'</b><div class="muted">'+s.n_suppliers+' सप्लायर · '+s.n_lines+' दवा'+(can?' · बदलिए, फिर पक्की कीजिए':'')+'</div>'+
+  (s.switched?'':'<div class="muted">अभी तुलना के लिए — रिसेप्शन नीचे वाली Marg सूची से ही ऑर्डर करेगी</div>')+
+  '<div class="s10bar"><a class="btn" href="/finance/darpan/kal/order/sheet" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="4" y="9" width="16" height="8" rx="2"></rect><path d="M7 14h10v7H7z"></path></svg>ऑर्डर शीट प्रिंट</a>'+
+  '<span class="muted">कागज़ पर जाँचें, फिर यहीं बदलें — या सीधे स्क्रीन पर काम करें · PC पर यही पेज खोलें, पूरी टेबल दिखेगी</span></div></div>';   /* S1010 */
+ const sh=s.shelf||{};
+ if(sh.sales_through||sh.upto) h+='<div class="muted" style="background:#fff;border-radius:8px;padding:6px 8px;margin:0 0 8px">स्टॉक = Marg '+esc(sh.sales_through||sh.upto)+' तक'+
+  ((sh.bills||[]).length?' + '+sh.bills.length+' स्कैन बिल ('+sh.bills.map(x=>esc(x.vendor)+' '+esc(x.date)).join(" · ")+')':'')+'</div>';
+ if(s.final) h+=sec('<span class="ok">✓ सिस्टम सूची पक्की '+esc(s.final.hm)+' ('+esc(s.final.by_label)+') · '+s.final.n_lines+' दवा</span>');
+ else if(can) h+=sec('<div class="muted">आप या डॉक्टर साहब — जो पहले करे</div><button class="btn primary opk" data-lab="पक्की? दोबारा दबाइए" onclick=\'s5two(this,'+oesc(JSON.stringify({do:"final"}))+')\'>सिस्टम सूची पक्की करो</button>');
+ if(!s.final){
+  h+=(s10wide()?s10table(s,can):s.suppliers.map(b=>s5block(b,can)).join(""));   /* S1010: one table on a PC */
+  if(can) h+='<span class="btn" style="display:block;text-align:center;border-style:dashed;margin:8px 0" onclick="s5addOpen()">+ दवा जोड़ो (सिस्टम सूची में)</span>';
+  if(can) h+='<button class="btn primary opk" style="display:block;width:100%;margin:6px 0 14px" data-lab="पक्की? दोबारा दबाइए" onclick=\'s5two(this,'+oesc(JSON.stringify({do:"final"}))+')\'>सिस्टम सूची पक्की करो</button>';   /* S1010: also at the end of the list */
+ }
+ return h;
+}
+function s5addOpen(){S5ADD=true; oaddOpen();}
+const _s5oaddClose=oaddClose; oaddClose=function(){S5ADD=false; _s5oaddClose();};
+const _s5oaddPick=oaddPick; oaddPick=async function(i,x){
+ if(!S5ADD) return _s5oaddPick(i,x);
+ try{const j=await post(OU+"/sys",{do:"add",item:x.item,supplier_norm:x.supplier_norm||""}); OJ=j; oaddClose(); renderOrder(); toast("जोड़ी — "+x.item);}
+ catch(e){toast(""+e);}
+};
+/* ---- S1005 end ---- */
+/* ---- S1027_ORDER_CROSSCHECK (01-Dec-2026, Sanjeevni session 583; D1193, D1194 -- K-B1, mock-up v7 "ok" 06:16 IST): on an order day with
+   no Marg sheet of today (the payload's `road`), Darpan works the system's order here and his OK sends it: the red line, Pehle ye faisle,
+   the list (− / + / ✕ / add, as S1005/S1010; a table on a PC), OK karo, Print karo, the two folds. After the OK: one green line. Two taps
+   for every decision and the OK (no dialog). Any other day, or any fault here: the tab exactly as before. ---- */
+(function(){try{const st=document.createElement("style");st.textContent=
+ ".k27box{border-radius:14px;padding:12px;margin:10px 0;font-weight:700;font-size:16px}"+
+ ".k27box.red{border:2px solid #b3261e;color:#b3261e;background:#fff}.k27box.done{border:2px solid #2e6b34;color:#2e6b34;background:#ecfaf3}"+
+ ".btn.k27ok{display:block;width:100%;margin:12px 0 6px}.btn.k27ok[disabled]{opacity:.5}"+
+ ".btn.k27pr{display:block;text-align:center;margin:6px 0 12px;text-decoration:none;color:#1c1c1c;box-sizing:border-box}"+
+ ".k27q{display:flex;justify-content:space-between;gap:8px}";document.head.appendChild(st);}catch(e){}})();
+let K27ARM=null, K27FO={a:false,t:false};
+function k27two(b,fn){
+ if(b.dataset.busy) return;
+ if(K27ARM!==b){
+  if(K27ARM&&K27ARM.isConnected){K27ARM.innerHTML=K27ARM.dataset.t;K27ARM.classList.remove("arm");}
+  b.dataset.t=b.dataset.t||b.innerHTML; b.innerHTML=b.dataset.lab||(b.dataset.t+" — dobara dabaiye"); b.classList.add("arm"); K27ARM=b;
+  setTimeout(()=>{if(K27ARM===b){b.innerHTML=b.dataset.t;b.classList.remove("arm");K27ARM=null;}},4000); return;
+ }
+ K27ARM=null; b.dataset.busy="1"; fn();
+}
+async function k27dec(body){try{const j=await post(OU+"/d1053",body); OJ=j; renderOrder(); toast("✓ Ho gaya");}catch(e){toast(""+e); loadOrder();}}
+async function k27ok(){try{const j=await post(OU+"/sys",{do:"final"}); OJ=j; renderOrder(); toast("✓ Order OK — reception ko gaya");}catch(e){toast(""+e); loadOrder();}}
+function k27btn(label,body,cls){return '<button class="btn sm d53 '+(cls||"")+'" onclick=\'k27two(this,function(){k27dec('+oesc(JSON.stringify(body))+')})\'>'+esc(label)+'</button>';}
+function k27faisle(d){
+ const w=d.wrong||[], n=d.old.length+d.raised.length; if(!n&&!w.length) return "";   /* S1083: a bill line is flagged, never a decision before the OK */
+ let s=n?'<div class="d53t">Pehle ye faisle ('+n+')</div>':'', t='';
+ d.old.forEach(o=>{const b={do:"decide",kind:o.kind,ref:o.ref};
+  s+='<div class="d53q" data-kind="'+esc(o.kind)+'" data-ref="'+esc(o.ref)+'"><div class="d53i">'+esc(o.item)+' · '+esc(o.qty_en||o.qty)+'</div>'+
+   '<div class="muted">'+esc(o.vendor)+' · order '+esc(o.day)+' · '+(o.age||0)+' din</div>'+
+   (o.said?'<div class="d53said">Reception ('+esc(o.said.by)+') '+esc(o.said.at)+': dealer ke paas nahi</div>':'')+
+   '<div>'+k27btn("Aaj ke order mein jodo",Object.assign({act:"add"},b),"primary")+k27btn("Out of stock → Doctor sahab",Object.assign({act:"na"},b),"d53w")+
+   k27btn("Abhi nahi chahiye",Object.assign({act:"later"},b),"")+'</div></div>';});
+ d.raised.forEach(r=>{const b={do:"decide",qid:r.id};
+  s+='<div class="d53q" data-qid="'+r.id+'"><div class="d53i">'+esc(r.item)+' · '+esc(r.qty_en||r.qty)+'</div><div class="muted">'+esc(r.vendor)+'</div>'+
+   '<div class="d53said">Reception: dealer ke paas nahi</div>'+
+   '<div>'+k27btn("Rehne do, order mein",Object.assign({act:"keep"},b),"primary")+k27btn("Out of stock → Doctor sahab",Object.assign({act:"na"},b),"d53w")+
+   k27btn("Is baar hatao",Object.assign({act:"remove"},b),"")+'</div></div>';});
+ w.forEach(x=>{t+='<a class="d53q" style="display:block;color:inherit;text-decoration:none" href="'+esc(x.url)+'"><div class="k27q"><span>'+(/बिना ऑर्डर/.test(x.what||"")?"Bina order aaya":"Bill mein farak")+' — <b>'+esc(x.item)+'</b> · '+esc(x.vendor)+'</span><b>kholo ▸</b></div></a>';});
+ return (n?'<div class="d53box" id="k27faisle">'+s+'</div>':'')+(t?'<div class="d53box" id="k27bills"><div class="d53t">Bina order / farak wale bill ('+w.length+') — dekhiye</div>'+t+'</div>':'');
+}
+function k27folds(){
+ const f=OFLOW; if(!f) return "";
+ let s='<details class="oflow" id="k27aana"'+(K27FO.a?' open':'')+' ontoggle="if(this.isConnected)K27FO.a=this.open"><summary><b>Dealer se aana baaki ('+f.rows.length+')</b></summary>';
+ f.rows.forEach(r=>{s+='<div class="ofl"><b>'+esc(r.vendor)+'</b> · order '+esc(r.day)+(r.status==="late"?' <span class="badge bad">late</span>':'')+
+  '<div>'+r.items.map(i=>esc(i.item)+(i.qty?' <span class="muted">('+esc(i.qty)+')</span>':'')).join(", ")+'</div></div>';});
+ s+='</details><details class="oflow" id="k27oos"'+(K27FO.t?' open':'')+' ontoggle="if(this.isConnected)K27FO.t=this.open"><summary><b>Out of stock / substitute ('+f.team.length+')</b></summary>';
+ f.team.forEach(t=>{s+='<div class="ofl"><b>'+esc(t.item)+'</b> · '+esc(t.vendor)+(t.qty?' · '+esc(t.qty):'')+
+  '<div><span class="badge '+(t.kind==="sub"?'ok':'bad')+'">'+(t.kind==="sub"?'Substitute aaya':'Out of stock')+'</span>'+(t.word?' <span class="badge amber">'+esc(t.word)+'</span>':'')+'</div></div>';});
+ return s+'</details>';
+}
+function k27render(){
+ const j=OJ, d=j.d1053, r=j.road, s=j.sysorder||{};
+ if(j.frozen){el("order").innerHTML=sec('<span class="bad">दवा का ऑर्डर अभी बंद है</span>'); el("obar").style.display="none"; return;}
+ const ro=OWNER_RO||j.me==="owner";
+ let h="";
+ if(r.mode==="ok"){
+  const k=r.ok||{};
+  h+='<div class="k27box done" id="k27done">✓ Aaj ka order OK — '+(k.n_lines||0)+' dawa'+(k.at?' · '+esc(k.at):'')+'</div>';
+  h+=k27faisle(d);
+  if(d.sent&&d.sent.length) h+='<details class="oflow" id="d53sent"><summary><b>भेजा गया — माल आने तक ('+d.sent.length+')</b></summary>'+
+   d.sent.map(x=>'<div class="ofl"><b>'+esc(x.vendor)+'</b> · '+x.n+' दवा<div class="ok">'+esc(x.word)+'</div>'+(x.due?'<div class="'+(x.late?'amber':'muted')+'">'+(x.late?'लेट — '+esc(x.due)+' तक आना था':'माल '+esc(x.due)+' शाम तक')+'</div>':'')+'</div>').join("")+'</details>';
+ }else if(!s.opened){
+  h+=sec('<div class="row"><span class="k">System ka order '+esc(otime(s.list_time))+' baje aayega.</span></div>');
+ }else{
+  h+='<div class="k27box red" id="k27red">⏳ Abhi OK nahi hua — order kisi dealer ko nahi gaya</div>';
+  h+='<div class="ohead"><b style="font-size:17px">System ka order — '+esc(s.weekday||"")+' '+esc(String(s.ddmmyyyy||"").slice(0,5))+'</b><div class="muted">'+(s.n_suppliers||0)+' dealer · '+(s.n_lines||0)+' dawa</div></div>';
+  h+=k27faisle(d);
+  const can=!!s.can_edit&&!ro;
+  h+=(s10wide()?s10table(s,can):(s.suppliers||[]).map(b=>s5block(b,can)).join(""));
+  if(can) h+='<span class="btn" id="k27add" style="display:block;text-align:center;border-style:dashed;margin:8px 0" onclick="s5addOpen()">🔍 + Dawa jodo — naam likhein…</span>';
+  if(!ro){
+   if(r.pending) h+='<button class="btn opk k27ok" id="k27ok" disabled>✓ OK karo (pehle '+(r.pending>0?r.pending+' ':'')+'faisle)</button>';
+   else if(r.can_ok) h+='<button class="btn primary opk k27ok" id="k27ok" data-lab="✓ OK karo — dobara dabaiye" onclick="k27two(this,k27ok)">✓ OK karo — order aage bhejo</button>';
+  }
+  h+='<a class="btn k27pr" id="k27print" href="/finance/darpan/kal/order/sheet" target="_blank" rel="noopener">🖨 Print karo (sirf dekhne ke liye)</a>';
+ }
+ h+=sellFirst(j)+k27folds();
+ el("order").innerHTML=h; el("obar").style.display="none";
+}
+const _k27renderOrder=renderOrder;
+renderOrder=function(){
+ if(OJ&&OJ.d1053&&OJ.road&&(OJ.road.mode==="system"||OJ.road.mode==="ok")){try{k27render();return;}catch(e){console.error(e);}}
+ return _k27renderOrder();
+};
+/* ---- S1027 end ---- */
+load();
+if(location.hash==="#order") showTab(true);   /* S485: the 09:30 notice lands on the tab */
+window.addEventListener("hashchange",function(){if(location.hash==="#order")showTab(true);});   /* S958: also when the page is already open */
+try{if(navigator.serviceWorker){navigator.serviceWorker.addEventListener("message",function(e){var d=e.data||{};if(d.kind!=="s958_nav"||typeof d.url!=="string"||d.url.indexOf("/finance/")!==0)return;var p=d.url.split("#");if(p[0]===location.pathname){if(p[1]){location.hash="#"+p[1];}if(p[1]==="order")showTab(true);load();}else{location.href=d.url;}});navigator.serviceWorker.startMessages&&navigator.serviceWorker.startMessages();}}catch(e){}   /* S958 */
+</script>
+<script>
+/* ---- S1014_RETURNS_DESK (30-Nov-2026, D1155 a): "डीलर को वापसी" at the foot of the order tab -- Darpan sets a medicine aside for return
+   (medicine · its batch, so its dealer · whole packs · a reason) and prints the dealer's A5 slip. The doors are /finance/porders/api/preturn
+   (purchase_return.py). Two taps for ✕ (no dialog). Any fault: the tab exactly as before. ---- */
+(function(){
+ const PU="/finance/porders/api/preturn"; let PS=null, PARM=null, PPICK=null, PBT=null, PRS=null, PT=null, PFORM=false, PH=[], PQ="";
+ function pe(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ function pym(e){const m=String(e||"").match(/(\d{1,2})\/(\d{2,4})/);if(!m)return 999999;let y=+m[2];if(y<100)y+=2000;return y*100+(+m[1]);}
+ async function pload(){try{const r=await fetch(PU+"?lang=hi",{credentials:"same-origin"});const j=await r.json();PS=(r.ok&&j&&j.ok)?j:null;}catch(e){PS=null;}pdraw();}
+ async function ppost(b,btn){if(btn)btn.disabled=true;
+  try{const r=await fetch(PU+"/act?lang=hi",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok){if(typeof toast==="function")toast(j.message||("HTTP "+r.status));if(btn)btn.disabled=false;return false;}
+   if(typeof toast==="function")toast("✓ हो गया");await pload();return true;}catch(e){if(typeof toast==="function")toast(""+e);if(btn)btn.disabled=false;return false;}}
+ window.pr14two=function(b,body){if(PARM!==b){if(PARM&&PARM.isConnected){PARM.textContent=PARM.dataset.t;PARM.classList.remove("arm");}
+  b.dataset.t=b.dataset.t||b.textContent;b.textContent="हटाएँ? दोबारा दबाइए";b.classList.add("arm");PARM=b;
+  setTimeout(()=>{if(PARM===b){b.textContent=b.dataset.t;b.classList.remove("arm");PARM=null;}},4000);return;}PARM=null;ppost(body,b);};
+ function pbox(){const o=document.getElementById("order");if(!o)return null;let x=document.getElementById("pr1014");if(!x||x.parentNode!==o){x=document.createElement("div");x.id="pr1014";o.appendChild(x);}return x;}
+ function pdraw(){const x=pbox();if(!x)return;if(!PS||!PS.on){x.innerHTML="";return;}
+  const n=PS.open.length;let h='<details id="pr14d" style="margin:14px 0;background:#fff;border:1px solid #D7DBDF;border-radius:12px;padding:10px 12px"'+((n||PFORM)?' open':'')+'>'+
+  '<summary style="font-weight:700;font-size:16px;cursor:pointer;min-height:32px">डीलर को वापसी'+(n?' ('+n+')':'')+'</summary>';
+  h+='<div id="pr14f">'+(PFORM?pform():'<button type="button" class="btn primary" style="margin:8px 0" onclick="pr14open()">+ वापसी जोड़ें</button>')+'</div>';
+  PS.open.forEach(r=>{h+='<div style="border-top:1px solid #E3E6EA;padding:8px 0"><div><b>'+pe(r.rno)+' · '+pe(r.supplier)+'</b> · ₹'+pe(r.value)+(r.slip?' <span class="muted">· प्रिंट '+pe(r.slip)+'</span>':'')+'</div>';
+   r.lines.forEach(l=>{h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0"><span><b>'+pe(l.item)+'</b> · '+l.qty+' '+pe(l.unit)+' · '+pe(l.reason_label)+
+    '<span class="muted"> · '+pe(l.batch)+' · '+pe(l.expiry)+'</span></span>'+(r.slip?'':'<span class="btn sm" onclick=\'pr14two(this,{do:"remove",line:'+l.id+'})\'>✕</span>')+'</div>';});
+   h+='<a class="btn primary" style="display:inline-block;margin-top:6px;text-decoration:none" href="'+pe(r.slip_url)+'?print=1">वापसी पर्ची प्रिंट करें (A5)</a></div>';});
+  /* S1081 (02-Dec-2026, the owner 14:29): the returns the dealer's man picked up in the last 7 days -- read only, under the open ones */
+  try{const lim=Date.now()-7*86400000;const pk=(PS.picked||[]).filter(r=>{const t=Date.parse(String(r.picked_at||'').slice(0,19));return !isNaN(t)&&t>=lim;});
+   if(pk.length){h+='<div style="border-top:2px solid #E3E6EA;margin-top:8px;padding-top:6px;font-weight:700">ले गए ('+pk.length+')</div>';
+    pk.forEach(r=>{h+='<div style="border-top:1px solid #E3E6EA;padding:6px 0"><div><b>'+pe(r.rno)+' · '+pe(r.supplier)+'</b> · ₹'+pe(r.value)+' <span class="muted">· ले गए '+pe(r.picked)+'</span></div>';
+     (r.lines||[]).forEach(l=>{h+='<div style="padding:2px 0"><b>'+pe(l.item)+'</b> · '+l.qty+' '+pe(l.unit)+' <span class="muted">· '+pe(l.batch)+'</span></div>';});h+='</div>';});}}catch(e){}
+  if(n)h+='<div style="background:#FFF4E5;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:6px">डीलर का आदमी माल ले जाए तो पर्ची पर उसका नाम और साइन कराएँ । पर्ची रिसेप्शन को दें — शाम के बिलों के साथ स्कैन होगी ।</div>';
+  x.innerHTML=h+'</details>';
+  const q=document.getElementById("pr14q");if(q){q.value=PQ;q.addEventListener("input",function(){clearTimeout(PT);const v=this.value;PQ=v;PT=setTimeout(()=>pfind(v),250);});}}
+ function pform(){let h='<div style="margin:8px 0;border:2px solid #0F5F5F;border-radius:12px;padding:10px">';
+  if(!PPICK){h+='<input class="big" id="pr14q" style="text-align:left;font-size:18px;width:100%" placeholder="दवा के पहले 3 अक्षर" autocomplete="off" autocapitalize="characters">'+
+   '<div id="pr14h">'+PH.map((x,i)=>'<div class="ohit" style="padding:8px 4px;border-bottom:1px solid #E3E6EA;cursor:pointer" onclick="pr14pick('+i+')"><b>'+pe(x.item)+'</b> <span class="muted">'+pe(x.packing)+(x.shelf?' · दुकान में '+pe(x.shelf):'')+'</span></div>').join("")+'</div>';}
+  else{h+='<div><b>'+pe(PPICK.item)+'</b> <span class="muted">'+pe(PPICK.packing)+(PPICK.shelf?' · दुकान में '+pe(PPICK.shelf):'')+'</span> <span class="btn sm" onclick="pr14back()">बदलें</span></div>'+
+   '<div class="muted" style="margin-top:6px">कौन सा batch? (डीलर वही जिसने यह batch भेजा)</div>';
+   PPICK.batches.forEach((b,i)=>{const on=b===PBT;h+='<div onclick="pr14bt('+i+')" style="padding:8px;margin:4px 0;border-radius:10px;cursor:pointer;border:'+(on?'2px solid #0F5F5F;background:#E8F1F0':'1px solid #D7DBDF')+'">'+
+    pe(b.batch||"—")+' · Exp '+pe(b.expiry)+'<div><b>'+pe(b.supplier)+'</b> <span class="muted">· बिल '+pe(b.bill_no)+' '+pe(b.bill_date.slice(8,10)+"-"+b.bill_date.slice(5,7))+'</span></div></div>';});
+   h+='<div style="margin-top:8px">कितने '+(pupk(PPICK.packing)>1?'पत्ते':'नग')+'? <input class="big" id="pr14n" inputmode="numeric" style="width:100px;font-size:18px"></div>'+
+   '<div class="muted" style="margin-top:8px">क्यों?</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+   (PS.reasons||[]).map(r=>'<span class="btn" onclick="pr14rs(\''+r.k+'\')" style="min-height:44px;display:flex;align-items:center;justify-content:center;'+(PRS===r.k?'background:#0F5F5F;color:#fff':'')+'">'+pe(r.label)+'</span>').join("")+'</div>'+
+   '<span class="btn primary" style="display:block;text-align:center;margin-top:10px" onclick="pr14save(this)">वापसी के डिब्बे में रखी</span>';}
+  return h+'<span class="btn sm" style="margin-top:8px;display:inline-block" onclick="pr14close()">बंद करें</span></div>';}
+ function pupk(p){const s=String(p||"").toUpperCase().replace(/\s/g,"");let m=s.match(/^(\d+)\*(\d+)/);if(m)return (+m[1])*(+m[2]);m=s.match(/^(\d+)(S|TAB|TABS|CAP|CAPS)$/);return m?+m[1]:1;}
+ async function pfind(v){if(String(v).trim().length<2){PH=[];const hh=document.getElementById("pr14h");if(hh)hh.innerHTML="";return;}
+  try{const r=await fetch(PU+"/items?q="+encodeURIComponent(v),{credentials:"same-origin"});const j=await r.json();PH=j.hits||[];}catch(e){PH=[];}
+  const hh=document.getElementById("pr14h");if(hh)hh.innerHTML=PH.length?PH.map((x,i)=>'<div class="ohit" style="padding:8px 4px;border-bottom:1px solid #E3E6EA;cursor:pointer" onclick="pr14pick('+i+')"><b>'+pe(x.item)+'</b> <span class="muted">'+pe(x.packing)+(x.shelf?' · दुकान में '+pe(x.shelf):'')+'</span></div>').join(""):'<div class="muted">इस नाम की कोई ख़रीद नहीं मिली</div>';}
+ function pkeep(f){const n=document.getElementById("pr14n");const v=n?n.value:"";f();pdraw();const m=document.getElementById("pr14n");if(m)m.value=v;}
+ window.pr14open=function(){PFORM=true;PPICK=null;PBT=null;PRS=null;PH=[];PQ="";pdraw();const q=document.getElementById("pr14q");if(q)q.focus();};
+ window.pr14close=function(){PFORM=false;PPICK=null;pdraw();};
+ window.pr14back=function(){PPICK=null;PBT=null;PRS=null;pdraw();};
+ window.pr14pick=function(i){PPICK=PH[i];PBT=PPICK.batches.slice().sort((a,b)=>pym(a.expiry)-pym(b.expiry))[0];PRS=null;pdraw();};
+ window.pr14bt=function(i){pkeep(()=>{PBT=PPICK.batches[i];});};
+ window.pr14rs=function(k){pkeep(()=>{PRS=k;});};
+ window.pr14save=async function(b){const n=parseInt((document.getElementById("pr14n")||{}).value,10);
+  if(await ppost({do:"add",item:PPICK.item,batch:PBT.batch,sup:PBT.sup,qty:n,reason:PRS},b)){PFORM=false;PPICK=null;pdraw();}};
+ try{const _ro=window.renderOrder;if(typeof _ro==="function"){window.renderOrder=function(){const r=_ro.apply(this,arguments);try{pdraw();}catch(e){}return r;};}
+  const _lo=window.loadOrder;if(typeof _lo==="function"){window.loadOrder=function(){const r=_lo.apply(this,arguments);pload();return r;};}
+  if(document.body.classList.contains("otab"))pload();}catch(e){}   /* landed on the order tab (#order) before this block: load once (cold review S1) */
+})();
+</script>
+<script>
+/* ---- S1033_ORDER_SHEET_CHECK (01-Dec-2026, Sanjeevni session 585; K-B2, D1193, D1197 -- mock-up v7 B1 / B2 / C): Darpan's Marg sheet of
+   today checked against the record before his OK (the payload's `xs`, mode "check"): Pehle ye faisle, the lines to check, the dealers
+   not due today, the system's extras (nothing ticked), one OK. A sheet taken after the day's first OK is the extra order (screen C):
+   only medicines not already ordered, his OK sends them. Two taps for Hatao and every OK (no dialog). Any fault: the tab as before. ---- */
+(function(){try{const st=document.createElement("style");st.textContent=
+ ".k33t{font-weight:700;font-size:17px;margin:14px 0 6px}"+
+ ".k33c{border:2px solid #d98a2b;background:#fff6e0;border-radius:12px;padding:10px;margin:8px 0}"+
+ ".k33hi{background:#fff2a8;border-radius:6px;padding:3px 6px;margin:5px 0;font-weight:700;display:inline-block}"+
+ ".k33x{border:2px solid #5da9e9;background:#eef6fd;border-radius:12px;padding:6px 10px;margin:8px 0}"+
+ ".k33l{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #d8e6f3;font-size:16px}.k33l:last-child{border-bottom:0}"+
+ ".k33l input{width:24px;height:24px;flex:none}.k33in{width:90px;font-size:16px;padding:6px;border:1px solid #b9b9b9;border-radius:8px}"+
+ ".k33row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}"+
+ "@media(min-width:900px){.k33grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}";document.head.appendChild(st);}catch(e){}})();
+async function k33post(body,msg){try{const j=await post(OU+"/x",body); OJ=j; renderOrder(); toast(msg||"✓ Ho gaya");}catch(e){toast(""+e); loadOrder();}}
+async function k33final(){try{const j=await post(OU+"/d1053",{do:"final"}); OJ=j; renderOrder(); toast("✓ Order OK — reception ko gaya");}catch(e){toast(""+e); loadOrder();}}
+function k33count(lid){const i=document.getElementById("k33g"+lid); const v=i?i.value.trim():""; if(!v){toast("Ginti likhiye — jaise 3:4"); return;} k33post({do:"cover",line_id:lid,answer:"count",value:v},"✓ Ginti likh li");}
+function k33cover(c,ro){
+ let s='<div class="k33c" data-line="'+c.line_id+'"><div><b>'+esc(c.item)+'</b> · '+esc(c.vendor)+' · '+esc(c.qty)+'</div><div class="k33hi">'+esc(c.text)+'</div>';
+ if(!ro) s+='<div class="k33row"><button class="btn sm primary" onclick=\'k33post({do:"cover",line_id:'+c.line_id+',answer:"ok"})\'>✓ Theek hai</button>'+
+  '<span>Gina: <input class="k33in" id="k33g'+c.line_id+'" inputmode="decimal" placeholder="3:4"> <button class="btn sm" onclick="k33count('+c.line_id+')">Likho</button></span>'+
+  '<button class="btn sm d53w" data-lab="✕ Hatao — dobara dabaiye" onclick=\'k27two(this,function(){k33post({do:"cover",line_id:'+c.line_id+',answer:"remove"},"✓ Hata di")})\'>✕ Hatao</button></div>';
+ return s+'</div>';
+}
+function k33due(g,ro){
+ let s='<div class="k33c" data-sn="'+esc(g.supplier_norm)+'"><div><b>'+esc(g.vendor)+'</b>: '+esc(g.next_word)+'</div>';
+ g.lines.forEach(l=>{s+='<div class="k33hi">'+esc(l.item)+' · '+esc(l.qty)+(l.days!=null?' · stock ~'+l.days+' din':'')+'</div><br>';});
+ if(!ro){const b={do:"due",supplier_norm:g.supplier_norm,sheet_id:g.sheet_id};
+  s+='<div class="k33row"><button class="btn sm primary" onclick=\'k33post('+oesc(JSON.stringify(Object.assign({answer:"today"},b)))+')\'>Aaj hi bhejo</button>'+
+   '<button class="btn sm" onclick=\'k33post('+oesc(JSON.stringify(Object.assign({answer:"later"},b)))+',"✓ '+esc(g.next_word)+' ko jayegi")\'>'+esc(g.next_word)+' ko</button></div>';}
+ return s+'</div>';
+}
+function k33extras(x,ro){
+ const ex=x.extras||[]; if(!ex.length) return "";
+ const one=e=>'<label class="k33l"><input type="checkbox" '+(e.ticked?'checked ':'')+(ro?'disabled ':'')+'onchange=\'k33post({do:"tick",id:'+e.id+',on:this.checked})\'><span><b>'+esc(e.item)+'</b> — '+esc(e.qty)+' · '+esc(e.vendor)+'</span></label>';
+ let s='<div class="k33t">System ki '+ex.length+' aur dawa — reorder chahiye</div><div class="k33x" id="k33extras">'+ex.slice(0,3).map(one).join("");
+ if(ex.length>3) s+='<details'+(window.K33MORE?' open':'')+' ontoggle="window.K33MORE=this.open"><summary><b>… '+(ex.length-3)+' aur ▸</b></summary>'+ex.slice(3).map(one).join("")+'</details>';
+ return s+'</div>';
+}
+function k33C(e,d,ro){
+ let s='<div class="k33t">Extra order — '+esc(e.at)+'</div><div class="k33c" id="k33extra">';
+ e.lines.forEach(l=>{s+='<label class="k33l"><input type="checkbox" '+(l.on?'checked ':'')+(ro?'disabled ':'')+'onchange=\'k33post({do:"xline",line_id:'+l.line_id+',on:this.checked})\'><span><b>'+esc(l.item)+'</b> — '+esc(l.qty)+' · '+esc(l.vendor)+'</span></label>';});
+ s+='</div>';
+ if(!ro){const q=(e.road==="marg"&&d)?(d.pending||0):0;
+  if(q) s+='<button class="btn opk k27ok" disabled>✓ OK (pehle '+q+' faisle)</button>';
+  else if(e.n>0) s+='<button class="btn primary opk k27ok" id="k33xok" data-lab="✓ OK — dobara dabaiye" onclick=\'k27two(this,'+(e.road==="darpan"?'function(){k33post({do:"xok"},"✓ Extra order reception ko gaya")}':'k33final')+')\'>✓ OK — ye '+e.n+' dawa bhi bhejo</button>';}
+ return s;
+}
+function k33check(){
+ const j=OJ, d=j.d1053, x=j.xs, ro=OWNER_RO||j.me==="owner";
+ if(j.frozen){el("order").innerHTML=sec('<span class="bad">दवा का ऑर्डर अभी बंद है</span>'); el("obar").style.display="none"; return;}
+ let h='<div class="k27box red" id="k33red">⏳ Abhi OK nahi hua — order kisi dealer ko nahi gaya</div>';
+ h+=k27faisle(d);
+ const cov=(x.cover||[]).filter(c=>!c.answer), due=(x.due||[]).filter(g=>!g.answer), n1=cov.length+due.length;
+ if(n1) h+='<div class="k33t">Aapki sheet — '+n1+' line check karein</div><div class="k33grid" id="k33check">'+cov.map(c=>k33cover(c,ro)).join("")+due.map(g=>k33due(g,ro)).join("")+'</div>';
+ h+=k33extras(x,ro);
+ if(!ro){
+  const his=x.n_cards||0, t=x.n_ticked||0, q=d.pending||0;
+  const lab=(x.extras||[]).length?'✓ OK — '+his+' + '+t+' tick wali = '+(his+t)+' dawa':'✓ OK — '+his+' dawa';
+  if(q) h+='<button class="btn opk k27ok" id="k33ok" disabled>✓ OK (pehle '+q+' faisle)</button>';
+  else h+='<button class="btn primary opk k27ok" id="k33ok" data-lab="✓ OK — dobara dabaiye" onclick="k27two(this,k33final)">'+esc(lab)+'</button>';
+ }
+ h+=sellFirst(j)+k27folds();
+ el("order").innerHTML=h; el("obar").style.display="none";
+}
+function k33extraMarg(){
+ const j=OJ, d=j.d1053, x=j.xs, ro=OWNER_RO||j.me==="owner";
+ if(j.frozen){el("order").innerHTML=sec('<span class="bad">दवा का ऑर्डर अभी बंद है</span>'); el("obar").style.display="none"; return;}
+ let h='<div class="k27box done" id="k33done">✓ Aaj ka order OK'+(x.ok_at?' · '+esc(x.ok_at):'')+'</div>';
+ h+=k27faisle(d);
+ x.extra.forEach(e=>{h+=k33C(e,d,ro);});
+ if(d.sent&&d.sent.length) h+='<details class="oflow" id="d53sent"><summary><b>भेजा गया — माल आने तक ('+d.sent.length+')</b></summary>'+
+  d.sent.map(s=>'<div class="ofl"><b>'+esc(s.vendor)+'</b> · '+s.n+' दवा<div class="ok">'+esc(s.word)+'</div></div>').join("")+'</details>';
+ h+=sellFirst(j)+k27folds();
+ el("order").innerHTML=h; el("obar").style.display="none";
+}
+const _k33renderOrder=renderOrder;
+renderOrder=function(){
+ try{
+  const x=OJ&&OJ.d1053&&OJ.xs, rm=OJ&&OJ.road&&OJ.road.mode;
+  if(x&&x.mode==="check"&&rm!=="system"&&rm!=="ok"){k33check();return;}
+  if(x&&x.extra&&x.extra.length){
+   if(rm==="ok"){_k33renderOrder(); const b=document.getElementById("k27done"); if(b){const ro=OWNER_RO||OJ.me==="owner"; b.insertAdjacentHTML("afterend",x.extra.map(e=>k33C(e,null,ro)).join(""));} return;}
+   if(!rm){k33extraMarg();return;}
+  }
+ }catch(e){console.error(e);}
+ return _k33renderOrder();
+};
+/* ---- S1033 end ---- */
+</script>
+<script>
+/* ---- S1127_DARPAN_TAB_BOOK (06-Dec-2026, S630; plan v2 step 4 K4b-1, page 'darpan'; board v2.1 screen 1): when the tab's answer carries
+   `book`, the order tab is ONE list -- each dealer's lines with stock, days, what is on the way and the last purchase; the dealer's
+   lines still open from an earlier day under it (Out of stock the one tap); − / + / ✕; + दवा जोड़ो with stock and the dealer by itself;
+   one OK (order_d1053's final). No explanation lines. Any fault: the tab exactly as before. ---- */
+(function(){
+ const BU="/finance/darpan/kal/api/order";
+ let B27ARM=null, B27ADD=false;
+ function e27(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ function j27(o){return e27(JSON.stringify(o));}
+ function facts(l){
+  const a=[];
+  if(l.stock!=="") a.push('Stock <b>'+e27(l.stock)+'</b>');
+  if(l.no_sale) a.push('बिक्री नहीं'); else if(l.days===0) a.push('<span class="bad">खत्म</span>'); else if(l.days!=null) a.push('~'+l.days+' din');
+  a.push(l.coming?'<b>'+e27(l.coming)+' aa rahe</b> ('+e27(l.coming_day)+')':'कुछ नहीं आ रहा');
+  if(l.last) a.push('पिछली बार '+e27(l.last)+' '+e27(l.last_day));
+  return a.join(' · ');
+ }
+ window.b27two=function(b,body,path){
+  if(b.dataset.busy) return;
+  if(B27ARM!==b){
+   if(B27ARM&&B27ARM.isConnected){B27ARM.innerHTML=B27ARM.dataset.t;B27ARM.classList.remove("arm");}
+   b.dataset.t=b.dataset.t||b.innerHTML; b.innerHTML=b.dataset.t+" — दोबारा दबाइए"; b.classList.add("arm"); B27ARM=b;
+   setTimeout(()=>{if(B27ARM===b){b.innerHTML=b.dataset.t;b.classList.remove("arm");B27ARM=null;}},4000); return;
+  }
+  B27ARM=null; b.dataset.busy="1"; window.b27post(body,path);
+ };
+ window.b27post=async function(body,path){
+  try{const j=await post(BU+(path||"/book"),body); OJ=j; renderOrder();
+   toast(body.do==="final"?"✓ OK — रिसेप्शन ऑर्डर भेजेगी":(body.do==="add"?"✓ जोड़ी — "+(j.book_done&&j.book_done.item||""):"✓ हो गया"));}
+  catch(e){toast(""+e); loadOrder();}
+ };
+ function line(d,l,can){
+  const k={sn:d.sn,src:l.src,ref:l.ref,item:l.item};
+  let tags=(l.sheet?' <span class="badge">आपकी sheet</span>':'')+(l.added?' <span class="badge ok">जोड़ी</span>':'')+(l.carried?' <span class="badge amber">पिछला</span>':'')+
+   (l.qid?' <span class="badge amber">रिसेप्शन: डीलर के पास नहीं</span>':'');
+  let q='<b class="oq">'+e27(l.qty_text)+'</b>';
+  if(can) q='<span class="btn sm" onclick=\'b27post('+j27(Object.assign({do:"qty",delta:-1},k))+')\'>−</span> '+q+
+   ' <span class="btn sm" onclick=\'b27post('+j27(Object.assign({do:"qty",delta:1},k))+')\'>+</span>'+
+   ' <span class="btn sm" onclick=\'b27two(this,'+j27(Object.assign({do:"remove"},k))+')\'>✕</span>';
+  return '<div class="oln b27l"><div class="oit"><b>'+e27(l.item)+'</b>'+tags+'<div class="muted">'+facts(l)+'</div></div><div class="oqt">'+q+'</div></div>';
+ }
+ function pend(d,ro){
+  if(!d.pending||!d.pending.length) return "";
+  const by={}; d.pending.forEach(p=>{(by[p.day]=by[p.day]||[]).push(p);});
+  return Object.keys(by).sort((a,b)=>a.split("-").reverse().join("")<b.split("-").reverse().join("")?-1:1).map(day=>
+   '<div class="b27p"><b>Ordered on '+e27(day)+' — not yet received</b>'+by[day].map(p=>'<div class="muted">'+e27(p.item)+' · '+e27(p.qty)+' · '+p.age+' din'+
+    (ro?'':' <span class="btn sm" onclick=\'b27two(this,'+j27({do:"oos",oid:p.oid,lid:p.lid})+')\'>Out of stock</span>')+'</div>').join("")+'</div>').join("");
+ }
+ function bookRender(){
+  const j=OJ, B=j.book, d=j.d1053, ro=OWNER_RO||j.me==="owner"||!B.can;
+  if(j.frozen){el("order").innerHTML=sec('<span class="bad">दवा का ऑर्डर अभी बंद है</span>'); el("obar").style.display="none"; return;}
+  let h='<div class="ohead" id="b27head"><b>आज का ऑर्डर</b> · '+e27(B.day_text)+(d.sheet.present?' · Marg sheet '+e27(d.sheet.at):'')+'</div>';
+  if(B.locked) h+='<div class="k27box done" id="b27ok">✓ OK — '+e27(B.day_text)+' '+e27(B.ok_at)+(B.ok_by?' ('+e27(B.ok_by)+')':'')+'</div>';
+  try{const x=j.xs; if(x&&x.mode==="check"&&typeof k33due==="function"){const due=(x.due||[]).filter(g=>!g.answer); if(due.length) h+='<div class="k33grid" id="b27due">'+due.map(g=>k33due(g,OWNER_RO||j.me==="owner")).join("")+'</div>';}}catch(e){console.error(e);}
+  B.dealers.forEach(D=>{
+   const can=!ro&&D.open;
+   h+='<div class="osup b27d" data-sn="'+e27(D.sn)+'"><div class="ohead"><b>'+e27(D.short)+'</b> · '+D.lines.length+' दवा'+(D.open?'':' <span class="badge amber">WhatsApp लाइन में</span>')+'</div>'+
+    D.lines.map(l=>line(D,l,can)).join("")+pend(D,ro)+'</div>';
+  });
+  if(!B.dealers.length) h+=sec('<span class="muted">'+(d.sheet.present?'आज के ऑर्डर में कोई दवा नहीं':'आज की Marg सूची अभी नहीं आई')+'</span>');
+  if(B.others&&B.others.length) h+='<details class="oflow" id="b27others"><summary><b>Pending — दूसरे डीलर ('+B.others.reduce((n,D)=>n+D.pending.length,0)+')</b></summary>'+
+   B.others.map(D=>'<div class="ofl"><b>'+e27(D.short)+'</b>'+pend(D,ro)+'</div>').join("")+'</details>';
+  if(!ro){
+   h+='<div style="margin:10px 0" id="b27bar"><span class="btn" id="b27add" onclick="b27addOpen()">+ दवा जोड़ो</span> ';
+   if(d.sheet.present&&!d.final) h+='<button class="btn primary opk" id="b27fin" onclick=\'b27two(this,{do:"final"},"/d1053")\'>OK करो — पूरा ऑर्डर पक्का</button>';
+   h+='</div>';
+  }
+  if(d.wrong&&d.wrong.length) h+='<div class="d53box" id="d950wrong"><div class="d53t">बिना ऑर्डर / फ़र्क वाले बिल — देखिए ('+d.wrong.length+')</div>'+
+    d.wrong.map(w=>'<a class="d53q" style="display:block;color:inherit;text-decoration:none" href="'+e27(w.url)+'"><div class="d53i">'+e27(w.item)+'</div>'+
+     '<div class="muted">'+e27(w.vendor)+' · बिल '+e27(w.stamp)+' · '+e27(w.what)+'</div><div><b>खोलें → रख लो / वापस भेजो</b></div></a>').join("")+'</div>';
+  if(B.sent&&B.sent.length) h+='<details class="oflow" id="b29sent"><summary><b>आज भेजा — माल आने तक ('+B.sent.length+')</b></summary>'+   /* S1129: from the book, the one reader */
+    B.sent.map(D=>'<div class="ofl"><b>'+e27(D.short)+'</b>'+D.lines.map(p=>'<div class="muted">'+e27(p.item)+' · '+e27(p.qty)+'</div>').join("")+'</div>').join("")+'</details>';
+  h+=sellFirst(j);   /* S1129: no flow fold, no tracker's sent fold beside the book's lines */
+  el("order").innerHTML=h; el("obar").style.display="none";
+ }
+ window.b27addOpen=function(){B27ADD=true; oaddOpen();};
+ const _oaddClose=window.oaddClose; window.oaddClose=function(){B27ADD=false; return _oaddClose.apply(this,arguments);};
+ const _oaddFind=window.oaddFind;
+ window.oaddFind=async function(){
+  if(!B27ADD) return _oaddFind.apply(this,arguments);
+  const q=el("oq").value.trim();
+  if(q.length<3){el("ohits").innerHTML=""; return;}
+  try{const r=await fetch(BU+"/book/find?q="+encodeURIComponent(q)+"&_="+Date.now(),{cache:"no-store"}); const j=await r.json(); if(!j.ok) throw 0;
+   el("ohits").innerHTML=j.hits.length?j.hits.map((x,i)=>'<div class="ohit" id="b27h'+i+'"><b>'+e27(x.item)+'</b> <span class="muted">'+e27(x.packing)+'</span>'+
+    '<div class="muted">'+facts(x)+'</div><div>'+(x.sn?'dealer: <b>'+e27(x.dealer)+'</b> → <span class="btn sm primary" onclick=\'event.stopPropagation();b27post('+j27({do:"add",item:x.item})+');oaddClose()\'>'+e27(x.qty_text)+' जोड़ो</span>':
+     'dealer: <span class="amber">चुनिए</span> '+(j.chips||[]).map(c=>'<span class="btn sm" onclick=\'event.stopPropagation();b27post('+j27({do:"add",item:x.item,sn:c.sn})+');oaddClose()\'>'+e27(c.short)+'</span>').join(""))+'</div></div>').join("")
+    :'<div class="muted">इस नाम की दवा नहीं मिली</div>';
+  }catch(e){el("ohits").innerHTML='<div class="amber">सूची अभी नहीं खुली — थोड़ी देर में फिर देखिए</div>';}
+ };
+ const _r27=renderOrder;
+ renderOrder=function(){
+  try{if(OJ&&OJ.d1053&&OJ.book&&OJ.book.on){bookRender(); return;}}catch(e){console.error(e);}
+  return _r27.apply(this,arguments);
+ };
+})();
+/* ---- S1127 end ---- */
+</script>
+<script>
+/* ---- S1102_ORDER_DAY_WATCH (06-Dec-2026, S618, F-1991): on an order day with nothing recorded while the system order is held, the
+   tab's answer carries kc_hold -- the system's (K-C's) due list for the day. Shown at the top of the order tab, folded, READ ONLY: no
+   button, no door. Any fault: the tab exactly as before. ---- */
+(function(){
+ function e1102(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ function h1102(b){
+  let s='<details class="oflow" id="s1102box"><summary><b class="amber">📋 Aaj ka order record nahi hua — system ke hisaab se '+
+   (b.n||0)+' dawa ('+(b.n_dealers||0)+' dealer) due</b><div class="muted">Sirf yaad ke liye · '+e1102(b.when||"")+'</div></summary>';
+  (b.dealers||[]).forEach(d=>{s+='<div class="ofl"><b>'+e1102(d.vendor)+'</b><div>'+(d.lines||[]).map(l=>e1102(l.item)+
+   (l.qty?' <span class="muted">('+e1102(l.qty)+(l.unit?' '+e1102(l.unit):'')+')</span>':'')).join(", ")+'</div></div>';});
+  return s+'<div class="ofl muted">Phone se order kiya ho to Marg sheet banaiye — reception card par "Order ho gaya" dabaye. Yeh suchi sirf dekhne ke liye hai.</div></details>';
+ }
+ const _r1102=window.renderOrder;
+ if(typeof _r1102!=="function")return;
+ window.renderOrder=function(){
+  const r=_r1102.apply(this,arguments);
+  try{const b=(typeof OJ!=="undefined"&&OJ)?OJ.kc_hold:null, o=document.getElementById("order");
+   if(b&&o&&!document.getElementById("s1102box")) o.insertAdjacentHTML("afterbegin",h1102(b));}catch(e){console.error(e);}
+  return r;
+ };
+})();
+/* ---- S1102 end ---- */
+</script>
+</body>
+</html>
