@@ -2,7 +2,8 @@
 # =============================================================================================================================
 #  bill_name.py  ·  v1.1  ·  kit S1108_BOOK_ON_READER (06-Dec-2026, Sanjeevni session 621)  ·  S617_BUILD_SEQUENCE item SJ-3
 #  v1.0 S1107_BILL_NAME_MAP (S618).  v1.1 (F-2005): an item he answered MERGED in Marg (item_name_answer, e.g. THIO Q AP TAB -> THIO Q AP)
-#  is read as the item it was merged into -- by the reader and by MAP_CONFLICT; a pair he struck (s454_item_name_struck) is never a conflict.
+#  is read as the item it was merged into -- by the reader and by MAP_CONFLICT; a pair he struck (s454_item_name_struck) is never a conflict; nor is a name whose gone key two old
+#  names share (A-D215: the pre-10-Oct TYNOR WRIST SPLINT R covered RT L and RT M).
 #  S613_BILL_NAME_MAP_PLAN Part B v2 (S617_PLAN_REVIEW): B1 one map + one reader . B2 learnt from Marg (item_check.learn) . B8 the watch.
 #
 #  THE MAP is the learnt table s454_item_name (since 03-Oct, item_check.py) -- widened IN PLACE, no new store (A-D221):
@@ -247,13 +248,17 @@ def conflicts(con, sp):
         struck = {(r[0], r[1], r[2]) for r in con.execute("SELECT supplier_norm, scan_norm, marg_item FROM s454_item_name_struck")}
     mg = _merged(con, sp)
     kf = lambda mi: _follow(IN.key_of(mi, sp), mg)                 # noqa: E731 -- S1108: a merged item is the item it went into
+    cur, _alias = IN._table(sp)
+    def shared_old(mi):                                            # A-D215 (S1108): a gone key two or more old names share is never an item
+        d = cur.get(kf(mi)) or {}
+        return bool(d.get("gone")) and int(d.get("n_names") or 1) > 1
     by = {}
     for s, n, mi in con.execute("SELECT DISTINCT supplier_norm, scan_norm, marg_item FROM %s" % SEEN):
-        if (s, n, mi) not in struck:
+        if (s, n, mi) not in struck and not shared_old(mi):
             by.setdefault((s, n), set()).add(mi)
     out = []
     for (s, n), items in sorted(by.items()):
-        names = set(items) | ({learnt[(s, n)]} if (s, n) in learnt else set())
+        names = set(items) | ({learnt[(s, n)]} if (s, n) in learnt and not shared_old(learnt[(s, n)]) else set())
         keys = {}
         for mi in names:
             keys.setdefault(kf(mi), []).append(mi)

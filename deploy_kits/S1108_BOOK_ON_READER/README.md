@@ -7,7 +7,7 @@ Sanjeevni S621, 06-Dec-2026. S617_BUILD_SEQUENCE item 5 (SJ-3), split in two: th
 | file | from | to | what |
 |---|---|---|---|
 | /root/finance/order_book.py | f6b68487 | 35988fbc | v1.1: a scanned line reaches its item ONLY through `item_name.of_bill_line` (A-D218); `near()` and the book's call of `order_track.match_lines` retired; B4 'likely' reads "came (item likely)", never closes or drops a line (nor "not needed now"); unsure lines noted `came_unsure`, never flagged; B6 junk lines (`1.00`, `33BRC-06`) at paper level only; B7 paid + free of one item on one paper summed first; the flag's no-sale lookup by the item's key (current Marg name) |
-| /root/finance/bill_name.py | d8472c8f | a25f2c69 | v1.1: an item he answered MERGED (`item_name_answer`: THIO Q AP TAB → THIO Q AP) reads as the item it went into; a pair he struck is never a MAP_CONFLICT |
+| /root/finance/bill_name.py | d8472c8f | 78db8a53 | v1.1: an item he answered MERGED (`item_name_answer`: THIO Q AP TAB → THIO Q AP) reads as the item it went into; a pair he struck, or a gone key two old names share (A-D215), is never a MAP_CONFLICT |
 
 Readers of these files (Rule 0): `data_doctor.py` (ORDER_AGREE / FALSE_CARRY / NO_REASON read the book's tables; MAP_CONFLICT /
 BILL_NAME_UNSURE via `item_name.doctor_checks` → `bill_name`); `item_name.of_bill_line` (calls `bill_name`); `names_learn.py` (bill_name.fill).

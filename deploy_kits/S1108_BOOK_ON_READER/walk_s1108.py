@@ -26,6 +26,8 @@ con.execute("INSERT OR IGNORE INTO s454_item_name_seen (supplier_norm, scan_norm
             ("DEEPAM PHARMA", "THRO C A P TAB", 900001, 1, "THIO Q AP", "2026-11-01", "w"))
 con.execute("INSERT OR IGNORE INTO s454_item_name_seen (supplier_norm, scan_norm, bill_id, asset_bill_id, marg_item, bill_date, seen_at) VALUES (?,?,?,?,?,?,?)",
             ("YUVIKA SURGICALS", "TY ELASTIC WRIST SPLINT RT L", 900002, 2, "TYNOR WRIST SPL RT L ELASTI", "2026-11-20", "w"))
+con.execute("INSERT OR IGNORE INTO s454_item_name_seen (supplier_norm, scan_norm, bill_id, asset_bill_id, marg_item, bill_date, seen_at) VALUES (?,?,?,?,?,?,?)",
+            ("YUVIKA SURGICALS", "TY ELASTIC WRIST SPLINT RT L", 900003, 3, "TYNOR WRIST SPLINT RT L ELA", "2026-09-01", "w"))   # the live shape: the pre-10-Oct name
 con.commit()
 import item_check as IC  # noqa: E402
 before = BN.conflicts(con, sp)
