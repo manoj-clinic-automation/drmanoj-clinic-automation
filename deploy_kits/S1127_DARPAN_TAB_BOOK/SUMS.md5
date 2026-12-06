@@ -1,0 +1,11 @@
+246d4baf325bb79ec2f3861a93223ba6  FROM_PINS.md5
+8ea332db94e92d67d0a383b13a4bdfc8  TO_PINS.md5
+537afada146912fb0e3db52e7011934f  KIT_ID.txt
+f97133f1b60a4848032ff67eb8483ebf  README.md
+83ba21e69a0160bcb9514da9f6a171eb  install_S1127_DARPAN_TAB_BOOK.sh
+6acd0761da777f731d88c498f6a5a120  undo_s1127.sh
+a79a3569809b496b90a63b532a2c3dd5  rehearse_s1127.sh
+d075f24e26cee3a3b055c6ea41a32d3f  walk_s1127.py
+ad7ea70ababbebbf6348cbe9c7f4b499  to/darpan_kal.py
+2d39b1d30a1472305b42f0c6b5c32aa2  to/darpan_kal.html
+85ba27e7519bc1f8f54dcffdba73fae2  to/darpan_book.py

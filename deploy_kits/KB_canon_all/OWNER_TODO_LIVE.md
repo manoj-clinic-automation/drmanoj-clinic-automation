@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S628 close** (the Sanjeevni chat), 06-Dec-2026, midday — the Sanjeevni sections refreshed here (SJ-4 live; the dealer's WhatsApp on the order book; session 630 on Opus builds Darpan's tab); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S629 close** (the Scan App chat), 06-Dec-2026, noon — the Scan App sections refreshed here (the vehicles V1 – V3 live; the publish; the vehicles' missing paper rows); every other section as the last close of its project left it
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S628 close** (the Sanjeevni chat), 06-Dec-2026, midday — the Sanjeevni sections refreshed here (SJ-4 live; the dealer's WhatsApp on the order book; session 630 on Opus builds Darpan's tab); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S625 close** (the Sanjeevni chat), 06-Dec-2026, late morning — the Sanjeevni sections refreshed here (SJ-3 complete; session 628 on Opus builds December row 4); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S624 close** (the Scan App chat), 06-Dec-2026, late morning — the Scan App sections refreshed here (the vehicles and renewal-done mock-ups final; the build V1 – V5, V1 in session 627); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S622 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, morning — the parent's sections refreshed here (the X-ray and procedure pages built and live); the other projects' sections as their closes left them.
@@ -411,9 +412,9 @@
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S624 close (06-Dec, 11:1x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S629 close (06-Dec, 12:5x)
 
-*Detail: `S624_BUILD_BRIEF.md` and `S624_VEHICLES_RENEWALS_PLAN.md`; the open Scan App chat is session 627 (V1, the vehicles core).*
+*Detail: `S629_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_631.md` (V4, then V5).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -421,33 +422,47 @@
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
 
-**2 · Later, as the vehicle kits arrive:** one publish and one server line per kit; two pastes in your Google account (V3 the tracker script, V5 one line in the renewal mail script); the staff phone switch when you want it on. Nothing now.
+**2 · The vehicles' missing papers and battery, when convenient:** PUC for each vehicle, the Wagon R's papers and the RC rows on your Renewals page; the Vento's battery on the Batteries page. The vehicle pages fill in by themselves.
 
-**3 · When you want Shavez in R&M:** turn on *Repair & maintenance for Shavez* and/or *Genset diesel for Shavez* on the switch card (the scan app's front page). Both OFF now.
+```
+https://followup.dr-manoj.in/scanapp/renewals
+```
+
+```
+https://followup.dr-manoj.in/scanapp/batteries
+```
+
+**3 · The staff phone screen (bike meter, scooty/bike petrol) — when you want it:** press **Switch on** on your Vehicles page. OFF now.
+
+```
+https://followup.dr-manoj.in/scanapp/rm/vehicles
+```
+
+**4 · When you want Shavez in R&M:** turn on *Repair & maintenance for Shavez* and/or *Genset diesel for Shavez* on the switch card (the scan app's front page). Both OFF now.
 
 ```
 https://followup.dr-manoj.in/scanapp/
 ```
 
-**4 · Log a diesel refill** whenever the genset is filled — tank % before and after, the slip by Choose file or *Save, then scan the slip*.
+**5 · Log a diesel refill** whenever the genset is filled — tank % before and after, the slip by Choose file or *Save, then scan the slip*.
 
 ```
 https://followup.dr-manoj.in/scanapp/rm/fuel
 ```
 
-**5 · When you are ready — for Shavez:** turn on *Credit notes on the desk* and *Go to menu for Shavez* (both OFF for him now).
+**6 · When you are ready — for Shavez:** turn on *Credit notes on the desk* and *Go to menu for Shavez* (both OFF for him now).
 
 ```
 https://followup.dr-manoj.in/scanapp/desk/month#s551switches
 ```
 
-**6 · The opening shelf count and the Fibrecast reorder levels** — Stock now on your Procedure room page, one Save.
+**7 · The opening shelf count and the Fibrecast reorder levels** — Stock now on your Procedure room page, one Save.
 
 ```
 https://followup.dr-manoj.in/scanapp/procroom#s637stock
 ```
 
-**7 · B-0176 (16-Oct) and B-0318 (13-Nov) — Yuvika's dealer challans:** each line's product and quantity on the desk, then Save.
+**8 · B-0176 (16-Oct) and B-0318 (13-Nov) — Yuvika's dealer challans:** each line's product and quantity on the desk, then Save.
 
 ```
 https://followup.dr-manoj.in/scanapp/desk?open=176
@@ -457,37 +472,40 @@ https://followup.dr-manoj.in/scanapp/desk?open=176
 https://followup.dr-manoj.in/scanapp/desk?open=318
 ```
 
-**8 · October's photo from Yuvika:** each line's product and rate, then Save.
+**9 · October's photo from Yuvika:** each line's product and rate, then Save.
 
 ```
 https://followup.dr-manoj.in/scanapp/procroom/month?ym=2026-10&photo=1#s635edit
 ```
 
-**9 · B-0100** waits on your sorting desk to be placed (a clinic draft):
+**10 · B-0100** waits on your sorting desk to be placed (a clinic draft):
 
 ```
 https://followup.dr-manoj.in/scanapp/desk
 ```
 
-**10 · One folder to delete when convenient:** a leftover Python cache I could not delete.
+**11 · One folder to delete when convenient:** a leftover Python cache I could not delete.
 
 ```
 D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 ```
 
-**11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
+**12 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S624 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S629 close
 
 **Every build follows `BUILD_NORM_v1` (D704) and Rule 0: its readers in every lane named and walked before the install. The FINAL mock-up is the specification.**
 
-1. **V1 — the vehicles core** (session 627, kit S1120, under way): the five vehicles, their papers and batteries, running & fuel, service & repairs, from 01-Dec.
-2. **V2 — the staff phone screen** (bike morning meter, scooty/bike petrol), installed OFF.
-3. **V3 — the scooty's km from the tracker mail** (your one paste in the script).
-4. **V4 — Done ✓ on every renewal.**
-5. **V5 — the 08:42 renewal mail as a table** (your one paste in the mail script).
-6. **First proofs:** the 07-Dec bundle's pins; last night's database copy on Drive.
-7. **Carried:** F-1956 (R&M "Paid?" and the desk's payment mark — one truth) · F-2011 (a reader's "unreadable" line).
+1. **V4 — Done ✓ on every renewal** (renewed with the new date / paper to come / not renewing; the paper scanned, attached or picked; vehicle papers linked) — `renewals_one.py` read WHOLE first (F-2019); one hook on the sorting desk.
+2. **V5 — the 08:42 renewal mail as a table** (`api/due` returns the html; one line in the Janitor's Renewal_Nag — I place it in your browser as with the tracker script).
+3. **First proofs:** the 07-Dec bundle's pins (`rm.py` e3e22ff5 and the morning's four); the tracker script's 13:00 run on 07-Dec (`rm.tracker_last`).
+4. **Carried:** F-1956 (R&M "Paid?" and the desk's payment mark — one truth) · F-2011 (a reader's "unreadable" line).
+
+## ✅ DONE AT THE S629 CLOSE — 06-Dec-2026 (the Scan App project)
+
+- **The Vehicles pages** (12:06) — the five vehicles, their papers, batteries, running & fuel, service & repairs.
+- **The staff phone screen** (12:23) — installed OFF.
+- **The scooty's km from the tracker mail** (12:42) — the script in your Janitor, daily 13:00–14:00; 2–5 December saved.
 
 ## ✅ DONE AT THE S624 CLOSE — 06-Dec-2026 (the Scan App project)
 

@@ -1,0 +1,466 @@
+"""darpan_book.py -- S1127_DARPAN_TAB_BOOK (06-Dec-2026, Sanjeevni session 630; plan v2 step 4 K4b-1, page 'darpan'; S611_STEP4_PLAN_v2
+rules 3, 8, 12; the owner's board v2.1 screen 1, his 12:05 changes).
+
+Darpan's order tab ("आज का ऑर्डर") read from ONE place, when setting book.pages names 'darpan':
+  * the day's cards exactly as reception will order them (order_sheet.entries -- the Marg sheet's lines, the add-ins, the carried lines);
+  * on every line: the stock of record's figure (stock_of_record: Marg + purchased, Marg entry pending), the days it lasts at the
+    item's own pace (order_rules.days_left -- THE one figure), what is on the way from the order book (order_book.open_units) and when
+    it was last bought (the spine's purchase lines);
+  * under each dealer the order book's lines still open from an earlier day -- "Ordered on dd-mm-yyyy -- not yet received" -- a reminder
+    only, never added to a quantity; the one tap is "Out of stock" (order_flow.act do=oos, the door his own page uses);
+  * "+ दवा जोड़ो": three letters -> the hits with stock and days -> one tap adds it under the dealer that last supplied it (S778's
+    add-in door, order_s778_again kind 'darpan', as S1033 does); a medicine already on a card keeps its one line.
+Writes only through doors that exist: the card line's quantity / removal (s454_line_edit, as porders_s454's door), the add-in row,
+order_flow's out-of-stock. Darpan's OK stays order_d1053's own final. Nothing here computes an order line's state: the book does.
+Off ('darpan' not in book.pages) or any fault: the tab exactly as before this kit.
+"""
+import datetime as dt
+import json
+import math
+import re
+import sqlite3
+import sys
+
+KIT = "S1127_DARPAN_TAB_BOOK"
+VERSION = "1.0"
+PAGE = "darpan"
+WD = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+_CACHE = {"key": None, "val": None}
+
+
+def log(where, e):
+    print("S1127 %s: %r" % (where, e), file=sys.stderr)
+
+
+def _os():
+    import order_sheet                                         # noqa: PLC0415 -- beside this file
+    return order_sheet
+
+
+def _or():
+    import order_rules                                         # noqa: PLC0415
+    return order_rules
+
+
+def _d53():
+    import order_d1053                                         # noqa: PLC0415
+    return order_d1053
+
+
+def _ob():
+    import order_book                                          # noqa: PLC0415
+    return order_book
+
+
+def _has(con, t):
+    return bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (t,)).fetchone())
+
+
+def on(con):
+    try:
+        r = con.execute("SELECT value FROM setting WHERE key='book.pages'").fetchone()
+        return bool(r) and PAGE in [p.strip().lower() for p in str(r[0] or "").split(",")]
+    except sqlite3.Error:
+        return False
+
+
+def norm(s):
+    return re.sub(r"[^A-Z0-9]", "", str(s or "").upper())
+
+
+def dmy(iso):
+    s = str(iso or "")[:10]
+    return "%s-%s-%s" % (s[8:10], s[5:7], s[0:4]) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s) else s
+
+
+def day_text(d):
+    """'Sun 06-12-2026' -- the weekday in English everywhere (his 01-Dec rule)."""
+    return "%s %s" % (WD[d.weekday()], d.strftime("%d-%m-%Y"))
+
+
+def packs_text(units, pack):
+    """Units as the shop says them: '30 strip' for a strip item (whole strips; '3:4' when not whole), '6 pc' otherwise."""
+    try:
+        u = float(units)
+    except (TypeError, ValueError):
+        return ""
+    p = max(1, int(pack or 1))
+    if p > 1:
+        whole, rest = divmod(int(round(u)), p)
+        return ("%d strip" % whole) if rest == 0 else ("%d:%d strip" % (whole, rest))
+    return "%d pc" % int(round(u))
+
+
+def shelf_text(units, pack):
+    try:
+        v = int(round(float(units)))
+    except (TypeError, ValueError):
+        return ""
+    p = max(1, int(pack or 1))
+    if v < 0:
+        return "%d" % v
+    return ("%d:%d" % (v // p, v % p)) if p > 1 else "%d" % v
+
+
+# ------------------------------------------------------------------ the facts on a line, read once per answer
+class Facts:
+    """The stock of record, the pace, the order book's open lines and the spine's last purchase -- each read once, each fail-soft."""
+
+    def __init__(self, con, today):
+        self.con, self.today = con, today
+        self.rec, self.rec_form = {}, {}
+        self.sp = None
+        self.pace, self.purch = {}, {}
+        self.coming = {}
+        try:
+            for item, k20, pack, mu, wu, forms in con.execute("SELECT item, k20, pack, marg_units, waiting_units, forms_json FROM stock_of_record"):
+                e = self.rec.setdefault(k20, dict(units=0.0, pack=int(pack or 1), item=item))
+                e["units"] += float(mu or 0) + float(wu or 0)
+                self.rec_form[norm(item)] = k20
+                try:
+                    for f in json.loads(forms or "[]"):
+                        self.rec_form.setdefault(norm(f), k20)
+                except (TypeError, ValueError):
+                    pass
+        except sqlite3.Error as e:
+            log("record", e)
+        try:
+            self.sp = _or()._s470_spine()
+        except Exception as e:                                 # noqa: BLE001 -- no spine: no last purchase, the rest stands
+            log("spine", e)
+            self.sp = None
+        try:
+            key = (today.isoformat(), int(dt.datetime.now().timestamp() // 120))
+            if _CACHE["key"] != key:
+                _CACHE["val"] = _or()._s470_inputs(con, today)
+                _CACHE["key"] = key
+            _as_on, _snap, pace, purch, _t, _o = _CACHE["val"]
+            self.pace, self.purch = pace or {}, purch or {}
+        except Exception as e:                                 # noqa: BLE001 -- no pace: no days
+            log("pace", e)
+        try:
+            self.coming = _ob().open_units(con)
+        except Exception as e:                                 # noqa: BLE001
+            log("book", e)
+
+    def close(self):
+        try:
+            if self.sp is not None:
+                self.sp.con.close()
+        except Exception:                                      # noqa: BLE001
+            pass
+
+    def key(self, item):
+        k = self.rec_form.get(norm(item))
+        if k:
+            return k
+        if self.sp is not None:
+            try:
+                return self.sp.key(item)
+            except Exception:                                  # noqa: BLE001
+                return None
+        return None
+
+    def of(self, item, pack=None):
+        """dict(stock, days, coming, coming_day, last, last_day, no_sale, pack) for one item -- missing parts left empty."""
+        k = self.key(item)
+        r = self.rec.get(k) if k else None
+        p = int((r or {}).get("pack") or pack or 1)
+        out = dict(stock="", days=None, no_sale=False, coming="", coming_day="", last="", last_day="", pack=p, units=None)
+        if r is not None:
+            out["units"] = r["units"]
+            out["stock"] = shelf_text(r["units"], p)
+        pk = _or()._pa().norm(item)
+        pc = self.pace.get(pk)
+        if pc is not None and r is not None:
+            pd = pc.get("rate_per_day")
+            if pd is not None and float(pd) <= 0:
+                out["no_sale"] = True
+            else:
+                out["days"] = _or().days_left(r["units"], pd)
+        c = self.coming.get(_ob().inorm(item))
+        if c and c.get("units"):
+            out["coming"] = packs_text(c["units"], p)
+            out["coming_day"] = dmy(c.get("sent"))
+        if self.sp is not None:
+            try:
+                last = [l for l in self.sp.purchase_lines(item) if l["direction"] == "PURCHASE" and float(l["qty"] or 0) > 0]
+                if last:
+                    l = last[-1]
+                    out["last"] = ("%d strip" % int(float(l["qty"]))) if p > 1 else ("%d pc" % int(float(l["qty"])))
+                    out["last_day"] = dmy(l["date"])
+            except Exception as e:                             # noqa: BLE001
+                log("last", e)
+        return out
+
+    def dealer(self, item):
+        """(supplier_norm, printed name) of the dealer that last supplied the item -- ('', '') when none."""
+        e = self.purch.get(_or()._pa().norm(item)) or {}
+        return (e.get("vendor") or "", e.get("vendor_disp") or e.get("vendor") or "")
+
+    def lot(self, item, pack):
+        """The quantity an added line starts with, in packs: the usual lot rounded up to a pack, else 10 strips / 1 piece."""
+        e = self.purch.get(_or()._pa().norm(item)) or {}
+        p = max(1, int(pack or 1))
+        if e.get("lot"):
+            return max(1, int(math.ceil(float(e["lot"]) / p)))
+        return 10 if p > 1 else 1
+
+
+# ------------------------------------------------------------------ the tab
+def _locked(con):
+    """(True, words) once Darpan's OK is made for the sheet of now -- the list does not change after the OK."""
+    D = _d53()
+    try:
+        key, _ns = D.sheet_now(con)
+        fr = D.final_row(con, key)
+        if fr:
+            return True, fr
+    except Exception as e:                                     # noqa: BLE001
+        log("locked", e)
+    return False, None
+
+
+def _raised(con):
+    """{(sn, src, ref, item): qid} -- reception's 'dealer ke paas nahi' on a card line, not yet answered."""
+    D = _d53()
+    try:
+        key, _ns = D.sheet_now(con)
+        return {(r["sn"], r["src"], str(r["ref"]), r["item"]): int(r["id"]) for r in D._raises(con, key) if r["kind"] == "card"}
+    except Exception as e:                                     # noqa: BLE001
+        log("raised", e)
+        return {}
+
+
+def _again_kinds(con):
+    if not _has(con, "order_s778_again"):
+        return {}
+    return {str(r[0]): str(r[1]) for r in con.execute("SELECT id, kind FROM order_s778_again WHERE cleared_at IS NULL")}
+
+
+def _pending(con, today):
+    """{sn: [line]} of the book's open lines ordered before today (rule 3's section)."""
+    out = {}
+    try:
+        OB = _ob()
+        for l in OB.lines(con, OB.OPEN):
+            if str(l["day"] or "") >= today.isoformat():
+                continue
+            ps = int(l["pack_size"] or 1)
+            left = max(0.0, float(l["packs"] or 0) - float(l["came_packs"] or 0))
+            d0 = dt.date.fromisoformat(str(l["day"])[:10])
+            out.setdefault(str(l["sn"] or ""), []).append(dict(
+                oid=int(l["order_id"]), lid=int(l["line_id"]), item=l["item"], vendor=l["vendor"], day=dmy(l["day"]),
+                qty=packs_text(left * ps, ps), age=(today - d0).days, state=l["state"]))
+    except Exception as e:                                     # noqa: BLE001
+        log("pending", e)
+    return out
+
+
+def tab(con, me="staff"):
+    """What the tab draws when 'darpan' is on: the day, the cards with every line's facts, the pending per dealer, the lock."""
+    OS = _os()
+    today = OS.today()
+    F = Facts(con, today)
+    try:
+        cards = OS.entries(con)
+        locked, fr = _locked(con)
+        raised = _raised(con)
+        kinds = _again_kinds(con)
+        pend = _pending(con, today)
+        dealers, seen = [], set()
+        for e in cards:
+            sn = e["sn"]
+            seen.add(sn)
+            lines = []
+            for l in e["lines"]:
+                ps = int(l.get("pack_size") or 1)
+                f = F.of(l["item"], ps)
+                src = str(l.get("src") or "")
+                lines.append(dict(src=src, ref=str(l.get("ref") or ""), item=l["item"], packing=l.get("packing") or "",
+                                  qty=int(l.get("qty") or 0), qty_text=_d53().dev(OS.qty_of(l, False, con=con)),
+                                  sheet=(src == "sheet"), added=(src == "s778" and kinds.get(str(l.get("ref"))) == "darpan"),
+                                  carried=(src in ("carry",) or (src == "s778" and kinds.get(str(l.get("ref"))) in ("late", "carry", "old"))),
+                                  qid=raised.get((sn, src, str(l.get("ref") or ""), l["item"])),
+                                  stock=f["stock"], days=f["days"], no_sale=f["no_sale"], coming=f["coming"], coming_day=f["coming_day"],
+                                  last=f["last"], last_day=f["last_day"]))
+            dealers.append(dict(sn=sn, vendor=e["vendor"], short=_d53().short(e["vendor"]), state=e.get("state") or "pending",
+                                open=(not e.get("draft") and (e.get("state") or "pending") == "pending"), lines=lines,
+                                pending=pend.get(sn, [])))
+        others = [dict(sn=sn, vendor=ls[0]["vendor"], short=_d53().short(ls[0]["vendor"]), state="", open=False, lines=[], pending=ls)
+                  for sn, ls in sorted(pend.items(), key=lambda x: x[1][0]["vendor"]) if sn not in seen]
+        return dict(on=True, kit=KIT, day=today.isoformat(), day_text=day_text(today), locked=locked,
+                    ok_at=(_d53().hm(fr["at"]) if fr else ""), ok_by=(_d53().who_name(fr["by"]) if fr else ""),
+                    can=bool(me == "staff" and not locked), dealers=dealers, others=others,
+                    n_lines=sum(len(d["lines"]) for d in dealers), n_pending=sum(len(d["pending"]) for d in dealers + others))
+    finally:
+        F.close()
+
+
+def find(con, q):
+    """'+ दवा जोड़ो': hits for three letters -- each with its stock, days, what is on the way, the dealer picked by itself, the start qty."""
+    q = str(q or "").strip()
+    if len(q) < 3:
+        return dict(ok=True, q=q, hits=[], chips=[])
+    OS = _os()
+    today = OS.today()
+    F = Facts(con, today)
+    try:
+        hits = []
+        for h in _or().item_names(con, q):
+            ps = max(1, _or()._s470_pack(h.get("packing")) or 1)
+            f = F.of(h["item"], ps)
+            sn, disp = F.dealer(h["item"])
+            n = F.lot(h["item"], f["pack"])
+            hits.append(dict(item=h["item"], packing=h.get("packing") or "", stock=f["stock"], days=f["days"], no_sale=f["no_sale"],
+                             coming=f["coming"], coming_day=f["coming_day"], last=f["last"], last_day=f["last_day"],
+                             sn=sn, dealer=_d53().short(disp) if disp else "", qty=n, qty_text=packs_text(n * f["pack"], f["pack"])))
+        return dict(ok=True, q=q, hits=hits, chips=_chips(con))
+    finally:
+        F.close()
+
+
+def _chips(con):
+    """The dealers Darpan may tap when a medicine has no last supplier: today's cards first, then the dealers with a rule."""
+    out, seen = [], set()
+    try:
+        for e in _os().entries(con):
+            if e["sn"] not in seen:
+                seen.add(e["sn"])
+                out.append(dict(sn=e["sn"], short=_d53().short(e["vendor"])))
+        for sn, sup in con.execute("SELECT supplier_norm, supplier FROM order_supplier_rule WHERE COALESCE(paused,0)=0 ORDER BY supplier_norm").fetchall():
+            if sn not in seen and sn != _or()._ortho_norm(con):
+                seen.add(sn)
+                out.append(dict(sn=sn, short=_d53().short(sup or sn)))
+    except Exception as e:                                     # noqa: BLE001
+        log("chips", e)
+    return out
+
+
+# ------------------------------------------------------------------ the doors (each returns (dict, status))
+def _err(code, msg, st=409):
+    return dict(ok=False, error=code, message=msg), st
+
+
+def _card_line(con, b):
+    sn, src, ref, item = (str(b.get(k) or "") for k in ("sn", "src", "ref", "item"))
+    for e in _os().entries(con):
+        if e["sn"] != sn:
+            continue
+        for l in e["lines"]:
+            if str(l.get("src")) == src and str(l.get("ref")) == ref and l["item"] == item:
+                return e, l
+    return None, None
+
+
+def _step(l):
+    q = int(l.get("qty") or 0)
+    if int(l.get("pack_size") or 1) > 1 and l.get("strip", 1):
+        return 10 if q >= 20 else (5 if q >= 10 else 1)
+    return 1
+
+
+def act(con, who, b):
+    """POST {do: qty (delta) | remove | add | oos, ...} -- Darpan's taps. Staff only; never after his OK."""
+    if not isinstance(b, dict):
+        return _err("bad_request", "?", 400)
+    do = str(b.get("do") or "")
+    OS, OR = _os(), _or()
+    if OR._frozen(con):
+        return _err("frozen", "दवा का ऑर्डर अभी बंद है", 423)
+    if do == "oos":
+        try:
+            oid, lid = int(b.get("oid")), int(b.get("lid"))
+        except (TypeError, ValueError):
+            return _err("bad_request", "?", 400)
+        import order_flow                                      # noqa: PLC0415 -- the door his own page uses
+        body, code = order_flow.act(con, who, dict(do="oos", oid=oid, lid=lid))
+        if code == 200:
+            OS.audit(con, who, "s1127_oos", "%d:%d" % (oid, lid), dict(kit=KIT))
+            con.commit()
+            _d53().clear_cache()
+        return body, code
+    locked, _fr = _locked(con)
+    if locked:
+        return _err("locked", "OK हो चुका है — सूची अब नहीं बदलती")
+    if do in ("qty", "remove"):
+        e, l = _card_line(con, b)
+        if not l:
+            return _err("gone", "यह लाइन अब ऑर्डर में नहीं है")
+        if e.get("draft") or (e.get("state") or "pending") != "pending":
+            return _err("has_draft", "इस डीलर का ऑर्डर जा चुका है")
+        src, ref, item, t = str(l["src"]), str(l["ref"]), l["item"], OS.now_iso()
+        if do == "qty":
+            try:
+                d = int(b.get("delta") or 0)
+            except (TypeError, ValueError):
+                d = 0
+            st = _step(l)
+            q = max(1, int(l["qty"]) + (st if d > 0 else -st if d < 0 else 0))
+            con.execute("INSERT INTO s454_line_edit (src, ref, item, qty, removed, by, at) VALUES (?,?,?,?,0,?,?) ON CONFLICT(src, ref, item) DO UPDATE SET "
+                        "qty=excluded.qty, by=excluded.by, at=excluded.at", (src, ref, item, q, who, t))
+            OS.audit(con, who, "s1127_qty", ref, dict(src=src, item=item, before=int(l["qty"]), after=q, kit=KIT))
+            con.commit()
+            _d53().clear_cache()
+            return dict(ok=True, item=item, qty=q), 200
+        qid = _raised(con).get((e["sn"], src, ref, item))
+        if qid:                                                # reception raised it: D1053's own answer removes it
+            return _d53().decide(con, who, dict(qid=qid, act="remove"))
+        if src == "sheet":
+            r = con.execute("SELECT reorder_day FROM order_sheet_line WHERE id=?", (int(ref),)).fetchone()
+            if r and r[0]:                                     # an old line put back: back among the old, as porders_s454's door
+                con.execute("UPDATE order_sheet_line SET state='old', reorder_day=NULL, updated_at=? WHERE id=?", (t, int(ref)))
+                OS.audit(con, who, "s454_reorder_undone", ref, dict(item=item, kit=KIT))
+                con.commit()
+                _d53().clear_cache()
+                return dict(ok=True, item=item, removed=True), 200
+        con.execute("INSERT INTO s454_line_edit (src, ref, item, qty, removed, by, at, reason) VALUES (?,?,?,?,1,?,?,?) ON CONFLICT(src, ref, item) DO UPDATE SET "
+                    "removed=1, by=excluded.by, at=excluded.at, reason=excluded.reason", (src, ref, item, None, who, t, "not_now"))
+        if src == "carry":
+            con.execute("UPDATE order_carry SET dropped_at=?, dropped_by=? WHERE id=? AND done_at IS NULL AND dropped_at IS NULL", (t, who, int(ref)))
+        OS.audit(con, who, "s1127_removed", ref, dict(src=src, item=item, kit=KIT))
+        con.commit()
+        _d53().clear_cache()
+        return dict(ok=True, item=item, removed=True), 200
+    if do == "add":
+        item = str(b.get("item") or "").strip()
+        hit = next((h for h in OR.item_names(con, item) if h["item"] == item), None)
+        if not hit:
+            return _err("unknown_item", "यह नाम मार्ग की सूची में नहीं मिला", 404)
+        cards = OS.entries(con)
+        if any(norm(l["item"]) == norm(item) for e in cards for l in e["lines"]):
+            return _err("already", "यह दवा आज के ऑर्डर में पहले से है")
+        today = OS.today()
+        F = Facts(con, today)
+        try:
+            sn, disp = F.dealer(item)
+            if not sn:
+                sn = str(b.get("sn") or "").strip()
+                chip = next((c for c in _chips(con) if c["sn"] == sn), None)
+                if not chip:
+                    return _err("need_dealer", "डीलर चुनिए")
+                r = con.execute("SELECT supplier FROM order_supplier_rule WHERE supplier_norm=?", (sn,)).fetchone()
+                disp = next((e["vendor"] for e in cards if e["sn"] == sn), None) or (r[0] if r and r[0] else sn)
+            if int(OR.rule_for(con, sn).get("paused") or 0):
+                return _err("paused", "इस डीलर का ऑर्डर अभी रुका हुआ है")
+            e = next((x for x in cards if x["sn"] == sn), None)
+            if e is not None and (e.get("draft") or (e.get("state") or "pending") != "pending"):
+                return _err("has_draft", "इस डीलर का ऑर्डर जा चुका है")
+            ps = max(1, OR._s470_pack(hit.get("packing")) or 1)
+            f = F.of(item, ps)
+            n = F.lot(item, f["pack"])
+            rate = int((F.purch.get(OR._pa().norm(item)) or {}).get("rate_p") or 0)
+        finally:
+            F.close()
+        _d53()._s7().ensure(con)
+        ref = "%s:%s" % (today.isoformat(), norm(item))
+        if con.execute("SELECT 1 FROM order_s778_again WHERE kind='darpan' AND ref=? AND cleared_at IS NULL AND done_at IS NULL", (ref,)).fetchone():
+            return _err("already", "यह दवा आज के ऑर्डर में पहले से है")
+        cur = con.execute("INSERT INTO order_s778_again (supplier_norm, vendor, item, qty, pack_size, packing, rate_p, kind, ref, src_day, from_sn, at, by) "
+                          "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                          (sn, disp, item, n, f["pack"], hit.get("packing") or "", rate, "darpan", ref, today.isoformat(), sn, OS.now_iso(), who))
+        OS.audit(con, who, "s1127_add", cur.lastrowid, dict(item=item, sn=sn, qty=n, kit=KIT))
+        con.commit()
+        _d53().clear_cache()
+        return dict(ok=True, item=item, sn=sn, dealer=_d53().short(disp), qty=n), 200
+    return _err("bad_do", "?", 400)
