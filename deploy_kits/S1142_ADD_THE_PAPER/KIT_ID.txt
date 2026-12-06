@@ -1,0 +1,1 @@
+S1142_ADD_THE_PAPER (06-Dec-2026, Scan App session 639) -- Add the paper on every Renewals row and each vehicle page's paper row (row kept open, Valid till correctable); Add it here for a vehicle paper not on the list
