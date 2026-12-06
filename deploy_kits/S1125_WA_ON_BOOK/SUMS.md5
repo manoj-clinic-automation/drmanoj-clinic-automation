@@ -1,0 +1,9 @@
+47abbbf1159c0ffe563e5394430fd9bd  FROM_PINS.md5
+c1e91b30001e0c4fd07bed861717876b  TO_PINS.md5
+9e4e3e60b18bcd281ad450ccfde1d6d6  KIT_ID.txt
+5a69504efd7f0b3f98fd4b70eb4b6b98  README.md
+79ab27faa4b5acbc79914b4b8e6cdad2  install_S1125_WA_ON_BOOK.sh
+ed2d476258990a8649fa170b39911536  undo_s1125.sh
+bdd15cb313310dc83cf3a1c7d420a43b  rehearse_s1125.sh
+009326032a26dc4c15c8c39d516a837b  walk_s1125.py
+b3c00c87726cea685f0f7eea9618160e  to/order_sheet.py
