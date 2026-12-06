@@ -105,16 +105,19 @@ try:
     except Exception as e:
         ok("N07", False, "the reader: %r" % e)
     try:
-        r0 = rows[0]; other = [d["name"] for k, d in cur.items() if not d["gone"] and k != IN.key_of(r0["marg_item"], sp)][0]
+        base = {x[2] for x in IN.doctor_checks(con, spdb) if x[0] == "MAP_CONFLICT"}     # the real ones, before the walk injects any
+        free = [r for r in rows if "%s | %s" % (r["supplier_norm"], r["scan_norm"]) not in base]
+        r0, r1 = free[0], free[1]
+        other = [d["name"] for k, d in cur.items() if not d["gone"] and k != IN.key_of(r0["marg_item"], sp)][0]
         con.execute("INSERT INTO s454_item_name_seen (supplier_norm, scan_norm, bill_id, asset_bill_id, marg_item, bill_date, seen_at) VALUES (?,?,?,?,?,?,?)",
                     (r0["supplier_norm"], r0["scan_norm"], -1, None, other, "2026-12-06", "walk"))
         con.execute("INSERT INTO s454_item_name_seen (supplier_norm, scan_norm, bill_id, asset_bill_id, marg_item, bill_date, seen_at) VALUES (?,?,?,?,?,?,?)",
-                    (rows[1]["supplier_norm"], rows[1]["scan_norm"], -2, None, rows[1]["marg_item"].lower() + ".", "2026-12-06", "walk"))
+                    (r1["supplier_norm"], r1["scan_norm"], -2, None, r1["marg_item"].lower() + ".", "2026-12-06", "walk"))
         f = IN.doctor_checks(con, spdb)
         mc = [x for x in f if x[0] == "MAP_CONFLICT"]
         hit = [x for x in mc if x[2] == "%s | %s" % (r0["supplier_norm"], r0["scan_norm"]) and x[1] == "red"]
-        same = [x for x in mc if x[2] == "%s | %s" % (rows[1]["supplier_norm"], rows[1]["scan_norm"])]
-        ok("N08", hit and not same, "MAP_CONFLICT: a paper pairing a learnt spelling with another item is red and named; the same item spelt another way is not (%d conflict(s) in all)" % len(mc))
+        same = [x for x in mc if x[2] == "%s | %s" % (r1["supplier_norm"], r1["scan_norm"])]
+        ok("N08", hit and not same, "MAP_CONFLICT: a paper pairing a learnt spelling with another item is red and named; the same item spelt another way is not (%d conflict(s) in all, %d real before)" % (len(mc), len(base)))
         con.execute("DELETE FROM s454_item_name_seen WHERE bill_id IN (-1,-2)"); con.commit()
         real = [x for x in IN.doctor_checks(con, spdb) if x[0] == "MAP_CONFLICT"]
         print("      real MAP_CONFLICT on the copy: %d %s" % (len(real), [x[2] for x in real][:5]))
