@@ -1,0 +1,13 @@
+796adce75e890a5e08e7de907c0f2461  KIT_ID.txt
+198724bec505e6754e2735e58670c3e5  README.md
+5a3b381fd50fb55a9d4085694a8970ab  TO_PINS.md5
+3f37ab5908b356357a1159a73131cdee  block_s1140_desk.py
+ae396279b19dff56202fe406822a96f4  block_s1140_renewals.py
+b5c081acec53d0bb5754457a3bcd73f6  install_S1140_DESK_RENEWAL_LINE.sh
+03b549b33b7f2d4a87d52c5751728596  live_s1140.py
+fb512dc7fc5997fca1fdd7fbdbdac893  make_s1140.py
+c08bc6cbfb571be328216997c3b179fa  rehearse_s1140.sh
+4c8bd0905e4bf63e9a34ae47ef41bd04  renewals_one.py
+fda55ebee513c27d0666459807ca0dde  sorting_desk.py
+05240a3a3ecae0370e150fa3a79b9dd2  undo_s1140.sh
+5fd1d0a3ef9f2e70762e871f2b335a18  walk_s1140_app.py

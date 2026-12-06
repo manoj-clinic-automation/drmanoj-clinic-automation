@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S635 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (the month bill read slip by slip, October and November saved; the publish); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S632 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, afternoon — the parent's sections refreshed here (Bhati's physio sheet; November's lab files; the lab PC fix built); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S635 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (the month bill read slip by slip, October and November saved; the publish); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S634 close** (the Sanjeevni chat), 06-Dec-2026, afternoon — the Sanjeevni sections refreshed here (his Purchase orders page on the order book; every build since 03-Dec checked live; session 636 on Opus reads Monday's first live order day on the three screens); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S633 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (his procedure-room note: Yuvika's slips filled in place on his page; one answer on the Stockinette counts; the publish); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S630 close** (the Sanjeevni chat), 06-Dec-2026, afternoon — the Sanjeevni sections refreshed here (Darpan's tab and reception's order screen on the order book; session 634 on Opus reads Monday's first live order day, then his Purchase orders page); the other projects' sections as their closes left them.
@@ -746,7 +747,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S626 close (06-Dec, 13:1x)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S632 close (06-Dec, afternoon)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -762,6 +763,8 @@ https://claude.ai/artifact/EtwtRpK4nAbmY98KB4yijk
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
 
+**1a74 · BHATI — ENTER 1 – 5 DECEMBER AGAIN (tell him once).** Since 14:51 (06-Dec) his day sheet keeps every correct line and sends back only the one with a mistake; pressing Save twice makes no double slip. His own month table comes as a mock-up for your look first.
+**1a73 · THE LAB PC — NOTHING TO DO.** November's DTH statement and your two Labmate PDFs are in the clinic Drive, `FromLab\monthly\2026-11`. The fix that keeps the lab PC's helper running by itself goes out next session when the lab PC is online; the NKP and doctor-wise reports will then be made from the Labmate data on the server, checked against November first.
 **1a · THE FOLLOW-UP TRACKER ON THE SERVER — ITS FIRST EVENING WAS GOOD, NOTHING TO DO.** On 23-Nov the server made the 24-Nov call list at 21:05 — 120 calls on the sheet out of 352 due — exactly what your PC (now the spare) worked out at the same minute; the PC sent nothing.
 
 **1a03 · THE CALL CONSOLE BUILD — PHASE 0 LIVE, A2 FINISHED (24-Nov), NOTHING TO DO.** Your health page gained two lines: *AI judged within 15 min* (the call pipeline says after every call whether it finished) and *call webhook watchdog* (every morning at 11:15 the server reads its own web log for refused call deliveries — the July-2026 fault that went unnoticed for three days can no longer hide). The 1,374 leftover "failed" August rows are out of the Call Audit sheet (a copy kept on the server). **One small thing when you have a minute:** the watchdog saw deliveries arriving under *two* different keys today — probably two webhook subscriptions in the MyOperator panel, or the old key still in use; I will read the panel's webhook list with you once (nothing is lost meanwhile — both keys are accepted). The paper, if you want it:
@@ -1033,6 +1036,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S632 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
+
+- **Bhati's physio day sheet saves the good lines** — live 14:51; one wrong line no longer throws the sheet away.
+- **November's lab files in Drive** `FromLab\monthly\2026-11` — the DTH statement (Ayushman / TPA) and your NKP and doctor-wise PDFs.
+- **Your two Labmate PDF questions answered:** made from the data on the server, no naming and no visit needed — to be built on your go after a check against November.
 
 ## ✅ DONE AT THE S626 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
 
