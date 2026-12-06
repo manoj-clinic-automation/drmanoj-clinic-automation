@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S625 close** (the Sanjeevni chat), 06-Dec-2026, late morning — the Sanjeevni sections refreshed here (SJ-3 complete; session 628 on Opus builds December row 4); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S628 close** (the Sanjeevni chat), 06-Dec-2026, midday — the Sanjeevni sections refreshed here (SJ-4 live; the dealer's WhatsApp on the order book; session 630 on Opus builds Darpan's tab); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S625 close** (the Sanjeevni chat), 06-Dec-2026, late morning — the Sanjeevni sections refreshed here (SJ-3 complete; session 628 on Opus builds December row 4); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S624 close** (the Scan App chat), 06-Dec-2026, late morning — the Scan App sections refreshed here (the vehicles and renewal-done mock-ups final; the build V1 – V5, V1 in session 627); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S622 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, morning — the parent's sections refreshed here (the X-ray and procedure pages built and live); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S621 close** (the Sanjeevni chat), 06-Dec-2026, morning — the Sanjeevni sections refreshed here (SJ-3 live; session 625 on Opus reads the proofs and moves the last readers); the other projects' sections as their closes left them.
@@ -2048,27 +2049,29 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S625 close (06-Dec, 11:xx)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S628 close (06-Dec, 12:xx)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START` — December row 4 on Purchase check.
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — Darpan's order tab.
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **One look, when you have a minute:** the order-pages mock-up board — needed before the order pages move.
-```
-https://claude.ai/artifact/Srcam1bUATs2YePQRH7zKb
-```
-4. **Monday 07-Dec is an order day:** Darpan's Marg sheet, or a phone order written on reception's card the same day. At 17:00 you get a notice only if nothing was recorded.
-5. **Ask Amir:** Gunina's bill **103255 → 103225** in Marg; Yuvika's bill of 02-Dec — paper Knee Support **M**, Marg **L × 2**; on his next visit, enter R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov.
-6. **System orders stay on hold** — you will be asked only for the restart (after the order pages move).
-7. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+3. **Monday 07-Dec is an order day:** Darpan's Marg sheet, or a phone order written on reception's card the same day. At 17:00 you get a notice only if nothing was recorded.
+4. **Amir, next visit:** Gunina's bill number is now on his card (103255 → 103225); Yuvika's 02-Dec bill — paper Knee Support **M**, Marg **L × 2**; enter R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov.
+5. **System orders stay on hold** — you will be asked only for the restart (after the order pages move).
+6. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S625 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S628 close
 
-1. December row 4: returns as returns, the bill-number typo to Amir, no rescan for an estimate (F-1989).
-2. Read the 07-Dec proofs: every pin, the learner's refusals, VOLITRA / JAKMAC "came", the five real flags.
-3. Then `S617_BUILD_SEQUENCE.md` from SJ-5 (the order pages on the book) after your look at the board.
+1. Darpan's order tab on the book (stock on every line, add by search, his Marg sheet merged, weekday in English) — then reception's card and your Purchase orders page, one page at a time (board v2.1).
+2. Read the 07-Dec proofs: every pin, the first WhatsApp order in the new shape, B-0402's ask gone, Gunina on Amir's card.
+3. Then `S617_BUILD_SEQUENCE.md` SJ-6 onwards.
+
+## ✅ DONE AT THE S628 CLOSE — 06-Dec-2026 (the Sanjeevni project)
+
+- December row 4 right (S1122): returns under Returns only; Shivaaz's slip matches its return; Gunina's bill number to Amir; no rescan for an estimate.
+- The dealer's WhatsApp order from the order book (S1125): your header, the date, numbered lines, the "Pichhle order … ka baaki maal" reminder.
+- Your 12:05 changes on the order-pages board (v2.1).
 
 ## ✅ DONE AT THE S625 CLOSE — 06-Dec-2026 (the Sanjeevni project)
 
