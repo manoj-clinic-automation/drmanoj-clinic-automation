@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S638 close** (the parent, Opus 5.5, EOS-light), 06-Dec-2026, evening — the parent's sections refreshed here (morning entries, the Vehicles tile, Bhati's month table: mock-up v6 FINAL, nothing built); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S639 close** (the Scan App chat), 06-Dec-2026, evening — the Scan App sections refreshed here (Add the paper; Save the date; Vehicles ›; the Vento's dates; the publish); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S640 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, evening — the parent's sections refreshed here (Bhati's Mahina tab and your Vehicles tile live); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S638 close** (the parent, Opus 5.5, EOS-light), 06-Dec-2026, evening — the parent's sections refreshed here (morning entries, the Vehicles tile, Bhati's month table: mock-up v6 FINAL, nothing built); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S637 close** (the Scan App chat), 06-Dec-2026, evening — the Scan App sections refreshed here (the desk's renewal line; the 08:42 mail as a table; the publish); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S632 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, afternoon — the parent's sections refreshed here (Bhati's physio sheet; November's lab files; the lab PC fix built); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S635 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (the month bill read slip by slip, October and November saved; the publish); the other projects' sections as their closes left them.
@@ -421,9 +423,9 @@
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S637 close (06-Dec, 17:1x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S639 close (06-Dec, 20:0x)
 
-*Detail: `S637_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_639.md` (the 07-Dec checks; the first table mail).*
+*Detail: `S639_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_642.md` (the 07-Dec checks; reception's diesel and petrol screens).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -437,10 +439,10 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 https://followup.dr-manoj.in/scanapp/procroom/month
 ```
 
-**3 · When a renewal is done:** tap **Done ✓** on its row on the Renewals page — renewed (the new date is filled in), paper to come, or not renewing; add the paper by scan, file or picking its bill. Nothing closes a row but your tap. When the renewal's paper is scanned, the sorting desk shows *This looks like the … renewal* — **Yes, mark it done** opens the same box with the paper picked; **Not this** hides the line. The 08:42 mail is a table from 07-Dec — its Done ✓ opens the row's box.
+**3 · Your vehicles' papers (and any paper you hold):** on each row, **Add the paper** keeps it without renewing — check the highlighted **Valid till** against the paper and tap **Save the date** if it differs; then Scan it now · Choose a file / photo (Adobe Scan PDFs) · Already scanned — pick it. A paper not on the list: **Add it here**. **Now:** the Vento's RC (01-05-2028) and insurance (03-03-2027) show their OLD dates — Save the date for each; then the Wagon R's and Carnival's. When a renewal is done: **Done ✓**. Your way in: Scan app → Renewals → **Vehicles ›**.
 
 ```
-https://followup.dr-manoj.in/scanapp/renewals
+https://followup.dr-manoj.in/scanapp/rm/vehicles/vento
 ```
 
 **3a · The vehicles' missing papers and battery, when convenient:** PUC for each vehicle, the Wagon R's papers and the RC rows on your Renewals page; the Vento's battery on the Batteries page.
@@ -497,10 +499,14 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S637 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S639 close
 
-- **639 (reserved):** the 07-Dec bundle proofs (sorting_desk fda55ebe, renewals_one 0fd49a34, procroom 4a45254d and S1131 / S1130 / S1126 / S1109 / S1113 / S1106) and the first table mail (07-Dec 08:42).
-- `renewals_one.py`, `procroom.py`, `rm.py` read whole before their next kits (drift 4 each). F-1956 · F-2011 (backlog).
+- **642 (reserved):** the 07-Dec bundle proofs (renewals_one 500176b9, rm 35373600, sorting_desk fda55ebe, procroom 4a45254d and the others pending) and the first table mail (07-Dec 08:42); then reception's diesel + petrol screens and their two switches (your 18:10 / 18:57 words, via the parent) — `rm.py` read whole first (drift 5).
+- F-1956 · F-2011 (backlog). F-2045 is the parent's (Darpan's monthly vehicle dates → the Renewals rows).
+
+## ✅ DONE AT THE S639 CLOSE — 06-Dec-2026 (the Scan App project)
+
+- **Add the paper** on every Renewals row and each vehicle page — the paper you hold kept without renewing; **Add it here** for a vehicle paper not on the list (S1142, 18:35) · **Vehicles ›** at the top of Renewals (S1143, 19:05) · **Save the date** — the date corrected alone (S1147, 19:50).
 
 ## ✅ DONE AT THE S637 CLOSE — 06-Dec-2026 (the Scan App project)
 
@@ -752,7 +758,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S638 close (06-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S640 close (06-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -768,7 +774,7 @@ https://claude.ai/artifact/EtwtRpK4nAbmY98KB4yijk
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
 
-**1a75 · MORNING ENTRIES, THE VEHICLES TILE, BHATI'S TABLE — NOTHING TO DO.** You passed mock-up v6 (https://claude.ai/artifact/BwfE3KEc7habmmnAYYwkZ3); the next session builds the three and asks you only for the publish and one server line.
+**1a75 · MORNING ENTRIES — NOTHING TO DO.** You passed mock-up v6 (https://claude.ai/artifact/BwfE3KEc7habmmnAYYwkZ3); the next session builds it and asks you only for the publish and one server line.
 
 **1a74 · BHATI — ENTER 1 – 5 DECEMBER AGAIN (tell him once).** Since 14:51 (06-Dec) his day sheet keeps every correct line and sends back only the one with a mistake; pressing Save twice makes no double slip. His own month table comes as a mock-up for your look first.
 **1a73 · THE LAB PC — NOTHING TO DO.** November's DTH statement and your two Labmate PDFs are in the clinic Drive, `FromLab\monthly\2026-11`. The fix that keeps the lab PC's helper running by itself goes out next session when the lab PC is online; the NKP and doctor-wise reports will then be made from the Labmate data on the server, checked against November first.
@@ -1043,6 +1049,11 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S640 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
+
+- **Bhati's Mahina tab** — every day of the month, his slips against reception's, red days to fix; live 19:46. December shows none of his slips yet (1a74 stands).
+- **Your Vehicles tile** — last in Assets & papers, your login only; live 19:46.
 
 ## ✅ DONE AT THE S638 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
 
