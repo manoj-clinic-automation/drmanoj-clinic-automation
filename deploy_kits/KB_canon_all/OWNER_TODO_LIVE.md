@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S632 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, afternoon — the parent's sections refreshed here (Bhati's physio sheet; November's lab files; the lab PC fix built); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S637 close** (the Scan App chat), 06-Dec-2026, evening — the Scan App sections refreshed here (the desk's renewal line; the 08:42 mail as a table; the publish); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S632 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, afternoon — the parent's sections refreshed here (Bhati's physio sheet; November's lab files; the lab PC fix built); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S635 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (the month bill read slip by slip, October and November saved; the publish); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S634 close** (the Sanjeevni chat), 06-Dec-2026, afternoon — the Sanjeevni sections refreshed here (his Purchase orders page on the order book; every build since 03-Dec checked live; session 636 on Opus reads Monday's first live order day on the three screens); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S633 close** (the Scan App chat), 06-Dec-2026, afternoon — the Scan App sections refreshed here (his procedure-room note: Yuvika's slips filled in place on his page; one answer on the Stockinette counts; the publish); the other projects' sections as their closes left them.
@@ -419,9 +420,9 @@
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S635 close (06-Dec, 16:2x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S637 close (06-Dec, 17:1x)
 
-*Detail: `S635_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_637.md` (the desk's renewal line, then the mail as a table).*
+*Detail: `S637_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_639.md` (the 07-Dec checks; the first table mail).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -435,7 +436,7 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 https://followup.dr-manoj.in/scanapp/procroom/month
 ```
 
-**3 · When a renewal is done:** tap **Done ✓** on its row on the Renewals page — renewed (the new date is filled in), paper to come, or not renewing; add the paper by scan, file or picking its bill. Nothing closes a row but your tap.
+**3 · When a renewal is done:** tap **Done ✓** on its row on the Renewals page — renewed (the new date is filled in), paper to come, or not renewing; add the paper by scan, file or picking its bill. Nothing closes a row but your tap. When the renewal's paper is scanned, the sorting desk shows *This looks like the … renewal* — **Yes, mark it done** opens the same box with the paper picked; **Not this** hides the line. The 08:42 mail is a table from 07-Dec — its Done ✓ opens the row's box.
 
 ```
 https://followup.dr-manoj.in/scanapp/renewals
@@ -495,11 +496,14 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S635 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S637 close
 
-- **637 (reserved):** V4b-2 (the desk's "looks like the X renewal" line — `sorting_desk.py` read whole first) and V5 (the 08:42 mail as a table).
-- The 07-Dec bundle proofs (procroom 4a45254d and S1131 / S1130 / S1126 / S1109 / S1113 / S1106).
-- `procroom.py` read whole before its next kit (drift 4). F-1956 · F-2011 (backlog).
+- **639 (reserved):** the 07-Dec bundle proofs (sorting_desk fda55ebe, renewals_one 0fd49a34, procroom 4a45254d and S1131 / S1130 / S1126 / S1109 / S1113 / S1106) and the first table mail (07-Dec 08:42).
+- `renewals_one.py`, `procroom.py`, `rm.py` read whole before their next kits (drift 4 each). F-1956 · F-2011 (backlog).
+
+## ✅ DONE AT THE S637 CLOSE — 06-Dec-2026 (the Scan App project)
+
+- The vehicles and renewals plan finished: the sorting desk's "This looks like the X renewal" line with Yes / Not this (S1140, 16:52) and the 08:42 renewals mail as a table (S1141, 17:12; the Janitor's script set to send it).
 
 ## ✅ DONE AT THE S635 CLOSE — 06-Dec-2026 (the Scan App project)
 
