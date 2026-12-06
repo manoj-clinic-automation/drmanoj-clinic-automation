@@ -13,6 +13,8 @@ import tempfile
 FIN, FDB, ADB = sys.argv[1], sys.argv[2], sys.argv[3]
 CONTROL = "--control" in sys.argv
 PY = os.environ.get("WALK_PY", sys.executable)
+_KD = os.path.dirname(os.path.abspath(__file__))
+sys.path[:] = [FIN] + [x for x in sys.path if os.path.abspath(x or ".") not in (_KD, os.path.abspath(FIN))]   # the folder given, never the kit's own copy
 TMP = tempfile.mkdtemp(prefix="w1104_")
 RES = []
 
@@ -91,9 +93,24 @@ def n05():
     rc, line, err = job(p)
     got = names(p)
     same = sum(1 for k, v in got.items() if BASE.get(k) == v)
-    clash = sum(1 for k, v in got.items() if k in BASE and BASE[k] != v)
-    ok("N05 the map taken away: the job learns it again from the papers (%d of %d), no learnt name pointing elsewhere" % (same, len(BASE)),
-       rc == 0 and len(BASE) and same >= 0.6 * len(BASE) and clash == 0, line or err)
+    moved = [(k, BASE[k], v) for k, v in got.items() if k in BASE and BASE[k] != v]
+    # a learnt name whose Marg line now carries another name (a Marg rename / Amir's correction since it was learnt) is relearnt on
+    # Marg's CURRENT name -- right, not a clash. A clash = the old Marg name is still on that bill's current Marg lines.
+    clash, renamed = [], []
+    if moved:
+        import item_check as IC                               # noqa: PLC0415 -- from the finance dir given
+        c = sqlite3.connect(p); c.row_factory = sqlite3.Row
+        bills = {(r[0], r[1]): r[2] for r in c.execute("SELECT supplier_norm, scan_norm, bill_id FROM s454_item_name")}
+        o = sqlite3.connect(FDB); o.row_factory = sqlite3.Row
+        obill = {(r[0], r[1]): r[2] for r in o.execute("SELECT supplier_norm, scan_norm, bill_id FROM s454_item_name")}
+        for k, was, now in moved:
+            b = c.execute("SELECT * FROM purchase_bill WHERE id=?", (obill.get(k),)).fetchone()
+            cur = {x["item"] for x in IC.marg_lines(c, dict(b))} if b else set()
+            (clash if was in cur else renamed).append("%s: %s -> %s" % (k[0][:12], was, now))
+        c.close(); o.close()
+    ok("N05 the map taken away: the job learns it again from the papers (%d of %d; %d on Marg's current name), no learnt name pointing elsewhere"
+       % (same, len(BASE), len(renamed)), rc == 0 and len(BASE) and same >= 0.6 * len(BASE) and not clash,
+       ("clash: " + " | ".join(clash)) if clash else ((" | ".join(renamed)) or line or err))
 
 
 def n06():

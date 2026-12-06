@@ -18,7 +18,7 @@ names.learn_last`. Reads `assets.db` READ ONLY through `purchase_app._assets_con
 
 **Proof:** walk on the 06-Dec copy + a made-up assets.db in the app's shape (built from the copy's own linked bills, no real paper) 7/7 —
 the trial date long past, the job compares every linked scan (29 December checks taken away come back); nothing else written; the
-heartbeat; a second run adds nothing; the map taken away is learnt again (121 of 127, no learnt name pointing elsewhere); a struck pair
+heartbeat; a second run adds nothing; the map taken away is learnt again (121 of 127; a name whose Marg line now carries another name is relearnt on Marg's current name and listed; a CLASH = the old Marg name still on that bill -- red, named); a struck pair
 stays out; no assets.db → says so, exit 0, map untouched. Control on the live files 6/7 red (the "nothing else written" check rightly
 green with no job). Mutant (no compare) killed. Rehearsal 9/9. On the server the walk runs on copies of the REAL finance.db and assets.db.
 
