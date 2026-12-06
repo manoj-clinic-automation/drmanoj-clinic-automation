@@ -1,0 +1,11 @@
+6e5f37e704b74d4222e0c5ff50e004fa  install_S1112_TRACK_ON_READER.sh
+60e393ea35cb0dcf5ff93ebd14681a78  undo_s1112.sh
+a20d18c06acb6a6b4b6ae9cd1d9be37b  walk_s1112.py
+2f3e03c4d0e375ba2fa8bd9d749aacb6  compare_s1112.py
+ef06efa6c01b4842f7d29e765059c656  rehearse_s1112.sh
+7cec9a31744df8acb9912d8d52e6ca05  KIT_ID.txt
+cd1c04c20197c65f1c8831a91651ee8d  FROM_PINS.md5
+a5c4bd7ea5d2e3a1397edec1e2aad306  TO_PINS.md5
+f6a46aece41f8fd8d450277edf235542  to/order_track.py
+bf3f051bfd36b6bc96957c8b20b8b42a  to/provisional_s781.py
+5ece2a07bd9fe45f989fd7aea9d9ba72  to/bill_name.py
