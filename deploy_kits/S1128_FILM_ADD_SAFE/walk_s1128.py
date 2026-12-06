@@ -87,6 +87,11 @@ def half(root, db, stage, now):
         m = re.search(r"<div class='card'><div class='ch'><b class='sz'>%s film</b>.*?</div>(?=<div class='card'>|<form id='cf')" % k, h, re.S)
         return m.group(0) if m else ""
 
+    with app.test_request_context("/"):
+        con = getdb()
+        XF._ensure(con)
+        e = XF.s1123_estimate(con, "8x10", XF._today()) if hasattr(XF, "s1123_estimate") else None
+        res["exp"] = {k: e[k] for k in ("count_left", "billed", "wasted", "est", "boxes")} if e else None
     code, h = get("shavez", "/finance/slips/film/subah")
     res["st_code"] = code
     res["st8"], res["st11"] = card(h, "8×10"), card(h, "11×14")
@@ -99,13 +104,17 @@ def half(root, db, stage, now):
     code, h = get("manoj", "/finance/slips/xray?tab=film")
     res["tab_code"], res["tab_enter"] = code, "event.key==='Enter'" in h
     res["tab_btn"] = "Add as a missing morning" in h
+    res["why_opt"] = "<option value='newbox'>first film of a new box</option>" in h
+    res["waste_nb"] = post("manoj", "/finance/slips/film/owner/waste", {"op": "add", "day": "2026-12-05", "size": "8x10", "films": "1",
+                                                                        "why": "newbox"})
     code, h = get("manoj", "/finance/slips/xray?tab=film&msg=nocount")
     res["nocount_add"] = "no count on that day to correct -- for a morning nobody counted" in h
     code, h = get("shavez", "/finance/slips/film/log")
     res["st_log_enter"] = "event.key==='Enter'" in h
     code, h = get("shavez", "/finance/slips/film/subah?msg=boxlow&what=8x10&v_8x10=10&v_11x14=110")
     res["boxlow8"] = card(h, "8×10")
-    res["save"] = post("shavez", "/finance/slips/film/subah", {"c_8x10": "140", "c_11x14": "110", "newbox_8x10": "1"})
+    res["save"] = post("shavez", "/finance/slips/film/subah", {"c_8x10": str((res.get("exp") or {}).get("est", 140)), "c_11x14": "110",
+                                                               "newbox_8x10": "1"})
     code, h = get("shavez", "/finance/slips/film/subah")
     res["after8"] = card(h, "8×10")
     res["errs"] = [l for l in sys.stderr.getvalue().splitlines() if ("Traceback" in l or "NOT drawn" in l or "NOT mounted" in l or "Error" in l) and "proc_place" not in l][:5]
@@ -140,6 +149,16 @@ def main():
     dn, dr = os.path.join(scr, "new.db"), os.path.join(scr, "ref.db")
     copy(db, dn)
     copy(db, dr)
+    for x in (dn, dr):                         # hold the scene still: the last count Fri 04-Dec; later counts and wastage off (copy only)
+        c = sqlite3.connect(x)
+        c.execute("DELETE FROM xf_count WHERE day>='2026-12-05'")
+        c.execute("DELETE FROM xf_save WHERE day>='2026-12-05'")
+        try:
+            c.execute("UPDATE xf_waste SET void=1 WHERE day>='2026-12-05'")
+        except sqlite3.Error:
+            pass
+        c.commit()
+        c.close()
     A, RA = run(new, dn, "A"), run(ref, dr, "A")
     ok = tot = 0
 
@@ -153,14 +172,17 @@ def main():
         if x.get("fail"):
             print("HALF %s failed: %s" % (nm, x["fail"][:700]))
     s8, s11 = A.get("st8", ""), A.get("st11", "")
-    chk("W01 staff page 200; 8x10: one amber line (17 left, 27 on the slips, about 140) and the new-box tick set",
-        A.get("st_code") == 200 and s8.count("class='warn'") == 1 and "17 bachi thi, 27 film parchi par" in s8 and "<b>140</b>" in s8
-        and "name='newbox_8x10' value='1' form='cf' checked>" in s8, s8[:600])
+    ex = A.get("exp") or {}
+    chk("W00 the scene: last count Fri 04-Dec 17 left, the slips since run past it (a box taken as fitted)",
+        ex.get("count_left") == 17 and (ex.get("boxes") or 0) >= 1, ex)
+    chk("W01 staff page 200; 8x10: one amber line (17 left, the slips since, the worked-out figure) and the new-box tick set",
+        A.get("st_code") == 200 and s8.count("class='warn'") == 1 and ("17 bachi thi, %s film parchi par" % ex.get("billed")) in s8
+        and ("<b>%s</b>" % ex.get("est")) in s8 and "name='newbox_8x10' value='1' form='cf' checked>" in s8, s8[:600])
     chk("W02 11x14: no line, the tick not set", "class='warn'" not in s11 and " checked" not in s11, s11[:400])
     chk("W03 the page apart from the line and the tick byte-equal to the live code", A.get("st_rest") == RA.get("st_rest"), "")
     chk("W04 the control: the live page has no line and no tick", "class='warn'" not in RA.get("st8", "x") and " checked" not in RA.get("st8", "x"),
         RA.get("st8", "")[:300])
-    chk("W05 his morning count page: the line in English", A.get("ow_code") == 200 and "By the slips a new box has gone in (17 were left, 27 films"
+    chk("W05 his morning count page: the line in English", A.get("ow_code") == 200 and "By the slips a new box has gone in (17 were left, %s films" % ex.get("billed")
         in A.get("ow8", "") and " checked>" in A.get("ow8", ""), A.get("ow8", "")[:500])
     chk("W06 his film log (the X-rays tab; its own address sends him there): Enter ignored on the correction form, the Add button there",
         A.get("log_code") in (200, 302) and A.get("tab_code") == 200 and A.get("tab_enter") and A.get("tab_btn") and not RA.get("tab_enter"),
@@ -172,6 +194,9 @@ def main():
         "msg=saved" in (A.get("save") or [0, ""])[1] and "class='warn'" not in A.get("after8", "x") and "Order" not in "", A.get("save"))
     chk("W11 a refusal page (boxlow) as S980 drew it: no line, the tick not set again", "class='warn'" not in A.get("boxlow8", "x")
         and " checked>" not in A.get("boxlow8", "x") and "value='10'" in A.get("boxlow8", ""), A.get("boxlow8", "")[:400])
+    chk("W12 wastage reason 'first film of a new box' offered and saved; the control refuses it",
+        A.get("why_opt") and "msg=saved" in (A.get("waste_nb") or [0, ""])[1] and "msg=bad" in (RA.get("waste_nb") or [0, ""])[1],
+        "%s %s %s" % (A.get("why_opt"), A.get("waste_nb"), RA.get("waste_nb")))
     chk("W10 mounted S1128, no error", A.get("mounted") and not A.get("errs"), "%s %s" % (A.get("mounted"), A.get("errs")))
     print("RESULT S1128 %d/%d" % (ok, tot))
 

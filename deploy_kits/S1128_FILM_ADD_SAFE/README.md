@@ -14,13 +14,15 @@ day"; "build both" — the Enter fix, and the staff morning-count hint (mock-up 
 - /finance/slips/film/subah and /finance/slips/film/log now serve the wrapped views (init maps them), so S1123's log wrappers
   reach the film log's own address too.
 
+- **Wasted films** (his): a new reason, "first film of a new box", first in the list (the printer uses the first film of every box).
+
 ## File (the parent's)
 /root/finance/xray_film.py df7eb5d9 (S1123 TO) → one block appended. clinic-finance restarted. No table, no setting, no cron.
 
 ## Proof
-walk_s1128 11/11 on the 06-Dec copy at Sun 06-Dec 09:00 (8×10: one line, 17 / 27 / about 140, tick set; 11×14 untouched; the rest of
+walk_s1128 13/13 on the 06-Dec copy at Sun 06-Dec 09:00 (8×10: one line, 17 / 27 / about 140, tick set; 11×14 untouched; the rest of
 the staff page byte-equal; his page in English; Enter guard on his tab, not on staff's; the 'no count' words; gone once today's count
-is saved; a refusal page (boxlow) left as S980 draws it). Cold review MUST (the tick set again after a refusal) and three SHOULDs fixed. Control 5/11 red on the live code. Mutant (no pre-tick) killed. Rehearsal on a made-up root.
+is saved; a refusal page (boxlow) left as S980 draws it). Cold review MUST (the tick set again after a refusal) and three SHOULDs fixed. Control 6/13 red on the live code. Mutant (no pre-tick) killed. Rehearsal on a made-up root.
 
 ## Install
 His publish, then: cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s1128kit && \cp -rp /root/deploy/repo/deploy_kits/S1128_FILM_ADD_SAFE /tmp/s1128kit && bash /tmp/s1128kit/install_S1128_FILM_ADD_SAFE.sh

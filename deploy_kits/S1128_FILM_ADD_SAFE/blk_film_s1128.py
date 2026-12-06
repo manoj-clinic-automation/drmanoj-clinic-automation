@@ -6,6 +6,9 @@
 # as a missing morning'. (2) the morning count page (staff, and his): when the films on the slips since the last count ran past the
 # films left (s1123_estimate takes a new box as fitted), that size's card says so in one amber line with the worked-out figure, and
 # the new-box tick is set already. Staff still type what the machine shows; the tick can be cleared. Nothing is written by itself.
+# (3) his wastage reasons gain 'first film of a new box' (his word 13:02: the printer uses the first film of every new box).
+WASTE_WHY = (("newbox", "first film of a new box"),) + tuple(x for x in WASTE_WHY if x[0] != "newbox")   # his word 13:02: the printer
+WASTE_WHY_LABEL = dict(WASTE_WHY)                                       # uses the first film of every new box
 _S1128_FORM = "<form class='row' method='post' action='%s/owner/count'>" % BASE
 _S1128_FORM_NEW = ("<form class='row' method='post' action='%s/owner/count' onkeydown=\"if(event.key==='Enter'&amp;&amp;"
                    "event.target.tagName==='INPUT'){event.preventDefault();}\">" % BASE)
