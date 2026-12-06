@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S619 close** (the Scan App chat), 06-Dec-2026, morning — the Scan App sections refreshed here (K1, K2 live; session 623 on Opus builds K3, K4); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S623 close** (the Scan App chat), 06-Dec-2026, morning — the Scan App sections refreshed here (K3, K4 live; the correction plan complete; session 624 the two mock-ups); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S619 close** (the Scan App chat), 06-Dec-2026, morning — the Scan App sections refreshed here (K1, K2 live; session 623 on Opus builds K3, K4); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S620 close** (the parent, Fable 5.1, EOS-light), 06-Dec-2026, morning — the parent's sections refreshed here (the X-ray and procedure pages plan final, nothing for you now); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S618 close** (the Sanjeevni chat), 06-Dec-2026, morning — the Sanjeevni sections refreshed here (SJ-0, SJ-1, SJ-2 live; session 621 on Opus builds SJ-3); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S606 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, morning — the parent's sections refreshed here (seven changes live; Hemant's number is yours); the other projects' sections as their closes left them.
@@ -405,9 +406,9 @@
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S619 close (06-Dec, 08:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S623 close (06-Dec, 09:5x)
 
-*Detail: `S619_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_623.md` (Opus — K3, then K4).*
+*Detail: `S623_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_624.md` (the two mock-ups).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -463,16 +464,25 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **9 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-**Nothing else is yours on the correction plan:** K3 needs only your publish and one pasted line (B-0100's word is given); K4 needs nothing from you.
+**The correction plan is complete** — nothing more of yours on it. **B-0100** waits on your sorting desk to be placed (a clinic draft):
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S619 close
+```
+https://followup.dr-manoj.in/scanapp/desk
+```
 
-**Every build follows `BUILD_NORM_v1` (D704) and Rule 0: its readers in every lane named and walked before the install. The specification is `S616_SCANAPP_CORRECTION_PLAN.md` v1.3 FINAL.**
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S623 close
 
-1. **K3 — the 29-Sep readings** (B-0086's lines; B-0100 to the desk; the digits-only guard; `claude_reading` too) — session 623, Opus.
-2. **K4 — assets.db on the PC** (the Drive slot from the chat; the parent's step-A line).
-3. **Behind K3 – K4, a mock-up first each:** the bike & scooty R&M like the Genset (your board note 05-Dec 13:04); a way to tell the system a renewal is done (your note 15:44).
-4. **Carried:** the R&M first proofs (the first real refill read live) · F-1956 (R&M "Paid?" and the desk's payment mark — one truth).
+**Every build follows `BUILD_NORM_v1` (D704) and Rule 0: its readers in every lane named and walked before the install.**
+
+1. **Mock-up — bike & scooty R&M like the Genset** (your board note 05-Dec 13:04): fuel log from Shavez's Drive sheet, the scooty's daily mail captured by the server, the Nile fuel only, from 01-Dec — session 624.
+2. **Mock-up — a way to tell the system a renewal is done** (your note 15:44; the renewals page is the parent's) — session 624.
+3. **First proofs:** tonight's database copy on Drive; the 07-Dec bundle's pins.
+4. **Carried:** the R&M first proofs (the first real refill read live) · F-1956 (R&M "Paid?" and the desk's payment mark — one truth) · F-2011 (a reader's "unreadable" line).
+
+## ✅ DONE AT THE S623 CLOSE — 06-Dec-2026 (the Scan App project)
+
+- **The first day's junk readings** (live 09:34): a number is never saved as an item again; B-0086's two "3096065" lines out, its supplier GUNINA as in Marg (09:36 – 09:41); **B-0100** moved to your sorting desk.
+- **The scan app's database in the nightly** (live 09:41): kept on its own in the Drive backup folder each night (its slot made in your Drive).
 
 ## ✅ DONE AT THE S619 CLOSE — 06-Dec-2026 (the Scan App project)
 
