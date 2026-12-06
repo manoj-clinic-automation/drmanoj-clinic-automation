@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S615 close** (the Sanjeevni chat), 05-Dec-2026, evening — the Sanjeevni sections refreshed here (November's bills on their papers; tonight's coordinated review on Fable); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S617 close** (the Sanjeevni chat), 06-Dec-2026, night — the Sanjeevni sections refreshed here (the build sequence final; session 618 on Opus builds SJ-0 first); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S615 close** (the Sanjeevni chat), 05-Dec-2026, evening — the Sanjeevni sections refreshed here (November's bills on their papers; tonight's coordinated review on Fable); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S605 close** (the Scan App chat), 05-Dec-2026, evening — the Scan App sections refreshed here (S1091 live; the fault list; 616 Fable's correction plan); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S613 close** (the Sanjeevni chat), 05-Dec-2026, morning — the Sanjeevni sections refreshed here (the feeds restored; step 3 closed; tonight's review on Fable); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S612 close** (the Sanjeevni chat), 04-Dec-2026, evening — the Sanjeevni sections refreshed here (K4a live; row 7 put right; the dealer WhatsApp; Bass linked); the other projects' sections as their closes left them.
@@ -1981,22 +1982,30 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S615 close (05-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S617 close (06-Dec, 01:xx)
 
-1. **After 10:30 pm tonight:** open a new chat in this project on **Fable** and type `START` — the review and the hunt, coordinated with the Scan App's own (nothing built).
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — the build begins (SJ-0: the phone order on the record; then the learner, the map, its readers).
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Ask Amir:** Gunina's bill **103255 → 103225** in Marg (the paper reads 103225); on his next visit, enter R-0001 (L.K., NEWTEL H 40), R-0003 (Shivaaz, V FER 500) and the Tynor ankle binder L bill of 20-Nov.
-4. **Mannat Pharma:** when their corrected summary comes, reception scans it as usual — the line clears by itself.
-5. **System orders are on hold** — nothing to do; you will be asked only for the restart (after step 4).
-6. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+3. **Monday 07-Dec is an order day:** Darpan's Marg sheet, or a phone order written on reception's card the same day.
+4. **Ask Amir:** Gunina's bill **103255 → 103225** in Marg; on his next visit, enter R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov.
+5. **The Scan App's desk mock-up** (`https://claude.ai/artifact/2fmQDGMSjdW5Qe7sedoVXS`): your "final" before its K2; **one word on scan B-0100** (a 2023 electrical bill on the pharmacy lane: set aside, or move to Clinic).
+6. **System orders stay on hold** — you will be asked only for the restart (after step 4's screens).
+7. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S615 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S617 close
 
-1. Tonight (Fable, with the Scan App): who owns each shared rule; A8; the bill-name map plan's review; the hunt with today's findings — papers for you, nothing built.
-2. Then, on your word (Opus): the corrections in the plan's order (the bill-name map; the second-scan rules; the right paths for returns, Marg typos and estimates); then step 4's screens; then step 5.
+1. `S617_BUILD_SEQUENCE.md`, in order: SJ-0 the phone order on the record · SJ-1 the learner off its timer · SJ-2 the map widened + one reader · SJ-3 the readers move to it · (the Scan App's K1, K2 beside) · SJ-4 row 4's paths · SJ-5/6/7 step 4 K4b-1, K4b-2, K4c (incl. the "second scan" rule) · SJ-8 K4d on your word · SJ-9 step 5.
+2. Named to the parent: the freshness line on the day page and the mail, legs for our jobs (F-1993); to the Scan App: six points on its plan.
+
+## ✅ DONE AT THE S617 CLOSE — 06-Dec-2026 (the Sanjeevni project)
+
+- The bill-name map plan reviewed on the data: the map already exists — the plan shrinks to "widen + one reader".
+- The whole-system hunt: ten findings, each with the check that would catch it; Friday's missing order found (phone only).
+- The Scan App's correction plan reviewed and agreed; the shared rules' owners settled on the board.
+- The build sequence for both projects written and final on your word.
 
 ## ✅ DONE AT THE S615 CLOSE — 05-Dec-2026 (the Sanjeevni project)
 
