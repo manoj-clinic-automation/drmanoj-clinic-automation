@@ -1,0 +1,1 @@
+S1143_RENEWALS_VEHICLES_LINK (06-Dec-2026, Scan App session 639) -- one 'Vehicles ›' link at the top of the Renewals list (owner only): portal -> Scan app -> Renewals -> Vehicles
