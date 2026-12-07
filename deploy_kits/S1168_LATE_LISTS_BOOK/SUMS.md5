@@ -1,0 +1,10 @@
+702f5a1d851451e94b2924e71f1c41d8  FROM_PINS.md5
+cde15fcc418e578bf0d51b1bc41f8fbe  TO_PINS.md5
+b1c15d49fefe4954395e3e86adc9ca3c  KIT_ID.txt
+4f77996f09915a1afc244e052aacb107  README.md
+1570bb9fafb6e882e3f5f7bd3233b5a3  install_S1168_LATE_LISTS_BOOK.sh
+c7ac58317114c937afeedb569e4eac5f  undo_s1168.sh
+d57699fc4f184a435cd00c5c6fc2c149  rehearse_s1168.sh
+111a637437dc1c1b45168e4c4954a503  walk_s1168.py
+7084ca6e2e9b24b99a77e2aeb8513b25  to/order_track.py
+0a1cc1ce61041dd5d9dbe7ff45c8768e  to/porders_s454.py
