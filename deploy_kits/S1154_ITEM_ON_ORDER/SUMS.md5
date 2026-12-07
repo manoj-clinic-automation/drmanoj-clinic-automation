@@ -1,0 +1,9 @@
+bd0f13b824b0dfa5866c08009a10f422  FROM_PINS.md5
+8d29d7523bee79cb82bd0c531ab42d98  TO_PINS.md5
+0e07ddd660ac4771acc483b341f253d9  KIT_ID.txt
+75d0a6ff6449654b47cc91c7f95360d8  README.md
+c12cf86823fe5a2ff23120ffcdc999be  install_S1154_ITEM_ON_ORDER.sh
+7309fecbab7357ef840b8f284cd2cfe5  undo_s1154.sh
+f87fd39632f3d6c776a331e9f69a51d3  rehearse_s1154.sh
+a3f5cd939cbfea692c0dd7976e76e597  walk_s1154.py
+1877ec5b281a4f029d0d169f936f44d4  to/item_ledger.py
