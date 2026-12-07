@@ -1,0 +1,9 @@
+3ad19ee80daa47232a0874352c5ee39c  FROM_PINS.md5
+1f12044576dba9dd0097bf1cd9417dfd  TO_PINS.md5
+17c7c12d3a983c3a811b2e07c627de53  KIT_ID.txt
+e844d953e6f13f9fe0ecef89c8fe18ce  README.md
+b5b4cb89872bce1c0a434c4a536abdb5  install_S1167_RESCAN_ON_BOOK.sh
+3ce7f90feddf8e2f3aa3e8e6bce47bd7  undo_s1167.sh
+0358676c3dc6d85fec4258f6e7987437  rehearse_s1167.sh
+692eeefd2e622ea032043eba9996746f  walk_s1167.py
+2cf6ad5094f4303d0e561d0ea5db7994  to/order_track_page.py
