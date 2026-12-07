@@ -1,0 +1,10 @@
+7d175c215134feff05a237cc5185bb8f  ./KIT_ID.txt
+b955e5cbbad064979a29c06a6745f21a  ./FROM_PINS.md5
+4cd547f2d12739d2e3495bc8c672bd30  ./TO_PINS.md5
+213a8af66069838b432406fb47b18d0b  ./README.md
+ca414adef1d0fcebc5524d55d466da1c  ./install_S1182_NIGHT_CHECKS_AGREE.sh
+f2cc16beede7fd1ca135023caa307c43  ./rehearse_s1182.sh
+46d87681214ee341ccb62c81c4278683  ./undo_s1182.sh
+9c558a53e3e14983a182c859bd19faf8  ./walk_s1182.py
+6eb0e400e472ee4533f2c7fa55ca1192  ./to/data_doctor.py
+2879fe4c0f79bbcce3a9516d46400d0d  ./to/order_track.py
