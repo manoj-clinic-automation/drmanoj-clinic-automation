@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S636 close** (the Sanjeevni chat), 07-Dec-2026, morning — the Sanjeevni sections refreshed here (four more pages on the order book; session 643 on Opus: the last two pages and Monday's order day on the three screens); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S641 close** (the parent, Opus 5.5, full EOS), 07-Dec-2026, morning — the parent's sections refreshed here (the staff morning entries and the vehicle papers one record live); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S643 close** (the Sanjeevni chat), 07-Dec-2026, morning — the Sanjeevni sections refreshed here (the last two order-book pages — the Expiry watch, Darpan's print sheet; session 644 on Opus: tomorrow's checks, Monday's order day, the staff duties); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S636 close** (the Sanjeevni chat), 07-Dec-2026, morning — the Sanjeevni sections refreshed here (four more pages on the order book; session 643 on Opus: the last two pages and Monday's order day on the three screens); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S639 close** (the Scan App chat), 06-Dec-2026, evening — the Scan App sections refreshed here (Add the paper; Save the date; Vehicles ›; the Vento's dates; the publish); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S640 close** (the parent, Opus 5.5, full EOS), 06-Dec-2026, evening — the parent's sections refreshed here (Bhati's Mahina tab and your Vehicles tile live); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S638 close** (the parent, Opus 5.5, EOS-light), 06-Dec-2026, evening — the parent's sections refreshed here (morning entries, the Vehicles tile, Bhati's month table: mock-up v6 FINAL, nothing built); the other projects' sections as their closes left them.
@@ -759,7 +761,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S640 close (06-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S641 close (07-Dec, morning)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -775,7 +777,17 @@ https://claude.ai/artifact/EtwtRpK4nAbmY98KB4yijk
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
 
-**1a75 · MORNING ENTRIES — NOTHING TO DO.** You passed mock-up v6 (https://claude.ai/artifact/BwfE3KEc7habmmnAYYwkZ3); the next session builds it and asks you only for the publish and one server line.
+**1a76 · VEHICLE PAPERS — ANSWER THE ONE-TIME SCREEN ONCE (8 rows).** For the 4 dates that differ, check the paper itself, then Keep Renewals or Use your date; for the 4 not on the list, Add or Leave it off; then Done. Bike PUC has no date anywhere — add it on the bike's page when you have the paper.
+
+```
+https://followup.dr-manoj.in/finance/monthjobs/owner/papers
+```
+
+**1a75 · MORNING ENTRIES — LIVE, NOTHING TO DO.** Since 05:49 07-Dec the staff see their morning lines; missed lines push them and a stand-in; your summary comes at 11:30. Your week:
+
+```
+https://followup.dr-manoj.in/finance/subah/strip
+```
 
 **1a74 · BHATI — ENTER 1 – 5 DECEMBER AGAIN (tell him once).** Since 14:51 (06-Dec) his day sheet keeps every correct line and sends back only the one with a mistake; pressing Save twice makes no double slip. His own month table comes as a mock-up for your look first.
 **1a73 · THE LAB PC — NOTHING TO DO.** November's DTH statement and your two Labmate PDFs are in the clinic Drive, `FromLab\monthly\2026-11`. The fix that keeps the lab PC's helper running by itself goes out next session when the lab PC is online; the NKP and doctor-wise reports will then be made from the Labmate data on the server, checked against November first.
@@ -1050,6 +1062,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S641 CLOSE — 07-Dec-2026 (the parent, Opus 5.5)
+
+- **Staff morning entries** — the card, your strip, the pushes with stand-ins and your 11:30 summary; live 05:49.
+- **The staff home tile** — "Subah ki entry · N baaki"; the old duty lines that did the same job switched off; your Vehicles tile's "Today:" line; live 06:09.
+- **Vehicle papers — one record** — the Renewals list only; Bike insurance no longer shows "expired"; live 06:54 (1a76 waits for your answers).
 
 ## ✅ DONE AT THE S640 CLOSE — 06-Dec-2026 (the parent, Opus 5.5)
 
@@ -2119,23 +2137,28 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S636 close (07-Dec, 06:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S643 close (07-Dec, 08:2x)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START` — the last two order-book pages, and today's order day checked on all three screens.
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — tomorrow's checks, today's order day on the three screens and the printed sheet, then the staff duties on the order book.
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Today is an order day:** Darpan gives one OK on his tab; reception sends from the one-line-per-dealer screen; your Purchase orders page shows the day at the top. At 17:00 you get a notice only if nothing was recorded.
+3. **Today is an order day:** Darpan gives one OK on his tab; reception sends from the one-line-per-dealer screen; the printed sheet now shows NAYA and PURANA. At 17:00 you get a notice only if nothing was recorded.
 4. **Amir, next visit:** Gunina's bill number on his card (103255 → 103225); Yuvika's 02-Dec bill — paper Knee Support **M**, Marg **L × 2**; enter R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov; TRAMATEE P (Mannat, scanned 05-12) if not yet entered.
-5. **System orders stay on hold** — you will be asked only for the restart (after the order pages move).
+5. **System orders stay on hold** — you will be asked only for the restart.
 6. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S636 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S643 close
 
-1. Confirm today's four changes in the 08-Dec copy; read Monday's order day on Darpan's tab, reception's screen and your page.
-2. The last two pages on the order book: the Expiry watch's waiting line (your page — a mock-up first), Darpan's print sheet.
-3. Then the staff duties and your console on the book (row 9), the old order tracking switched off (row 10, a fresh session), Amir's pages' speed (F-2032) with the clean rewrite.
+1. Confirm today's six changes in the 08-Dec copy (and tonight's Expiry list); read Monday's order day on Darpan's tab, reception's screen, your page and the printed sheet.
+2. The staff duties and your console on the order book (row 9), then the old order tracking switched off (row 10, a fresh session), Amir's pages' speed (F-2032) with the clean rewrite.
+
+## ✅ DONE AT THE S643 CLOSE — 07-Dec-2026 (the Sanjeevni project)
+
+- Your Expiry watch's Out of stock section now comes from the order book, with a "Where it stands" column (S1158) — from tonight's list.
+- Darpan's printed order sheet shows only what has really not come, NAYA / PURANA boxes for the black-and-white printer (S1159).
+- The weekly cold kit taken and checked.
 
 ## ✅ DONE AT THE S636 CLOSE — 07-Dec-2026 (the Sanjeevni project)
 
