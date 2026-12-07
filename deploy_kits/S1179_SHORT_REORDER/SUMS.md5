@@ -1,0 +1,12 @@
+fa86990e59fcb8409f85d62dc36be511  ./FROM_PINS.md5
+ffd51e98442faae54e7f9eba97533f4f  ./KIT_ID.txt
+751af17a39bc8bd09bc4a191342a353d  ./README.md
+26a31f07a270f11ae2b3fbb0ed7ebaf3  ./TO_PINS.md5
+4df41db03deddcdada2c8128e80f91dc  ./install_S1179_SHORT_REORDER.sh
+60d4261dbe50833ad168a0d1c0bbe351  ./rehearse_s1179.sh
+92195c202734a475cab5ea210d25112f  ./to/order_flow_due.py
+7f1053aa032c60296860b62d4573b623  ./to/order_sheet_pdf.py
+3e7224ddfc36f6b389231f8363f4f280  ./to/order_short.py
+7671f75bfc3e26ea11bd44154bb19b84  ./to/owner_book.py
+81b0f457414a4de0f43cb386cb993234  ./undo_s1179.sh
+5e339eec0fdea08fe2c67339dcde0a5e  ./walk_s1179.py
