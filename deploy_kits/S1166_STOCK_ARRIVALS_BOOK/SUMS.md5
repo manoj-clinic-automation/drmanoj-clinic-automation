@@ -1,0 +1,10 @@
+a0580b94e5d286e3d3209b05f0ba4bd7  FROM_PINS.md5
+f8ab7846001a23c3f4bfae94b7ecd120  TO_PINS.md5
+6dd5e9faef5cf84b95d81543147a7d11  KIT_ID.txt
+5f69a42053ea309bed6b316853c8c9f9  README.md
+822b7ff3edf5afcdc3be178510d5cb10  install_S1166_STOCK_ARRIVALS_BOOK.sh
+c78c8beff5423f638a42051d0fee50fd  undo_s1166.sh
+85537caa341778b0ec5d8d250be85424  rehearse_s1166.sh
+31c816704b14a0d7a572bebcf34e877f  walk_s1166.py
+7a7e68ca8d97c377405085eae9194abd  to/stock_watch.py
+e3a4fde4b15ba66df850700f6cc92c4d  to/stock_figure.py
