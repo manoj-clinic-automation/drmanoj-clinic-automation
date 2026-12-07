@@ -369,3 +369,5 @@ _scratch/
 !deploy_kits/S1110_PATIENTS_FOLDER/to/tile_grants.json
 # S1144 (the parent S640): the kit carries tile_grants.json v52 (tile names, masks, groups only; no number, no secret)
 !deploy_kits/S1144_VEHICLES_TILE/to/tile_grants.json
+# S1156 (the parent S641): the kit's aaj_duties.json (darpan.paper_renewal sql -> fetch; wording, a door path; no number, no secret)
+!deploy_kits/S1156_VEHICLE_PAPERS_ONE/to/aaj_duties.json

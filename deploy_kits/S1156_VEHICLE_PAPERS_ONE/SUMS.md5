@@ -1,0 +1,14 @@
+5a8f137c78c2fb4ce034db100474037e  ./KIT_ID.txt
+061aa4aafc2021019718bae10b212b02  ./README.md
+43728da0a22486d9302181afe26ae3f7  ./TO_PINS.md5
+357c2b2bc777e0ea46af12728133e588  ./blk_mj_s1156.py
+9d087d6ed5259743fa763b6d39ec6a33  ./blk_mr_s1156.py
+716d82fa136e346cdcc7714a38c77113  ./gate_s1156.py
+cebfd880878f7dfe845adf57f0065089  ./install_S1156_VEHICLE_PAPERS_ONE.sh
+ad8b6c44f9d1a0e959516b7c3a614706  ./make_s1156.py
+833a17b91ceeaa07bd513027f846fd0f  ./rehearse_s1156.sh
+e25e91ef88617e9327316c0e586b496a  ./to/aaj_duties.json
+77a1b16deb6afa3c5cf4405e112fcc20  ./to/month_jobs.py
+e71831f77c70f3f990e851d5f1b59d77  ./to/month_read.py
+0c4b5c0ace4c8f65083859b2f815483d  ./to/veh_papers.py
+5010214c97e20077c065bd99510d5ade  ./walk_s1156.py
