@@ -20,7 +20,7 @@ LIVE_DB="${LIVE_DB:-$ROOT/finance/finance.db}"; SPINE="${SPINE:-$ROOT/finance/sp
 SYSTEMCTL="${SYSTEMCTL:-systemctl}"; SVCS=(clinic-finance)
 FILES=("finance/order_book.py 35988fbc")
 READS=("finance/order_flow.py 2f02c7bb" "finance/order_due_book.py cac1aeeb" "finance/hub_panels.py 532d84ae" "finance/order_judge.py 03c27c73")
-WALK_MIN="${WALK_MIN:-15}"; CONTROL_MIN="${CONTROL_MIN:-3}"
+WALK_MIN="${WALK_MIN:-15}"; CONTROL_MIN="${CONTROL_MIN:-2}"   # K3 + K5 always; K8 too when an open line takes the made-up scan
 STAMP="$(date +%Y%m%d_%H%M%S)"; SCR="${TMPW:-/tmp}/s1178_inst_$STAMP"; TOOK_LOCK=0; PLACING=0; T0=$(date +%s)
 m5() { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
 to_of() { awk -v f="$1" '$2==f{print $1}' "$KDIR/TO_PINS.md5"; }

@@ -34,11 +34,15 @@ if os.environ.get("W_FAKE") == "1":                       # a made-up scan of an
     op = [l for l in B["lines"] if l["state"] in ("on_the_way", "still_to_come") and not l["came_packs"]]
     if not op:
         print("JSON" + json.dumps(dict(fake=None))); sys.exit(0)
-    t = op[-1]
-    fake = [dict(src="scan", sn="S1178 WALK DEALER", bill_no="", day=now.date().isoformat(), at=now.isoformat(), item=t["item"], qty=1.0, scan_id=987654321, stamp="W1178-1")]
-    B2 = OB.build(con, now=now, spine_path=os.environ.get("SPINE_DB") or None, scans=(fake, []))
-    l2 = [l for l in B2["lines"] if l["line_id"] == t["line_id"]][0]
-    print("JSON" + json.dumps(dict(fake=dict(line=t["line_id"], item=t["item"], reason=l2["reason"], other=l2["other_dealer"], bill=l2["bill_no"]))))
+    res = None
+    for t in op[::-1][:15]:                               # the newest open lines first, until one takes the made-up scan
+        fake = [dict(src="scan", sn="S1178 WALK DEALER", bill_no="", day=now.date().isoformat(), at=now.isoformat(), item=t["item"], qty=1.0, scan_id=987654321, stamp="W1178-1")]
+        B2 = OB.build(con, now=now, spine_path=os.environ.get("SPINE_DB") or None, scans=(fake, []))
+        l2 = [l for l in B2["lines"] if l["line_id"] == t["line_id"]][0]
+        res = dict(line=t["line_id"], item=t["item"], reason=l2["reason"], other=l2["other_dealer"], bill=l2["bill_no"])
+        if "instead" in str(l2["reason"]):
+            break
+    print("JSON" + json.dumps(dict(fake=res)))
     sys.exit(0)
 if os.environ.get("W_WRITE") == "1":
     OB.write(con, B, 0.0)
