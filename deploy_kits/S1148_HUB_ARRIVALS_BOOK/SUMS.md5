@@ -1,0 +1,9 @@
+0afe5b073b89a36df12d10800b7a342e  FROM_PINS.md5
+d6f7dda796b5601323c14b10044325f1  TO_PINS.md5
+4f2b3eb2c31044803bbf18e4bbf0cd07  KIT_ID.txt
+739cf2a33230bbc614e68bb254494a8f  README.md
+4aa82d0985f1c54d4b3d8788dd8a1b6d  install_S1148_HUB_ARRIVALS_BOOK.sh
+3f6f687f89014cef0105da0e4b8ab48a  undo_s1148.sh
+51cf2e1eaa452a39756d89a7216105f3  rehearse_s1148.sh
+ad8f7a07744cffcb85e3b6f6ba9d36bd  walk_s1148.py
+f6da2cf152c06f60c4f86e6f39ead17e  to/stock_watch.py

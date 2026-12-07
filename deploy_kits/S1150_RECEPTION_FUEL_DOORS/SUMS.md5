@@ -1,0 +1,11 @@
+3703c02ddd2d4dc46bd6b13687b06eed  KIT_ID.txt
+f254df0ff4bfed97f997b52fb402d6df  README.md
+2f598561a444efd5f5cf61e60c322cf7  TO_PINS.md5
+374f63c7d0f905938bff32392c0e3efd  block_s1150.py
+c08168c0ee11ca35f6bf174710eb444c  install_S1150_RECEPTION_FUEL_DOORS.sh
+0dec72d40be33da0af530e6a3a9ed49b  live_s1150.py
+fbd488847498907bbba1f83476496fc7  make_s1150.py
+4d1181f80683ed9b1f042dfc171a8a6b  rehearse_s1150.sh
+26d2b4b5c01985253ef98ad39b2e45bb  rm.py
+a20cb449cb1f68d34b11847b38308c1f  undo_s1150.sh
+c8bd481a3c94dcb9ec3ef5da3e37ac92  walk_s1150_app.py
