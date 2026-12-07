@@ -1,0 +1,9 @@
+976becefe6e77d0d405b593d778bea44  FROM_PINS.md5
+ed384ff996a3614495c13237b156e7cd  TO_PINS.md5
+61bc9023d2584a891eef6b328e586bff  KIT_ID.txt
+805b36320fdb111c22ea5c489cd8830c  README.md
+326e6098d5542ee3a35c9b57232b1849  install_S1159_PRINT_ON_BOOK.sh
+be8e64dd7f768dbf65ccc6c4f12ed314  undo_s1159.sh
+e261eeb2c618701e4e8459fc465530bd  rehearse_s1159.sh
+ea4f47f7e9e89c06578f460e25c899e3  walk_s1159.py
+bc50e1d80dbc15f1db7af6650adddf87  to/order_sheet_pdf.py
