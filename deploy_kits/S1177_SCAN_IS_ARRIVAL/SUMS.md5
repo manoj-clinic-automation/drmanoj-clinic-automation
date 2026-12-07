@@ -1,0 +1,11 @@
+833aa2490e4ef479b5c1cc4846654e35  KIT_ID.txt
+5bb02cb3be954bd36fe8638324342e29  README.md
+38c059330aa6faa2743558c47628e05e  FROM_PINS.md5
+4aaf55b851c81c7235de079e1e1d3667  TO_PINS.md5
+fd771ab8509cca7504417ab5446c9c1c  install_S1177_SCAN_IS_ARRIVAL.sh
+2b1a7af47c9507d93d377f149cda1cf7  undo_s1177.sh
+add859ccb32d0a2fad42a73cd461e26b  rehearse_s1177.sh
+898e181e14fc82091976f45dc1c2ed8f  walk_s1177.py
+2f02c7bbc4898fde305a49733cd3bd6e  to/order_flow.py
+552f43d7063535c5c297ce8a129a5678  to/porders_s454.py
+1358ad324cef1f391e03de41312e0a16  to/order_track_page.py
