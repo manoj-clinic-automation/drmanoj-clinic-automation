@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S644 close** (the Sanjeevni chat), 07-Dec-2026, morning — the Sanjeevni sections refreshed here (the staff duties and your console on the order book; session 646 on Fable: tomorrow's checks, today's order day, SJ-7); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S646 close** (the Sanjeevni chat), 07-Dec-2026, midday — the Sanjeevni sections refreshed here (the print sheet from the cards; a stop lifted by Darpan's newer order; the SJ-7 plan OK'd; session 647 on Opus: SJ-7 kits 3 – 6); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S644 close** (the Sanjeevni chat), 07-Dec-2026, morning — the Sanjeevni sections refreshed here (the staff duties and your console on the order book; session 646 on Fable: tomorrow's checks, today's order day, SJ-7); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S641 close** (the parent, Opus 5.5, full EOS), 07-Dec-2026, morning — the parent's sections refreshed here (the staff morning entries and the vehicle papers one record live); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S643 close** (the Sanjeevni chat), 07-Dec-2026, morning — the Sanjeevni sections refreshed here (the last two order-book pages — the Expiry watch, Darpan's print sheet; session 644 on Opus: tomorrow's checks, Monday's order day, the staff duties); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S636 close** (the Sanjeevni chat), 07-Dec-2026, morning — the Sanjeevni sections refreshed here (four more pages on the order book; session 643 on Opus: the last two pages and Monday's order day on the three screens); the other projects' sections as their closes left them.
@@ -2138,22 +2139,31 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S644 close (07-Dec, 10:1x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S646 close (07-Dec, 11:5x)
 
-1. **Next session:** open a new chat in this project on **Fable** and type `START` — tomorrow's checks, today's order day, then SJ-7 (the old order tracking switched off).
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — tomorrow's checks, then SJ-7 kit 3 (Shavez's order page on the book).
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Today is an order day:** reception's call list now shows only what the order book says has not come (today GUNINA · DFO 4X GEL); her "Bills to scan" count equals her screen.
+3. **Today's order:** CHEXID D (Gunina) and LINVIZ 600 (Kedar) are back on reception's cards as two fresh lines — reception's one "WhatsApp all" tap sends them (the other 15 went 11:27 – 11:41). You should have two "Stop lifted" pushes; say if they did not come.
 4. **Amir, next visit:** Gunina's bill number on his card (103255 → 103225); Yuvika's 02-Dec bill — paper Knee Support **M**, Marg **L × 2**; enter R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov; TRAMATEE P (Mannat, scanned 05-12) if not yet entered.
 5. **System orders stay on hold** — you will be asked only for the restart.
-6. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+6. **Later, when shown:** your yes on reception's strip without the general "Maal aaya?" tap (SJ-7 kit 7).
+7. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S644 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S646 close
 
-1. Confirm today's changes in the 08-Dec copy; read Monday's order day.
-2. SJ-7 on Fable: the old order writers and questions switched off, Shavez's order page on the book, the eleven windows down to three; then the system order's restart on your word, and the clean rewrite (Amir's pages' speed, F-2032).
+1. Confirm today's three files in the 08-Dec copy; the night check after today's kits.
+2. SJ-7 on Opus, from `S646_SJ7_PLAN.md`: kit 3 Shavez's page and the old-order box on the book · kit 4 the stock record's waiting deliveries from the book (every item's figure proven identical) · kit 5 the last raw readers · kit 6 the old writers off after a week of clean night checks · then the strip's tap (your yes), the second-scan rule, the windows and words.
+3. Then the system order's restart on your word, and the clean rewrite (Amir's pages' speed, F-2032).
+
+## ✅ DONE AT THE S646 CLOSE — 07-Dec-2026 (the Sanjeevni project)
+
+- Today's order day read live end to end; the paper-vs-cards gap traced to your November stops (not Darpan's tab).
+- The printed order sheet now draws exactly the cards — one count on paper, screen and WhatsApp (S1163).
+- A medicine you stopped that Darpan orders again lifts its stop by itself and tells you; nothing is dropped silently any more (S1164) — CHEXID D and LINVIZ 600 back on today's order.
+- The SJ-7 plan written on the live code and OK'd: readers first, writers last.
 
 ## ✅ DONE AT THE S644 CLOSE — 07-Dec-2026 (the Sanjeevni project)
 
