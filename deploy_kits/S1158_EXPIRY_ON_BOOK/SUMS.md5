@@ -1,0 +1,9 @@
+dfb26afaf6c0401cbd82fc8d3fab7e77  FROM_PINS.md5
+b11e004124eadf5173d9d13ad2ea0414  TO_PINS.md5
+0b8a8472d6b96075a55e77175aecbb18  KIT_ID.txt
+9bda27f79537f247ab667dff563eaa0a  README.md
+cf113a88fd380099817f94f1ed1d4afe  install_S1158_EXPIRY_ON_BOOK.sh
+1e7831308d07059ec842410e26e7f77c  undo_s1158.sh
+5b1af0e39ea95ecdec013c74f253801d  rehearse_s1158.sh
+cebff7c3096ca33348414f83709d0170  walk_s1158.py
+87fe4b7010eef56263916d65992e6afc  to/expiry_watch.py
