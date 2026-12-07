@@ -1,0 +1,14 @@
+357947e225f67953258318995622bec6  FROM_PINS.md5
+942dc94d410d924eeb9bc034577ee85a  TO_PINS.md5
+0dc4e0cf8f862e764ca970e7089d2966  KIT_ID.txt
+2196fce5f6548a69a7dae16027d5423a  README.md
+20211f174b62dbf5b79b1c72e29a7f9a  install_S1161_SCAN_DUTY_ON_BOOK.sh
+64730e3c0cc97a1e00cd2ba0ead55184  undo_s1161.sh
+47d2240dca3c997816c063e8cad1921d  rehearse_s1161.sh
+c583ddb3d054abe9779f74942d73a168  walk_s1161.py
+24fe1a0b554b4cb503194b3efb59dbc8  DUTY_MAP_v29.json
+596274189eab0f41220ea303d2f71b41  to/order_due_book.py
+f0bcdf696be0edef1f5c3b10a870ae22  to/order_flow_due.py
+d9f1c9bb79cacdbf5eeb22f31c02ee4c  to/porders_s454.py
+50d0bbe863c1414307e7a84133818bed  to/DUTY_MAP.json
+98399f6aa6dd4e86d1be60c96867b7d6  to/DUTY_MAP.md

@@ -371,3 +371,6 @@ _scratch/
 !deploy_kits/S1144_VEHICLES_TILE/to/tile_grants.json
 # S1156 (the parent S641): the kit's aaj_duties.json (darpan.paper_renewal sql -> fetch; wording, a door path; no number, no secret)
 !deploy_kits/S1156_VEHICLE_PAPERS_ONE/to/aaj_duties.json
+# S1161 (Sanjeevni S644): the kit's DUTY_MAP v29 (FROM, its control) and v30 (TO) that its walk and installer ran with (in SUMS.md5; no number, no secret). Exact paths.
+!deploy_kits/S1161_SCAN_DUTY_ON_BOOK/DUTY_MAP_v29.json
+!deploy_kits/S1161_SCAN_DUTY_ON_BOOK/to/DUTY_MAP.json
