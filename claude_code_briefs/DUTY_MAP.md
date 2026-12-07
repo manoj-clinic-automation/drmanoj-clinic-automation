@@ -47,6 +47,8 @@ file; a duty's id from that file is shown in brackets, e.g. `[amir.count_voucher
 
 **07-Dec-2026 · kit S1161_SCAN_DUTY_ON_BOOK (Sanjeevni, S644, SJ-6 — map v29 → v30):** `[reception.bill_scan]`'s ORDER half reads the row `reception.bill_scan_orders` of `order_flow_due` (written by `order_flow_due.py` every 5 minutes) — from the ORDER BOOK: a received order asks for its bill paper only when the book reads its goods came on reception's tap alone (no Marg bill, no scan); the map's other conditions unchanged. While the row is absent (`book.pages` without `flow`, a stale book) the old order half counts, word for word — so `aaj_seed`'s REWRITE piece (F-1024) still fits once and `aaj_seed.py` is not touched. Her screen "Bill scan karna hai" lists the same orders (`porders_s454.scan_lines`). The Marg-bill half is unchanged.
 
+**07-Dec-2026 · kit S1162_SCAN_DUTY_FROM_SCREEN (Sanjeevni, S644 — map v30 → v31):** `[reception.bill_scan]`'s MARG-BILL half and its `since` read the row `reception.bill_scan_bills` of `order_flow_due` — her screen's own list (`porders_s454.scan_lines`, read-only, every 5 minutes), so the owner-confirmed suppliers' bills (S749, `purchase.owner_confirm_suppliers`) and the screen's other rules count exactly as she sees them. While the row is absent the old SQL counts, word for word.
+
 **How to read a row.**
 *Due when* = the table and the condition that say the work is waiting. *Door* = the tile on that person's own portal home, and
 the page it opens, where the waiting work is shown. *Owner's line* = what reaches the owner if it is missed:

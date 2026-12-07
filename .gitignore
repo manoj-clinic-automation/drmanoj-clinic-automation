@@ -374,3 +374,6 @@ _scratch/
 # S1161 (Sanjeevni S644): the kit's DUTY_MAP v29 (FROM, its control) and v30 (TO) that its walk and installer ran with (in SUMS.md5; no number, no secret). Exact paths.
 !deploy_kits/S1161_SCAN_DUTY_ON_BOOK/DUTY_MAP_v29.json
 !deploy_kits/S1161_SCAN_DUTY_ON_BOOK/to/DUTY_MAP.json
+# S1162 (Sanjeevni S644): the kit's DUTY_MAP v30 (FROM, its control) and v31 (TO) that its walk and installer ran with (in SUMS.md5; no number, no secret). Exact paths.
+!deploy_kits/S1162_SCAN_DUTY_FROM_SCREEN/DUTY_MAP_v30.json
+!deploy_kits/S1162_SCAN_DUTY_FROM_SCREEN/to/DUTY_MAP.json
