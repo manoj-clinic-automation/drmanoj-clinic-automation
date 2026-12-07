@@ -1,0 +1,10 @@
+3fecf74582776f73e2aae916eaca65b6  FROM_PINS.md5
+9344953a5a2b6d33a0e72939e5ff6ebc  TO_PINS.md5
+ded0add1e998847b9c1b9bc542b6de53  KIT_ID.txt
+7db0eb08493f080da4d3345a14bb2bfd  README.md
+e9fe7d3b01f96002fe995a791951872f  install_S1164_STOP_LIFTED_BY_SHEET.sh
+0e2dcc7cf33bad4c720d8ed837647a2e  undo_s1164.sh
+e912ca6f9d19f853b5ea0d2ec9846992  rehearse_s1164.sh
+0faaf273b87418b7d9fd33e311abc598  walk_s1164.py
+9a040be280c89ada3d78918ae5ac3164  to/order_s778.py
+64b8c6bc695d1f4b6a4c12c50252799e  to/owner_book.py
