@@ -1,0 +1,11 @@
+09cb1d122e7d9e2734d989b1cf97f64a  FROM_PINS.md5
+a6aa66699c2fc294b862902316f947fb  TO_PINS.md5
+9023f111150678da196e0704f471bbbb  KIT_ID.txt
+13933e54a39eab9073f8bab8e504a992  README.md
+f80be0ab667f527425adbebf2873fbdd  install_S1165_TRACK_ON_BOOK.sh
+d9a6d5e29c01fdef536f12d87e958957  undo_s1165.sh
+4932afae12ab1299f1d5eb2baf330993  rehearse_s1165.sh
+77d80615e80ffbb1714164a2a65f8b25  walk_s1165.py
+2cf992708903793c0e1ddf06578edfbd  to/order_track_page.py
+1af64e8701faf67233ca87d1776d4029  to/order_s778.py
+415b8c80156c63e7c1e7425c0529ab6c  to/order_track_book.py
