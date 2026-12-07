@@ -92,6 +92,7 @@ def xref_ok(raw):
     offs = [int(o) for o in re.findall(rb"(\d{10}) 00000 n", b[x:])]
     return all(re.match(rb"%d 0 obj" % (i + 1), b[o:o + 12]) for i, o in enumerate(offs))
 def new_items(a): return sorted((r["block"].split()[0], r["item"]) for r in a["rows"] if r["kind"] in ("new", "line"))
+def head_says(a, n): return ("%d order karna hai" % n) in a["line"] or ("%d dawa order karna hai" % n) in a["line"]   # the S543 head, or the S1159 head (page 'print' on)
 def same(a, b): return a["md5"] == b["md5"] and a["rows"] == b["rows"] and a["line"] == b["line"]
 D_PLAIN = dbcopy("plain", (FRESH,)); D_PLAIN_ON = dbcopy("plain_on", (FRESH, ON))
 D_SC = dbcopy("sc", [FRESH, LIFT] + SCENE() + [STOP]); D_SC_ON = dbcopy("sc_on", [FRESH, ON, LIFT] + SCENE() + [STOP])
@@ -120,8 +121,8 @@ def w3():
     a, b = run(NEW, D_SC), run(OLD, D_SC)
     ni, oi = new_items(a), new_items(b)
     return (not any(x in ni for x in STOPPED) and len(ni) == 5 and all(x in oi for x in STOPPED) and len(oi) == 6
-            and "5 order karna hai" in a["line"] and "6 order karna hai" in b["line"] and a["marg"]["to_order"] == 5,
-            "new=%s line=%r old=%s" % (ni, a["line"], oi))
+            and head_says(a, 5) and head_says(b, 6) and a["marg"]["to_order"] == 5,
+            "new=%s line=%r old=%s oldline=%r to_order=%s" % (ni, a["line"], oi, b["line"], a["marg"].get("to_order")))
 chk("W3 the live case: DFO MR under 'Stop it everywhere' -- off the paper as off the cards, head 5 (the live file prints 6)", w3)
 def w3b():
     a = run(NEW, D_SC_ON)
@@ -132,7 +133,7 @@ chk("W3b the same with page 'print' on: the S1159 sheet reads the cards too, its
 def w4():
     a, b = run(NEW, D_DEF), run(OLD, D_DEF)
     ni = new_items(a)
-    return (("KEDAR", "FLEMCORT 6") not in ni and len(ni) == 4 and ("KEDAR", "FLEMCORT 6") in new_items(b) and "4 order karna hai" in a["line"], "new=%s old=%s" % (ni, new_items(b)))
+    return (("KEDAR", "FLEMCORT 6") not in ni and len(ni) == 4 and ("KEDAR", "FLEMCORT 6") in new_items(b) and head_says(a, 4), "new=%s old=%s line=%r" % (ni, new_items(b), a["line"]))
 chk("W4 FLEMCORT 6 held by S1033 to tomorrow (the system order on, so S1033 is live): off the paper, head 4 (the live file prints it)", w4)
 def w5():
     a, b = run(NEW, D_REM), run(OLD, D_REM)
