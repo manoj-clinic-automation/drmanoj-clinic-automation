@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S657 close** (the NK Pathology chat), 08-Dec-2026, afternoon — the NK Pathology sections refreshed here (the FY discharge workbook to drag into Drive; the lab database next, session 658 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S658 close** (the NK Pathology chat), 08-Dec-2026, afternoon — the NK Pathology sections refreshed here (the FY discharge workbook to drag into Drive; three web-vendor fixes; the build K1–K9 next, session 659 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S657 close** (the NK Pathology chat), 08-Dec-2026, afternoon — the NK Pathology sections refreshed here (the FY discharge workbook to drag into Drive; the lab database next, session 658 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S365 close** (the NK Pathology chat), 08-Dec-2026, morning — the NK Pathology sections refreshed here (the lab data plan v2; the new discharge file to drag into Drive; session 657 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S655 close** (the Sanjeevni chat), 08-Dec-2026, morning — the Sanjeevni sections refreshed here (the pack / strength alerts live — POWERGESIC, LINVIZ, Yuvika 877; session 656 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S654 close** (the Sanjeevni chat), 08-Dec-2026, morning — the Sanjeevni sections refreshed here (the pack / strength mock-up approved with his pack-edit rulings; the alert road live; session 655 on Opus); the other projects' sections as their closes left them.
@@ -418,20 +419,25 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S657 close (08-Dec, 14:xx)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S658 close (08-Dec, 15:4x)
 
-1. **Drag the new discharge file into Drive:** `D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S657\AYUSHMAN_TPA_DISCHARGE_FY_v2.xlsx` → the Drive folder of the old "AYUSHMAN TPA DISCHARGE SEPT 23 ONWARDS" file (use this one, not the S365 file). It becomes the server database's starting data; staff continue the old DTH Excel in parallel.
-2. **Tell the lab staff the one Labmate rule:** in "other ref no." — the DTH receipt number for DTH cash and paying IPD bills; the IPD number for Ayushman / TPA bills (a third of DTH bills have it blank today).
-3. **Empty Google Drive's Trash** when convenient (the 767 stray copies of 28-Oct; it also empties itself after 30 days).
-4. **When convenient, your answers:** the overhead percentages on hospital work; did DTH pay the undated ₹550 TPA line; does DTH need UHID on its statement; the discount limit for the flag; does NK want a consumables register reading the Scan App's stationery ledger.
+1. **Drag the new discharge file into Drive:** `D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S657\AYUSHMAN_TPA_DISCHARGE_FY_v2.xlsx` → the Drive folder of the old "AYUSHMAN TPA DISCHARGE SEPT 23 ONWARDS" file. K2 loads the whole workbook into the server once; staff continue the old DTH Excel in parallel until the download page is live.
+2. **Your web vendor (nkpathology.com):** take the individual-test rate list down; set Screen 4 to ₹2,950; fix Fasting Blood Sugar (shows ₹1.00) and Albumin (₹0).
+3. **Tell the lab staff the one Labmate rule:** in "other ref no." — the DTH receipt number for DTH cash and paying IPD bills (from now; older ones are cleared and never asked); the IPD number for Ayushman / TPA bills.
+4. **Empty Google Drive's Trash** when convenient (the 767 stray copies of 28-Oct; it also empties itself after 30 days).
+5. **When convenient, your answers (deferred 08-Dec):** the overhead percentages on hospital work; did DTH pay the undated ₹550 TPA line; does DTH need UHID on its statement; the discount limit for the flag; the consumables register.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S657 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S658 close
 
-1. Kit S1190: the 2024 and 2025 Labmate files from the lab PC to the server; the lab database (bills, admissions, DTH payments); the Excel download of any year or period — each admission collapsible with its visits; the download page as a mock-up for your OK first.
-2. The rest of Release A of `S365_NK_LAB_DATA_PLAN_v2` — your day page and the lab staff list as mock-ups; the DTH statement, balance register, month reports — all from the same database.
-3. Release B — discharge with the stamp number, the Closing button.
-4. The DTH laptop's copy job.
-5. Release C (reception and collection apps) — its own plan, after A and B are proven.
+1. K1 (kit S1190 part 1): the 2024 and 2025 Labmate files from the lab PC to the server; the reader — every Labmate copy into the lab database, admissions derived from Labmate's IPDs.
+2. K2 (S1190 part 2): your discharge workbook into the server once; the Excel download of any year / scheme / pending / period — mock-up for your OK first.
+3. K3 the lab staff app (Hindi: the morning list with UHID asked, the discharge stamp) and K4 the reception app (hand-over and counter taps) — mock-ups first.
+4. K5 the price / TAT / package masters with the differences page for you and Dr Bhawna; K6 your day page and closing report; K7 the month reports and the December pilot (November and December typed sheets as the comparison); K8 the agent's hourly sends and the DTH laptop; K9 the closing button.
+
+## ✅ DONE AT THE S658 CLOSE — 08-Dec-2026 (the NK Pathology project)
+
+- The lab-data population analysis: twelve tables with seed and feed; the TAT sheet found; the rate lists, package masters and the live website read and compared (15 + 10 disagreements listed).
+- The build plan FINAL v1.2 (K1–K9) written from your rulings — the Opus session builds from it without re-deciding.
 
 ## ✅ DONE AT THE S657 CLOSE — 08-Dec-2026 (the NK Pathology project)
 
