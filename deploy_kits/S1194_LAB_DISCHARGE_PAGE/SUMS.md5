@@ -1,0 +1,10 @@
+a8ea8ba706c47d120c534fa8b777dc22  KIT_ID.txt
+c8d5f7f9a2455e9434b1cd626353b73b  TO_PINS.md5
+f3a9f91c1ecef761f5ab2df83cfcfd9d  README.md
+09c637f7460a99b5c7db1945a15dbadf  install_S1194_LAB_DISCHARGE_PAGE.sh
+cb6ceffe567e4d5c0d2822b9e3b6d9da  undo_s1194.sh
+650ff338c29057af64c0388e12463dc9  walk_s1194.py
+eb4d7fabe8301be96c4dbc9e341b2068  live_s1194.py
+468d10d1555e8abad6686b077f1ebfb8  to/lab_discharge.py
+a6e67c73a7efb96dda2ebae4cc0a0f03  to/lab_door.py
+6c0037df4dff65b9b5bac866c45bd45e  to/lab_k2.py
