@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S661 close** (the NK Pathology chat), 08-Dec-2026, night — the NK Pathology sections refreshed here (the lab staff app installed, staff off until go-live; Ranjeet's login and the stamp start are yours; K5 next, session 662 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S645 close** (the parent, Opus 5.5, full EOS), 08-Dec-2026, evening — the parent's sections refreshed here (the follow-up log nudge live; the System Board keeps itself clean); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S661 close** (the NK Pathology chat), 08-Dec-2026, night — the NK Pathology sections refreshed here (the lab staff app installed, staff off until go-live; Ranjeet's login and the stamp start are yours; K5 next, session 662 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S660 close** (the NK Pathology chat), 08-Dec-2026, evening — the NK Pathology sections refreshed here (his discharge register page live; three web-vendor fixes; K3 the lab staff app next, mock-ups first, session 661 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S659 close** (the NK Pathology chat), 08-Dec-2026, evening — the NK Pathology sections refreshed here (the discharge workbook moved, the lab reader and the register live; three web-vendor fixes; K2b the discharge page next, session 660 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S658 close** (the NK Pathology chat), 08-Dec-2026, afternoon — the NK Pathology sections refreshed here (the FY discharge workbook to drag into Drive; three web-vendor fixes; the build K1–K9 next, session 659 on Opus); the other projects' sections as their closes left them.
@@ -813,7 +814,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S641 close (07-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S645 close (08-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -829,6 +830,12 @@ https://claude.ai/artifact/EtwtRpK4nAbmY98KB4yijk
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
 
+**1a79 · THE SYSTEM BOARD KEEPS ITSELF CLEAN — NOTHING TO DO.** Every Sunday night a scheduled task removes finished sessions' lines and old read messages; each session clears its own lines at its close. A board message reaches you only if something is stuck.
+
+**1a78 · CREDIT-CARD "DECRYPTED" FOLDER — YOUR WORD ONLY IF YOU WANT IT FILLED.** It was filled by hand through the old PC app (last 09-Oct); your month-end packs do not need it — the server opens the statements itself. To have the server fill it, say so (the folder then needs sharing with the clinic account for editing).
+
+**1a77 · RECEPTION HEARS ABOUT THE FOLLOW-UP LOG AT ONCE — LIVE, NOTHING TO DO.** Since 22:56 07-Dec: the evening consultation report without the follow-up log brings reception and Shavez "Ab Follow-up log export kijiye" within about a minute; when both are in, a second message says the PC can be shut. An identical re-export shows in your message as "same as the earlier export, no new patients".
+
 **1a76 · VEHICLE PAPERS — ANSWER THE ONE-TIME SCREEN ONCE (8 rows).** For the 4 dates that differ, check the paper itself, then Keep Renewals or Use your date; for the 4 not on the list, Add or Leave it off; then Done. Bike PUC has no date anywhere — add it on the bike's page when you have the paper.
 
 ```
@@ -842,7 +849,7 @@ https://followup.dr-manoj.in/finance/subah/strip
 ```
 
 **1a74 · BHATI — ENTER 1 – 5 DECEMBER AGAIN (tell him once).** Since 14:51 (06-Dec) his day sheet keeps every correct line and sends back only the one with a mistake; pressing Save twice makes no double slip. His own month table comes as a mock-up for your look first.
-**1a73 · THE LAB PC — NOTHING TO DO.** November's DTH statement and your two Labmate PDFs are in the clinic Drive, `FromLab\monthly\2026-11`. The fix that keeps the lab PC's helper running by itself goes out next session when the lab PC is online; the NKP and doctor-wise reports will then be made from the Labmate data on the server, checked against November first.
+**1a73 · THE LAB PC — DONE, NOTHING TO DO.** The lab PC now stays awake, restarts its helper by itself and reconnects after a network drop; the Labmate data is read from the server's copies by the NK Pathology chat.
 **1a · THE FOLLOW-UP TRACKER ON THE SERVER — ITS FIRST EVENING WAS GOOD, NOTHING TO DO.** On 23-Nov the server made the 24-Nov call list at 21:05 — 120 calls on the sheet out of 352 due — exactly what your PC (now the spare) worked out at the same minute; the PC sent nothing.
 
 **1a03 · THE CALL CONSOLE BUILD — PHASE 0 LIVE, A2 FINISHED (24-Nov), NOTHING TO DO.** Your health page gained two lines: *AI judged within 15 min* (the call pipeline says after every call whether it finished) and *call webhook watchdog* (every morning at 11:15 the server reads its own web log for refused call deliveries — the July-2026 fault that went unnoticed for three days can no longer hide). The 1,374 leftover "failed" August rows are out of the Call Audit sheet (a copy kept on the server). **One small thing when you have a minute:** the watchdog saw deliveries arriving under *two* different keys today — probably two webhook subscriptions in the MyOperator panel, or the old key still in use; I will read the panel's webhook list with you once (nothing is lost meanwhile — both keys are accepted). The paper, if you want it:
@@ -1114,6 +1121,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S645 CLOSE — 08-Dec-2026 (the parent, Opus 5.5)
+
+- **The follow-up log nudge** — reception and Shavez told at once when the follow-up log is missing, then told when to shut the PC; an identical re-export named in your message; live 22:56 07-Dec, first message 22:56.
+- **The System Board** — cleaned of finished sessions' lines; a Sunday-night task keeps it clean; three finished scheduled tasks removed; the lab PC run finished.
+- **Your credit-card question** — answered: the Decrypted folder is the old manual step; nothing in the packs depends on it.
 
 ## ✅ DONE AT THE S641 CLOSE — 07-Dec-2026 (the parent, Opus 5.5)
 
