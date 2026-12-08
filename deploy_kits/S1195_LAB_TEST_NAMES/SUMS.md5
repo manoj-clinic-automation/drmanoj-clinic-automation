@@ -1,0 +1,10 @@
+b0c898c6a915ebf3a9aebc9db0446b6d  KIT_ID.txt
+63a1cd579490227d1502d6bb384950e0  TO_PINS.md5
+6391efb70d58f81b0ce6b3723e5f007f  README.md
+1dd47106c47bb5f9e615d714ab877c05  install_S1195_LAB_TEST_NAMES.sh
+47ea5413f0e096c8b7ade5932ce9f1d5  undo_s1195.sh
+ed067ba709cd08bc5553549022f8e31e  walk_s1195.py
+8491b474fee8743286527deb8bbc3566  live_s1195.py
+7431a9fb938d629af9082da9ab3e43f5  to/lab_discharge.py
+a6e67c73a7efb96dda2ebae4cc0a0f03  to/lab_door.py
+6c0037df4dff65b9b5bac866c45bd45e  to/lab_k2.py
