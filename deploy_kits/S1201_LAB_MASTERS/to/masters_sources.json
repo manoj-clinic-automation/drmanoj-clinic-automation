@@ -1,0 +1,4609 @@
+{
+ "built_at": "2026-12-08",
+ "built_by": "S1201_LAB_MASTERS",
+ "sources": {
+  "card": {
+   "read": "2026-12-08",
+   "rows": [
+    {
+     "dept": "URINE & STOOL",
+     "key": "urine r and m",
+     "labmate_code": "61",
+     "name": "Urine R & M",
+     "rate": 150.0,
+     "rate_2020": 60.0,
+     "rate_text": "150"
+    },
+    {
+     "dept": "URINE & STOOL",
+     "key": "24 hrs urinary protein",
+     "labmate_code": "",
+     "name": "24 Hrs. Urinary Protein",
+     "rate": 300.0,
+     "rate_2020": 80.0,
+     "rate_text": "300"
+    },
+    {
+     "dept": "URINE & STOOL",
+     "key": "occult blood test",
+     "labmate_code": "63",
+     "name": "Occult Blood test",
+     "rate": 150.0,
+     "rate_2020": 50.0,
+     "rate_text": "150"
+    },
+    {
+     "dept": "URINE & STOOL",
+     "key": "b j proteins",
+     "labmate_code": "",
+     "name": "B.J.Proteins",
+     "rate": 300.0,
+     "rate_2020": 80.0,
+     "rate_text": "300"
+    },
+    {
+     "dept": "URINE & STOOL",
+     "key": "remaining each item",
+     "labmate_code": "61",
+     "name": "Remaining each Item",
+     "rate": 100.0,
+     "rate_2020": 30.0,
+     "rate_text": "100"
+    },
+    {
+     "dept": "URINE & STOOL",
+     "key": "stool routine and microscopic",
+     "labmate_code": "63",
+     "name": "Stool Routine & Microscopic",
+     "rate": 150.0,
+     "rate_2020": 60.0,
+     "rate_text": "150"
+    },
+    {
+     "dept": "URINE & STOOL",
+     "key": "urine albumin",
+     "labmate_code": "",
+     "name": "urine albumin",
+     "rate": 100.0,
+     "rate_2020": null,
+     "rate_text": "100"
+    },
+    {
+     "dept": "MISCELLANEOUS",
+     "key": "pregnancy test",
+     "labmate_code": "62",
+     "name": "Pregnancy Test",
+     "rate": 130.0,
+     "rate_2020": 110.0,
+     "rate_text": "130"
+    },
+    {
+     "dept": "MISCELLANEOUS",
+     "key": "h c g titer",
+     "labmate_code": "",
+     "name": "H.C.G. Titer",
+     "rate": 800.0,
+     "rate_2020": 300.0,
+     "rate_text": "800"
+    },
+    {
+     "dept": "MISCELLANEOUS",
+     "key": "semen examination",
+     "labmate_code": "64",
+     "name": "Semen Examination",
+     "rate": 500.0,
+     "rate_2020": 120.0,
+     "rate_text": "500"
+    },
+    {
+     "dept": "MISCELLANEOUS",
+     "key": "c s f",
+     "labmate_code": "71",
+     "name": "C.S.F.",
+     "rate": 700.0,
+     "rate_2020": 220.0,
+     "rate_text": "700"
+    },
+    {
+     "dept": "MISCELLANEOUS",
+     "key": "ascitic fluid",
+     "labmate_code": "70",
+     "name": "Ascitic Fluid",
+     "rate": 700.0,
+     "rate_2020": 220.0,
+     "rate_text": "700"
+    },
+    {
+     "dept": "MISCELLANEOUS",
+     "key": "pleural fluid",
+     "labmate_code": "69",
+     "name": "Pleural Fluid",
+     "rate": 700.0,
+     "rate_2020": 220.0,
+     "rate_text": "700"
+    },
+    {
+     "dept": "MISCELLANEOUS",
+     "key": "synovial fluid",
+     "labmate_code": "",
+     "name": "Synovial Fluid",
+     "rate": 700.0,
+     "rate_2020": 220.0,
+     "rate_text": "700"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "hb",
+     "labmate_code": "1",
+     "name": "Hb",
+     "rate": 100.0,
+     "rate_2020": 40.0,
+     "rate_text": "100"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "tlc",
+     "labmate_code": "2",
+     "name": "TLC",
+     "rate": 100.0,
+     "rate_2020": 40.0,
+     "rate_text": "100"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "dlc",
+     "labmate_code": "3",
+     "name": "DLC",
+     "rate": 100.0,
+     "rate_2020": 40.0,
+     "rate_text": "100"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "esr",
+     "labmate_code": "5",
+     "name": "ESR",
+     "rate": 100.0,
+     "rate_2020": 40.0,
+     "rate_text": "100"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "pcv",
+     "labmate_code": "11",
+     "name": "PCV",
+     "rate": 100.0,
+     "rate_2020": 40.0,
+     "rate_text": "100"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "trbc",
+     "labmate_code": "8",
+     "name": "TRBC",
+     "rate": 100.0,
+     "rate_2020": 40.0,
+     "rate_text": "100"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "corrected esr",
+     "labmate_code": "",
+     "name": "Corrected ESR",
+     "rate": 200.0,
+     "rate_2020": 60.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "reticulocyte count",
+     "labmate_code": "10",
+     "name": "Reticulocyte Count",
+     "rate": 250.0,
+     "rate_2020": 60.0,
+     "rate_text": "250"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "platelet count",
+     "labmate_code": "9",
+     "name": "Platelet Count",
+     "rate": 250.0,
+     "rate_2020": 60.0,
+     "rate_text": "250"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "mp",
+     "labmate_code": "6",
+     "name": "MP",
+     "rate": 300.0,
+     "rate_2020": 60.0,
+     "rate_text": "300"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "mp by qbc",
+     "labmate_code": "206",
+     "name": "MP by QBC",
+     "rate": 300.0,
+     "rate_2020": 150.0,
+     "rate_text": "300"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "gbp",
+     "labmate_code": "202",
+     "name": "GBP",
+     "rate": 450.0,
+     "rate_2020": 150.0,
+     "rate_text": "450"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "bt ct",
+     "labmate_code": "",
+     "name": "BT/CT",
+     "rate": null,
+     "rate_2020": null,
+     "rate_text": "100/100"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "g6pd test",
+     "labmate_code": "",
+     "name": "G6PD test",
+     "rate": 600.0,
+     "rate_2020": null,
+     "rate_text": "600"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "p t prothrombin time",
+     "labmate_code": "23",
+     "name": "P.T.(Prothrombin Time )",
+     "rate": 350.0,
+     "rate_2020": 200.0,
+     "rate_text": "350"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "abo group",
+     "labmate_code": "14",
+     "name": "ABO Group",
+     "rate": 80.0,
+     "rate_2020": 40.0,
+     "rate_text": "80"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "rh factor",
+     "labmate_code": "14",
+     "name": "Rh Factor",
+     "rate": 80.0,
+     "rate_2020": 40.0,
+     "rate_text": "80"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "absolute eosinophil count",
+     "labmate_code": "4",
+     "name": "Absolute eosinophil Count",
+     "rate": 250.0,
+     "rate_2020": 60.0,
+     "rate_text": "250"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "complete hemogram",
+     "labmate_code": "",
+     "name": "Complete Hemogram",
+     "rate": 550.0,
+     "rate_2020": null,
+     "rate_text": "550"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "coomb s test direct",
+     "labmate_code": "15",
+     "name": "Coomb's Test DIRECT",
+     "rate": 600.0,
+     "rate_2020": 200.0,
+     "rate_text": "600"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "coomb s test indirect",
+     "labmate_code": "16",
+     "name": "Coomb's Test INDIRECT",
+     "rate": 600.0,
+     "rate_2020": 200.0,
+     "rate_text": "600"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "rh antibody titre",
+     "labmate_code": "17",
+     "name": "Rh Antibody Titre",
+     "rate": 600.0,
+     "rate_2020": 200.0,
+     "rate_text": "600"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "cross matching",
+     "labmate_code": "",
+     "name": "Cross Matching",
+     "rate": 200.0,
+     "rate_2020": 60.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "HAEMATOLOGY",
+     "key": "hba1c glycosylated hemoglobin",
+     "labmate_code": "",
+     "name": "HbA1C (Glycosylated Hemoglobin)",
+     "rate": 600.0,
+     "rate_2020": null,
+     "rate_text": "600"
+    },
+    {
+     "dept": "IMMUNOASSAY",
+     "key": "anti ccp",
+     "labmate_code": "",
+     "name": "ANTI CCP",
+     "rate": 2200.0,
+     "rate_2020": null,
+     "rate_text": "2200"
+    },
+    {
+     "dept": "BACTERIOLOGY",
+     "key": "urine pus sputum for c s",
+     "labmate_code": "65/66",
+     "name": "Urine/Pus/Sputum for C/S",
+     "rate": 800.0,
+     "rate_2020": 180.0,
+     "rate_text": "800"
+    },
+    {
+     "dept": "BACTERIOLOGY",
+     "key": "afb stain",
+     "labmate_code": "74",
+     "name": "AFB stain",
+     "rate": 300.0,
+     "rate_2020": 100.0,
+     "rate_text": "300"
+    },
+    {
+     "dept": "BACTERIOLOGY",
+     "key": "gram s staining",
+     "labmate_code": "75",
+     "name": "Gram's Staining",
+     "rate": 300.0,
+     "rate_2020": 100.0,
+     "rate_text": "300"
+    },
+    {
+     "dept": "IMMUNOASSAY",
+     "key": "vitamin d",
+     "labmate_code": "",
+     "name": "VITAMIN D",
+     "rate": 1400.0,
+     "rate_2020": null,
+     "rate_text": "1400"
+    },
+    {
+     "dept": "IMMUNOASSAY",
+     "key": "t3t4tsh",
+     "labmate_code": "",
+     "name": "T3T4TSH",
+     "rate": 750.0,
+     "rate_2020": null,
+     "rate_text": "750"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "fasting blood sugar",
+     "labmate_code": "27",
+     "name": "Blood Sugar",
+     "rate": 100.0,
+     "rate_2020": 50.0,
+     "rate_text": "100"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "urea",
+     "labmate_code": "29",
+     "name": "Urea",
+     "rate": 200.0,
+     "rate_2020": 80.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "creatinine",
+     "labmate_code": "32",
+     "name": "Creatinine",
+     "rate": 200.0,
+     "rate_2020": 80.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "uric acid",
+     "labmate_code": "52",
+     "name": "Uric Acid",
+     "rate": 200.0,
+     "rate_2020": 100.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "lipid profile",
+     "labmate_code": "90",
+     "name": "Lipid Profile",
+     "rate": 800.0,
+     "rate_2020": 450.0,
+     "rate_text": "800"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "total lipids",
+     "labmate_code": "39",
+     "name": "Total Lipids",
+     "rate": 200.0,
+     "rate_2020": 110.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "cholesterol",
+     "labmate_code": "33",
+     "name": "Cholesterol",
+     "rate": 250.0,
+     "rate_2020": 100.0,
+     "rate_text": "250"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "triglycerides",
+     "labmate_code": "38",
+     "name": "Triglycerides",
+     "rate": 250.0,
+     "rate_2020": 130.0,
+     "rate_text": "250"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "h d l",
+     "labmate_code": "",
+     "name": "H.D.L.",
+     "rate": 250.0,
+     "rate_2020": null,
+     "rate_text": "250"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "amylase",
+     "labmate_code": "51",
+     "name": "Amylase",
+     "rate": 400.0,
+     "rate_2020": 200.0,
+     "rate_text": "400"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "lipase",
+     "labmate_code": "",
+     "name": "Lipase",
+     "rate": 600.0,
+     "rate_2020": null,
+     "rate_text": "600"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "phosphorous",
+     "labmate_code": "49",
+     "name": "Phosphorous",
+     "rate": 300.0,
+     "rate_2020": 140.0,
+     "rate_text": "300"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "serum proteins a g ratio",
+     "labmate_code": "41",
+     "name": "Serum Proteins/A:G Ratio",
+     "rate": 450.0,
+     "rate_2020": 160.0,
+     "rate_text": "450"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "magnesium",
+     "labmate_code": "",
+     "name": "Magnesium",
+     "rate": 600.0,
+     "rate_2020": null,
+     "rate_text": "600"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "alkaline phosphatase",
+     "labmate_code": "42",
+     "name": "Alkaline Phosphatase",
+     "rate": 200.0,
+     "rate_2020": 100.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "bilirubin",
+     "labmate_code": "40",
+     "name": "Bilirubin",
+     "rate": 200.0,
+     "rate_2020": 90.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "sgot",
+     "labmate_code": "45",
+     "name": "SGOT",
+     "rate": 200.0,
+     "rate_2020": 120.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "sgpt",
+     "labmate_code": "44",
+     "name": "SGPT",
+     "rate": 200.0,
+     "rate_2020": 120.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "sodium",
+     "labmate_code": "53",
+     "name": "Sodium",
+     "rate": 300.0,
+     "rate_2020": 120.0,
+     "rate_text": "300"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "potassium",
+     "labmate_code": "54",
+     "name": "Pottassium",
+     "rate": 300.0,
+     "rate_2020": 120.0,
+     "rate_text": "300"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "calcium",
+     "labmate_code": "50",
+     "name": "Calcium",
+     "rate": 350.0,
+     "rate_2020": 140.0,
+     "rate_text": "350"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "cpk",
+     "labmate_code": "46",
+     "name": "CPK",
+     "rate": 600.0,
+     "rate_2020": 300.0,
+     "rate_text": "600"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "cpk mb",
+     "labmate_code": "47",
+     "name": "CPK-MB",
+     "rate": 600.0,
+     "rate_2020": 380.0,
+     "rate_text": "600"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "ldh",
+     "labmate_code": "37",
+     "name": "LDH",
+     "rate": 600.0,
+     "rate_2020": 300.0,
+     "rate_text": "600"
+    },
+    {
+     "dept": "IMMUNOASSAY",
+     "key": "free thyroid profile",
+     "labmate_code": "",
+     "name": "FT3FT4TSH",
+     "rate": 950.0,
+     "rate_2020": null,
+     "rate_text": "950"
+    },
+    {
+     "dept": "HISTOPATHOLOGY",
+     "key": "endometrial biopsy",
+     "labmate_code": "85",
+     "name": "Endometrial Biopsy",
+     "rate": 1200.0,
+     "rate_2020": 350.0,
+     "rate_text": "1200"
+    },
+    {
+     "dept": "HISTOPATHOLOGY",
+     "key": "small biopsy",
+     "labmate_code": "85",
+     "name": "Small Biopsy",
+     "rate": 1200.0,
+     "rate_2020": 400.0,
+     "rate_text": "1200"
+    },
+    {
+     "dept": "HISTOPATHOLOGY",
+     "key": "organ biopsy",
+     "labmate_code": "85",
+     "name": "Organ Biopsy",
+     "rate": 1500.0,
+     "rate_2020": 500.0,
+     "rate_text": "1500"
+    },
+    {
+     "dept": "HISTOPATHOLOGY",
+     "key": "bone biopsy",
+     "labmate_code": "85",
+     "name": "Bone Biopsy",
+     "rate": 2000.0,
+     "rate_2020": 450.0,
+     "rate_text": "2000"
+    },
+    {
+     "dept": "CYTOLOGY",
+     "key": "pap smear",
+     "labmate_code": "84",
+     "name": "PAP Smear",
+     "rate": 1200.0,
+     "rate_2020": 300.0,
+     "rate_text": "1200"
+    },
+    {
+     "dept": "CYTOLOGY",
+     "key": "fluid for cytology",
+     "labmate_code": "84",
+     "name": "Fluid for Cytology",
+     "rate": 1000.0,
+     "rate_2020": 300.0,
+     "rate_text": "1000"
+    },
+    {
+     "dept": "CYTOLOGY",
+     "key": "fnac",
+     "labmate_code": "84",
+     "name": "FNAC",
+     "rate": 1200.0,
+     "rate_2020": 500.0,
+     "rate_text": "1200"
+    },
+    {
+     "dept": "BIOCHEMISTRY",
+     "key": "iron studies",
+     "labmate_code": "",
+     "name": "Iron Studies",
+     "rate": 700.0,
+     "rate_2020": null,
+     "rate_text": "700"
+    },
+    {
+     "dept": "IMMUNOASSAY",
+     "key": "vitamin b12",
+     "labmate_code": "",
+     "name": "Vitamin B12",
+     "rate": 1100.0,
+     "rate_2020": null,
+     "rate_text": "1100"
+    },
+    {
+     "dept": "SEROLOGY",
+     "key": "widal test typhi dot",
+     "labmate_code": "22",
+     "name": "Widal Test",
+     "rate": 200.0,
+     "rate_2020": 80.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "SEROLOGY",
+     "key": "vdrl",
+     "labmate_code": "18",
+     "name": "VDRL",
+     "rate": 200.0,
+     "rate_2020": 80.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "SEROLOGY",
+     "key": "r a factor quantitative",
+     "labmate_code": "",
+     "name": "R.A. Factor Q",
+     "rate": 600.0,
+     "rate_2020": null,
+     "rate_text": "600"
+    },
+    {
+     "dept": "SEROLOGY",
+     "key": "typhi dot",
+     "labmate_code": "",
+     "name": "typhi dot",
+     "rate": 450.0,
+     "rate_2020": null,
+     "rate_text": "450"
+    },
+    {
+     "dept": "SEROLOGY",
+     "key": "crp test quantitative",
+     "labmate_code": "",
+     "name": "CRP Test Q",
+     "rate": 600.0,
+     "rate_2020": null,
+     "rate_text": "600"
+    },
+    {
+     "dept": "SEROLOGY",
+     "key": "australia antigen hbsag",
+     "labmate_code": "25",
+     "name": "Australia Antigen (HbsAg)",
+     "rate": 350.0,
+     "rate_2020": 250.0,
+     "rate_text": "350"
+    },
+    {
+     "dept": "SEROLOGY",
+     "key": "hepatitis c hcv hepatitis e",
+     "labmate_code": "",
+     "name": "Hepatitis C (HCV)",
+     "rate": 500.0,
+     "rate_2020": null,
+     "rate_text": "500"
+    },
+    {
+     "dept": "SEROLOGY",
+     "key": "hiv aids",
+     "labmate_code": "26",
+     "name": "HIV (AIDS)",
+     "rate": 350.0,
+     "rate_2020": 250.0,
+     "rate_text": "350"
+    },
+    {
+     "dept": "SEROLOGY",
+     "key": "elisa for dengue",
+     "labmate_code": "",
+     "name": "ELISA For Dengue",
+     "rate": 1200.0,
+     "rate_2020": null,
+     "rate_text": "1200"
+    },
+    {
+     "dept": "SEROLOGY",
+     "key": "ppd monteaux test",
+     "labmate_code": "83",
+     "name": "PPD (Monteaux test)",
+     "rate": 200.0,
+     "rate_2020": 50.0,
+     "rate_text": "200"
+    },
+    {
+     "dept": "SEROLOGY",
+     "key": "hplc",
+     "labmate_code": "",
+     "name": "HPLC",
+     "rate": 1250.0,
+     "rate_2020": null,
+     "rate_text": "1250"
+    }
+   ],
+   "title": "Walk-in rate card (Pathology Rate List 1 MAY 2020new.xlsx, sheet 3, edited 07-Oct-2026)"
+  },
+  "codes": {
+   "read": "2026-12-08",
+   "rows": [
+    {
+     "labmate_code": "61",
+     "name": "Urine R & M",
+     "rate_2020": 60.0
+    },
+    {
+     "labmate_code": "",
+     "name": "Chyle (Chyluria )",
+     "rate_2020": 60.0
+    },
+    {
+     "labmate_code": "",
+     "name": "24 Hrs. Urinary Protein",
+     "rate_2020": 80.0
+    },
+    {
+     "labmate_code": "",
+     "name": "B.J.Proteins",
+     "rate_2020": 80.0
+    },
+    {
+     "labmate_code": "61",
+     "name": "Remaining each Item",
+     "rate_2020": 30.0
+    },
+    {
+     "labmate_code": "63",
+     "name": "Stool Routine & Microscopic",
+     "rate_2020": 60.0
+    },
+    {
+     "labmate_code": "63",
+     "name": "Occult Blood test",
+     "rate_2020": 50.0
+    },
+    {
+     "labmate_code": "62",
+     "name": "Pregnancy Test",
+     "rate_2020": 110.0
+    },
+    {
+     "labmate_code": "",
+     "name": "H.C.G. Titer",
+     "rate_2020": 300.0
+    },
+    {
+     "labmate_code": "64",
+     "name": "Semen Examination",
+     "rate_2020": 120.0
+    },
+    {
+     "labmate_code": "71",
+     "name": "C.S.F.",
+     "rate_2020": 220.0
+    },
+    {
+     "labmate_code": "70",
+     "name": "Ascitic Fluid",
+     "rate_2020": 220.0
+    },
+    {
+     "labmate_code": "69",
+     "name": "Pleural Fluid",
+     "rate_2020": 220.0
+    },
+    {
+     "labmate_code": "",
+     "name": "Synovial Fluid",
+     "rate_2020": 220.0
+    },
+    {
+     "labmate_code": "1",
+     "name": "Hb",
+     "rate_2020": 40.0
+    },
+    {
+     "labmate_code": "2",
+     "name": "TLC",
+     "rate_2020": 40.0
+    },
+    {
+     "labmate_code": "3",
+     "name": "DLC",
+     "rate_2020": 40.0
+    },
+    {
+     "labmate_code": "5",
+     "name": "ESR",
+     "rate_2020": 40.0
+    },
+    {
+     "labmate_code": "11",
+     "name": "PCV",
+     "rate_2020": 40.0
+    },
+    {
+     "labmate_code": "8",
+     "name": "TRBC",
+     "rate_2020": 40.0
+    },
+    {
+     "labmate_code": "",
+     "name": "Corrected ESR",
+     "rate_2020": 60.0
+    },
+    {
+     "labmate_code": "10",
+     "name": "Reticulocyte Count",
+     "rate_2020": 60.0
+    },
+    {
+     "labmate_code": "9",
+     "name": "Platelet Count",
+     "rate_2020": 60.0
+    },
+    {
+     "labmate_code": "6",
+     "name": "MP",
+     "rate_2020": 60.0
+    },
+    {
+     "labmate_code": "206",
+     "name": "MP by QBC",
+     "rate_2020": 150.0
+    },
+    {
+     "labmate_code": "202",
+     "name": "GBP",
+     "rate_2020": 150.0
+    },
+    {
+     "labmate_code": "12",
+     "name": "BT",
+     "rate_2020": 30.0
+    },
+    {
+     "labmate_code": "13",
+     "name": "CT",
+     "rate_2020": 30.0
+    },
+    {
+     "labmate_code": "23",
+     "name": "P.T.(Prothrombin Time )",
+     "rate_2020": 200.0
+    },
+    {
+     "labmate_code": "14",
+     "name": "ABO Group",
+     "rate_2020": 40.0
+    },
+    {
+     "labmate_code": "14",
+     "name": "Rh Factor",
+     "rate_2020": 40.0
+    },
+    {
+     "labmate_code": "15",
+     "name": "Coomb's Test DIRECT",
+     "rate_2020": 200.0
+    },
+    {
+     "labmate_code": "16",
+     "name": "Coomb's Test INDIRECT",
+     "rate_2020": 200.0
+    },
+    {
+     "labmate_code": "17",
+     "name": "Rh Antibody Titre",
+     "rate_2020": 200.0
+    },
+    {
+     "labmate_code": "4",
+     "name": "Absolute eosinophil Count",
+     "rate_2020": 60.0
+    },
+    {
+     "labmate_code": "",
+     "name": "Cross Matching",
+     "rate_2020": 60.0
+    },
+    {
+     "labmate_code": "65/66",
+     "name": "Urine/Pus/Sputum for C/S",
+     "rate_2020": 180.0
+    },
+    {
+     "labmate_code": "74",
+     "name": "AFB stain",
+     "rate_2020": 100.0
+    },
+    {
+     "labmate_code": "75",
+     "name": "Gram's Staining",
+     "rate_2020": 100.0
+    },
+    {
+     "labmate_code": "76",
+     "name": "KLB Stain (Fungal Scraping)",
+     "rate_2020": 100.0
+    },
+    {
+     "labmate_code": "27",
+     "name": "Blood Sugar",
+     "rate_2020": 50.0
+    },
+    {
+     "labmate_code": "29",
+     "name": "Urea",
+     "rate_2020": 80.0
+    },
+    {
+     "labmate_code": "32",
+     "name": "Creatinine",
+     "rate_2020": 80.0
+    },
+    {
+     "labmate_code": "",
+     "name": "Creatinine Clearence",
+     "rate_2020": null
+    },
+    {
+     "labmate_code": "52",
+     "name": "Uric Acid",
+     "rate_2020": 100.0
+    },
+    {
+     "labmate_code": "90",
+     "name": "Lipid Profile",
+     "rate_2020": 450.0
+    },
+    {
+     "labmate_code": "39",
+     "name": "Total Lipids",
+     "rate_2020": 110.0
+    },
+    {
+     "labmate_code": "33",
+     "name": "Cholesterol",
+     "rate_2020": 100.0
+    },
+    {
+     "labmate_code": "38",
+     "name": "Triglycerides",
+     "rate_2020": 130.0
+    },
+    {
+     "labmate_code": "34",
+     "name": "HDL",
+     "rate_2020": 110.0
+    },
+    {
+     "labmate_code": "51",
+     "name": "Amylase",
+     "rate_2020": 200.0
+    },
+    {
+     "labmate_code": "55",
+     "name": "Chloride",
+     "rate_2020": 120.0
+    },
+    {
+     "labmate_code": "49",
+     "name": "Phosphorous",
+     "rate_2020": 140.0
+    },
+    {
+     "labmate_code": "41",
+     "name": "Serum Proteins/A:G Ratio",
+     "rate_2020": 160.0
+    },
+    {
+     "labmate_code": "48",
+     "name": "Acid Phosphatase",
+     "rate_2020": 240.0
+    },
+    {
+     "labmate_code": "42",
+     "name": "Alkaline Phosphatase",
+     "rate_2020": 100.0
+    },
+    {
+     "labmate_code": "40",
+     "name": "Bilirubin",
+     "rate_2020": 90.0
+    },
+    {
+     "labmate_code": "45",
+     "name": "SGOT",
+     "rate_2020": 120.0
+    },
+    {
+     "labmate_code": "44",
+     "name": "SGPT",
+     "rate_2020": 120.0
+    },
+    {
+     "labmate_code": "53",
+     "name": "Sodium",
+     "rate_2020": 120.0
+    },
+    {
+     "labmate_code": "54",
+     "name": "Pottassium",
+     "rate_2020": 120.0
+    },
+    {
+     "labmate_code": "50",
+     "name": "Calcium",
+     "rate_2020": 140.0
+    },
+    {
+     "labmate_code": "46",
+     "name": "CPK",
+     "rate_2020": 300.0
+    },
+    {
+     "labmate_code": "47",
+     "name": "CPK-MB",
+     "rate_2020": 380.0
+    },
+    {
+     "labmate_code": "37",
+     "name": "LDH",
+     "rate_2020": 300.0
+    },
+    {
+     "labmate_code": "85",
+     "name": "Endometrial Biopsy",
+     "rate_2020": 350.0
+    },
+    {
+     "labmate_code": "85",
+     "name": "Small Biopsy",
+     "rate_2020": 400.0
+    },
+    {
+     "labmate_code": "85",
+     "name": "Organ Biopsy",
+     "rate_2020": 500.0
+    },
+    {
+     "labmate_code": "85",
+     "name": "Bone Biopsy",
+     "rate_2020": 450.0
+    },
+    {
+     "labmate_code": "84",
+     "name": "PAP Smear",
+     "rate_2020": 300.0
+    },
+    {
+     "labmate_code": "84",
+     "name": "Fluid for Cytology",
+     "rate_2020": 300.0
+    },
+    {
+     "labmate_code": "84",
+     "name": "FNAC",
+     "rate_2020": 500.0
+    },
+    {
+     "labmate_code": "",
+     "name": "Bone marrow Study Only",
+     "rate_2020": 300.0
+    },
+    {
+     "labmate_code": "",
+     "name": "Bone Marrow Study + Aspiration",
+     "rate_2020": 500.0
+    },
+    {
+     "labmate_code": "22",
+     "name": "Widal Test",
+     "rate_2020": 80.0
+    },
+    {
+     "labmate_code": "18",
+     "name": "VDRL",
+     "rate_2020": 80.0
+    },
+    {
+     "labmate_code": "19",
+     "name": "R.A. Factor",
+     "rate_2020": 100.0
+    },
+    {
+     "labmate_code": "20",
+     "name": "A.S.O. Titre",
+     "rate_2020": 200.0
+    },
+    {
+     "labmate_code": "21",
+     "name": "CRP Test",
+     "rate_2020": 200.0
+    },
+    {
+     "labmate_code": "25",
+     "name": "Australia Antigen (HbsAg)",
+     "rate_2020": 250.0
+    },
+    {
+     "labmate_code": "26",
+     "name": "HIV (AIDS)",
+     "rate_2020": 250.0
+    },
+    {
+     "labmate_code": "83",
+     "name": "PPD (Monteaux test)",
+     "rate_2020": 50.0
+    }
+   ],
+   "title": "Labmate codes (same file, sheet 1; its rates are the 2020 list -- history)"
+  },
+  "package_master": {
+   "read": "2026-12-08",
+   "rows": [
+    {
+     "category": "Wellness",
+     "mrp": 7800.0,
+     "n_tests": 60,
+     "name": "Screen 4 — Complete Full Body",
+     "offer": 2950.0,
+     "pkg": "Screen 4",
+     "section": "MAIN WELLNESS",
+     "status": "FINAL",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "KIDNEY FUNCTION TEST",
+      "LIVER FUNCTION TEST",
+      "Lipid Profile",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "TSH",
+      "FT4 (Free T4)",
+      "VITAMIN D",
+      "Vitamin B12",
+      "Urine R & M"
+     ],
+     "tests_text": "CBC (20) · BSF · KFT-Urea,Creat,UricAcid,Calcium,Na,K · LFT-BilT,BilD,BilInd,SGOT,SGPT,ALP,GGT,TP,Albumin,Globulin,AG · Lipid-Chol,TG,HDL,LDL,VLDL,NonHDL,Ratios · HbA1c · TSH · FT4 · Vit D · Vit B12 · Urine R/M (18)"
+    },
+    {
+     "category": "Wellness",
+     "mrp": 5950.0,
+     "n_tests": 59,
+     "name": "Screen 3 — Full Body + Vit D",
+     "offer": 2450.0,
+     "pkg": "Screen 3",
+     "section": "MAIN WELLNESS",
+     "status": "FINAL",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "KIDNEY FUNCTION TEST",
+      "LIVER FUNCTION TEST",
+      "Lipid Profile",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "TSH",
+      "VITAMIN D",
+      "Uric Acid",
+      "Urine R & M"
+     ],
+     "tests_text": "CBC (20) · BSF · KFT (8) · LFT (11) · Lipid (8) · HbA1c · TSH · Vit D · Uric Acid · Urine R/M (18)"
+    },
+    {
+     "category": "Wellness",
+     "mrp": 5100.0,
+     "n_tests": 58,
+     "name": "Screen 2 — Full Body + Thyroid",
+     "offer": 1950.0,
+     "pkg": "Screen 2",
+     "section": "MAIN WELLNESS",
+     "status": "FINAL",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "KIDNEY FUNCTION TEST",
+      "LIVER FUNCTION TEST",
+      "Lipid Profile",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "TSH",
+      "FT4 (Free T4)",
+      "Urine R & M"
+     ],
+     "tests_text": "CBC (20) · BSF · KFT (8) · LFT (11) · Lipid (8) · HbA1c · TSH · FT4 · Urine R/M (18)"
+    },
+    {
+     "category": "Wellness",
+     "mrp": 4500.0,
+     "n_tests": 45,
+     "name": "Screen 1 — Full Body (Entry)",
+     "offer": 1450.0,
+     "pkg": "Screen 1",
+     "section": "MAIN WELLNESS",
+     "status": "FINAL",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "KIDNEY FUNCTION TEST",
+      "LIVER FUNCTION TEST",
+      "Lipid Profile",
+      "TSH",
+      "FT4 (Free T4)",
+      "Urine R & M"
+     ],
+     "tests_text": "CBC (20) · BSF · KFT (8) · LFT (11) · Lipid (8) · TSH · FT4 · Urine R/M (18)"
+    },
+    {
+     "category": "Wellness",
+     "mrp": 2100.0,
+     "n_tests": 26,
+     "name": "Essential 2 — Smart Health Screen",
+     "offer": 800.0,
+     "pkg": "Essential 2",
+     "section": "MAIN WELLNESS",
+     "status": "FINAL",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "Creatinine",
+      "Cholesterol",
+      "Triglycerides",
+      "SGOT",
+      "SGPT",
+      "TSH"
+     ],
+     "tests_text": "CBC (20) · BSF · Creatinine · Cholesterol · TG · SGOT · SGPT · TSH"
+    },
+    {
+     "category": "Wellness",
+     "mrp": 650.0,
+     "n_tests": 4,
+     "name": "Essential 1 — Entry Check",
+     "offer": 300.0,
+     "pkg": "Essential 1",
+     "section": "MAIN WELLNESS",
+     "status": "FINAL",
+     "tests_key": [
+      "Hemoglobin",
+      "Fasting Blood Sugar",
+      "Creatinine",
+      "Cholesterol"
+     ],
+     "tests_text": "Hb · BSF · Creatinine · Cholesterol"
+    },
+    {
+     "category": "Senior Male",
+     "mrp": 4200.0,
+     "n_tests": 33,
+     "name": "Elderly Male Panel",
+     "offer": 1900.0,
+     "pkg": "Elderly Male",
+     "section": "DEMOGRAPHIC PANELS",
+     "status": "ADD TO WEBSITE",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "SGOT",
+      "SGPT",
+      "Alkaline Phosphatase",
+      "Total Protein",
+      "Albumin",
+      "Creatinine",
+      "Calcium",
+      "Phosphorous",
+      "Lipid Profile",
+      "Urine R & M",
+      "Uric Acid",
+      "R.A. Factor Quantitative"
+     ],
+     "tests_text": "CBC (20) · BSF · SGOT · SGPT · ALP · TP · Albumin · Creatinine · Calcium · Phosphorus · Lipid (8) · Urine R/M (18) · Uric Acid · RA Factor"
+    },
+    {
+     "category": "Senior Female",
+     "mrp": 4550.0,
+     "n_tests": 30,
+     "name": "Elderly Female Panel",
+     "offer": 1750.0,
+     "pkg": "Elderly Female",
+     "section": "DEMOGRAPHIC PANELS",
+     "status": "ADD TO WEBSITE",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "SGOT",
+      "SGPT",
+      "Urine R & M",
+      "Free Thyroid Profile",
+      "Creatinine",
+      "Calcium",
+      "Phosphorous",
+      "Uric Acid",
+      "R.A. Factor Quantitative",
+      "Lipid Profile"
+     ],
+     "tests_text": "CBC (20) · BSF · SGOT · SGPT · Urine R/M (18) · FT3+FT4+TSH · Creatinine · Calcium · Phosphorus · Uric Acid · RA Factor · Lipid (8)"
+    },
+    {
+     "category": "Young Adult",
+     "mrp": 2900.0,
+     "n_tests": 24,
+     "name": "Young Adult Health Panel",
+     "offer": 1050.0,
+     "pkg": "Young Adult Health Panel",
+     "section": "DEMOGRAPHIC PANELS",
+     "status": "FINAL",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "SGOT",
+      "SGPT",
+      "Bilirubin",
+      "Creatinine",
+      "Calcium",
+      "Cholesterol",
+      "Urine R & M",
+      "T3T4TSH"
+     ],
+     "tests_text": "CBC (20) · BSF · SGOT · SGPT · Bilirubin T+D · Creatinine · Calcium · Cholesterol · Urine R/M (18) · T3+T4+TSH"
+    },
+    {
+     "category": "Vitamins",
+     "mrp": 2200.0,
+     "n_tests": 4,
+     "name": "Vitamin D Panel",
+     "offer": 1200.0,
+     "pkg": "Vitamin D Panel",
+     "section": "DEMOGRAPHIC PANELS",
+     "status": "FINAL",
+     "tests_key": [
+      "VITAMIN D",
+      "Calcium",
+      "Phosphorous",
+      "Uric Acid"
+     ],
+     "tests_text": "Vitamin D (25-OH) · Calcium · Phosphorus · Uric Acid"
+    },
+    {
+     "category": "Vitamins",
+     "mrp": 2900.0,
+     "n_tests": 4,
+     "name": "Vitamin+ Health Check Up",
+     "offer": 1500.0,
+     "pkg": "Vitamin+ Health Check Up",
+     "section": "DEMOGRAPHIC PANELS",
+     "status": "FINAL",
+     "tests_key": [
+      "Vitamin B12",
+      "VITAMIN D",
+      "Calcium",
+      "Uric Acid"
+     ],
+     "tests_text": "Vitamin B12 · Vitamin D (25-OH) · Calcium · Uric Acid"
+    },
+    {
+     "category": "Orthopaedic",
+     "mrp": 3250.0,
+     "n_tests": 18,
+     "name": "Bone and Joint Panel",
+     "offer": 1200.0,
+     "pkg": "Bone and Joint Panel",
+     "section": "DEMOGRAPHIC PANELS",
+     "status": "FINAL",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "ESR",
+      "R.A. Factor Quantitative",
+      "Uric Acid",
+      "CRP Test Quantitative",
+      "Calcium",
+      "Phosphorous",
+      "Alkaline Phosphatase"
+     ],
+     "tests_text": "CBC (20) · ESR · RA Factor (Quantitative) · Uric Acid · CRP (Quantitative) · Calcium · Phosphorus · Alkaline Phosphatase"
+    },
+    {
+     "category": "Screening",
+     "mrp": 3340.0,
+     "n_tests": 21,
+     "name": "Pre-Marital Health Checkup",
+     "offer": 1750.0,
+     "pkg": "Pre-Marital Health Checkup",
+     "section": "DEMOGRAPHIC PANELS",
+     "status": "FINAL — confirm ₹1,750",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "ABO Group",
+      "Rh Factor",
+      "Cholesterol",
+      "HIV (AIDS)",
+      "Hepatitis C (HCV)/ Hepatitis E",
+      "Australia Antigen (HbsAg)",
+      "VDRL",
+      "Urine R & M",
+      "Thalassaemia Study ( Hb Electrophoresis )"
+     ],
+     "tests_text": "CBC (20) · BSF · Blood Group + Rh · Cholesterol · HIV · HCV · HBsAg · VDRL · Urine R/M (18) · Thalassaemia (Hb Electrophoresis)"
+    },
+    {
+     "category": "Maternity",
+     "mrp": 2210.0,
+     "n_tests": 19,
+     "name": "Ante Natal Profile",
+     "offer": 1150.0,
+     "pkg": "Ante Natal Profile",
+     "section": "DEMOGRAPHIC PANELS",
+     "status": "FINAL — confirm ₹1,150",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Random Blood Sugar",
+      "ABO Group",
+      "Rh Factor",
+      "HIV (AIDS)",
+      "Australia Antigen (HbsAg)",
+      "VDRL",
+      "Hepatitis C (HCV)/ Hepatitis E",
+      "TSH",
+      "Urine R & M"
+     ],
+     "tests_text": "CBC (20) · Random Blood Sugar · Blood Group + Rh · HIV · HBsAg · VDRL · HCV · TSH · Urine R/M (18)"
+    },
+    {
+     "category": "Liver",
+     "mrp": 1900.0,
+     "n_tests": 12,
+     "name": "LFT Advanced (12 tests)",
+     "offer": 800.0,
+     "pkg": "LFT Advanced",
+     "section": "ORGAN-SPECIFIC PANELS",
+     "status": "FINAL",
+     "tests_key": [
+      "Bilirubin",
+      "DIRECT BILIRUBIN",
+      "INDIRECT BILIRUBIN",
+      "SGOT",
+      "SGPT",
+      "Alkaline Phosphatase",
+      "Total Protein",
+      "Albumin",
+      "Globulin",
+      "Serum Proteins/A:G Ratio",
+      "P.T.(Prothrombin Time )",
+      "Australia Antigen (HbsAg)"
+     ],
+     "tests_text": "Total Bilirubin · Direct Bilirubin · Indirect Bilirubin · SGOT · SGPT · Alkaline Phosphatase · Total Proteins · Albumin · Globulin · A/G Ratio · Prothrombin Time · HBsAg"
+    },
+    {
+     "category": "Liver",
+     "mrp": 1200.0,
+     "n_tests": 9,
+     "name": "LFT Basic (9 tests) ★ AGGRESSIVE",
+     "offer": 499.0,
+     "pkg": "LFT Basic",
+     "section": "ORGAN-SPECIFIC PANELS",
+     "status": "AGGRESSIVE PRICE — vs Healthians ₹449-599",
+     "tests_key": [
+      "Bilirubin",
+      "DIRECT BILIRUBIN",
+      "INDIRECT BILIRUBIN",
+      "SGOT",
+      "SGPT",
+      "Alkaline Phosphatase",
+      "Total Protein",
+      "Albumin",
+      "Serum Proteins/A:G Ratio"
+     ],
+     "tests_text": "Total Bilirubin · Direct Bilirubin · Indirect Bilirubin · SGOT · SGPT · Alkaline Phosphatase · Total Proteins · Albumin · A/G Ratio"
+    },
+    {
+     "category": "Kidney",
+     "mrp": 2450.0,
+     "n_tests": 22,
+     "name": "KFT Advanced (22 tests)",
+     "offer": 900.0,
+     "pkg": "KFT Advanced",
+     "section": "ORGAN-SPECIFIC PANELS",
+     "status": "FINAL",
+     "tests_key": [
+      "Urea",
+      "Urine R & M",
+      "Creatinine",
+      "Uric Acid",
+      "Calcium",
+      "Phosphorous",
+      "Sodium",
+      "Pottassium",
+      "Total Protein",
+      "Albumin",
+      "Globulin",
+      "Serum Proteins/A:G Ratio"
+     ],
+     "tests_text": "Urea · Urine R/M (18) · Creatinine · Uric Acid · Calcium · Phosphorus · Sodium · Potassium · Total Proteins · Albumin · Globulin · A/G Ratio"
+    },
+    {
+     "category": "Kidney",
+     "mrp": 1400.0,
+     "n_tests": 8,
+     "name": "KFT Basic (8 tests) ★ AGGRESSIVE",
+     "offer": 499.0,
+     "pkg": "KFT Basic",
+     "section": "ORGAN-SPECIFIC PANELS",
+     "status": "AGGRESSIVE PRICE — enzymatic creat = key differentiator",
+     "tests_key": [
+      "Urea",
+      "Creatinine",
+      "Sodium",
+      "Pottassium",
+      "Total Protein",
+      "Albumin",
+      "Globulin",
+      "Serum Proteins/A:G Ratio"
+     ],
+     "tests_text": "Urea · Creatinine (Enzymatic) · Sodium · Potassium · Total Proteins · Albumin · Globulin · A/G Ratio"
+    },
+    {
+     "category": "Heart",
+     "mrp": 800.0,
+     "n_tests": 5,
+     "name": "Lipid Profile",
+     "offer": 400.0,
+     "pkg": "Lipid Profile",
+     "section": "ORGAN-SPECIFIC PANELS",
+     "status": "FINAL",
+     "tests_key": [
+      "Cholesterol",
+      "Triglycerides",
+      "H.D.L.",
+      "LDL",
+      "VLDL"
+     ],
+     "tests_text": "Total Cholesterol · Triglycerides · HDL · LDL (Direct) · VLDL"
+    },
+    {
+     "category": "Heart",
+     "mrp": 1450.0,
+     "n_tests": 19,
+     "name": "Lipid Profile Panel",
+     "offer": 600.0,
+     "pkg": "Lipid Profile Panel",
+     "section": "ORGAN-SPECIFIC PANELS",
+     "status": "FINAL",
+     "tests_key": [
+      "Fasting Blood Sugar",
+      "Creatinine",
+      "Uric Acid",
+      "Lipid Profile",
+      "Urine R & M"
+     ],
+     "tests_text": "BSF · Creatinine · Uric Acid · Lipid (5) · Urine R/M (18)"
+    },
+    {
+     "category": "Heart+Diabetes",
+     "mrp": 2050.0,
+     "n_tests": 20,
+     "name": "Lipid and Diabetic Panel",
+     "offer": 950.0,
+     "pkg": "Lipid and Diabetic Panel",
+     "section": "ORGAN-SPECIFIC PANELS",
+     "status": "FINAL",
+     "tests_key": [
+      "Fasting Blood Sugar",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "Lipid Profile",
+      "Urea",
+      "Creatinine",
+      "Urine R & M"
+     ],
+     "tests_text": "BSF · HbA1c · Lipid (5) · Urea · Creatinine · Urine R/M (18)"
+    },
+    {
+     "category": "Diabetes",
+     "mrp": 2150.0,
+     "n_tests": 23,
+     "name": "Diabetic Panel Complete (23T)",
+     "offer": 950.0,
+     "pkg": "Diabetic Panel Complete",
+     "section": "DIABETIC CARE PANELS",
+     "status": "FINAL",
+     "tests_key": [
+      "Fasting Blood Sugar",
+      "Blood Sugar PP",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "Lipid Profile",
+      "Urea",
+      "Creatinine",
+      "Urine R & M"
+     ],
+     "tests_text": "BSF · BSPP · HbA1c · Lipid (5) · Urea · Creatinine · Urine R/M (18)"
+    },
+    {
+     "category": "Diabetes",
+     "mrp": 1550.0,
+     "n_tests": 6,
+     "name": "Diabetic Panel Small (6T)",
+     "offer": 650.0,
+     "pkg": "Diabetic Panel Small",
+     "section": "DIABETIC CARE PANELS",
+     "status": "FINAL (₹650 — website rate)",
+     "tests_key": [
+      "HbA1C (Glycosylated Hemoglobin)",
+      "Fasting Blood Sugar",
+      "Cholesterol",
+      "Creatinine",
+      "SGPT",
+      "Uric Acid"
+     ],
+     "tests_text": "HbA1c · BSF · Cholesterol · Creatinine · SGPT · Uric Acid"
+    },
+    {
+     "category": "Thyroid",
+     "mrp": 1650.0,
+     "n_tests": 6,
+     "name": "Thyroid Panel 1 — FT3+FT4+BSF+Chol+Ca",
+     "offer": 670.0,
+     "pkg": "Thyroid Panel 1",
+     "section": "THYROID PANELS",
+     "status": "FINAL — FT4 method ✓",
+     "tests_key": [
+      "Fasting Blood Sugar",
+      "Cholesterol",
+      "Calcium",
+      "Free Thyroid Profile"
+     ],
+     "tests_text": "FT3 · FT4 (Free T4) · TSH · BSF · Cholesterol · Calcium"
+    },
+    {
+     "category": "Thyroid",
+     "mrp": 1500.0,
+     "n_tests": 22,
+     "name": "Thyroid Panel 2 — FT3+FT4+CBC",
+     "offer": 650.0,
+     "pkg": "Thyroid Panel 2",
+     "section": "THYROID PANELS",
+     "status": "FINAL — FT4 method ✓",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Free Thyroid Profile"
+     ],
+     "tests_text": "FT3 · FT4 (Free T4) · TSH · CBC (20)"
+    },
+    {
+     "category": "Thyroid",
+     "mrp": 1450.0,
+     "n_tests": 6,
+     "name": "Thyroid Panel 3 — TSH+BSF+Chol+Ca ⚠️",
+     "offer": 500.0,
+     "pkg": "Thyroid Panel 3",
+     "section": "THYROID PANELS",
+     "status": "⚠️ UPGRADE TO FT4 — see note",
+     "tests_key": [
+      "Fasting Blood Sugar",
+      "Cholesterol",
+      "Calcium",
+      "T3T4TSH"
+     ],
+     "tests_text": "T3 · T4 · TSH · BSF · Cholesterol · Calcium"
+    },
+    {
+     "category": "Thyroid",
+     "mrp": 1300.0,
+     "n_tests": 22,
+     "name": "Thyroid Panel 4 — T3T4TSH+CBC ⚠️",
+     "offer": 500.0,
+     "pkg": "Thyroid Panel 4",
+     "section": "THYROID PANELS",
+     "status": "⚠️ UPGRADE TO FT4 — update MRP to ₹1,500",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "T3T4TSH"
+     ],
+     "tests_text": "T3 · T4 · TSH · CBC (20)"
+    },
+    {
+     "category": "Fever",
+     "mrp": 2750.0,
+     "n_tests": 34,
+     "name": "Fever Panel 6 — All incl. Dengue",
+     "offer": 1350.0,
+     "pkg": "Fever Panel 6",
+     "section": "FEVER PANELS",
+     "status": "SEASONAL — activate Jul–Sep",
+     "tests_key": [
+      "ELISA For Dengue",
+      "Widal Test typhi dot",
+      "Complete Blood Count (CBC)",
+      "MP",
+      "Urine R & M"
+     ],
+     "tests_text": "ELISA Dengue · Widal · Typhidot · CBC (20) · MP · Urine R/M (18)"
+    },
+    {
+     "category": "Fever",
+     "mrp": 1350.0,
+     "n_tests": 32,
+     "name": "Fever Panel 2 — Typhidot+CBC",
+     "offer": 600.0,
+     "pkg": "Fever Panel 2",
+     "section": "FEVER PANELS",
+     "status": "SEASONAL",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Widal Test typhi dot",
+      "Urine R & M"
+     ],
+     "tests_text": "CBC (20) · Typhidot · Widal · Urine R/M (18)"
+    },
+    {
+     "category": "Fever",
+     "mrp": 700.0,
+     "n_tests": 30,
+     "name": "Fever Panel 1 — Basic",
+     "offer": 350.0,
+     "pkg": "Fever Panel 1",
+     "section": "FEVER PANELS",
+     "status": "SEASONAL",
+     "tests_key": [
+      "Complete Blood Count (CBC)",
+      "Urine R & M"
+     ],
+     "tests_text": "CBC (20) · Urine R/M (18)"
+    }
+   ],
+   "title": "NK_Pathology_Comprehensive_Package_Master.xlsx sheet 1 (21-May-2026)"
+  },
+  "tat": {
+   "read": "2026-12-08",
+   "rows": [
+    {
+     "by": "In-house",
+     "key": "r a factor quantitative",
+     "name": "RA-M",
+     "time": "2 hours"
+    },
+    {
+     "by": "In-house",
+     "key": "blood sugar pp",
+     "name": "PP3",
+     "time": "2 hours"
+    },
+    {
+     "by": "In-house",
+     "key": "vitamin d",
+     "name": "VIT D",
+     "time": "1 hour"
+    },
+    {
+     "by": "In-house",
+     "key": "vitamin b12",
+     "name": "VIT B12",
+     "time": "2 hours"
+    },
+    {
+     "by": "In-house",
+     "key": "ana i f a",
+     "name": "ANA I F A",
+     "time": "4 days"
+    },
+    {
+     "by": "In-house",
+     "key": "acp",
+     "name": "ACP",
+     "time": "1:30 hours"
+    },
+    {
+     "by": "In-house",
+     "key": "vbhp",
+     "name": "VBHP",
+     "time": "2:30 hours"
+    },
+    {
+     "by": "In-house",
+     "key": "tsh",
+     "name": "TSH",
+     "time": "1:30 hours"
+    },
+    {
+     "by": "In-house",
+     "key": "esr",
+     "name": "ESR",
+     "time": "1:20 hours"
+    },
+    {
+     "by": "In-house",
+     "key": "vitamin d",
+     "name": "VD+",
+     "time": "1:30 hours"
+    },
+    {
+     "by": "In-house",
+     "key": "hba1c glycosylated hemoglobin",
+     "name": "A1+",
+     "time": "1:30 hours"
+    },
+    {
+     "by": "SRL",
+     "key": "anti ccp",
+     "mrp": 1450.0,
+     "name": "ANTI CCP",
+     "sample": "SERUM",
+     "srl_code": "3301",
+     "time": "4 days"
+    },
+    {
+     "by": "SRL",
+     "key": "ana ifa",
+     "mrp": 2200.0,
+     "name": "ANA IFA",
+     "sample": "SERUM",
+     "srl_code": "1100",
+     "time": "4 days"
+    },
+    {
+     "by": "SRL",
+     "key": "iron studies",
+     "mrp": 700.0,
+     "name": "IRON STUDIES",
+     "sample": "SERUM",
+     "srl_code": "3244",
+     "time": "same day"
+    },
+    {
+     "by": "SRL",
+     "key": "ferritin",
+     "mrp": 1000.0,
+     "name": "FERRITIN",
+     "sample": "SERUM",
+     "srl_code": "3170",
+     "time": "1 day"
+    },
+    {
+     "by": "SRL",
+     "key": "lh",
+     "mrp": 500.0,
+     "name": "LH",
+     "sample": "SERUM",
+     "srl_code": "3198",
+     "time": "same day"
+    },
+    {
+     "by": "SRL",
+     "key": "fsh",
+     "mrp": 500.0,
+     "name": "FSH",
+     "sample": "SERUM",
+     "srl_code": "3174",
+     "time": "same day"
+    },
+    {
+     "by": "SRL",
+     "key": "prl",
+     "mrp": 500.0,
+     "name": "PRL",
+     "sample": "SERUM",
+     "srl_code": "3206",
+     "time": "same day"
+    },
+    {
+     "by": "SRL",
+     "key": "psa",
+     "mrp": 1000.0,
+     "name": "PSA",
+     "sample": "SERUM",
+     "srl_code": "3546",
+     "time": "1 day"
+    },
+    {
+     "by": "SRL",
+     "key": "total ige",
+     "mrp": 1200.0,
+     "name": "TOTAL IGE",
+     "sample": "SERUM",
+     "srl_code": "1245E",
+     "time": "2 days"
+    },
+    {
+     "by": "SRL",
+     "key": "ca 19 9",
+     "mrp": 1700.0,
+     "name": "CA 19.9",
+     "sample": "SERUM",
+     "srl_code": "3120",
+     "time": "1 day"
+    },
+    {
+     "by": "SRL",
+     "key": "ca 125",
+     "mrp": 1600.0,
+     "name": "CA 125",
+     "sample": "SERUM",
+     "srl_code": "3121",
+     "time": "1 day"
+    },
+    {
+     "by": "SRL",
+     "key": "hlab27",
+     "mrp": 4000.0,
+     "name": "HLAB27",
+     "sample": "EDTA",
+     "srl_code": "3150",
+     "time": "3 days"
+    },
+    {
+     "by": "SRL",
+     "key": "testosterone",
+     "mrp": 850.0,
+     "name": "TESTOSTERONE",
+     "sample": "SERUM",
+     "srl_code": "3533HD",
+     "time": "same day"
+    },
+    {
+     "by": "SRL",
+     "key": "cortisol",
+     "mrp": 800.0,
+     "name": "CORTISOL",
+     "sample": "SERUM",
+     "srl_code": "3128",
+     "time": "3 days"
+    },
+    {
+     "by": "SRL",
+     "key": "tb gold",
+     "mrp": 3200.0,
+     "name": "TB GOLD",
+     "sample": "LITHIUM HEPARIN",
+     "srl_code": "2406",
+     "time": "2 days"
+    },
+    {
+     "by": "SRL",
+     "key": "e2",
+     "mrp": 850.0,
+     "name": "E2",
+     "sample": "SERUM",
+     "srl_code": "3155",
+     "time": "1 day"
+    },
+    {
+     "by": "SRL",
+     "key": "hplc",
+     "mrp": 1250.0,
+     "name": "HPLC",
+     "sample": "EDTA",
+     "srl_code": "",
+     "time": "3 days"
+    },
+    {
+     "by": "SRL",
+     "key": "torch",
+     "mrp": 3000.0,
+     "name": "TORCH",
+     "sample": "SERUM",
+     "srl_code": "9901M",
+     "time": "3 days"
+    },
+    {
+     "by": "SRL",
+     "key": "apla",
+     "mrp": 5200.0,
+     "name": "APLA",
+     "sample": "SERUM, CITRATE",
+     "srl_code": "9453",
+     "time": "5 days"
+    },
+    {
+     "by": "SRL",
+     "key": "homa",
+     "mrp": 1300.0,
+     "name": "HOMA",
+     "sample": "SERUM, FLUORIDE",
+     "srl_code": "7561",
+     "time": "3 days"
+    },
+    {
+     "by": "SRL",
+     "key": "insulin",
+     "mrp": 1050.0,
+     "name": "INSULIN",
+     "sample": "SERUM",
+     "srl_code": "3192",
+     "time": "1 day"
+    },
+    {
+     "by": "SRL",
+     "key": "progesterone",
+     "mrp": 850.0,
+     "name": "PROGESTERONE",
+     "sample": "SERUM",
+     "srl_code": "3163",
+     "time": "1 day"
+    },
+    {
+     "by": "SRL",
+     "key": "troponin his",
+     "mrp": 2000.0,
+     "name": "TROPONIN HIS",
+     "sample": "SERUM",
+     "srl_code": "3393",
+     "time": "2 days"
+    },
+    {
+     "by": "SRL",
+     "key": "pcos basic",
+     "mrp": 3000.0,
+     "name": "PCOS BASIC",
+     "sample": "EDTA, SERUM",
+     "srl_code": "8067",
+     "time": "1 day"
+    },
+    {
+     "by": "SRL",
+     "key": "nt pro bnp",
+     "mrp": 4300.0,
+     "name": "NT PRO BNP",
+     "sample": "SERUM",
+     "srl_code": "2121",
+     "time": "2 days"
+    },
+    {
+     "by": "SRL",
+     "key": "lbc",
+     "mrp": 1200.0,
+     "name": "LBC",
+     "sample": "KIT",
+     "srl_code": "1284",
+     "time": "4 days"
+    },
+    {
+     "by": "SRL",
+     "key": "folic acid",
+     "mrp": 1400.0,
+     "name": "FOLIC ACID",
+     "sample": "SERUM",
+     "srl_code": "3522",
+     "time": "1 day"
+    },
+    {
+     "by": "SRL",
+     "key": "urine c s",
+     "mrp": 800.0,
+     "name": "URINE C/S",
+     "sample": "URINE",
+     "srl_code": "",
+     "time": "3 days"
+    },
+    {
+     "by": "SRL",
+     "key": "blood c s",
+     "mrp": 1250.0,
+     "name": "BLOOD C/S",
+     "sample": "BLOOD",
+     "srl_code": "",
+     "time": "4 days"
+    },
+    {
+     "by": "SRL",
+     "key": "pus c s",
+     "mrp": 800.0,
+     "name": "PUS C/S",
+     "sample": "PUS",
+     "srl_code": "",
+     "time": "3 days"
+    },
+    {
+     "by": "SRL",
+     "key": "sputum c s",
+     "mrp": 800.0,
+     "name": "SPUTUM C/S",
+     "sample": "SPUTUM",
+     "srl_code": "",
+     "time": "3 days"
+    }
+   ],
+   "title": "OUTSOURCE LIST.xlsx (Drive SHAVEZ, Aug-2026)"
+  },
+  "website": {
+   "read": "2026-12-08",
+   "rows": [
+    {
+     "code": "NK01",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "urine r and m",
+     "mrp": 150.0,
+     "name": "Urine R & M",
+     "pkg": null,
+     "price": 150.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK02",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "24 hrs urinary protein",
+     "mrp": 300.0,
+     "name": "24 Hrs. Urinary Protein",
+     "pkg": null,
+     "price": 300.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK03",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "chyle chyluria",
+     "mrp": 300.0,
+     "name": "Chyle (Chyluria )",
+     "pkg": null,
+     "price": 300.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK04",
+     "fasting": "Yes",
+     "includes": [],
+     "includes_key": [],
+     "key": "b j proteins",
+     "mrp": 300.0,
+     "name": "B.J.Proteins",
+     "pkg": null,
+     "price": 300.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK05",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "stool routine and microscopic",
+     "mrp": 150.0,
+     "name": "Stool Routine & Microscopic",
+     "pkg": null,
+     "price": 150.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK06",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "occult blood test",
+     "mrp": 150.0,
+     "name": "Occult Blood test",
+     "pkg": null,
+     "price": 150.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK07",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "pregnancy test",
+     "mrp": 130.0,
+     "name": "Pregnancy Test",
+     "pkg": null,
+     "price": 130.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK08",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "h c g titer",
+     "mrp": 800.0,
+     "name": "H.C.G. Titer",
+     "pkg": null,
+     "price": 800.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK09",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "semen examination",
+     "mrp": 400.0,
+     "name": "Semen Examination",
+     "pkg": null,
+     "price": 400.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK010",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "c s f",
+     "mrp": 700.0,
+     "name": "C.S.F.",
+     "pkg": null,
+     "price": 700.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK011",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "ascitic fluid",
+     "mrp": 700.0,
+     "name": "Ascitic Fluid",
+     "pkg": null,
+     "price": 700.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK012",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "pleural fluid",
+     "mrp": 700.0,
+     "name": "Pleural Fluid",
+     "pkg": null,
+     "price": 700.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK013",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "synovial fluid",
+     "mrp": 700.0,
+     "name": "Synovial Fluid",
+     "pkg": null,
+     "price": 700.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK014",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "hb",
+     "mrp": 100.0,
+     "name": "Hb",
+     "pkg": null,
+     "price": 100.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK015",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "tlc",
+     "mrp": 100.0,
+     "name": "TLC",
+     "pkg": null,
+     "price": 100.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK016",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "dlc",
+     "mrp": 100.0,
+     "name": "DLC",
+     "pkg": null,
+     "price": 100.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK017",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "esr",
+     "mrp": 100.0,
+     "name": "ESR",
+     "pkg": null,
+     "price": 100.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK018",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "pcv",
+     "mrp": 100.0,
+     "name": "PCV",
+     "pkg": null,
+     "price": 100.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK019",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "trbc",
+     "mrp": 100.0,
+     "name": "TRBC",
+     "pkg": null,
+     "price": 100.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK020",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "corrected esr",
+     "mrp": 200.0,
+     "name": "Corrected ESR",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK021",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "reticulocyte count",
+     "mrp": 250.0,
+     "name": "Reticulocyte Count",
+     "pkg": null,
+     "price": 250.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK022",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "platelet count",
+     "mrp": 250.0,
+     "name": "Platelet Count",
+     "pkg": null,
+     "price": 250.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK023",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "sodium",
+     "mrp": 300.0,
+     "name": "Sodium",
+     "pkg": null,
+     "price": 300.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK024",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "potassium",
+     "mrp": 300.0,
+     "name": "Pottassium",
+     "pkg": null,
+     "price": 300.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK025",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "mp",
+     "mrp": 200.0,
+     "name": "MP",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK026",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "calcium",
+     "mrp": 300.0,
+     "name": "Calcium",
+     "pkg": null,
+     "price": 300.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK027",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "mp by qbc",
+     "mrp": 300.0,
+     "name": "MP by QBC",
+     "pkg": null,
+     "price": 300.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK028",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "cpk",
+     "mrp": 600.0,
+     "name": "CPK",
+     "pkg": null,
+     "price": 600.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK029",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "gbp",
+     "mrp": 450.0,
+     "name": "GBP",
+     "pkg": null,
+     "price": 450.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NOPAGE",
+     "fasting": "",
+     "includes": [],
+     "includes_key": [],
+     "key": "cpk mb",
+     "mrp": null,
+     "name": "CPK-MB",
+     "pkg": null,
+     "price": null,
+     "report": "",
+     "type": "nopage"
+    },
+    {
+     "code": "NK031",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "ldh",
+     "mrp": 600.0,
+     "name": "LDH",
+     "pkg": null,
+     "price": 600.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK032",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "endometrial biopsy",
+     "mrp": 1200.0,
+     "name": "Endometrial Biopsy",
+     "pkg": null,
+     "price": 1200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK033",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "bt",
+     "mrp": 100.0,
+     "name": "BT",
+     "pkg": null,
+     "price": 100.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK034",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "small biopsy",
+     "mrp": 1200.0,
+     "name": "Small Biopsy",
+     "pkg": null,
+     "price": 1200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK020",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "ct",
+     "mrp": 200.0,
+     "name": "CT",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK036",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "organ biopsy",
+     "mrp": 1500.0,
+     "name": "Organ Biopsy",
+     "pkg": null,
+     "price": 1500.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK037",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "p t prothrombin time",
+     "mrp": 350.0,
+     "name": "P.T.(Prothrombin Time )",
+     "pkg": null,
+     "price": 350.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK038",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "bone biopsy",
+     "mrp": 2000.0,
+     "name": "Bone Biopsy",
+     "pkg": null,
+     "price": 2000.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK039",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "abo group",
+     "mrp": 80.0,
+     "name": "ABO Group",
+     "pkg": null,
+     "price": 80.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK040",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "rh factor",
+     "mrp": 80.0,
+     "name": "Rh Factor",
+     "pkg": null,
+     "price": 80.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK041",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "pap smear",
+     "mrp": 1000.0,
+     "name": "PAP Smear",
+     "pkg": null,
+     "price": 1000.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK042",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "absolute eosinophil count",
+     "mrp": 250.0,
+     "name": "Absolute eosinophil Count",
+     "pkg": null,
+     "price": 250.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK043",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "fluid for cytology",
+     "mrp": 1000.0,
+     "name": "Fluid for Cytology",
+     "pkg": null,
+     "price": 1000.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK044",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "complete hemogram",
+     "mrp": 550.0,
+     "name": "Complete Hemogram",
+     "pkg": null,
+     "price": 550.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK045",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "fnac",
+     "mrp": 1200.0,
+     "name": "FNAC",
+     "pkg": null,
+     "price": 1200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK046",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "coomb s test direct",
+     "mrp": 500.0,
+     "name": "Coomb's Test DIRECT",
+     "pkg": null,
+     "price": 500.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK047",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "bone marrow study only",
+     "mrp": 2000.0,
+     "name": "Bone marrow Study Only",
+     "pkg": null,
+     "price": 2000.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK048",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "coomb s test indirect",
+     "mrp": 500.0,
+     "name": "Coomb's Test INDIRECT",
+     "pkg": null,
+     "price": 500.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK049",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "bone marrow study + aspiration",
+     "mrp": 2500.0,
+     "name": "Bone Marrow Study + Aspiration",
+     "pkg": null,
+     "price": 2500.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK050",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "rh antibody titre",
+     "mrp": 500.0,
+     "name": "Rh Antibody Titre",
+     "pkg": null,
+     "price": 500.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK051",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "cross matching",
+     "mrp": 100.0,
+     "name": "Cross Matching",
+     "pkg": null,
+     "price": 100.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK052",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "widal test typhi dot",
+     "mrp": 200.0,
+     "name": "Widal Test typhi dot",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK053",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "hba1c glycosylated hemoglobin",
+     "mrp": 600.0,
+     "name": "HbA1C (Glycosylated Hemoglobin)",
+     "pkg": null,
+     "price": 600.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK054",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "vdrl",
+     "mrp": 200.0,
+     "name": "VDRL",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK055",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "g6pd test",
+     "mrp": 600.0,
+     "name": "G6PD test",
+     "pkg": null,
+     "price": 600.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK056",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "urine pus sputum for c s",
+     "mrp": 600.0,
+     "name": "Urine/Pus/Sputum for C/S",
+     "pkg": null,
+     "price": 600.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK057",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "afb stain",
+     "mrp": 250.0,
+     "name": "AFB stain",
+     "pkg": null,
+     "price": 250.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK058",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "r a factor quantitative",
+     "mrp": 600.0,
+     "name": "R.A. Factor Quantitative",
+     "pkg": null,
+     "price": 600.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK059",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "gram s staining",
+     "mrp": 250.0,
+     "name": "Gram's Staining",
+     "pkg": null,
+     "price": 250.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK060",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "a s o titre",
+     "mrp": 350.0,
+     "name": "A.S.O. Titre",
+     "pkg": null,
+     "price": 350.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK061",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "klb stain fungal scraping",
+     "mrp": 500.0,
+     "name": "KLB Stain (Fungal Scraping)",
+     "pkg": null,
+     "price": 500.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK062",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "t3t4tsh",
+     "mrp": 750.0,
+     "name": "T3T4TSH",
+     "pkg": null,
+     "price": 750.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK063",
+     "fasting": "Yes",
+     "includes": [],
+     "includes_key": [],
+     "key": "fasting blood sugar",
+     "mrp": 100.0,
+     "name": "Fasting Blood Sugar",
+     "pkg": null,
+     "price": 1.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK064",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "crp test quantitative",
+     "mrp": 600.0,
+     "name": "CRP Test Quantitative",
+     "pkg": null,
+     "price": 600.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK065",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "random blood sugar",
+     "mrp": 100.0,
+     "name": "Random Blood Sugar",
+     "pkg": null,
+     "price": 100.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK066",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "urea",
+     "mrp": 200.0,
+     "name": "Urea",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK067",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "australia antigen hbsag",
+     "mrp": 350.0,
+     "name": "Australia Antigen (HbsAg)",
+     "pkg": null,
+     "price": 350.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK068",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "hepatitis c hcv hepatitis e",
+     "mrp": 500.0,
+     "name": "Hepatitis C (HCV)/ Hepatitis E",
+     "pkg": null,
+     "price": 500.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK069",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "creatinine",
+     "mrp": 200.0,
+     "name": "Creatinine",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK070",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "uric acid",
+     "mrp": 200.0,
+     "name": "Uric Acid",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK071",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "hiv aids",
+     "mrp": 350.0,
+     "name": "HIV (AIDS)",
+     "pkg": null,
+     "price": 350.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK072",
+     "fasting": "Yes",
+     "includes": [
+      "VLDL",
+      "LDL",
+      "H.D.L.",
+      "Triglycerides",
+      "Cholesterol"
+     ],
+     "includes_key": [
+      "VLDL",
+      "LDL",
+      "H.D.L.",
+      "Triglycerides",
+      "Cholesterol"
+     ],
+     "key": "lipid profile",
+     "mrp": 800.0,
+     "name": "Lipid Profile",
+     "pkg": "Lipid Profile",
+     "price": 400.0,
+     "report": "24 hours",
+     "type": "PROFILE"
+    },
+    {
+     "code": "NK073",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "elisa for dengue",
+     "mrp": 1200.0,
+     "name": "ELISA For Dengue",
+     "pkg": null,
+     "price": 1200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK074",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "total lipids",
+     "mrp": 250.0,
+     "name": "Total Lipids",
+     "pkg": null,
+     "price": 250.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK075",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "ppd monteaux test",
+     "mrp": 200.0,
+     "name": "PPD (Monteaux test)",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK076",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "cholesterol",
+     "mrp": 250.0,
+     "name": "Cholesterol",
+     "pkg": null,
+     "price": 250.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK077",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "troponin t",
+     "mrp": 1200.0,
+     "name": "Troponin T",
+     "pkg": null,
+     "price": 1200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK078",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "triglycerides",
+     "mrp": 250.0,
+     "name": "Triglycerides",
+     "pkg": null,
+     "price": 250.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK079",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "h d l",
+     "mrp": 250.0,
+     "name": "H.D.L.",
+     "pkg": null,
+     "price": 250.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK080",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "amylase",
+     "mrp": 400.0,
+     "name": "Amylase",
+     "pkg": null,
+     "price": 400.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK081",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "lipase",
+     "mrp": 600.0,
+     "name": "Lipase",
+     "pkg": null,
+     "price": 600.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK082",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "phosphorous",
+     "mrp": 300.0,
+     "name": "Phosphorous",
+     "pkg": null,
+     "price": 300.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK083",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "serum proteins a g ratio",
+     "mrp": 400.0,
+     "name": "Serum Proteins/A:G Ratio",
+     "pkg": null,
+     "price": 400.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK084",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "acid phosphatase",
+     "mrp": 350.0,
+     "name": "Acid Phosphatase",
+     "pkg": null,
+     "price": 350.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK085",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "alkaline phosphatase",
+     "mrp": 200.0,
+     "name": "Alkaline Phosphatase",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK086",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "bilirubin",
+     "mrp": 200.0,
+     "name": "Bilirubin",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK087",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "sgot",
+     "mrp": 200.0,
+     "name": "SGOT",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK088",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "sgpt",
+     "mrp": 200.0,
+     "name": "SGPT",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK090",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "complete blood count cbc",
+     "mrp": 550.0,
+     "name": "Complete Blood Count (CBC)",
+     "pkg": null,
+     "price": 550.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK091",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "liver + renal function test",
+     "mrp": 3550.0,
+     "name": "LIVER + RENAL FUNCTION TEST",
+     "pkg": null,
+     "price": 3550.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK094",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "vitamin d",
+     "mrp": 1400.0,
+     "name": "VITAMIN D",
+     "pkg": null,
+     "price": 1400.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK098",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "total protein",
+     "mrp": 400.0,
+     "name": "Total Protein",
+     "pkg": null,
+     "price": 400.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NOPAGE",
+     "fasting": "",
+     "includes": [],
+     "includes_key": [],
+     "key": "albumin",
+     "mrp": null,
+     "name": "Albumin",
+     "pkg": null,
+     "price": null,
+     "report": "",
+     "type": "nopage"
+    },
+    {
+     "code": "NK0100",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "free thyroid profile",
+     "mrp": 950.0,
+     "name": "Free Thyroid Profile",
+     "pkg": null,
+     "price": 950.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK0101",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "ldl",
+     "mrp": 250.0,
+     "name": "LDL",
+     "pkg": null,
+     "price": 250.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK0102",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "vldl",
+     "mrp": 250.0,
+     "name": "VLDL",
+     "pkg": null,
+     "price": 250.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK0103",
+     "fasting": "Yes",
+     "includes": [
+      "Globulin",
+      "Albumin",
+      "Total Protein",
+      "Serum Proteins/A:G Ratio",
+      "Creatinine",
+      "Urea",
+      "Pottassium",
+      "Sodium"
+     ],
+     "includes_key": [
+      "Globulin",
+      "Albumin",
+      "Total Protein",
+      "Serum Proteins/A:G Ratio",
+      "Creatinine",
+      "Urea",
+      "Pottassium",
+      "Sodium"
+     ],
+     "key": "kidney function test basic",
+     "mrp": 1400.0,
+     "name": "Kidney Function Test Basic",
+     "pkg": "KFT Basic",
+     "price": 600.0,
+     "report": "24 hours",
+     "type": "PROFILE"
+    },
+    {
+     "code": "NK0104",
+     "fasting": "Yes",
+     "includes": [
+      "GAMMA GT",
+      "INDIRECT BILIRUBIN",
+      "DIRECT BILIRUBIN",
+      "Globulin",
+      "Albumin",
+      "SGPT",
+      "SGOT",
+      "Bilirubin",
+      "Alkaline Phosphatase",
+      "Serum Proteins/A:G Ratio"
+     ],
+     "includes_key": [
+      "GAMMA GT",
+      "INDIRECT BILIRUBIN",
+      "DIRECT BILIRUBIN",
+      "Globulin",
+      "Albumin",
+      "SGPT",
+      "SGOT",
+      "Bilirubin",
+      "Alkaline Phosphatase",
+      "Serum Proteins/A:G Ratio"
+     ],
+     "key": "liver function test basic",
+     "mrp": 1800.0,
+     "name": "Liver Function Test Basic",
+     "pkg": "LFT Basic",
+     "price": 600.0,
+     "report": "24 hours",
+     "type": "PROFILE"
+    },
+    {
+     "code": "NK0105",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "globulin",
+     "mrp": 100.0,
+     "name": "Globulin",
+     "pkg": null,
+     "price": 100.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK0106",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "direct bilirubin",
+     "mrp": 200.0,
+     "name": "DIRECT BILIRUBIN",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK0107",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "indirect bilirubin",
+     "mrp": 200.0,
+     "name": "INDIRECT BILIRUBIN",
+     "pkg": null,
+     "price": 200.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK0109",
+     "fasting": "No",
+     "includes": [
+      "Albumin",
+      "Complete Blood Count (CBC)",
+      "SGPT",
+      "SGOT",
+      "Alkaline Phosphatase",
+      "Serum Proteins/A:G Ratio",
+      "Phosphorous",
+      "Uric Acid",
+      "Creatinine",
+      "Fasting Blood Sugar",
+      "R.A. Factor Quantitative",
+      "Calcium",
+      "Urine R & M",
+      "Lipid Profile"
+     ],
+     "includes_key": [
+      "Albumin",
+      "Complete Blood Count (CBC)",
+      "SGPT",
+      "SGOT",
+      "Alkaline Phosphatase",
+      "Serum Proteins/A:G Ratio",
+      "Phosphorous",
+      "Uric Acid",
+      "Creatinine",
+      "Fasting Blood Sugar",
+      "R.A. Factor Quantitative",
+      "Calcium",
+      "Urine R & M",
+      "Lipid Profile"
+     ],
+     "key": "elderly male",
+     "mrp": 5450.0,
+     "name": "ELDERLY MALE",
+     "pkg": "Elderly Male",
+     "price": 1900.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0110",
+     "fasting": "No",
+     "includes": [
+      "Free Thyroid Profile",
+      "Complete Blood Count (CBC)",
+      "SGPT",
+      "SGOT",
+      "Phosphorous",
+      "Uric Acid",
+      "Creatinine",
+      "Fasting Blood Sugar",
+      "R.A. Factor Quantitative",
+      "Calcium",
+      "Urine R & M",
+      "Lipid Profile"
+     ],
+     "includes_key": [
+      "Free Thyroid Profile",
+      "Complete Blood Count (CBC)",
+      "SGPT",
+      "SGOT",
+      "Phosphorous",
+      "Uric Acid",
+      "Creatinine",
+      "Fasting Blood Sugar",
+      "R.A. Factor Quantitative",
+      "Calcium",
+      "Urine R & M",
+      "Lipid Profile"
+     ],
+     "key": "elderly female panel",
+     "mrp": 4550.0,
+     "name": "ELDERLY FEMALE PANEL",
+     "pkg": "Elderly Female",
+     "price": 1750.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0103",
+     "fasting": "Yes",
+     "includes": [
+      "Globulin",
+      "Albumin",
+      "Total Protein",
+      "Serum Proteins/A:G Ratio",
+      "Creatinine",
+      "Urea",
+      "Pottassium",
+      "Sodium"
+     ],
+     "includes_key": [
+      "Globulin",
+      "Albumin",
+      "Total Protein",
+      "Serum Proteins/A:G Ratio",
+      "Creatinine",
+      "Urea",
+      "Pottassium",
+      "Sodium"
+     ],
+     "key": "kidney function test",
+     "mrp": 1400.0,
+     "name": "KIDNEY FUNCTION TEST",
+     "pkg": "KFT Basic",
+     "price": 600.0,
+     "report": "24 hours",
+     "type": "PROFILE"
+    },
+    {
+     "code": "NK0112",
+     "fasting": "No",
+     "includes": [
+      "Complete Blood Count (CBC)",
+      "SGPT",
+      "SGOT",
+      "Bilirubin",
+      "Cholesterol",
+      "Creatinine",
+      "Fasting Blood Sugar",
+      "T3T4TSH",
+      "Calcium",
+      "Urine R & M"
+     ],
+     "includes_key": [
+      "Complete Blood Count (CBC)",
+      "SGPT",
+      "SGOT",
+      "Bilirubin",
+      "Cholesterol",
+      "Creatinine",
+      "Fasting Blood Sugar",
+      "T3T4TSH",
+      "Calcium",
+      "Urine R & M"
+     ],
+     "key": "young adult health panel",
+     "mrp": 2950.0,
+     "name": "YOUNG ADULT HEALTH PANEL",
+     "pkg": "Young Adult Health Panel",
+     "price": 1050.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0113",
+     "fasting": "Yes",
+     "includes": [
+      "Uric Acid",
+      "Creatinine",
+      "Fasting Blood Sugar",
+      "Urine R & M",
+      "Lipid Profile"
+     ],
+     "includes_key": [
+      "Uric Acid",
+      "Creatinine",
+      "Fasting Blood Sugar",
+      "Urine R & M",
+      "Lipid Profile"
+     ],
+     "key": "lipid profile panel",
+     "mrp": 1450.0,
+     "name": "LIPID PROFILE PANEL",
+     "pkg": "Lipid Profile Panel",
+     "price": 600.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0114",
+     "fasting": "No",
+     "includes": [
+      "VITAMIN D",
+      "Phosphorous",
+      "Uric Acid",
+      "Calcium"
+     ],
+     "includes_key": [
+      "VITAMIN D",
+      "Phosphorous",
+      "Uric Acid",
+      "Calcium"
+     ],
+     "key": "vitamin d panel",
+     "mrp": 2300.0,
+     "name": "VITAMIN D PANEL",
+     "pkg": "Vitamin D Panel",
+     "price": 1200.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0115",
+     "fasting": "Yes",
+     "includes": [
+      "Creatinine",
+      "Urea",
+      "Fasting Blood Sugar",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "Urine R & M",
+      "Lipid Profile"
+     ],
+     "includes_key": [
+      "Creatinine",
+      "Urea",
+      "Fasting Blood Sugar",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "Urine R & M",
+      "Lipid Profile"
+     ],
+     "key": "lipid and diabetic panel",
+     "mrp": 2050.0,
+     "name": "LIPID AND DIABETIC PANEL",
+     "pkg": "Lipid and Diabetic Panel",
+     "price": 950.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0104",
+     "fasting": "Yes",
+     "includes": [
+      "GAMMA GT",
+      "INDIRECT BILIRUBIN",
+      "DIRECT BILIRUBIN",
+      "Globulin",
+      "Albumin",
+      "SGPT",
+      "SGOT",
+      "Bilirubin",
+      "Alkaline Phosphatase",
+      "Serum Proteins/A:G Ratio"
+     ],
+     "includes_key": [
+      "GAMMA GT",
+      "INDIRECT BILIRUBIN",
+      "DIRECT BILIRUBIN",
+      "Globulin",
+      "Albumin",
+      "SGPT",
+      "SGOT",
+      "Bilirubin",
+      "Alkaline Phosphatase",
+      "Serum Proteins/A:G Ratio"
+     ],
+     "key": "liver function test",
+     "mrp": 1800.0,
+     "name": "LIVER FUNCTION TEST",
+     "pkg": "LFT Basic",
+     "price": 600.0,
+     "report": "24 hours",
+     "type": "PROFILE"
+    },
+    {
+     "code": "NK0115",
+     "fasting": "Yes",
+     "includes": [
+      "Creatinine",
+      "Urea",
+      "Fasting Blood Sugar",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "Urine R & M",
+      "Lipid Profile"
+     ],
+     "includes_key": [
+      "Creatinine",
+      "Urea",
+      "Fasting Blood Sugar",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "Urine R & M",
+      "Lipid Profile"
+     ],
+     "key": "diabetic panel",
+     "mrp": 2050.0,
+     "name": "DIABETIC PANEL",
+     "pkg": "Diabetic Panel Complete",
+     "price": 950.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0118",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "blood sugar pp",
+     "mrp": 100.0,
+     "name": "Blood Sugar PP",
+     "pkg": null,
+     "price": 100.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK0119",
+     "fasting": "Yes",
+     "includes": [
+      "SGPT",
+      "Cholesterol",
+      "Uric Acid",
+      "Fasting Blood Sugar",
+      "HbA1C (Glycosylated Hemoglobin)"
+     ],
+     "includes_key": [
+      "SGPT",
+      "Cholesterol",
+      "Uric Acid",
+      "Fasting Blood Sugar",
+      "HbA1C (Glycosylated Hemoglobin)"
+     ],
+     "key": "diabetic panel small",
+     "mrp": 1550.0,
+     "name": "DIABETIC PANEL SMALL",
+     "pkg": "Diabetic Panel Small",
+     "price": 650.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0120",
+     "fasting": "No",
+     "includes": [
+      "Complete Blood Count (CBC)",
+      "Alkaline Phosphatase",
+      "Phosphorous",
+      "Uric Acid",
+      "CRP Test Quantitative",
+      "R.A. Factor Quantitative",
+      "Calcium",
+      "ESR"
+     ],
+     "includes_key": [
+      "Complete Blood Count (CBC)",
+      "Alkaline Phosphatase",
+      "Phosphorous",
+      "Uric Acid",
+      "CRP Test Quantitative",
+      "R.A. Factor Quantitative",
+      "Calcium",
+      "ESR"
+     ],
+     "key": "bone and joint panel",
+     "mrp": 2950.0,
+     "name": "BONE AND JOINT PANEL",
+     "pkg": "Bone and Joint Panel",
+     "price": 1200.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0121",
+     "fasting": "No",
+     "includes": [
+      "TSH",
+      "Complete Blood Count (CBC)",
+      "HIV (AIDS)",
+      "Hepatitis C (HCV)/ Hepatitis E",
+      "Australia Antigen (HbsAg)",
+      "Random Blood Sugar",
+      "VDRL",
+      "Rh Factor",
+      "ABO Group",
+      "Urine R & M"
+     ],
+     "includes_key": [
+      "TSH",
+      "Complete Blood Count (CBC)",
+      "HIV (AIDS)",
+      "Hepatitis C (HCV)/ Hepatitis E",
+      "Australia Antigen (HbsAg)",
+      "Random Blood Sugar",
+      "VDRL",
+      "Rh Factor",
+      "ABO Group",
+      "Urine R & M"
+     ],
+     "key": "ante natal profile",
+     "mrp": 2710.0,
+     "name": "ANTE NATAL PROFILE",
+     "pkg": "Ante Natal Profile",
+     "price": 1150.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK062",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "tsh",
+     "mrp": 750.0,
+     "name": "TSH",
+     "pkg": null,
+     "price": 750.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK0123",
+     "fasting": "No",
+     "includes": [
+      "Thalassaemia Study ( Hb Electrophoresis )",
+      "Complete Blood Count (CBC)",
+      "Cholesterol",
+      "HIV (AIDS)",
+      "Hepatitis C (HCV)/ Hepatitis E",
+      "Australia Antigen (HbsAg)",
+      "Random Blood Sugar",
+      "VDRL",
+      "Rh Factor",
+      "ABO Group",
+      "Urine R & M"
+     ],
+     "includes_key": [
+      "Thalassaemia Study ( Hb Electrophoresis )",
+      "Complete Blood Count (CBC)",
+      "Cholesterol",
+      "HIV (AIDS)",
+      "Hepatitis C (HCV)/ Hepatitis E",
+      "Australia Antigen (HbsAg)",
+      "Random Blood Sugar",
+      "VDRL",
+      "Rh Factor",
+      "ABO Group",
+      "Urine R & M"
+     ],
+     "key": "pre marital health checkup",
+     "mrp": 3650.0,
+     "name": "PRE MARITAL HEALTH CHECKUP",
+     "pkg": "Pre-Marital Health Checkup",
+     "price": 1750.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0124",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "thalassaemia study hb electrophoresis",
+     "mrp": 860.0,
+     "name": "Thalassaemia Study ( Hb Electrophoresis )",
+     "pkg": null,
+     "price": 860.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK0125",
+     "fasting": "No",
+     "includes": [
+      "Vitamin B12",
+      "VITAMIN D",
+      "Uric Acid",
+      "Calcium"
+     ],
+     "includes_key": [
+      "Vitamin B12",
+      "VITAMIN D",
+      "Uric Acid",
+      "Calcium"
+     ],
+     "key": "vitamin+ health check up",
+     "mrp": 2950.0,
+     "name": "VITAMIN+ HEALTH CHECK UP",
+     "pkg": "Vitamin+ Health Check Up",
+     "price": 1500.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0126",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "vitamin b12",
+     "mrp": 1000.0,
+     "name": "Vitamin B12",
+     "pkg": null,
+     "price": 1000.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK0127",
+     "fasting": "Yes",
+     "includes": [
+      "Blood Sugar PP",
+      "Random Blood Sugar"
+     ],
+     "includes_key": [
+      "Blood Sugar PP",
+      "Random Blood Sugar"
+     ],
+     "key": "diabetic care panel 1",
+     "mrp": 200.0,
+     "name": "DIABETIC CARE PANEL 1",
+     "pkg": "Diabetic Care Panel 1",
+     "price": 100.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0128",
+     "fasting": "No",
+     "includes": [
+      "Urea",
+      "Random Blood Sugar"
+     ],
+     "includes_key": [
+      "Urea",
+      "Random Blood Sugar"
+     ],
+     "key": "diabetic care panel 2",
+     "mrp": 300.0,
+     "name": "DIABETIC CARE PANEL 2",
+     "pkg": "Diabetic Care Panel 2",
+     "price": 100.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0129",
+     "fasting": "Yes",
+     "includes": [
+      "Creatinine",
+      "Random Blood Sugar"
+     ],
+     "includes_key": [
+      "Creatinine",
+      "Random Blood Sugar"
+     ],
+     "key": "diabetic care panel 3",
+     "mrp": 300.0,
+     "name": "DIABETIC CARE PANEL 3",
+     "pkg": "Diabetic Care Panel 3",
+     "price": 100.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0130",
+     "fasting": "No",
+     "includes": [
+      "Fasting Blood Sugar",
+      "Urine R & M"
+     ],
+     "includes_key": [
+      "Fasting Blood Sugar",
+      "Urine R & M"
+     ],
+     "key": "diabetic care panel 4",
+     "mrp": 250.0,
+     "name": "DIABETIC CARE PANEL 4",
+     "pkg": "Diabetic Care Panel 4",
+     "price": 100.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0131",
+     "fasting": "No",
+     "includes": [
+      "Cholesterol",
+      "Fasting Blood Sugar"
+     ],
+     "includes_key": [
+      "Cholesterol",
+      "Fasting Blood Sugar"
+     ],
+     "key": "diabetic care panel 5",
+     "mrp": 350.0,
+     "name": "DIABETIC CARE PANEL 5",
+     "pkg": "Diabetic Care Panel 5",
+     "price": 150.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0132",
+     "fasting": "No",
+     "includes": [
+      "Creatinine",
+      "Urea",
+      "Fasting Blood Sugar"
+     ],
+     "includes_key": [
+      "Creatinine",
+      "Urea",
+      "Fasting Blood Sugar"
+     ],
+     "key": "diabetic care panel 6",
+     "mrp": 500.0,
+     "name": "DIABETIC CARE PANEL 6",
+     "pkg": "Diabetic Care Panel 6",
+     "price": 200.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0133",
+     "fasting": "No",
+     "includes": [
+      "Cholesterol",
+      "Creatinine",
+      "Urea",
+      "Fasting Blood Sugar"
+     ],
+     "includes_key": [
+      "Cholesterol",
+      "Creatinine",
+      "Urea",
+      "Fasting Blood Sugar"
+     ],
+     "key": "diabetic care panel 7",
+     "mrp": 750.0,
+     "name": "DIABETIC CARE PANEL 7",
+     "pkg": "Diabetic Care Panel 7",
+     "price": 300.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0134",
+     "fasting": "No",
+     "includes": [
+      "Blood Sugar PP",
+      "Cholesterol",
+      "Creatinine",
+      "Urea",
+      "Fasting Blood Sugar",
+      "Urine R & M"
+     ],
+     "includes_key": [
+      "Blood Sugar PP",
+      "Cholesterol",
+      "Creatinine",
+      "Urea",
+      "Fasting Blood Sugar",
+      "Urine R & M"
+     ],
+     "key": "diabetic care panel 8",
+     "mrp": 1550.0,
+     "name": "DIABETIC CARE PANEL 8",
+     "pkg": "Diabetic Care Panel 8",
+     "price": 600.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0135",
+     "fasting": "No",
+     "includes": [
+      "Free Thyroid Profile",
+      "Cholesterol",
+      "Fasting Blood Sugar",
+      "Calcium"
+     ],
+     "includes_key": [
+      "Free Thyroid Profile",
+      "Cholesterol",
+      "Fasting Blood Sugar",
+      "Calcium"
+     ],
+     "key": "thyroid panel 1",
+     "mrp": 1650.0,
+     "name": "THYROID PANEL 1",
+     "pkg": "Thyroid Panel 1",
+     "price": 670.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0136",
+     "fasting": "No",
+     "includes": [
+      "Free Thyroid Profile",
+      "Complete Blood Count (CBC)"
+     ],
+     "includes_key": [
+      "Free Thyroid Profile",
+      "Complete Blood Count (CBC)"
+     ],
+     "key": "thyroid panel 2",
+     "mrp": 1500.0,
+     "name": "THYROID PANEL 2",
+     "pkg": "Thyroid Panel 2",
+     "price": 650.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0137",
+     "fasting": "No",
+     "includes": [
+      "Cholesterol",
+      "Fasting Blood Sugar",
+      "T3T4TSH",
+      "Calcium"
+     ],
+     "includes_key": [
+      "Cholesterol",
+      "Fasting Blood Sugar",
+      "T3T4TSH",
+      "Calcium"
+     ],
+     "key": "thyroid panel 3",
+     "mrp": 1450.0,
+     "name": "THYROID PANEL 3",
+     "pkg": "Thyroid Panel 3",
+     "price": 500.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0138",
+     "fasting": "No",
+     "includes": [
+      "Complete Blood Count (CBC)",
+      "T3T4TSH"
+     ],
+     "includes_key": [
+      "Complete Blood Count (CBC)",
+      "T3T4TSH"
+     ],
+     "key": "thyroid panel 4",
+     "mrp": 1300.0,
+     "name": "THYROID PANEL 4",
+     "pkg": "Thyroid Panel 4",
+     "price": 500.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0139",
+     "fasting": "No",
+     "includes": [
+      "Complete Hemogram",
+      "Urine R & M"
+     ],
+     "includes_key": [
+      "Complete Blood Count (CBC)",
+      "Urine R & M"
+     ],
+     "key": "fever panel 1",
+     "mrp": 700.0,
+     "name": "FEVER PANEL 1",
+     "pkg": "Fever Panel 1",
+     "price": 350.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0140",
+     "fasting": "Yes",
+     "includes": [
+      "Widal Test typhi dot",
+      "Complete Hemogram",
+      "Urine R & M"
+     ],
+     "includes_key": [
+      "Widal Test typhi dot",
+      "Complete Blood Count (CBC)",
+      "Urine R & M"
+     ],
+     "key": "fever panel 2",
+     "mrp": 1350.0,
+     "name": "FEVER PANEL 2",
+     "pkg": "Fever Panel 2",
+     "price": 600.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0141",
+     "fasting": "No",
+     "includes": [
+      "Complete Hemogram",
+      "MP",
+      "Urine R & M"
+     ],
+     "includes_key": [
+      "Complete Blood Count (CBC)",
+      "MP",
+      "Urine R & M"
+     ],
+     "key": "fever panel 3",
+     "mrp": 1100.0,
+     "name": "FEVER PANEL 3",
+     "pkg": "Fever Panel 3",
+     "price": 500.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0142",
+     "fasting": "Yes",
+     "includes": [
+      "Widal Test typhi dot",
+      "Complete Hemogram",
+      "MP",
+      "Urine R & M"
+     ],
+     "includes_key": [
+      "Widal Test typhi dot",
+      "Complete Blood Count (CBC)",
+      "MP",
+      "Urine R & M"
+     ],
+     "key": "fever panel 4",
+     "mrp": 1550.0,
+     "name": "FEVER PANEL 4",
+     "pkg": "Fever Panel 4",
+     "price": 650.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0143",
+     "fasting": "Yes",
+     "includes": [
+      "ELISA For Dengue",
+      "Widal Test typhi dot",
+      "Complete Hemogram",
+      "MP",
+      "Urine R & M"
+     ],
+     "includes_key": [
+      "ELISA For Dengue",
+      "Widal Test typhi dot",
+      "Complete Blood Count (CBC)",
+      "MP",
+      "Urine R & M"
+     ],
+     "key": "fever panel 6",
+     "mrp": 2750.0,
+     "name": "FEVER PANEL 6",
+     "pkg": "Fever Panel 6",
+     "price": 1350.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0144",
+     "fasting": "Yes",
+     "includes": [],
+     "includes_key": [],
+     "key": "gamma gt",
+     "mrp": 600.0,
+     "name": "GAMMA GT",
+     "pkg": null,
+     "price": 400.0,
+     "report": "24 hours",
+     "type": ""
+    },
+    {
+     "code": "NK0145",
+     "fasting": "Yes",
+     "includes": [
+      "Vitamin B12",
+      "VITAMIN D",
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "T3T4TSH",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "LIVER FUNCTION TEST",
+      "KIDNEY FUNCTION TEST",
+      "Lipid Profile"
+     ],
+     "includes_key": [
+      "Vitamin B12",
+      "VITAMIN D",
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "T3T4TSH",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "LIVER FUNCTION TEST",
+      "KIDNEY FUNCTION TEST",
+      "Lipid Profile"
+     ],
+     "key": "screen 4",
+     "mrp": 2500.0,
+     "name": "Screen 4",
+     "pkg": "Screen 4",
+     "price": 2500.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0146",
+     "fasting": "Yes",
+     "includes": [
+      "VITAMIN D",
+      "Complete Blood Count (CBC)",
+      "T3T4TSH",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "LIVER FUNCTION TEST",
+      "KIDNEY FUNCTION TEST",
+      "Lipid Profile"
+     ],
+     "includes_key": [
+      "VITAMIN D",
+      "Complete Blood Count (CBC)",
+      "T3T4TSH",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "LIVER FUNCTION TEST",
+      "KIDNEY FUNCTION TEST",
+      "Lipid Profile"
+     ],
+     "key": "screen 3",
+     "mrp": 2450.0,
+     "name": "Screen 3",
+     "pkg": "Screen 3",
+     "price": 2450.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0147",
+     "fasting": "Yes",
+     "includes": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "T3T4TSH",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "LIVER FUNCTION TEST",
+      "KIDNEY FUNCTION TEST",
+      "Lipid Profile"
+     ],
+     "includes_key": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "T3T4TSH",
+      "HbA1C (Glycosylated Hemoglobin)",
+      "LIVER FUNCTION TEST",
+      "KIDNEY FUNCTION TEST",
+      "Lipid Profile"
+     ],
+     "key": "screen 2",
+     "mrp": 1950.0,
+     "name": "Screen 2",
+     "pkg": "Screen 2",
+     "price": 1950.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0148",
+     "fasting": "Yes",
+     "includes": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "T3T4TSH",
+      "Urine R & M",
+      "LIVER FUNCTION TEST",
+      "Kidney Function Test Basic",
+      "Lipid Profile"
+     ],
+     "includes_key": [
+      "Complete Blood Count (CBC)",
+      "Fasting Blood Sugar",
+      "T3T4TSH",
+      "Urine R & M",
+      "LIVER FUNCTION TEST",
+      "KIDNEY FUNCTION TEST",
+      "Lipid Profile"
+     ],
+     "key": "screen 1",
+     "mrp": 4500.0,
+     "name": "Screen 1",
+     "pkg": "Screen 1",
+     "price": 1450.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0149",
+     "fasting": "Yes",
+     "includes": [
+      "TSH",
+      "Complete Blood Count (CBC)",
+      "SGPT",
+      "SGOT",
+      "Triglycerides",
+      "Cholesterol",
+      "Creatinine",
+      "Fasting Blood Sugar"
+     ],
+     "includes_key": [
+      "TSH",
+      "Complete Blood Count (CBC)",
+      "SGPT",
+      "SGOT",
+      "Triglycerides",
+      "Cholesterol",
+      "Creatinine",
+      "Fasting Blood Sugar"
+     ],
+     "key": "essential 2",
+     "mrp": 800.0,
+     "name": "Essential 2",
+     "pkg": "Essential 2",
+     "price": 800.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK0150",
+     "fasting": "Yes",
+     "includes": [
+      "Hemoglobin",
+      "Cholesterol",
+      "Creatinine",
+      "Fasting Blood Sugar"
+     ],
+     "includes_key": [
+      "Hemoglobin",
+      "Cholesterol",
+      "Creatinine",
+      "Fasting Blood Sugar"
+     ],
+     "key": "essential 1",
+     "mrp": 650.0,
+     "name": "Essential 1",
+     "pkg": "Essential 1",
+     "price": 300.0,
+     "report": "24 hours",
+     "type": "PACKAGE"
+    },
+    {
+     "code": "NK053",
+     "fasting": "No",
+     "includes": [],
+     "includes_key": [],
+     "key": "hemoglobin",
+     "mrp": 600.0,
+     "name": "Hemoglobin",
+     "pkg": null,
+     "price": 600.0,
+     "report": "24 hours",
+     "type": ""
+    }
+   ],
+   "title": "nkpathology.com, every item (144), read 08-Dec-2026"
+  }
+ }
+}

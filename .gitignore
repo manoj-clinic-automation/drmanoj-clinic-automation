@@ -379,3 +379,5 @@ _scratch/
 !deploy_kits/S1162_SCAN_DUTY_FROM_SCREEN/to/DUTY_MAP.json
 # S1185 (Sanjeevni S654): the kit's TO of the parent's aaj_duties.json (+4 extra rows; in SUMS.md5; no number, no secret). Exact path.
 !deploy_kits/S1185_ALERT_ROAD/to/aaj_duties.json
+# S1201 (NK Pathology S662): the kit's frozen side lists -- walk-in card, outsource list, package master, website read 08-Dec-2026 (rate lists and a public website; no number, no secret; in SUMS.md5). Exact path.
+!deploy_kits/S1201_LAB_MASTERS/to/masters_sources.json

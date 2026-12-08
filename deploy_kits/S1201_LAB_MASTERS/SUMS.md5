@@ -1,0 +1,14 @@
+3583dc32425e0ab053a0b2b5fd88a509  ./KIT_ID.txt
+f0fa4e602e324d6241709d8798424449  ./README.md
+a62f927f816050fa14a4f9ac8ed98b14  ./TO_PINS.md5
+e9b631e0135978565ec0a1c51e530262  ./control_s1201.py
+04940c5a3ecc34310975ff86503761c6  ./install_S1201_LAB_MASTERS.sh
+4d5eb3a31fb14dbfb2978b01fa2cae20  ./live_s1201.py
+707159517d7ac0c7d14e91a92498fd21  ./to/lab_discharge.py
+fcd4d5e636ac437f7f76d86ad95462b2  ./to/lab_door.py
+45ecf86c866efc1bfb19ae381cda3e13  ./to/lab_masters.py
+8b8628190227be96dae829b90362b5e6  ./to/lab_masters_page.py
+3bc49ce044dd871634d3cc8b54e34c81  ./to/lab_staff.py
+0b96f43474c832257bd7809cd04fdce1  ./to/masters_sources.json
+5a9aea6a19e1f71cefc733c350da35fc  ./undo_s1201.sh
+4da2a899bd5e136eaf4db1b7e10b8d4a  ./walk_s1201.py
