@@ -1,0 +1,14 @@
+549ba364796b496ccf4697098f0f654d  KIT_ID.txt
+8b96aa57d1458df17758b516f429757b  TO_PINS.md5
+eb77a582dc59e4af5895d54364011651  README.md
+a3ffefa549fe79a4e042d0b2291e1b5d  install_S1197_LAB_BILLED_TESTS.sh
+1dbe7fd6ddd903b7a854f5001a2a909b  undo_s1197.sh
+1ad69117b50bbb526659884f474c2a23  undo_db_s1197.py
+1ba318c037e4147b4e5cee34a97f1a73  walk_s1197.py
+55a801eec083d3396d19ead6f8247397  walk_reader_s1197.py
+64cc7032915f9151023424469961b7d3  live_s1197.py
+6940c99e72086a1767e871de917f268a  to/lab_discharge.py
+a6e67c73a7efb96dda2ebae4cc0a0f03  to/lab_door.py
+6c0037df4dff65b9b5bac866c45bd45e  to/lab_k2.py
+1bd2239d0ae46c40344a49788f52c995  to/lab_reader.py
+f9a8af93f0c746b7513d0fb02a0b74bd  was/lab_reader.py
