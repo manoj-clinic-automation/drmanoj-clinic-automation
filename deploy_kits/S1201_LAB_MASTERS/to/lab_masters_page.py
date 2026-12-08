@@ -35,13 +35,12 @@ BASE = "/finance/lab/masters"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 DASH = "—"
 KINDS = ("m_rate", "m_tat", "m_pkg", "m_vendor")
-# Labmate's TEST columns, by name (lower case, spaces and _ removed) -- the first present wins. PROVEN on the live
-# shape before install (the [5/6] gate prints which were found; a missing rate column leaves Labmate's cells empty).
-COLS = {"code": ("tscode", "testcode", "code", "tcode", "id"),
-        "name": ("desc", "description", "testname", "tname", "name1"),
-        "rate": ("rate", "charges", "charge", "amount", "price", "mrp", "fees"),
-        "days": ("reportdays", "repdays", "days", "reportday", "tat", "deliverydays"),
-        "dept": ("department", "dept", "deptname", "group", "tgrpcod")}
+# Labmate's shape, PROVEN on the live copy 08-Dec-2026 22:16 (j_analyse_S662): a test is group + subgroup + Tgrpcod
+# (G01S01T13 = ESR); a sub-test billed whole is group + Tgrpcod in `subgroup`; a group billed whole is `Group`.gcode;
+# a package (profile) is a TEST row of group G00 whose members are profile.Test1..Test30. The walk-in card's "Labmate
+# code" is TEST.booked_code. A rate is Charge; report days Reptday (Group: reportday). PanelRates' nine categories
+# (C1..C9) are not named in Labmate -- the rate of record here is the item's own Charge (DTH pays the walk-in card).
+ACTIVE_DAYS = 730
 RULINGS = ["DTH pays the walk-in card; the 2020 Association list is history only",
            "A test is active if billed in the last 24 months",
            "Diabetic Care Panels 1–8 and Fever Panels 3–4 stay",
@@ -213,55 +212,85 @@ def answers(c):
     return out
 
 
-def _ck(k):
-    return re.sub(r"[\s_]+", "", str(k).lower())
+def _lc(d):
+    return {str(k).lower(): (str(v).strip() if v is not None else "") for k, v in d.items()}
 
 
 def labmate(c):
-    """Labmate's test master as a list of {code, name, rate, days, dept}, the columns used, and the read's meta."""
-    meta, rows, used = {}, [], {}
+    """Labmate's billable items (tests, sub-tests billed whole, groups billed whole, packages) as {code, name, rate,
+    days, booked, kind, members}, and the read's meta. Codes as Labmate writes them on results (G01S01T13)."""
+    meta, items = {}, []
     if not _has(c, "lm_master"):
-        return rows, used, meta
+        return items, {}, meta
     meta = dict(c.execute("SELECT k, v FROM lm_master_meta")) if _has(c, "lm_master_meta") else {}
-    raw = []
+    by = {}
     for tbl, row in c.execute("SELECT tbl, row FROM lm_master ORDER BY tbl, i"):
-        if str(tbl).lower() != "test":
-            continue
         try:
-            raw.append(json.loads(row or "{}"))
+            by.setdefault(str(tbl).lower(), []).append(_lc(json.loads(row or "{}")))
         except ValueError:
             continue
-    if not raw:
-        return rows, used, meta
-    keys = {_ck(k): k for k in raw[0].keys()}
-    for f, cands in COLS.items():
-        for cnd in cands:
-            if cnd in keys:
-                used[f] = keys[cnd]
-                break
-    for r in raw:
-        g = {f: (str(r.get(col)).strip() if r.get(col) is not None else "") for f, col in used.items()}
-        if not (g.get("code") or g.get("name")):
+    names = {}
+    for r in by.get("test", []):
+        code = r.get("group", "") + r.get("subgroup", "") + r.get("tgrpcod", "")
+        if not re.match(r"^G\d\dS\d\dT\d\d$", code):
             continue
-        g["rate"] = num(g.get("rate"))
-        rows.append(g)
-    return rows, used, meta
+        names[code] = r.get("desc", "")
+        items.append({"code": code, "name": r.get("desc", ""), "rate": num(r.get("charge")), "days": r.get("reptday", ""),
+                      "booked": r.get("booked_code", ""), "off": r.get("testnotinuse", "").lower() in ("true", "1"),
+                      "kind": "package" if code.startswith("G00") else "test"})
+    for r in by.get("subgroup", []):
+        code = r.get("group", "") + r.get("tgrpcod", "")
+        names.setdefault(code, r.get("desc", ""))
+        if num(r.get("charge")):
+            items.append({"code": code, "name": r.get("desc", ""), "rate": num(r.get("charge")), "days": r.get("reptday", ""),
+                          "booked": r.get("booked_code", ""), "off": r.get("subgrpnotinuse", "").lower() in ("true", "1"),
+                          "kind": "sub-test"})
+    for r in by.get("group", []):
+        names.setdefault(r.get("gcode", ""), r.get("desc", ""))
+        if num(r.get("charge")):
+            items.append({"code": r.get("gcode", ""), "name": r.get("desc", ""), "rate": num(r.get("charge")),
+                          "days": r.get("reportday", ""), "booked": r.get("booked_code", ""),
+                          "off": r.get("groupnotinuse", "").lower() in ("true", "1"), "kind": "group"})
+    prof = {}
+    for r in by.get("profile", []):
+        prof[r.get("sub_code", "")] = [r.get("test%d" % i) for i in range(1, 31) if r.get("test%d" % i)]
+    for it in items:
+        if it["kind"] == "package":
+            it["members"] = [names.get(m, m) for m in prof.get(it["code"], [])]
+    used = {"tests": sum(i["kind"] == "test" for i in items), "packages": sum(i["kind"] == "package" for i in items)}
+    return items, used, meta
+
+
+def active_codes(c, days=ACTIVE_DAYS):
+    """Labmate codes on a bill line in the last `days` days (bill_tests joined to bills), or None when not readable."""
+    if not (_has(c, "bill_tests") and _has(c, "bills")):
+        return None
+    since = (dt.datetime.now(IST).date() - dt.timedelta(days=days)).isoformat()
+    try:
+        return set(r[0] for r in c.execute("SELECT DISTINCT bt.code FROM bill_tests bt JOIN bills b ON b.source = bt.source"
+                                           " AND b.refno = bt.refno WHERE b.bill_date >= ? AND b.cancelled = 0", (since,)))
+    except sqlite3.Error:
+        return None
 
 
 def model(c, src=None):
     src = sources() if src is None else src
     ans = answers(c)
     lm, used, meta = labmate(c)
-    lm_by_code = {r["code"]: r for r in lm if r.get("code")}
-    lm_by_name = {}
-    for r in lm:
-        lm_by_name.setdefault(norm(r.get("name")), r)
+    act = active_codes(c)
+    lm_tests = [x for x in lm if x["kind"] != "package"]
+    lm_by_booked, lm_by_name = {}, {}
+    for r in lm_tests:
+        if r.get("booked"):
+            lm_by_booked.setdefault(r["booked"], r)
+        lm_by_name.setdefault(norm(r["name"]), r)
     card = (src.get("card") or {}).get("rows") or []
     web = (src.get("website") or {}).get("rows") or []
     tat = (src.get("tat") or {}).get("rows") or []
     pm = (src.get("package_master") or {}).get("rows") or []
-    # ---- 1 tests
-    tests = {}
+    # ---- 1 tests: the card and the website's single tests, each met to a Labmate item (booking code, else the same
+    #      name); then every other Labmate item billed in the last 24 months
+    tests, taken = {}, set()
     for x in card:
         t = tests.setdefault(x["key"], {"key": x["key"], "name": x["name"], "code": x.get("labmate_code") or ""})
         t["card"], t["card_text"] = x.get("rate"), x.get("rate_text")
@@ -273,9 +302,21 @@ def model(c, src=None):
         t = tests.setdefault(w["key"], {"key": w["key"], "name": w["name"], "code": ""})
         t["web"], t["web_mrp"], t["web_code"], t["web_name"] = w.get("price"), w.get("mrp"), w.get("code"), w["name"]
     for t in tests.values():
-        r = (lm_by_code.get(t["code"]) if t.get("code") else None) or lm_by_name.get(norm(t["name"]))
-        if r:
-            t["lm"], t["lm_code"], t["lm_name"] = r.get("rate"), r.get("code"), r.get("name")
+        r = None
+        for code in (t.get("code") or "").split("/"):
+            r = r or lm_by_booked.get(code.strip())
+        r = r or lm_by_name.get(norm(t["name"])) or lm_by_name.get(norm(t.get("web_name")))
+        if r and r["code"] not in taken:
+            taken.add(r["code"])
+            t["lm"], t["lm_code"], t["lm_name"], t["lm_days"] = r.get("rate"), r["code"], r["name"], r.get("days")
+            t["active"] = (act is None) or (r["code"] in act)
+    for r in lm_tests:
+        if r["code"] in taken or r.get("off") or (act is not None and r["code"] not in act):
+            continue
+        k = "lm:" + r["code"]
+        tests[k] = {"key": k, "name": r["name"], "code": "", "lm": r.get("rate"), "lm_code": r["code"], "lm_name": r["name"],
+                    "lm_days": r.get("days"), "active": True, "lm_only": True}
+    for t in tests.values():
         a = ans.get(("m_rate", t["key"], "rate"))
         t["agreed"] = a
         vals = [v for v in (t.get("lm"), t.get("card"), t.get("web")) if v is not None]
@@ -283,7 +324,7 @@ def model(c, src=None):
         t["state"] = "agreed" if a else ("waiting" if t["differ"] else "same")
         if a and t.get("lm") is not None and num(a["value"]) is not None and abs(num(a["value"]) - t["lm"]) > 0.004:
             t["to_labmate"] = True
-        elif a and t.get("lm") is None and used.get("rate"):
+        elif a and t.get("lm") is None and lm:
             t["to_labmate"] = "missing"
     test_list = sorted(tests.values(), key=lambda t: norm(t["name"]))
     # ---- 2 packages
@@ -336,6 +377,25 @@ def model(c, src=None):
             d["agreed_v"] = None
         d["state"] = "agreed" if d["agreed"] else ("waiting" if whys else "same")
         d["sum_hint"] = sum(price.get(norm(x)) or 0 for x in (d["agreed_v"] or {}).get("tests", [])) if d["agreed_v"] else None
+    lm_pk = [x for x in lm if x["kind"] == "package" and not x.get("off")]
+    used_pk = set()
+    for d in pk.values():
+        names = [norm(d["key"])] + [norm(x["name"]) for x in d.get("webs") or []] + (
+            [norm(d["master"]["name"].split("—")[0])] if d.get("master") else [])
+        hit = None
+        for x in lm_pk:
+            n = norm(x["name"])
+            if x["code"] not in used_pk and n and any(n == y or (len(y) > 5 and (y in n or n in y)) for y in names if y):
+                hit = x
+                break
+        if hit:
+            used_pk.add(hit["code"])
+            d["lm"] = hit
+            if hit.get("rate") is not None and d.get("web") and hit["rate"] != d["web"].get("price"):
+                d["why"].append("Labmate charges %s" % inr(hit["rate"]))
+                if d["state"] == "same":
+                    d["state"] = "waiting"
+    lm_other = [x for x in lm_pk if x["code"] not in used_pk and (act is None or x["code"] in act or x.get("rate"))]
     pkg_list = sorted(pk.values(), key=lambda d: ({"waiting": 0, "same": 1, "agreed": 2}[d["state"]], norm(d["key"])))
     # ---- 3 report times
     tl = []
@@ -378,10 +438,11 @@ def model(c, src=None):
             vendor.append("%s — the crossed-out MRP is missing" % w["name"])
     sent = ans.get(("m_vendor", "list", "sent"))
     labm = [t for t in test_list if t.get("to_labmate")]
-    tiles = {"lm_tests": len(lm), "waiting": sum(t["state"] == "waiting" for t in test_list) +
+    tiles = {"lm_tests": ("%d of %d" % (sum(1 for x in lm if x["kind"] != "package" and (act is None or x["code"] in act)),
+                                       sum(1 for x in lm if x["kind"] != "package"))) if lm else None, "waiting": sum(t["state"] == "waiting" for t in test_list) +
              sum(d["state"] == "waiting" for d in pkg_list) + sum(1 for x in tl if x["state"] == "waiting"),
              "labmate": len(labm), "vendor": len(vendor)}
-    return {"tests": test_list, "pkgs": pkg_list, "tat": tl, "vendor": vendor, "sent": sent, "labmate": labm,
+    return {"lm_other": lm_other, "active_known": act is not None, "tests": test_list, "pkgs": pkg_list, "tat": tl, "vendor": vendor, "sent": sent, "labmate": labm,
             "tiles": tiles, "used": used, "meta": meta, "price": price,
             "all_tests": sorted(set(norm(x) and x for x in [t["name"] for t in test_list] +
                                     [x for d in pkg_list for x in d["both"] + d["only_web"] + d["only_master"]]), key=norm)}
@@ -465,8 +526,10 @@ def _rate_row(t, i):
     elif t.get("web_missing"):
         web = "<span class='bad'>no page</span>"
     card = esc(t.get("card_text")) if t.get("card") is None and t.get("card_text") else inr(t.get("card"))
+    nm = esc(t["name"]) + (("<div class='sm mu'>Labmate: %s</div>" % esc(t["lm_name"]))
+                            if t.get("lm_name") and norm(t["lm_name"]) != norm(t["name"]) and not t.get("lm_only") else "")
     return ("<tr class='%s'><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
-        "ok" if t["state"] == "agreed" else "", esc(t["name"]), esc(t.get("lm_code") or t.get("code") or DASH),
+        "ok" if t["state"] == "agreed" else "", nm, esc(t.get("lm_code") or t.get("code") or DASH),
         inr(t.get("lm")) if t.get("lm") is not None else DASH, card, web, right))
 
 
@@ -489,8 +552,11 @@ def _pkg(d, i, m):
                  _tags(d["both"] if w else []), _tags(d["only_master"] if w else ms["tests_key"], "tm"), inr(ms.get("offer")),
                  inr(ms.get("mrp")), esc(ms.get("status") or ""), esc(ms.get("tests_text")))
              if ms else "<div><b>Package master</b><div class='mu'>not in the master</div></div>")
-    col_l = "<div><b>Labmate package</b><div class='mu'>%s</div></div>" % (
-        "not read yet" if not m["meta"] else "none found under this name")
+    lp = d.get("lm")
+    col_l = ("<div><b>Labmate package</b> (%s)<div style='margin-top:6px'>%s</div><div class='mu'>Charge %s · code %s</div></div>"
+             % (esc(lp["name"]), _tags(lp.get("members") or []), inr(lp.get("rate")), esc(lp["code"])) if lp else
+             "<div><b>Labmate package</b><div class='mu'>%s</div></div>" % (
+                 "not read yet" if not m["meta"] else "none found under this name"))
     union = list(dict.fromkeys(d["both"] + d["only_web"] + d["only_master"]))
     if v:
         union = list(dict.fromkeys(union + list(v.get("tests") or [])))
@@ -535,7 +601,7 @@ def draw(m, show="waiting"):
            "master and the website. Where none is right, type the correct figure. What you agree here is the lab's one master; "
            "what Labmate must change goes on the list for the lab staff (bills stay Labmate's).</div></div>"
            "<div class='sm mu'>%s · Website read: 08-12-2026</div></div>" % lm_line]
-    out.append("<div class='tiles'><div class='tile'>Tests in Labmate<b>%s</b></div><div class='tile am'>Waiting for your word<b>%d</b>"
+    out.append("<div class='tiles'><div class='tile'>Labmate tests billed in 24 months<b>%s</b></div><div class='tile am'>Waiting for your word<b>%d</b>"
                "</div><div class='tile'>To change in Labmate<b>%d</b></div><div class='tile'>For the web vendor<b>%d</b></div></div>"
                % (tl["lm_tests"] or DASH, tl["waiting"], tl["labmate"], tl["vendor"]))
     rows = "".join(_rate_row(t, i) for i, t in enumerate(tests)) or (
@@ -553,6 +619,11 @@ def draw(m, show="waiting"):
                "its tests from every source. <span class='tg tw'>only on the website</span> <span class='tg tm'>only in the "
                "master</span> Tick what the package should hold, add any test, type the prices, Save.</div></div>%s</section>"
                % "".join(_pkg(d, i, m) for i, d in enumerate(m["pkgs"])))
+    if m.get("lm_other"):
+        out.append("<details style='background:#fff;border:1px solid #D5DCE3;border-radius:10px;padding:14px 18px'><summary>Labmate"
+                   " packages on neither the website nor the master · %d</summary><ul>%s</ul></details>" % (
+                       len(m["lm_other"]), "".join("<li>%s — %s · %s</li>" % (esc(x["name"]), inr(x.get("rate")), esc(
+                           ", ".join(x.get("members") or []))) for x in m["lm_other"])))
     out.append("<section><div class='sh'><h2>3 · Report times</h2><div class='mu'>The outsource list (Aug-2026): in-house times and"
                " tests sent to SRL. Take the list, Labmate's, or type the right time.</div></div><div class='box'><table><thead>"
                "<tr><th>Test</th><th>Labmate</th><th>Outsource list</th><th>Done by</th><th>Agreed</th></tr></thead><tbody>%s"

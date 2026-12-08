@@ -18,6 +18,9 @@ MUTANTS = [
     ("escape", "lab_masters_page.py", '        "ok" if x["state"] == "agreed" else "", esc(x["name"]), esc(x.get("lm") or DASH), esc(x["list"]), esc(x["by"]), right)',
      '        "ok" if x["state"] == "agreed" else "", esc(x["name"]), esc(x.get("lm") or DASH), esc(x["list"]), esc(x["by"]), right).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")'),
     ("labmatelist", "lab_masters_page.py", '            t["to_labmate"] = True', '            t["to_labmate"] = False'),
+    ("active", "lab_masters_page.py", '        if r["code"] in taken or r.get("off") or (act is not None and r["code"] not in act):',
+     '        if r["code"] in taken or r.get("off"):'),
+    ("booked", "lab_masters_page.py", "            r = r or lm_by_booked.get(code.strip())", "            r = r"),
     ("noblock", "lab_door.py", "    import lab_masters_page as _s1201", "    raise ImportError('mutant')"),
 ]
 red = 0

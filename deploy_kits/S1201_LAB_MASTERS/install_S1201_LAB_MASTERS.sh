@@ -10,10 +10,10 @@
 #   Data step: finance setting lab.masters.logins = bhawna (INSERT OR IGNORE); crontab # S1201_LAB_MASTERS (every 6 h);
 #   lab.db gains lm_master + lm_master_meta (the loader's own). Every save on the page is a lab_answer row (kinds m_*),
 #   already in the nightly export. Restart clinic-finance.
-#  [3/6] the walk on a made-up lab.db through the real mount + the control (8 mutants red).
+#  [3/6] the walk on a made-up lab.db through the real mount + the control (10 mutants red).
 #  [5/6] the loader's first load of the LIVE newest copy (masters only), then the page's model on the live lab.db,
-#        read-only: Labmate's code / name / rate columns found, >= 300 tests, >= 30 card tests meeting Labmate. Counts and
-#        column names only.
+#        read-only, in the shape proven by j_analyse_S662 (22:16 08-Dec): >= 300 Labmate tests, >= 30 packages, the
+#        bills of the last 24 months read, >= 30 card tests meeting Labmate (booking code). Counts and master names only.
 #  One line (keeps running if the window closes; its output also in /root/deploy/S1201_install.log):
 #    cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s1201kit && \cp -rp /root/deploy/repo/deploy_kits/S1201_LAB_MASTERS /tmp/s1201kit && : > /root/deploy/S1201_install.log && (setsid nohup bash /tmp/s1201kit/install_S1201_LAB_MASTERS.sh > /root/deploy/S1201_install.log 2>&1 < /dev/null & tail -n +1 -f --pid=$! /root/deploy/S1201_install.log)
 # =============================================================================
@@ -24,7 +24,7 @@ FIN="${FIN:-/root/finance}"; LAB="${LAB:-/root/labdata}"; FPY="${FPY:-/usr/bin/p
 RPY="${RPY:-$LAB/rvenv/bin/python3}"; CRONTAB="${CRONTAB:-crontab}"
 LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; SYSTEMCTL="${SYSTEMCTL:-systemctl}"; SVC="${SVC:-clinic-finance}"
 FROM="4c0e64e7"; F="$FIN/lab_door.py"; BAK="$FIN/lab_door.py.bak_S1201_$FROM"
-WALK_MIN="${WALK_MIN:-26}"; CONTROL_MIN="${CONTROL_MIN:-8}"
+WALK_MIN="${WALK_MIN:-29}"; CONTROL_MIN="${CONTROL_MIN:-10}"
 CRONLINE="25 */6 * * * cd $LAB && $RPY -B $LAB/lab_masters.py load >> $LAB/masters/load.log 2>&1 # S1201_LAB_MASTERS"
 STAMP="$(date +%Y%m%d_%H%M%S)"; SCR="${TMPW:-/tmp}/s1201_inst_$STAMP"; TOOK_LOCK=0; PLACING=0; T0=$(date +%s)
 m5() { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
