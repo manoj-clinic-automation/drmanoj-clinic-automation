@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S655 close** (the Sanjeevni chat), 08-Dec-2026, morning — the Sanjeevni sections refreshed here (the pack / strength alerts live — POWERGESIC, LINVIZ, Yuvika 877; session 656 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S365 close** (the NK Pathology chat), 08-Dec-2026, morning — the NK Pathology sections refreshed here (the lab data plan v2; the new discharge file to drag into Drive; session 657 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S655 close** (the Sanjeevni chat), 08-Dec-2026, morning — the Sanjeevni sections refreshed here (the pack / strength alerts live — POWERGESIC, LINVIZ, Yuvika 877; session 656 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S654 close** (the Sanjeevni chat), 08-Dec-2026, morning — the Sanjeevni sections refreshed here (the pack / strength mock-up approved with his pack-edit rulings; the alert road live; session 655 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S653 close** (the Sanjeevni chat), 08-Dec-2026, morning — the Sanjeevni sections refreshed here (the night check clean; reception calls only where nothing came; the other dealer named; the pack / strength plan; session 654 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S652 close** (the Sanjeevni chat), 07-Dec-2026, evening — the Sanjeevni sections refreshed here (the book's bill match; short supply re-ordered by the engine, simply; the order list's current shorts; session 653 on Opus); the other projects' sections as their closes left them.
@@ -416,18 +417,26 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — written at the S356 close (28-Oct, evening)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S365 close (08-Dec, 11:xx)
 
-1. **Empty Google Drive's Trash** (drmka.ortho@gmail.com) when convenient — it holds the 767 stray copies from the lab PC (F-1044) and one patient culture report copy. It also empties itself after 30 days.
-2. **The lab staff: the day report at closing time** — Labmate's "Patient register with details (All)" for the day, taken at 20:30, not earlier (27-Oct's was 18:57).
-3. **When convenient, your answers** (the project document §6): did DTH pay the phantom ₹550 lines; does DTH keep a share of each bill; the overhead percentages; does DTH need its receipt number on the statement.
+1. **Drag the new discharge file into Drive:** `D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S365\AYUSHMAN_TPA_DISCHARGE_NEW.xlsx` → the Drive folder of the old "AYUSHMAN TPA DISCHARGE SEPT 23 ONWARDS" file. Staff continue the old DTH Excel in parallel.
+2. **Tell the lab staff the one Labmate rule:** in "other ref no." — the DTH receipt number for DTH cash and paying IPD bills; the IPD number for Ayushman / TPA bills.
+3. **Empty Google Drive's Trash** when convenient (the 767 stray copies of 28-Oct; it also empties itself after 30 days).
+4. **When convenient, your answers:** the overhead percentages on hospital work; did DTH pay the undated ₹550 TPA line; does DTH need UHID on its statement; the discount limit for the flag; does NK want a consumables register reading the Scan App's stationery ledger.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — written at the S356 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S365 close
 
-1. The morning day page — a mock-up for you first (the Runbook §2N item 1).
-2. The lab heartbeat's reception-only lines switched off; the lab PC on the health page.
-3. The DTH laptop's copy job, after the lab PC's clean week (after 2-Nov).
-4. The slip number in Labmate, the packages finder, the report composer.
+1. Release A of `S365_NK_LAB_DATA_PLAN_v2` — the Labmate read first; your day page and the lab staff list as mock-ups for your OK; then the DTH statement, discharge register, balance register, month reports.
+2. Release B — discharge with the stamp number, the Closing button.
+3. The DTH laptop's copy job.
+4. Release C (reception and collection apps) — its own plan, after A and B are proven.
+
+## ✅ DONE AT THE S365 CLOSE — 07 → 08-Dec-2026 (the NK Pathology project)
+
+- The lab data plan v2, reviewed by Fable.
+- June's DTH statement matched to Labmate (~98 %); 6 unclaimed June DTH bills found.
+- The Ayushman/TPA discharge file rebuilt (Aug–Dec 2026 added) on your PC.
+- Mock-ups: the morning day page; the discharge screens with a plain stamp number.
 
 ## ✅ DONE AT THE S356 CLOSE — 27 → 28-Oct-2026 (the NK Pathology project)
 
