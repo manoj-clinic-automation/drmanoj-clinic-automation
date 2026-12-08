@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S653 close** (the Sanjeevni chat), 08-Dec-2026, morning — the Sanjeevni sections refreshed here (the night check clean; reception calls only where nothing came; the other dealer named; the pack / strength plan; session 654 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S654 close** (the Sanjeevni chat), 08-Dec-2026, morning — the Sanjeevni sections refreshed here (the pack / strength mock-up approved with his pack-edit rulings; the alert road live; session 655 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S653 close** (the Sanjeevni chat), 08-Dec-2026, morning — the Sanjeevni sections refreshed here (the night check clean; reception calls only where nothing came; the other dealer named; the pack / strength plan; session 654 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S652 close** (the Sanjeevni chat), 07-Dec-2026, evening — the Sanjeevni sections refreshed here (the book's bill match; short supply re-ordered by the engine, simply; the order list's current shorts; session 653 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S651 close** (the Sanjeevni chat), 07-Dec-2026, evening — the Sanjeevni sections refreshed here (SJ-7 kit 5 complete; his ruling on seven lines; the scan is the arrival; the short-supply plan; session 652 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S649 close** (the Sanjeevni chat), 07-Dec-2026, afternoon — the Sanjeevni sections refreshed here (the stop-lift alerts on the notice road; the order messages, Darpan's tab and reception's button on the book; session 651 on Opus: kit 5's last parts); the other projects' sections as their closes left them.
@@ -2145,9 +2146,9 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S653 close (08-Dec, 06:3x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S654 close (08-Dec, 08:1x)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START` — tomorrow's checks, then the mock-up of the pack / strength alerts for your OK.
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — tomorrow's checks, then the POWERGESIC-type pack alert (E3) by your rulings of 08-Dec.
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
@@ -2156,11 +2157,16 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 4. **System orders stay on hold** — you will be asked only for the restart.
 5. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S653 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S654 close
 
-1. Confirm today's files in the 09-Dec copy; night 1 of 7 (the clean night check); the first system re-order (Bass DYNAPAR); reception's call page with the part orders off.
-2. The pack / strength alerts — mock-up first, then four small kits: the alert road; a pack edited in Marg (POWERGESIC 200); a new pack under a new name (LINVIZ); two strengths checked at the scan and at Amir's entry.
+1. Confirm the 09-Dec copy (S653's four, S1185's five); night 1 of 7 (the clean night check); the first system re-order (Bass DYNAPAR); reception's call page with the part orders off.
+2. The pack / strength alerts on the road now live: E3 (a pack edited in Marg — POWERGESIC 200 shown as a correction on day one), then E2 (a new pack under a new name — LINVIZ), then E4 (two strengths checked at the scan and at Amir's entry).
 3. Kit 6 (the old writers off) after a week of clean night checks; then the second-scan rule, the windows and words; the system order's restart on your word; the clean rewrite (Amir's pages' speed, F-2032); your note on the stock pages' readability.
+
+## ✅ DONE AT THE S654 CLOSE — 08-Dec-2026 (the Sanjeevni project)
+
+- The pack / strength mock-up approved, with your three rulings on a pack edited inside Marg.
+- The alert road installed (S1185): your red box, the Hub, the console, the staff's lines and pages — ready for the first alert kind.
 
 ## ✅ DONE AT THE S653 CLOSE — 08-Dec-2026 (the Sanjeevni project)
 
