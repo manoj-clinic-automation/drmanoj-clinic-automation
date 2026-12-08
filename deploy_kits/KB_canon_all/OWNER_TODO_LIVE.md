@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S659 close** (the NK Pathology chat), 08-Dec-2026, evening — the NK Pathology sections refreshed here (the discharge workbook moved, the lab reader and the register live; three web-vendor fixes; K2b the discharge page next, session 660 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S660 close** (the NK Pathology chat), 08-Dec-2026, evening — the NK Pathology sections refreshed here (his discharge register page live; three web-vendor fixes; K3 the lab staff app next, mock-ups first, session 661 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S659 close** (the NK Pathology chat), 08-Dec-2026, evening — the NK Pathology sections refreshed here (the discharge workbook moved, the lab reader and the register live; three web-vendor fixes; K2b the discharge page next, session 660 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S658 close** (the NK Pathology chat), 08-Dec-2026, afternoon — the NK Pathology sections refreshed here (the FY discharge workbook to drag into Drive; three web-vendor fixes; the build K1–K9 next, session 659 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S657 close** (the NK Pathology chat), 08-Dec-2026, afternoon — the NK Pathology sections refreshed here (the FY discharge workbook to drag into Drive; the lab database next, session 658 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S365 close** (the NK Pathology chat), 08-Dec-2026, morning — the NK Pathology sections refreshed here (the lab data plan v2; the new discharge file to drag into Drive; session 657 on Opus); the other projects' sections as their closes left them.
@@ -420,18 +421,24 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S659 close (08-Dec, 17:4x)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S660 close (08-Dec, 18:4x)
 
 1. **Your web vendor (nkpathology.com):** take the individual-test rate list down; set Screen 4 to ₹2,950; fix Fasting Blood Sugar (shows ₹1.00) and Albumin (₹0).
 2. **Tell the lab staff the one Labmate rule:** in "other ref no." — the DTH receipt number for DTH cash and paying IPD bills (from now; older ones are cleared and never asked); the IPD number for Ayushman / TPA bills, written `IPD-1234`.
 3. **Empty Google Drive's Trash** when convenient (the 767 stray copies of 28-Oct; it also empties itself after 30 days).
 4. **When convenient, your answers (deferred 08-Dec):** the overhead percentages on hospital work; did DTH pay the undated ₹550 TPA line; does DTH need UHID on its statement; the discount limit for the flag; the consumables register.
+5. **Your discharge register is live:** https://followup.dr-manoj.in/finance/lab/discharge — look through the Matching report's three lists when convenient (341 admissions with no visit found, 366 IPDs only in Labmate, 78 matched by name only).
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S659 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S660 close
 
-1. K2b (kit S1194): your discharge page with the Excel download — as the approved mock-up; the lists of the 341 admissions with no visit and the 366 Labmate-only IPDs.
-2. K3 the lab staff app (Hindi: the morning list with UHID asked, the pending Haan / Nahi, the discharge stamp) and K4 the reception app — mock-ups first; the lab database into the nightly backup first.
-3. K5 the masters; K6 your day page and closing report; K7 the month reports and the December pilot; K8 the agent's hourly sends and the DTH laptop; K9 the closing button.
+1. K3 the lab staff app (Hindi: the morning list with UHID asked, the pending Haan / Nahi, the discharge stamp) — mock-ups of its two screens first; the lab database into the nightly backup first.
+2. K4 the reception app — mock-ups first.
+3. K5 the masters (Labmate's test and rate lists read whole — the remaining test names on the visits come with it); K6 your day page and closing report; K7 the month reports and the December pilot; K8 the agent's hourly sends and the DTH laptop; K9 the closing button.
+
+## ✅ DONE AT THE S660 CLOSE — 08-Dec-2026 (the NK Pathology project)
+
+- Your discharge register page and its Excel download live (your login only) — every admission, payment and match equal to the database.
+- Test names on the visits from Labmate's description column (where Labmate gives one; the code otherwise).
 
 ## ✅ DONE AT THE S659 CLOSE — 08-Dec-2026 (the NK Pathology project)
 
