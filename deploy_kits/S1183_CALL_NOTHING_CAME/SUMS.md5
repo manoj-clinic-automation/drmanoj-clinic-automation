@@ -1,0 +1,10 @@
+a36bb40e7ae75fb48e63848f3c5d6135  ./KIT_ID.txt
+ef8ec2e636d704ce929781c372dd9764  ./FROM_PINS.md5
+d417110f8848758783572405988ed2c7  ./TO_PINS.md5
+ea93f6f0e0c2e799a89ac728a759f24e  ./README.md
+da9860ee3d5a2324d2aad04c1ef281e2  ./install_S1183_CALL_NOTHING_CAME.sh
+08d89dfa8fb3cfa4724cbf37cd19821e  ./rehearse_s1183.sh
+334ed8f290afdc7603f193a5005a9dac  ./undo_s1183.sh
+7274c5dc8083b522f7d400985ec9ebf5  ./walk_s1183.py
+b5de1bdd3ee1fd8a0c6ddb0a2119faa1  ./to/order_track.py
+c02556f862ecc88704f6ce8d7cec5d41  ./to/porders_s454.py
