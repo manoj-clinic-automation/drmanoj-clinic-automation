@@ -1,0 +1,13 @@
+299d8a94b33d14c74780d0706e187ca1  FROM_PINS.md5
+88ca78da70cb45961dde1e7380c2bf17  KIT_ID.txt
+5e0c7579c61517cc1db7a802526388b9  README.md
+4af281953085ec33b27e65f2807fce64  TO_PINS.md5
+18974f802679724e3ae6e6f1f1e59af4  install_S1185_ALERT_ROAD.sh
+6c9bca0eb37abab457e5d74f7fe32d47  rehearse_s1185.sh
+5c3247bc9b36980cddf44625950cdbb8  to/aaj_duties.json
+91c9d3ef296695a9b1a5f36a9ebc2c26  to/aaj_seed.py
+fc18b7fe1e9cb6eb5cb2ddde6f8534d3  to/pharm_alert.py
+86bf84c0f1a678d69712aeb572b7bc0f  to/porders.py
+cb65472282d1a230ca65c67e1f89efd5  to/sanjeevni_approvals.py
+ae7d707564d07ef51a46f0d280bdffa2  undo_s1185.sh
+f927e0084a584037c7293b4ba54174e0  walk_s1185.py
