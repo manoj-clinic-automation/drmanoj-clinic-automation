@@ -1,0 +1,10 @@
+542ea6215482c45aa4bb95af92ddbb5d  KIT_ID.txt
+6f071df5beb19ddaab2ec6fd0ba144f0  TO_PINS.md5
+b29b30a5a54183531b0aabcf90bc8f11  README.md
+3d4de64ea7300b7683540eabc7c64570  install_S1199_LAB_STATE_NIGHTLY.sh
+be749da8da535b221232603abf699850  undo_s1199.sh
+4f1ef9c45d46cbf46a9fbbeb4f93b0df  walk_s1199.py
+b1fab5eb751d7e5d0da942ac712cfb58  walk_export_s1199.py
+4123425276f7676f90bb255f9a9401af  to/clinic_state_backup.py
+c3843fc6a9f8d56248fee6edd57ff627  to/lab_state_export.py
+ead881e26c1e6350d88f0bfbb5212966  to/drill_s1199.sh
