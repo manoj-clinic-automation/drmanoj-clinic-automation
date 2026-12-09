@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S665 close** (the NK Pathology chat), 09-Dec-2026, morning — the NK Pathology sections refreshed here (the lab database completed; the lab PC set up; a copy every 15 minutes; the slip-number box "Req. No" and own Labmate logins his; the journey apps next, session 666 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S656 close** (the Sanjeevni chat), 09-Dec-2026, morning — the Sanjeevni sections refreshed here (the second-scan rule and the misread summary live; the medical PC watchdog next; session 667 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S665 close** (the NK Pathology chat), 09-Dec-2026, morning — the NK Pathology sections refreshed here (the lab database completed; the lab PC set up; a copy every 15 minutes; the slip-number box "Req. No" and own Labmate logins his; the journey apps next, session 666 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S664 close** (the NK Pathology chat), 09-Dec-2026, morning — the NK Pathology sections refreshed here (the visits named; the lab staff app on for Ranjit and Sukhveer; the slip-number box and own Labmate logins his; the lab database next, session 665 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S662 close** (the NK Pathology chat), 08-Dec-2026, night — the NK Pathology sections refreshed here (the masters page live for him and Dr Bhawna; Ranjeet's login and the stamp start still his; the S1201 follow-up next, session 664 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S645 close** (the parent, Opus 5.5, full EOS), 08-Dec-2026, evening — the parent's sections refreshed here (the follow-up log nudge live; the System Board keeps itself clean); the other projects' sections as their closes left them.
@@ -2226,23 +2227,31 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S655 close (08-Dec, 10:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S656 close (09-Dec, 10:4x)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START` — tomorrow's checks, then the second-scan rule (kit 8).
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — the medical PC watchdog first, then two small corrections to the second-scan rule.
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Your three alerts on Purchase orders** — read and tap **Noted** (POWERGESIC 200, LINVIZ); Yuvika 877 clears by itself once Amir fixes Marg and Darpan taps.
-4. **Amir, next visit:** Yuvika bill 877 — Knee Support **M** in Marg (now on his card by itself); Gunina's bill number 103255 → 103225; R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov; TRAMATEE P (Mannat) if not yet entered.
-5. **System orders stay on hold** — you will be asked only for the restart.
-6. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+3. **Tonight after 21:00:** Shavez exports the 08-12 DAILY SALES (the reports page asks him; this morning's two files were both the closing stock).
+4. **Optional, one-time at the medical PC:** add it to your Chrome Remote Desktop (about 2 minutes) — then a stopped program can be restarted from anywhere.
+5. **Your alerts on Purchase orders** — Noted on POWERGESIC 200 and LINVIZ; Yuvika 877 clears by itself once Amir fixes Marg and Darpan taps; a "second scan" line, if one comes, has its Undo.
+6. **Amir, next visit:** Yuvika bill 877 — Knee Support **M** in Marg; Gunina's bill number 103255 → 103225; R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov; TRAMATEE P (Mannat) if not yet entered.
+7. **System orders stay on hold** — you will be asked only for the restart.
+8. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S655 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S656 close
 
-1. Confirm the 09-Dec copy (S653's four, S1185's five, today's four); night 1 of 7; the first system re-order; the alert logs quiet.
-2. Kit 8 — the second-scan rule (an exact match only; a corrected re-issue takes the bill; no staff question for a probable match).
-3. Kit 6 (the old writers off) after a week of clean night checks (16-Dec at the earliest); kit 9; the system order's restart on your word; the clean rewrite (step 5 — Amir's pages' speed, the 'Amir fixes Marg' job naming the size); your note on the stock pages' readability.
+1. The medical PC's program restarts itself within 5 minutes; you (and Shavez) told when it is silent 20 minutes in working hours.
+2. The second-scan rule also checks the Marg bill number (B-0044); the Mannat row on your purchase check says the summary lines were misread.
+3. Night checks 2 – 7, then the old writers off (kit 6, 16-Dec at the earliest); kit 9; the system order's restart on your word; the clean rewrite (step 5).
+
+## ✅ DONE AT THE S656 CLOSE — 09-Dec-2026 (the Sanjeevni project)
+
+- Two papers count as one bill only on dealer + full bill number + date; equal amounts a quiet repeat, different amounts the dealer's corrected bill taking over, with your Undo (S1189).
+- A dealer summary whose printed total equals Marg is no longer a "difference" when the scan misreads its lines — Mannat November agrees; the summary paper opens inline on your purchase check (S1200).
+- Every Sanjeevni change since 07-Dec confirmed in the server's 09-Dec copy; the first night's check clean.
 
 ## ✅ DONE AT THE S655 CLOSE — 08-Dec-2026 (the Sanjeevni project)
 
