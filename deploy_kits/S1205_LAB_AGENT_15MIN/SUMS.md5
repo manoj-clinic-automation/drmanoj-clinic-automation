@@ -1,0 +1,11 @@
+54e1ac04f71728f77597b2a4f863c7fb  KIT_ID.txt
+fcadbadfd09527e496c86a5d2d8160ca  README.md
+fb83b6c9bfa9d3e4213588b93f23180e  TO_PINS.md5
+204031b05a0b71bce5b040e1e5858edb  install_S1205_LAB_AGENT_15MIN.sh
+dde55aacd685a9e765fbc5a95503b7a6  undo_s1205.sh
+aebeab1a8c493671385bc63d1bc19b35  walk_door_s1205.py
+baf84f0bdc183221118660a27a5b109e  walk_agent_s1205.py
+2d63e1ec8cab8c68092b81e780a72191  server/lab_door.py
+e1e8817e01928499a0610656be4531de  labpc/lab_agent.py
+fcd4d5e636ac437f7f76d86ad95462b2  was/lab_door.py
+3f0d43e996c6b34a86059be43b299d02  was/lab_agent.py
