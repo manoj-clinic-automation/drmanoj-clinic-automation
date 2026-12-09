@@ -1,0 +1,13 @@
+d5703a561e597575f34ac7581f975c0a  KIT_ID.txt
+5affec429a55f2372a24e9b064d1d8fd  README.md
+ef88a124c3821c4d65367bccf50a1e88  TO_PINS.md5
+e193e20463f9db00347c47ecad7f41e7  install_S1208_LAB_RECEPTION_SLIP.sh
+587e239387f48ff715860a3dbd02ef96  undo_s1208.sh
+8d22e7ae34d63e643a78e3fc0512650a  live_s1208.py
+df5fc59394b9c022ab35f3db78394e5f  walk_s1208.py
+b5e27e24caa13f3066ee7a6fbf446968  control_s1208.py
+95fb7a8b311460040cb255fab7d7c7a6  to/lab_door.py
+3d70754b3149fe7705409e2998858e23  to/lab_staff.py
+843257c641acb2192286e00736356a6a  to/lab_reception.py
+2d63e1ec8cab8c68092b81e780a72191  was/lab_door.py
+3bc49ce044dd871634d3cc8b54e34c81  was/lab_staff.py

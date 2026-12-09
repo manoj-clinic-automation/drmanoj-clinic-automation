@@ -1,0 +1,14 @@
+# S1206_KIT8_FOLDINS — Sanjeevni S667, 09-Dec-2026 — F-2090 (b) and (c), kit 8's two fold-ins
+
+**(b) A second paper of a bill whose first paper was misread.** S1189's same-bill test compared the new paper's number with the number *read* off the bill's linked paper. B-0044 reads Marg's number 15496, but its bill's first paper B-0045 had been read 7615486 — so the pass called them two bills and released B-0044. The linked paper *is* that Marg bill's paper, so now, when the numbers read differ, the new paper is tested once more with the linked paper carrying Marg's bill number. The dealer and the date are tested exactly as before. The next 23:59 pass then treats the new paper as the bill's repeat (same total) or re-issue (different total), by the owner's rule (A-D220).
+
+**(c) Row 7 says what S1200 found.** S1200 judged Mannat November "agrees" by the paper's own printed total but row 7 builds its line from the plain words, so it never said the lines were misread. Now row 7 reads "Agrees ✓ · … · by the paper's own total (3 lines misread by the reader)".
+
+**Files:** `finance/purchase_app.py` df991880 → 48a5fa7f and `finance/scan_register.py` 1af48543 → ff6cb77a — ONE block appended at the end of each, nothing above changed. No table, no setting: the S1189 switch (`purchase.second_scan_rule`) and the S1200 switch (`summary.misread_rule`) cover them; `/root/finance/_off/ALL_OFF` too. clinic-finance restarted.
+
+**Proof (VM, 09-Dec copy + made-up papers):** walk 12/12 twice (`PYTHONHASHSEED=0`, equal); the live files go red on 5 cases (the control); four mutants, each with a case only it turns red (m1 the linked paper keeps its misread number → A; m2 the dealer/date retest skipped → D, E; m3 the note on a dealer that differs → J; m4 the words not remade → L). Side by side on the 09-Dec copy with two made-up papers on a real linked bill: one line changes (that paper now ONE BILL), every row-7 line equal. Installer rehearsed on a made-up root: full · again (ALREADY INSTALLED) · undo · forced red at [4/6] and at [5/6] (both put back to the FROM pins) · a changed live file stops at [2/6]. The server's [3/6] runs the same walk, control and side by side on copies of the live data and stops if a line changes that the kit should not change, or more than 10 lines change.
+
+Install (one line; keeps running if the window closes; output also in `/root/deploy/S1206_install.log`):
+`cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s1206kit && \cp -rp /root/deploy/repo/deploy_kits/S1206_KIT8_FOLDINS /tmp/s1206kit && : > /root/deploy/S1206_install.log && (setsid nohup bash /tmp/s1206kit/install_S1206_KIT8_FOLDINS.sh > /root/deploy/S1206_install.log 2>&1 < /dev/null & tail -n +1 -f --pid=$! /root/deploy/S1206_install.log)`
+
+Undo: `bash /root/deploy/repo/deploy_kits/S1206_KIT8_FOLDINS/undo_s1206.sh`

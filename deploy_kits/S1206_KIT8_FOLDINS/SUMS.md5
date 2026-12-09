@@ -1,0 +1,11 @@
+6a96ffaef7af4ba306a5dcfb1c706936  FROM_PINS.md5
+737694dd58afd64b4c7900b9560d5c4e  KIT_ID.txt
+1b6ea9682ee7e8c7d61c71a0e6129e7a  README.md
+d16f2146d6e75386c508bcc5a959a697  TO_PINS.md5
+2e7270f58133140da8b181e9c884d250  install_S1206_KIT8_FOLDINS.sh
+509ddce9c2989a5f5de08b24b726c3ff  undo_s1206.sh
+42c67cf9203a1f35ee82f1f0d644449f  walk_s1206.py
+a40285e00f96aa9871d3097fd2ad7b09  side_s1206.py
+7d30b843e2bd7dce8e7848e5ef43bcd2  mutate_s1206.py
+48a5fa7f26b0d1cd05579648788ad6a8  to/purchase_app.py
+ff6cb77a4fd45fe571e73dfd3b558639  to/scan_register.py
