@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S662 close** (the NK Pathology chat), 08-Dec-2026, night — the NK Pathology sections refreshed here (the masters page live for him and Dr Bhawna; Ranjeet's login and the stamp start still his; the S1201 follow-up next, session 664 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S664 close** (the NK Pathology chat), 09-Dec-2026, morning — the NK Pathology sections refreshed here (the visits named; the lab staff app on for Ranjit and Sukhveer; the slip-number box and own Labmate logins his; the lab database next, session 665 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S662 close** (the NK Pathology chat), 08-Dec-2026, night — the NK Pathology sections refreshed here (the masters page live for him and Dr Bhawna; Ranjeet's login and the stamp start still his; the S1201 follow-up next, session 664 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S645 close** (the parent, Opus 5.5, full EOS), 08-Dec-2026, evening — the parent's sections refreshed here (the follow-up log nudge live; the System Board keeps itself clean); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S661 close** (the NK Pathology chat), 08-Dec-2026, night — the NK Pathology sections refreshed here (the lab staff app installed, staff off until go-live; Ranjeet's login and the stamp start are yours; K5 next, session 662 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S660 close** (the NK Pathology chat), 08-Dec-2026, evening — the NK Pathology sections refreshed here (his discharge register page live; three web-vendor fixes; K3 the lab staff app next, mock-ups first, session 661 on Opus); the other projects' sections as their closes left them.
@@ -424,21 +425,30 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S662 close (08-Dec, 22:5x)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S664 close (09-Dec, 08:3x)
 
-1. **Add Ranjeet's login** on the portal users page (Sukhveer's exists) — the lab staff app needs it before it is switched on.
-2. **The next discharge stamp number** of the paper series for 2026-27 (the lab staff know it) — set it once on your page before the first discharge in the app: https://followup.dr-manoj.in/finance/lab/fix
-3. **When convenient, with Dr Bhawna:** go through the masters page — agree the rates, the package tests and prices, the report times: https://followup.dr-manoj.in/finance/lab/masters
-4. **Your web vendor (nkpathology.com):** send the list on the masters page (Copy for WhatsApp, then Mark as sent) — it now replaces the old three-line note.
-5. **Tell the lab staff the one Labmate rule:** in "other ref no." — the DTH receipt number for DTH OPD and paying IPD bills (from now); the IPD number for Ayushman / TPA bills, written `IPD-1234`.
-6. **Empty Google Drive's Trash** when convenient (it also empties itself after 30 days).
-7. **When convenient, your answers (deferred 08-Dec):** the overhead percentages on hospital work; did DTH pay the undated ₹550 TPA line; does DTH need UHID on its statement; the discount limit for the flag; the consumables register; what Labmate's nine rate categories (C1–C9) are.
+1. **Ask the lab staff which Labmate box can take the booking-slip number** (for example a "Req. No." box on the entry screen) and tell me — the reception and lab apps join on it.
+2. **Decide whether each staff member gets their own Labmate login** (today almost everything is done under one shared login, so the activity log cannot name the person). The Labmate engineer or the staff set them up; passwords never pass through me.
+3. **When convenient, with Dr Bhawna:** go through the masters page — agree the rates (14 waiting), the package tests and prices, the report times: https://followup.dr-manoj.in/finance/lab/masters
+4. **Your web vendor (nkpathology.com):** send the list on the masters page (Copy for WhatsApp, then Mark as sent).
+5. **Tell the lab staff the one Labmate rule:** in "other ref no." — the DTH receipt number for DTH OPD and paying IPD bills; the IPD number for Ayushman / TPA bills, written `IPD-1234`.
+6. **When convenient, your answers (deferred 08-Dec):** the overhead percentages on hospital work; did DTH pay the undated ₹550 TPA line; does DTH need UHID on its statement; the discount limit for the flag; the consumables register; what Labmate's nine rate categories (C1–C9) are.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S662 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S664 close
 
-1. Session 664: the restore drill's verdict read; every test on the visits named from Labmate's lists and grouped under its package (the discharge register and its Excel); ₹0 Labmate rates shown as a dash on the masters page.
-2. K3's go-live: the "Lab" tile for Ranjeet and Sukhveer and the staff list switched on — once your two above are done.
-3. K4 the reception app; K6 your day page and closing report; K7 the month reports and the December pilot; K8 the agent's hourly sends and the DTH laptop; K9 the closing button.
+1. Session 665: complete the lab database — results with units, report print / reprint times, the activity log, receipts' user — read from every Labmate copy.
+2. The lab PC: a fresh Labmate copy every 15 minutes in working hours; Google Drive started when it is closed; the empty Captdata file no longer copied.
+3. The journey apps (mock-up v5) once you name the slip-number box: reception, lab, Dr Bhawna, DTH / centre staff, your snapshot.
+4. On the masters page: fasting per test (Dr Bhawna) and short names (TLC, DLC, HbA1c…); then the rate card and the Labmate engineer's list.
+5. The reception tests-and-packages section; your staff-activity page; the lab in your PWA (each a mock-up first). Later: MacroDroid on the lab's Android phone for messages.
+
+## ✅ DONE AT THE S664 CLOSE — 09-Dec-2026 (the NK Pathology project)
+
+- Your discharge register and its Excel name each visit's tests from Labmate's own lists, grouped under the package billed.
+- The masters page shows a Labmate ₹0 as "—", not a difference.
+- The lab staff app is ON for Ranjit and Sukhveer, with a "Lab" tile on their portal.
+- Labmate surveyed whole: results with units, print and reprint times and a user log are there (findings in the project); the booking slip is not in Labmate yet.
+- The whole sample-to-report journey designed with you, mock-up v5: https://claude.ai/artifact/46e4jNkwzZgwp2d2vVcKPW
 
 ## ✅ DONE AT THE S662 CLOSE — 08-Dec-2026 (the NK Pathology project)
 
