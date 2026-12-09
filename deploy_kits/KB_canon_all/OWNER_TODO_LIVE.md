@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S656 close** (the Sanjeevni chat), 09-Dec-2026, morning — the Sanjeevni sections refreshed here (the second-scan rule and the misread summary live; the medical PC watchdog next; session 667 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S667 close** (the Sanjeevni chat), 09-Dec-2026, evening — the Sanjeevni sections refreshed here (kit 8's fold-ins live; the medical PC's Drive road back; session 669 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S666 close** (the NK Pathology chat), 09-Dec-2026, afternoon — the NK Pathology sections refreshed here (the slip number and the clinic ID kept; the lab PC by content; his flow rules; the DTH laptop on Sunday; session 668 on Fable — the Labmate study); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S656 close** (the Sanjeevni chat), 09-Dec-2026, morning — the Sanjeevni sections refreshed here (the second-scan rule and the misread summary live; the medical PC watchdog next; session 667 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S665 close** (the NK Pathology chat), 09-Dec-2026, morning — the NK Pathology sections refreshed here (the lab database completed; the lab PC set up; a copy every 15 minutes; the slip-number box "Req. No" and own Labmate logins his; the journey apps next, session 666 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S664 close** (the NK Pathology chat), 09-Dec-2026, morning — the NK Pathology sections refreshed here (the visits named; the lab staff app on for Ranjit and Sukhveer; the slip-number box and own Labmate logins his; the lab database next, session 665 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S662 close** (the NK Pathology chat), 08-Dec-2026, night — the NK Pathology sections refreshed here (the masters page live for him and Dr Bhawna; Ranjeet's login and the stamp start still his; the S1201 follow-up next, session 664 on Opus); the other projects' sections as their closes left them.
@@ -427,21 +429,28 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S665 close (09-Dec, 09:5x)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S666 close (09-Dec, 16:3x)
 
-1. **The booking-slip number:** confirm it goes in Labmate's **"Req. No"** box (on the New Patient screen), and tell the staff to type it there — numbers only. The reception and lab apps join on it.
-2. **Decide whether each staff member gets their own Labmate login** (today almost everything is done under one shared login, AAR, so the activity log cannot name the person). The Labmate engineer or the staff set them up; passwords never pass through me.
-3. **Send Ranjit his app message** (given in the chat on 09-Dec) with his password separately.
-4. **When convenient, with Dr Bhawna:** go through the masters page — agree the rates (14 waiting), the package tests and prices, the report times: https://followup.dr-manoj.in/finance/lab/masters
+1. **Sunday 13-Dec: hand over the DTH laptop** for setting up (the lab PC's proven agent goes on it).
+2. **Tell the staff:** type the booking-slip number in Labmate's **"Req. No"** (numbers only) for DTH OPD, lab-counter and collection-centre patients; DTH IPD cash, Ayushman and TPA patients need their IPD number instead (in "Ref. No."). Keep writing the clinic ID after the name as now.
+3. **Decide whether each staff member gets their own Labmate login** (almost everything is done under one shared login today).
+4. **When convenient, with Dr Bhawna:** the masters page — rates (14 waiting), package tests and prices, report times: https://followup.dr-manoj.in/finance/lab/masters
 5. **Your web vendor (nkpathology.com):** send the list on the masters page (Copy for WhatsApp, then Mark as sent).
-6. **Tell the lab staff the one Labmate rule:** in "other ref no." — the DTH receipt number for DTH OPD and paying IPD bills; the IPD number for Ayushman / TPA bills, written `IPD-1234`. And: shut the lab PC down from the Start menu (the power button now does nothing).
-7. **When convenient, your answers (deferred 08-Dec):** the overhead percentages on hospital work; did DTH pay the undated ₹550 TPA line; does DTH need UHID on its statement; the discount limit for the flag; the consumables register; what Labmate's nine rate categories (C1–C9) are. **Later:** the lab monitor's vertical line (a replacement when convenient).
+6. **When convenient, your answers (deferred):** the overhead percentages on hospital work; did DTH pay the undated ₹550 TPA line; does DTH need UHID on its statement; the discount limit; the consumables register; what Labmate's nine rate categories (C1–C9) are. **Later:** the lab monitor's vertical line.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S665 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S666 close
 
-1. Session 666: prove the slip number arrives in "Req. No", then the journey apps (mock-up v5) in stages — reception first, then the lab, Dr Bhawna, DTH / centre staff, your snapshot.
-2. On the masters page: fasting per test (Dr Bhawna) and short names (TLC, DLC, HbA1c…); then the rate card and the Labmate engineer's list.
-3. The reception tests-and-packages section; your staff-activity page from the activity log; the lab in your PWA (each a mock-up first). Later: MacroDroid on the lab's Android phone for messages.
+1. Session 668 (Fable): the Labmate study → `S668_LABMATE_STUDY.md`; then mock-up v6 (reception for Shivani / Alisha / Shavez + the lab) for your look.
+2. Sunday: the DTH laptop.
+3. Then the journey build in my order (reception → lab → Dr Bhawna → DTH / centre entry → your snapshot → results into patient history), live when I decide, one install for reception + lab; the admission slips at discharge.
+4. The masters additions; the rate card; the tests-and-packages section; your staff-activity page; the lab in your PWA.
+
+## ✅ DONE AT THE S666 CLOSE — 09-Dec-2026 (the NK Pathology project)
+
+- The slip number in "Req. No" reaches the server, also when typed later.
+- The lab PC sends a copy every 15 minutes whenever Labmate changed (it had been sending only when Windows moved the file's time).
+- The clinic ID kept as its own field, in every form staff type it (463 patients); a daily count of copies, patients, slips and clinic IDs.
+- Your lab flow rules recorded (`S666_LAB_FLOW_RULES.md`).
 
 ## ✅ DONE AT THE S665 CLOSE — 09-Dec-2026 (the NK Pathology project)
 
@@ -2227,25 +2236,35 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S656 close (09-Dec, 10:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S667 close (09-Dec, 19:5x)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START` — the medical PC watchdog first, then two small corrections to the second-scan rule.
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — two checks from last night's copy, then the L.K. Drug House ₹116 credit against the returns.
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Tonight after 21:00:** Shavez exports the 08-12 DAILY SALES (the reports page asks him; this morning's two files were both the closing stock).
-4. **Optional, one-time at the medical PC:** add it to your Chrome Remote Desktop (about 2 minutes) — then a stopped program can be restarted from anywhere.
-5. **Your alerts on Purchase orders** — Noted on POWERGESIC 200 and LINVIZ; Yuvika 877 clears by itself once Amir fixes Marg and Darpan taps; a "second scan" line, if one comes, has its Undo.
-6. **Amir, next visit:** Yuvika bill 877 — Knee Support **M** in Marg; Gunina's bill number 103255 → 103225; R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov; TRAMATEE P (Mannat) if not yet entered.
-7. **System orders stay on hold** — you will be asked only for the restart.
-8. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+3. **The medical PC tonight:** leave it ON (only tonight). From the day I confirm its Drive backup, it can be shut down at closing and switched on 08:30 – 09:00, signed in as "user".
+4. **Staff at the medical PC:** lock it (Windows + L) when leaving — never "Sign out".
+5. **The supplier message for Marg online purchase:** your choice — English or Hinglish; and the mobile number registered with our Marg licence (ask Ram Singh). Ram Singh then sets our side once.
+6. **Your alerts on Purchase orders** — as before (POWERGESIC 200, LINVIZ; Yuvika 877 clears itself once Amir fixes Marg).
+7. **Amir, next visit:** Yuvika bill 877 — Knee Support **M** in Marg; Gunina's bill number 103255 → 103225; R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov; TRAMATEE P (Mannat) if not yet entered.
+8. **System orders stay on hold** — you will be asked only for the restart.
+9. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S656 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S667 close
 
-1. The medical PC's program restarts itself within 5 minutes; you (and Shavez) told when it is silent 20 minutes in working hours.
-2. The second-scan rule also checks the Marg bill number (B-0044); the Mannat row on your purchase check says the summary lines were misread.
-3. Night checks 2 – 7, then the old writers off (kit 6, 16-Dec at the earliest); kit 9; the system order's restart on your word; the clean rewrite (step 5).
+1. Confirm from last night's copy: whether "Medical PC offline" reached your phone this morning; B-0044 set aside; the medical PC's Drive backup.
+2. L.K. Drug House: the ₹116 credit matched to its return, and the returns flow fixed so a dealer's credit for a return is recognised.
+3. The supplier message sent through the reception phone, with a "Done" list.
+4. The medical-offline alert to Shavez too, with his steps on his work screen.
+5. Night checks 2 – 7, then the old writers off (kit 6, 16-Dec at the earliest); kit 9; the system order's restart on your word; the clean rewrite (step 5).
+
+## ✅ DONE AT THE S667 CLOSE — 09-Dec-2026 (the Sanjeevni project)
+
+- A second scan whose first paper's number was misread is now recognised as the same bill by Marg's bill number (B-0044) — live 11:42.
+- Your November purchase check, row 7: Mannat now says "3 lines misread by the reader".
+- The medical PC: Google Drive works in the staff account — updates, its status and its backup reach Drive again; the 09:11 stop was a sign-out; the "Medical PC offline" alert was already in place.
+- The lab: the slip number in Labmate's Req. No proven (told to the NK Pathology chat).
 
 ## ✅ DONE AT THE S656 CLOSE — 09-Dec-2026 (the Sanjeevni project)
 
