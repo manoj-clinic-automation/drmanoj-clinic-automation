@@ -1,0 +1,9 @@
+bfd210263f5349b9832cfe19281bdbd4  KIT_ID.txt
+448b5ccd2d04aa2c5bca02e8fbcc517f  README.md
+12cf634314bd5d3807913f05c22e014c  TO_PINS.md5
+506eac2fc13d81a6f8d798fc8c5d39f8  install_S1203_LAB_GO_LIVE.sh
+741e0b12d0a636b0ae16dca52ae48831  make_s1203.py
+4b34a9fbf677369fd7d92b265710db09  rehearse_s1203.sh
+f52b1821dd8c7273c0307907c03fa221  to/portal.py
+dffe6eb45f4b6785aafefebc678d5198  to/tile_grants.json
+9b82fef32275a98c8e8c392b6d15e231  walk_s1203.py

@@ -381,3 +381,5 @@ _scratch/
 !deploy_kits/S1185_ALERT_ROAD/to/aaj_duties.json
 # S1201 (NK Pathology S662): the kit's frozen side lists -- walk-in card, outsource list, package master, website read 08-Dec-2026 (rate lists and a public website; no number, no secret; in SUMS.md5). Exact path.
 !deploy_kits/S1201_LAB_MASTERS/to/masters_sources.json
+# S1203 (NK Pathology S664): the kit carries tile_grants.json v53 (tile names, masks, groups only; no number, no secret; in SUMS.md5). Exact path.
+!deploy_kits/S1203_LAB_GO_LIVE/to/tile_grants.json
