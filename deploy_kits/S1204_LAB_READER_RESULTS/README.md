@@ -26,6 +26,6 @@ altering, the one-time fill once and no bill touched, the counts-only report, th
 result, the undo with the S1202 reader) · the control: 7 of 7 mutants red (nogone · older · nounit · archlog · noonce ·
 pairkey · noexport) · rehearsal DRY / red@4 put back / red@5 put back / install / ALREADY on a made-up root.
 [5/6] on the server: one reader pass (the fill), the nightly copy made once, `live_s1204.py` — the counts against the
-proven minimums, every result line on a bill, the nightly copy holding every log row and no result or bill.
+proven minimums, result lines with no bill counted (at most 20 — the first live run found 1, a bill deleted inside Labmate), the nightly copy holding every log row and no result or bill.
 
 **Install:** his publish, then the one line in the installer's header. No service restart. **Undo:** `bash undo_s1204.sh`.
