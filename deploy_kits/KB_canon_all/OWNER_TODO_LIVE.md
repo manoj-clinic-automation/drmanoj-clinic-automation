@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S669 close** (the Sanjeevni chat), 10-Dec-2026, morning — the Sanjeevni sections refreshed here (L.K. settled; Marg's short export to Ram Singh; the medical PC may be shut at closing; session 670 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S642 close** (the Scan App chat), 10-Dec-2026, morning — the Scan App sections refreshed here (reception's fuel doors; your fuel & readings table; Aaj / Kal; the table mail; your two notes for 671); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S669 close** (the Sanjeevni chat), 10-Dec-2026, morning — the Sanjeevni sections refreshed here (L.K. settled; Marg's short export to Ram Singh; the medical PC may be shut at closing; session 670 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S667 close** (the Sanjeevni chat), 09-Dec-2026, evening — the Sanjeevni sections refreshed here (kit 8's fold-ins live; the medical PC's Drive road back; session 669 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S666 close** (the NK Pathology chat), 09-Dec-2026, afternoon — the NK Pathology sections refreshed here (the slip number and the clinic ID kept; the lab PC by content; his flow rules; the DTH laptop on Sunday; session 668 on Fable — the Labmate study); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S656 close** (the Sanjeevni chat), 09-Dec-2026, morning — the Sanjeevni sections refreshed here (the second-scan rule and the misread summary live; the medical PC watchdog next; session 667 on Opus); the other projects' sections as their closes left them.
@@ -514,9 +515,9 @@
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S639 close (06-Dec, 20:0x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S642 close (10-Dec, 06:4x)
 
-*Detail: `S639_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_642.md` (the 07-Dec checks; reception's diesel and petrol screens).*
+*Detail: `S642_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_671.md` (R&M on the machine's own page; the Stationery stock).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -530,10 +531,10 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 https://followup.dr-manoj.in/scanapp/procroom/month
 ```
 
-**3 · Your vehicles' papers (and any paper you hold):** on each row, **Add the paper** keeps it without renewing — check the highlighted **Valid till** against the paper and tap **Save the date** if it differs; then Scan it now · Choose a file / photo (Adobe Scan PDFs) · Already scanned — pick it. A paper not on the list: **Add it here**. **Now:** the Vento's RC (01-05-2028) and insurance (03-03-2027) show their OLD dates — Save the date for each; then the Wagon R's and Carnival's. When a renewal is done: **Done ✓**. Your way in: Scan app → Renewals → **Vehicles ›**.
+**3 · Your vehicles' papers:** on each row, **Add the paper** keeps the paper you hold (check **Valid till**, **Save the date** if it differs); a paper not on the list: **Add it here**; a renewal done: **Done ✓**. Next: the Wagon R's and the Carnival's papers. Your way in: Scan app → Renewals → **Vehicles ›**.
 
 ```
-https://followup.dr-manoj.in/scanapp/rm/vehicles/vento
+https://followup.dr-manoj.in/scanapp/rm/vehicles
 ```
 
 **3a · The vehicles' missing papers and battery, when convenient:** PUC for each vehicle, the Wagon R's papers and the RC rows on your Renewals page; the Vento's battery on the Batteries page.
@@ -546,17 +547,9 @@ https://followup.dr-manoj.in/scanapp/renewals
 https://followup.dr-manoj.in/scanapp/batteries
 ```
 
-**4 · The staff phone screen (bike meter, scooty/bike petrol) — when you want it:** press **Switch on** on your Vehicles page. OFF now.
+**4 · Your fuel & readings table** — at the top of your Vehicles page (above). Amber = a reading missing that day.
 
-```
-https://followup.dr-manoj.in/scanapp/rm/vehicles
-```
-
-**5 · When you want Shavez in R&M:** turn on *Repair & maintenance for Shavez* and/or *Genset diesel for Shavez* on the switch card (the scan app's front page). Both OFF now.
-
-```
-https://followup.dr-manoj.in/scanapp/
-```
+**5 · Reception and Shavez** may now enter genset diesel and scooty / bike petrol (both switches ON — S1150). The petrol screen asks **Kab bhara? Aaj / Kal**.
 
 **6 · Log a diesel refill** whenever the genset is filled — tank % before and after, the slip by Choose file or *Save, then scan the slip*.
 
@@ -590,10 +583,14 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S639 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S642 close
 
-- **642 (reserved):** the 07-Dec bundle proofs (renewals_one 500176b9, rm 35373600, sorting_desk fda55ebe, procroom 4a45254d and the others pending) and the first table mail (07-Dec 08:42); then reception's diesel + petrol screens and their two switches (your 18:10 / 18:57 words, via the parent) — `rm.py` read whole first (drift 5).
+- **671 (reserved), your words of 10-Dec:** (1) a repair or service you enter, and its reminder, shown at the top of that vehicle's / machine's own page — the same setup for every R&M item (your scooty repair of 09-Dec did not show) — mock-up first; (2) the Stationery page: the items list brought up to date, opening and current stock, and Sukhveer's monthly count as one of his monthly tasks — mock-up first.
 - F-1956 · F-2011 (backlog). F-2045 is the parent's (Darpan's monthly vehicle dates → the Renewals rows).
+
+## ✅ DONE AT THE S642 CLOSE — 07 → 10-Dec-2026 (the Scan App project)
+
+- Reception may enter **genset diesel** and **scooty / bike petrol** (S1150, 05:40) · your **one fuel & readings table** at the top of the Vehicles page (S1151, 05:59) · **Kab bhara? Aaj / Kal** on the petrol screen, and the table's per-unit line as the mock-up (S1153, 06:08) · the renewals mail as a table (you confirmed 10-Dec).
 
 ## ✅ DONE AT THE S639 CLOSE — 06-Dec-2026 (the Scan App project)
 
