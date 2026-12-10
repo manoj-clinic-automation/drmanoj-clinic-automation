@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S667 close** (the Sanjeevni chat), 09-Dec-2026, evening — the Sanjeevni sections refreshed here (kit 8's fold-ins live; the medical PC's Drive road back; session 669 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S669 close** (the Sanjeevni chat), 10-Dec-2026, morning — the Sanjeevni sections refreshed here (L.K. settled; Marg's short export to Ram Singh; the medical PC may be shut at closing; session 670 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S667 close** (the Sanjeevni chat), 09-Dec-2026, evening — the Sanjeevni sections refreshed here (kit 8's fold-ins live; the medical PC's Drive road back; session 669 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S666 close** (the NK Pathology chat), 09-Dec-2026, afternoon — the NK Pathology sections refreshed here (the slip number and the clinic ID kept; the lab PC by content; his flow rules; the DTH laptop on Sunday; session 668 on Fable — the Labmate study); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S656 close** (the Sanjeevni chat), 09-Dec-2026, morning — the Sanjeevni sections refreshed here (the second-scan rule and the misread summary live; the medical PC watchdog next; session 667 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S665 close** (the NK Pathology chat), 09-Dec-2026, morning — the NK Pathology sections refreshed here (the lab database completed; the lab PC set up; a copy every 15 minutes; the slip-number box "Req. No" and own Labmate logins his; the journey apps next, session 666 on Opus); the other projects' sections as their closes left them.
@@ -2236,28 +2237,36 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S667 close (09-Dec, 19:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S669 close (10-Dec, 06:2x)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START` — two checks from last night's copy, then the L.K. Drug House ₹116 credit against the returns.
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — the PCs page's freshness line, your screen first.
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **The medical PC tonight:** leave it ON (only tonight). From the day I confirm its Drive backup, it can be shut down at closing and switched on 08:30 – 09:00, signed in as "user".
-4. **Staff at the medical PC:** lock it (Windows + L) when leaving — never "Sign out".
+3. **Ram Singh / Marg support:** Marg's November bill-wise statement leaves out four 10-Nov bills Marg holds (Daanshi 243, Bass 8037, Gunina 94390, 94531). After his fix, November's bill-wise report exported once more. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
+4. **The medical PC:** from today it may be shut down at closing; switched on 08:30 – 09:00, signed in as "user". Staff lock it (Windows + L), never "Sign out". Its Wi-Fi dongle shows disconnected — a look only if you want the backup connection.
 5. **The supplier message for Marg online purchase:** your choice — English or Hinglish; and the mobile number registered with our Marg licence (ask Ram Singh). Ram Singh then sets our side once.
 6. **Your alerts on Purchase orders** — as before (POWERGESIC 200, LINVIZ; Yuvika 877 clears itself once Amir fixes Marg).
 7. **Amir, next visit:** Yuvika bill 877 — Knee Support **M** in Marg; Gunina's bill number 103255 → 103225; R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov; TRAMATEE P (Mannat) if not yet entered.
 8. **System orders stay on hold** — you will be asked only for the restart.
 9. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S667 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S669 close
 
-1. Confirm from last night's copy: whether "Medical PC offline" reached your phone this morning; B-0044 set aside; the medical PC's Drive backup.
-2. L.K. Drug House: the ₹116 credit matched to its return, and the returns flow fixed so a dealer's credit for a return is recognised.
-3. The supplier message sent through the reception phone, with a "Done" list.
-4. The medical-offline alert to Shavez too, with his steps on his work screen.
-5. Night checks 2 – 7, then the old writers off (kit 6, 16-Dec at the earliest); kit 9; the system order's restart on your word; the clean rewrite (step 5).
+1. The PCs page: one line per PC and phone saying accurately whether it is up to date, made from what each PC reports — never typed by hand (mock-up first).
+2. The supplier message sent through the reception phone, with a "Done" list.
+3. The medical-offline alert to Shavez too, with his steps on his work screen.
+4. Night checks 3 – 7, then the old writers off (kit 6, 16-Dec at the earliest); kit 9; the system order's restart on your word; the clean rewrite (step 5) — with the purchase reports panel on the check page (Raise to Ram Singh · Raise to Amir · Proceed with NEFT).
+5. Only if Marg is not fixed before November's NEFT: the "Proceed with NEFT" override for November alone.
+
+## ✅ DONE AT THE S669 CLOSE — 10-Dec-2026 (the Sanjeevni project)
+
+- L.K. Drug House November agrees — the ₹116 credit is R-0001's; your Marg re-date to 25-Nov settled it.
+- Marg's short November export found and explained (a Marg fault — four 10-Nov bills); the plan for Marg's reports refined with you and placed after step 5.
+- Night 2 of 7 clean (with night 1).
+- The medical PC: the offline alert proven to reach your phone; its Drive backup proven complete — it may be shut at closing.
+- The medical PC's setup kit proven current (every program equals what the PC runs).
 
 ## ✅ DONE AT THE S667 CLOSE — 09-Dec-2026 (the Sanjeevni project)
 
