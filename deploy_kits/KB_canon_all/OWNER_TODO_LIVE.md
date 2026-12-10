@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S642 close** (the Scan App chat), 10-Dec-2026, morning — the Scan App sections refreshed here (reception's fuel doors; your fuel & readings table; Aaj / Kal; the table mail; your two notes for 671); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S668 close** (the NK Pathology chat), 10-Dec-2026, late morning — the NK Pathology sections refreshed here (the Labmate study done, nothing built; the DTH laptop Sunday; the Labmate codes reply; the authority screenshot; mock-up v6 at 672); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S642 close** (the Scan App chat), 10-Dec-2026, morning — the Scan App sections refreshed here (reception's fuel doors; your fuel & readings table; Aaj / Kal; the table mail; your two notes for 671); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S669 close** (the Sanjeevni chat), 10-Dec-2026, morning — the Sanjeevni sections refreshed here (L.K. settled; Marg's short export to Ram Singh; the medical PC may be shut at closing; session 670 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S667 close** (the Sanjeevni chat), 09-Dec-2026, evening — the Sanjeevni sections refreshed here (kit 8's fold-ins live; the medical PC's Drive road back; session 669 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S666 close** (the NK Pathology chat), 09-Dec-2026, afternoon — the NK Pathology sections refreshed here (the slip number and the clinic ID kept; the lab PC by content; his flow rules; the DTH laptop on Sunday; session 668 on Fable — the Labmate study); the other projects' sections as their closes left them.
@@ -431,21 +432,23 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S666 close (09-Dec, 16:3x)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S668 close (10-Dec, 10:3x)
 
-1. **Sunday 13-Dec: hand over the DTH laptop** for setting up (the lab PC's proven agent goes on it).
-2. **Tell the staff:** type the booking-slip number in Labmate's **"Req. No"** (numbers only) for DTH OPD, lab-counter and collection-centre patients; DTH IPD cash, Ayushman and TPA patients need their IPD number instead (in "Ref. No."). Keep writing the clinic ID after the name as now.
-3. **Decide whether each staff member gets their own Labmate login** (almost everything is done under one shared login today).
-4. **When convenient, with Dr Bhawna:** the masters page — rates (14 waiting), package tests and prices, report times: https://followup.dr-manoj.in/finance/lab/masters
-5. **Your web vendor (nkpathology.com):** send the list on the masters page (Copy for WhatsApp, then Mark as sent).
-6. **When convenient, your answers (deferred):** the overhead percentages on hospital work; did DTH pay the undated ₹550 TPA line; does DTH need UHID on its statement; the discount limit; the consumables register; what Labmate's nine rate categories (C1–C9) are. **Later:** the lab monitor's vertical line.
+1. **Sunday 13-Dec:** hand over the DTH laptop (the proven lab PC agent goes on it; its Labmate is copied too).
+2. **Labmate:** your message on the 13 log codes (A, M, P, SR, MR, DP, RA, BR, RM, D, DR, RD, RC) — sent 10-Dec; their reply folds into the monitor.
+3. **When convenient:** a screenshot of Labmate's authority checklist (which login may delete a bill, a receipt, edit after print) — for the monitor's design.
+4. **Session 672:** one look at mock-up v6 (reception + lab + the DTH taps); then "build".
+5. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S666 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S668 close
 
-1. Session 668 (Fable): the Labmate study → `S668_LABMATE_STUDY.md`; then mock-up v6 (reception for Shivani / Alisha / Shavez + the lab) for your look.
-2. Sunday: the DTH laptop.
-3. Then the journey build in my order (reception → lab → Dr Bhawna → DTH / centre entry → your snapshot → results into patient history), live when I decide, one install for reception + lab; the admission slips at discharge.
-4. The masters additions; the rate card; the tests-and-packages section; your staff-activity page; the lab in your PWA.
+Mock-up v6 → the reception + lab kit (one install, Opus) → the DTH laptop's agent (K8) → the 2-minute push + the curated monitor (D1356) → the masters page "in use" switch → Dr Bhawna's Report texts (GBP) page → K6 the day page → K7 the month reports → K9 the closing button. The Book (`NK_PATHOLOGY_BOOK_v1.md`) is the one place; it bumps a version at each close that changes it.
+
+## ✅ DONE AT THE S668 CLOSE — 10-Dec-2026 (the NK Pathology project)
+
+- The Labmate study on the live data (four read-only jobs on the lab PC; no patient value read): the Lab No. key, the 7000 / 8000 sugar bulk, DTH balances, the IPD / receipt number forms, the log and the three logins, 232 tests and 15 profiles in use, the GBP texts — `S668_LABMATE_STUDY`, `S668_DTH_FLOW_ANALYSIS`, `S668_LABMATE_MASTERS`, `S668_INUSE_TESTS`.
+- Your rulings of 10-Dec recorded (`S666_LAB_FLOW_RULES_v2_S668.md` §8, A-D272); the 2-minute push decided (D1356); the Book v1 (D1357) — the eight live lab pages in one place.
+- Your Labmate message written in your voice (the 13 codes).
 
 ## ✅ DONE AT THE S666 CLOSE — 09-Dec-2026 (the NK Pathology project)
 

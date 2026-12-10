@@ -1,0 +1,146 @@
+# NK PATHOLOGY — THE BOOK, v1 (S668, 10-Dec-2026)
+
+*The one place for the lab's digital system: what is live, what the data is, the owner's rules, the latest mock-ups, the plan ahead, the papers. Written at S668 from the Runbook §2N (S666 close), the live 10-Dec code bundle, the build plan FINAL v1.2, the S664–S668 papers and his rulings up to 10-Dec 09:51. Supersedes nothing — it folds; the papers it cites stay the detail. No patient name, number or ID in this book. Next version at the next close that changes it.*
+
+---
+
+## 1 · WHAT IS LIVE — the pages (from the 10-Dec server bundle, `/root/finance/lab_*.py`)
+
+| Page | Who | What it does | File · kit |
+|---|---|---|---|
+| **Masters** | the owner · Dr Bhawna | the rates (Labmate · walk-in card · website side by side — take one or type the right one) · the packages (master vs website, tick the tests, offer and MRP) · report times (in-house 11 / SRL 31) · the web vendor's list · what to change in Labmate · the rulings | `lab_masters_page.py` · S1201, S1202 |
+| **Discharge register** | the owner | the Ayushman / TPA admissions register: FY or any period, scheme, not-yet-paid, find; tiles; Register / Not yet paid / Matching report; Excel download (one sheet per year + scheme) | `lab_discharge.py` · S1194, S1202 |
+| **Fix** | the owner | the English side of the staff app: company notes (Change / Seen), correct a record, open items with age, stamp numbers, billed after discharge, conflicts, the audit trail; the staff's yesterday count | `lab_staff.py` · S1198 |
+| **Subah (the staff app)** | Ranjit, Sukhveer (Hindi, taps) | the morning list — DTH receipt no. (DTH paying, from 01-Nov), IPD no. (Ayushman / TPA), UHID + admission date, an IPD open 7 days, a company doubt; the "सैंपल आया" door | `lab_staff.py` · S1198 |
+| **Subah → Discharge** | the staff | step 1 pick the open IPD · step 2 the summary (dates, every lab bill, total) → confirm → the stamp number (unique per FY; cancel within 24 h) | `lab_staff.py` · S1198 |
+| **Aaya (interim reception)** | the staff logins for now | slip no. + Lab No. once a day — **to be replaced by the reception build**; not yet Shivani / Alisha / Shavez | `lab_reception.py` · S1208 |
+| **Slips (his check)** | the owner | the day's slip numbers vs Labmate — lists IPD cases as "no slip" until the reception build corrects it | `lab_reception.py` · S1208 |
+| Logo | — | the NK drop on every lab page | `lab_staff.py` |
+| **The doors (no page)** | the lab PC agent | heartbeat · snapshot parts · the job relay (submit / next / ack / result / read) | `lab_door.py` · S655 |
+
+The addresses, one per block:
+
+```
+https://followup.dr-manoj.in/finance/lab/masters
+```
+```
+https://followup.dr-manoj.in/finance/lab/discharge
+```
+```
+https://followup.dr-manoj.in/finance/lab/discharge.xlsx
+```
+```
+https://followup.dr-manoj.in/finance/lab/fix
+```
+```
+https://followup.dr-manoj.in/finance/lab/subah
+```
+```
+https://followup.dr-manoj.in/finance/lab/subah/discharge
+```
+```
+https://followup.dr-manoj.in/finance/lab/aaya
+```
+```
+https://followup.dr-manoj.in/finance/lab/slips
+```
+
+Logins and switches (finance settings): `darpan.owners` (manoj) opens every lab page · `lab.masters.logins` (bhawna) · `lab.staff.logins` (ranjeet, sukhveer) while `lab.staff.on` = 1 · `lab.reception.logins` (defaults to the staff logins) while `lab.reception.on` = 1. The portal carries a **Lab** tile with grants (S1203, the parent's file). Off switches on the server: `/root/labdata/_off/READER_OFF`, `K2_OFF`, `STATE_OFF`, `MASTERS_OFF`. Every kit's README carries its undo.
+
+## 2 · WHAT IS LIVE — the machinery
+
+- **The server's lab record:** `/root/labdata/lab.db` (mode 600), fed every 15 minutes by `lab_reader.py` from each lab PC copy: bills (with `req_no` = the booking-slip box, `clinic_id` read from the name), `bill_tests` (the package booked), `lm_results`, `lm_report`, `lm_activity` (append-only — the server's own copy of Labmate's log), `lm_receipt_user`, `lm_master` (TEST, PanelRates — `lab_masters.py`), `admissions` + `admission_bill` (`lab_k2.py`), `lab_answer` + `lab_discharge` (the staff app's two tables). In the encrypted nightly state bundle (S1199; drill PASS 09-Dec). `reader_health.json` carries today's counts.
+- **The lab PC** (LABPC, Labmate 9.08, `E:\Labmate982\Lab.mdb`): agent `C:\ClinicLabAgent\lab_agent.py` S655.3 — heartbeat every 5 min; a copy of the database every 15 min 07:30–21:30 when its bytes changed (3 h outside), zipped and sent in signed parts; Drive restarted when closed; fast startup off. **Labmate is never written** (A-D264).
+- **Jobs to the lab PC:** signed on manojz, two files into Drive `ToLab\jobs`, the result in `FromLab\results` ~1 min later; a read-only job needs no word; a job that replaces the agent needs his. The S668 jobs (`j_study`, `j_logins`, `j_groups`, `j_inuse2`) are the templates — counts and master data only, never a patient value.
+- **The DTH laptop:** hand-over Sunday 13-Dec; gets the same agent with its own key (`dthpc`); its Labmate is used mainly for the Ayushman sugar bulk entries (his word 07:14).
+
+## 3 · LABMATE AS IT IS — proven on the live data (S664–S668)
+
+1. **A test code** is group + subgroup + test (`G01S01T29`); a package is a G00 TEST row with `profile.Test1..30` members; `resultvalue1.BookingTestCode` = the package billed. Group / subgroup names: `Group`, `subgroup` tables (S668_LABMATE_MASTERS). The item's own `Charge` is the rate of record; PanelRates' nine categories are unnamed.
+2. **The Lab No. restarts at 1 every day**; the 8000-series restarts at 8001 each month; the 7000-series is rare. Labmate's `type` column marks the series (Type1 daily · Type9 8000s · Type8 7000s). **The key is date + series + number.** No gaps, no repeats in 60 days.
+3. **The 7000 / 8000 series = the Ayushman sugar-testing bulk entries** (his word 07:14): Labmate-only, no screen entry, anomalies read from the copies. Ordinary Ayushman admissions sit in the daily series with an IPD number (84 % carry one).
+4. **Company ≠ origin:** collection-centre patients are "1 NKP" with the centre doctor as referrer; the booking-slip number (his ranges) is the origin.
+5. **DTH "balance" is never money due** (Rs 35.6 lakh "open" all-time; Rs 730 collected in 60 days). Payment check = 1 NKP only. Receipts in Labmate are day totals, not per patient; the bill's own receipt / balance columns are the per-patient money.
+6. **Ref. No (`Oth_refno`)** carries the IPD number for Ayushman / IPD cash / TPA in a dozen spellings (IPD-, IPD NO, IPDN …), and for **DTH OPD the DTH receipt number** (R-, RNO — unique per visit, 4 digits). 5 IPD numbers in 60 days sat under two companies (cash → scheme mid-stay). Stays are short (median 5 days).
+7. **Req. No** = the booking-slip box (typed since 08-Dec). **The clinic ID** rides in the name, in brackets or bare at the end (463 patients).
+8. **The activity log (`Lab_moniter`)** holds ~4.5 months (today from 28-Jul); 13 action codes (A new bill · M modified · P printed · DP reprint, to be confirmed · D deleted · RA/DR receipt added/deleted · SR, MR, BR, RM, RD, RC unconfirmed). "Money changed after entry" is normal (A then M); the signal is an **edit after the first print** (79 in 60 days). Reporting = printing (0 min apart).
+9. **Logins:** AAR = the shared staff login (98 %); BHA = Dr Bhawna; MGR = the owner. All 13 bill deletions in the log are under BHA; MGR was used on 3 days (10-Aug, 17-Sep, 29-Oct). Own logins per staff: not now.
+10. **Promised time** is the entry day on 699 of 710 bills — meaningless; "late" is ours to define. Cancellation and the urgent flag are never used; wrong entries are edited or deleted.
+11. **In use:** 232 of 987 tests in the last year (108 used 20+ times); 15 of 90 profiles (CBC 1,692 · LFT 203 · KFT 79 · Lipid 75 · HB-TLC-DLC-ESR 25 · HB-TLC-DLC 24). Duplicates: LFT ×3, KFT ×3, WIDAL ×2, GBP ×2. Saved report texts live in `TestComment` (GBP 9, QBC 4, cultures 5–6 each).
+12. **The day:** ~12 bills; peaks 12:00–15:00 and 19:00–21:00; Saturday double; a camp day = 74 bulk entries.
+
+## 4 · THE RULES OF RECORD — the owner's rulings (S666 §1–§8, S668)
+
+- **Who:** reception = Shivani, Alisha, Shavez · lab = Ranjit, Sukhveer · pathologist desk = Dr Bhawna · entry from outside = DTH lab staff, collection-centre staff · the snapshot = the owner.
+- **Keys:** DTH OPD = booking slip (7700–7799) in Req. No + the DTH receipt number · DTH IPD cash / Ayushman / TPA = the IPD number, no slip per sample · lab counter = slip 8200–8299 · centres = their books (Bhatia 7500 · Mehta 7900 · Anju 8000 · Renuka 8300). Admission books TPA 6601–6700 / Ayushman 7800–7899 are admission slips, taken at discharge against Labmate's tests for that IPD.
+- **Money:** DTH has no money fields anywhere; reception confirms receipt, gives the Lab No., checks payment where there is one (NKP). Never a DTH balance flagged.
+- **The DTH flow (06:48, 07:14, 07:29):** one tap "DTH" → **TPA · Ayushman · IPD cash · OPD**; indoor kinds take the IPD number; OPD takes the receipt number + the booking slip; the day's Lab No. joins. **No camp button** — bulk entries stay in Labmate. Reception gets the DTH slips; what DTH did not enter, reception enters; a **check button** verifies the number (checked, colour, correct in place). Labmate's entry is the third record; mismatches flagged against the physical records; **IPD numbers run in sequence** — out-of-sequence flagged. **"Seen before"**: an IPD number already known shows its samples and kind for a one-tap confirm.
+- **DTH lab staff's app:** the same four taps at DTH, the sample logged before it travels; the DTH laptop may be used; they track DTH reports there.
+- **Monitoring:** a curated **live** monitor of BHA / MGR rows and the relevant AAR actions (edits after print, deletions, receipt changes, 50 %+ discounts, late hours), on a **2-minute push** from the lab PC (decided S668; the 15-minute copy stays as fallback); past data only for misuse analysis. Differences go to his list, never to staff as blame.
+- **Standing:** Labmate never written · no patient data in the cloud workspace or the repository · nothing live rebuilt without his OK · paper registers stay until a month matches · one install for reception + lab, live when he decides · receipt numbers required on DTH paying bills from 01-Nov-2026 only · Screen 4 = ₹2,950 · DTH pays the walk-in card · active-test window 24 months · results into patient history by the clinic ID, later.
+
+## 5 · THE MOCK-UPS — latest versions only
+
+| Screen | Latest | State |
+|---|---|---|
+| **The journey** — reception (slip + Lab No., DTH taps, payment), lab (ready / OK / Not OK), Dr Bhawna, DTH / centre entry, his snapshot | **v5** | the basis for **v6** (next: adds the S666 rules + the S668 study: four DTH buttons, check button, "seen before", no camp, payment NKP only, pending list by age) — **not yet drawn** |
+| The lab staff app (Subah + discharge) | v3.1 | **built, live** (S1198) |
+| The discharge register | v1 | **built, live** (S1194) |
+| The masters page | v2 | **built, live** (S1201) — next change: the "in use" switch with codes and usage (S668_INUSE_TESTS §4) |
+| His day page (K6) | v1 | not built; to be corrected for rule 1 (a DTH doctor's name never makes a bill DTH) |
+| Dr Bhawna's "Report texts" (GBP) | — | to be drawn (S668_INUSE_TESTS §5) |
+| The monitor (logins) | — | to be drawn after the 2-minute push |
+
+```
+https://claude.ai/artifact/46e4jNkwzZgwp2d2vVcKPW
+```
+*(the journey — v3 "the whole journey" and v5 are pages of this one canvas; v6 is drawn on it)*
+```
+https://claude.ai/artifact/YCjGkuJFwXMnkjqmbk9Wdx
+```
+*(the staff app v3.1 — built)*
+```
+https://claude.ai/artifact/9sDniSV5KBFLSwdNs7QqeJ
+```
+*(the discharge register — built)*
+```
+https://claude.ai/artifact/YZL5vc8bP1K15BTm2Gbmut
+```
+*(the masters page v2 — built)*
+```
+https://claude.ai/artifact/F8QX3MEXtcGJkHV7og8tUu
+```
+*(his day page — K6, not built)*
+
+## 6 · THE PLAN AHEAD — in order (each a mock-up for his look, then one kit, then his publish + one server line)
+
+1. **Mock-up v6** — reception + lab + the DTH taps, from §3 and §4. Then the **journey build** (A-D265 + A-D268): reception (Shivani, Alisha, Shavez; their tile — the parent's portal, a PLANNED line) → lab (Ranjit, Sukhveer) → Dr Bhawna → DTH / centre entry (the DTH laptop and phones) → his snapshot → results into patient history by the clinic ID. Replaces `/finance/lab/aaya`; corrects `/finance/lab/slips`.
+2. **The DTH laptop** (Sunday 13-Dec): the proven agent, its own key; its Labmate copied too (K8).
+3. **The 2-minute push** from the lab PC (bills, log, receipts when the file changed) + the server door; then **the curated monitor** (BHA / MGR / relevant AAR; IPD sequence checks).
+4. **The masters page, "in use" switch** — the 232 tests and 15 profiles with codes and usage; duplicates greyed; sub-lines under their parent; the engineer's list from his ticks.
+5. **Dr Bhawna's "Report texts"** — the GBP / QBC / culture texts from `TestComment`, line by line, edit, one tap to WhatsApp; back into Labmate by the staff.
+6. K6 his day page · K7 month reports (DTH statement, 1 NKP month, doctor statements, UPI / cash registers, the balance register without DTH; the Nov + Dec typed sheets as the pilot comparison) · K9 the closing button · the reception tests-and-packages section · his staff-activity page (after own logins, if ever).
+
+**Waiting on others:** Labmate's reply on the 13 log codes (his message sent 10-Dec) · his authority-checklist screenshot (for the monitor) · the DTH laptop (Sunday).
+
+## 7 · OPEN WITH THE OWNER (deferred by him)
+
+Overhead percentages · the recurring ₹550 TPA line · UHID on DTH's statement · the discount-flag limit · the consumables register · the names of PanelRates C1–C9 · own Labmate logins per staff (not now) · who at DTH gets a login, and whether the PDF report reaches the DTH app (later kit).
+
+## 8 · THE PAPERS — where the detail is
+
+| Paper | Holds |
+|---|---|
+| `S666_LAB_FLOW_RULES.md` | every ruling, §1–§8 (the rules of record) |
+| `S668_LABMATE_STUDY.md` | the 60-day study: 16 findings, the lab in numbers |
+| `S668_DTH_FLOW_ANALYSIS.md` | the six points, the logins, the 7000/8000 series, the DTH flows, the not-possible list, the 2-minute push |
+| `S668_LABMATE_MASTERS.md` | the group → subgroup → test hierarchy, the 90 profiles |
+| `S668_INUSE_TESTS.md` | the 232 tests and 15 profiles in use with codes and rates; the masters-page change; the GBP plan |
+| `S664_LABMATE_DATA_FINDINGS.md` | what Labmate holds (results, print times, the log, the shared login) |
+| `S664_RECEPTION_BOOKING_PLAN.md` | the booking slip and reception plan |
+| `S658_NK_BUILD_PLAN_FINAL.md` v1.2 | K1–K9, the rules every kit follows, his rulings of 08-Dec |
+| `S365_NK_LAB_DATA_PLAN_v2.md` | the original data plan (Releases A/B/C, the checks) |
+| Runbook §2N · the History Archive §S657–S666 · the Fault Register §7.400–7.407 | the live state, the closes, the faults |
+| Jobs: `D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S668\study\` | the read-only job templates and their July-copy logs |
+
+*NK_PATHOLOGY_BOOK v1 · S668 · 10-Dec-2026 ~10:2x IST · the NK Pathology chat.*
