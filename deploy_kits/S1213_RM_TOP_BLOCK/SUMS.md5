@@ -1,0 +1,11 @@
+021a3793ad415844fea9c7ea38c80016  KIT_ID.txt
+4ec8a947d95b60d6f114b56216c80560  README.md
+758c79c633b83df1f1cf7a8c00d1106c  TO_PINS.md5
+f5a203f118a38b6210ae1dcf43dd6b1e  block_s1213.py
+019030cff736e74be1da234db689b231  install_S1213_RM_TOP_BLOCK.sh
+6cb08d5673862e0bde39d3ef2121b107  live_s1213.py
+f1c4e76e2082c567c48a214e66999ffc  make_s1213.py
+c29bfbcbfe6f7edf9b1dab2c8fb22ce6  rehearse_s1213.sh
+0c130ac0caf5eb62fd1e495c1cd2ac6b  rm.py
+63ff34d714cf6186893aa2f792699eb6  undo_s1213.sh
+e46150c1b21cf42139d1deecbe3326b4  walk_s1213_app.py
