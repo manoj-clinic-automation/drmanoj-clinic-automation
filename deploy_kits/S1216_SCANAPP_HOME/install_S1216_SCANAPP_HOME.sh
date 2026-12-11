@@ -101,7 +101,8 @@ K1O=$(apy "$REPO/deploy_kits/$K1WALK" --live "$SCR/k3app" --shared "$ROOT/shared
 [ "$K1G" = "$K1WANT" ] && [ "$K1R" = "$K1RED" ] || stop "!! [3/6] S1214's own walk on the new file: $K1G (red: $K1R; expected $K1WANT, red $K1RED) - nothing installed"
 OK_OTHERS="$OK_OTHERS S1214 ok (P17 by design) ."
 for o in "${HOMEW[@]}"; do set -- $o; nm="$1"; wk="$2"; want="${3//_/ }"; reds="$4"
-  out=$(apy "$REPO/deploy_kits/$wk" --live "$SCR/k3app" --shared "$ROOT/shared" --files "$SCR/k3app"); got=$(echo "$out" | grep -E '^(WALK|APP WALK)' | tail -1)
+  bx=""; [ "$nm" = S838 ] && bx="--box"                                 # S838's own install ran it with --box (no node on the box: B6 reads the script there)
+  out=$(apy "$REPO/deploy_kits/$wk" --live "$SCR/k3app" --shared "$ROOT/shared" --files "$SCR/k3app" $bx); got=$(echo "$out" | grep -E '^(WALK|APP WALK)' | tail -1)
   rid=$(echo "$out" | awk '/^RED /{print $2}' | paste -sd, -); [ -n "$rid" ] || rid="-"
   [ "$got" = "$want" ] && [ "$rid" = "$reds" ] || stop "!! [3/6] $nm's own walk on the new files: $got (red: $rid; expected $want, red $reds) - nothing installed"
   OK_OTHERS="$OK_OTHERS $nm ok$([ "$reds" = - ] || echo " ($reds by design)") ."; done
