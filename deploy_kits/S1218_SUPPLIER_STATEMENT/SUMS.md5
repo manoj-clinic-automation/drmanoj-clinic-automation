@@ -1,0 +1,12 @@
+18f63ab130fb7822dfe7a897da9755f6  KIT_ID.txt
+6d5861d647816c3a860ad0c0a27a949e  README.md
+1ef21eb392b674eee8d403bdc4eb46f2  TO_PINS.md5
+9b979a0884f8ee3a10cf729859122178  data_s1218.py
+cb7c60f3b44b496640c7d71454f72259  install_S1218_SUPPLIER_STATEMENT.sh
+5cf27fcda399da094dc60ba0be6d2570  live_s1218.py
+b20a772d51c0b6e52004ac89dd03d62d  make_s1218.py
+079d53e0c010bb894a5d7d91835dc4a4  rehearse_s1218.sh
+f88c1fec1c943348be5093dbab9ca93b  scanapp_home.py
+a65baa9ae8cdf8728a524b467abfd5ff  supplier_statement.py
+a49debf311d5019c8a8603c65d040847  undo_s1218.sh
+d422b84b5cfc3d350d653910ba86872a  walk_s1218_app.py
