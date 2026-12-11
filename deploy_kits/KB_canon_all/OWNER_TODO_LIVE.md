@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S674 close** (the Scan App chat), 11-Dec-2026, evening — the Scan App sections refreshed here (BL Computers' statement live; S1219 next); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S675 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (S1219 live; the R&M quick log next); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S674 close** (the Scan App chat), 11-Dec-2026, evening — the Scan App sections refreshed here (BL Computers' statement live; S1219 next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S673 close** (the Scan App chat), 11-Dec-2026, evening — the Scan App sections refreshed here (the stationery build K1, K2, K4 live; BL Computers next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S671 close** (the Scan App chat), 11-Dec-2026, afternoon — the Scan App sections refreshed here (repairs & upkeep at the top of each machine's page; the stationery build agreed); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S668 close** (the NK Pathology chat), 10-Dec-2026, late morning — the NK Pathology sections refreshed here (the Labmate study done, nothing built; the DTH laptop Sunday; the Labmate codes reply; the authority screenshot; mock-up v6 at 672); the other projects' sections stand as their closes left them
@@ -521,9 +522,9 @@ Mock-up v6 → the reception + lab kit (one install, Opus) → the DTH laptop's 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S674 close (11-Dec, 21:0x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S675 close (12-Dec, 00:1x)
 
-*Detail: `S674_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_675.md` (S1219: the paper's payment, the desk, the place rule, the BL ledger).*
+*Detail: `S675_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_676.md` (the R&M quick log, mock-up v3 FINAL).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -589,12 +590,17 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S674 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S675 close
 
-- **675 (reserved), your word 20:53 — S1219:** the statement's payment = the paper's own (B-0432 filed once under you, Dr MK; never a challan); your own pages by place (Clinic / NK Pathology / Sanjeevni / Home; replaced = R&M of that machine, added = new equipment); '+ another machine' asks the place; the extra UPS battery place out; the BL Computers ledger (bills, statements, payments, balance).
+- **676 (reserved), your 'Looks right' 22:41 — the R&M quick log** (mock-up v3 FINAL, https://claude.ai/artifact/Tu2kt6KQKyGKAzZFkLEKgR): a portal tile for you and Shavez → pick the machine → what was done (ticks) → who did it (name + mobile) → parts and service charge → Cash / UPI → scan or upload → Save; your R&M page reworked (collapsed, machines inline, entries and batch entry from the page).
 - Then **K3 — Sukhveer's screens**; the PCs' details (agents + an About screenshot for three laptops).
 - Waiting on others: the lab's slip / receipt numbers (NK); 'Send from the reception phone' (Sanjeevni's door); the monthly pack reads the paper's payment (the parent).
-- F-2109 · F-2110 · F-2111 · F-2106 · F-1956 · F-2011.
+- F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S675 CLOSE — 12-Dec-2026 (the Scan App project)
+
+- **S1219 (00:07 12-Dec):** B-0432 paid on the paper itself (04-12-2026, Rs 10,350), filed once under My expense — Dr MK, 'nothing due'; 'Where the money went' on the statement (your four figures matched); '+ another machine' asks the place; the Medical PC → Sanjeevni, LAB UPS SMALL 2026 → NK Pathology; the duplicate UPS place retired; the BL Computers ledger.
+- **The R&M quick log designed with you** — three mock-up rounds, v3 FINAL.
 
 ## ✅ DONE AT THE S674 CLOSE — 11-Dec-2026 (the Scan App project)
 
