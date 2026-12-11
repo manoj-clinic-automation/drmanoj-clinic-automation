@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S668 close** (the NK Pathology chat), 10-Dec-2026, late morning — the NK Pathology sections refreshed here (the Labmate study done, nothing built; the DTH laptop Sunday; the Labmate codes reply; the authority screenshot; mock-up v6 at 672); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S671 close** (the Scan App chat), 11-Dec-2026, afternoon — the Scan App sections refreshed here (repairs & upkeep at the top of each machine's page; the stationery build agreed); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S668 close** (the NK Pathology chat), 10-Dec-2026, late morning — the NK Pathology sections refreshed here (the Labmate study done, nothing built; the DTH laptop Sunday; the Labmate codes reply; the authority screenshot; mock-up v6 at 672); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S642 close** (the Scan App chat), 10-Dec-2026, morning — the Scan App sections refreshed here (reception's fuel doors; your fuel & readings table; Aaj / Kal; the table mail; your two notes for 671); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S669 close** (the Sanjeevni chat), 10-Dec-2026, morning — the Sanjeevni sections refreshed here (L.K. settled; Marg's short export to Ram Singh; the medical PC may be shut at closing; session 670 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S667 close** (the Sanjeevni chat), 09-Dec-2026, evening — the Sanjeevni sections refreshed here (kit 8's fold-ins live; the medical PC's Drive road back; session 669 on Opus); the other projects' sections as their closes left them.
@@ -518,9 +519,9 @@ Mock-up v6 → the reception + lab kit (one install, Opus) → the DTH laptop's 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S642 close (10-Dec, 06:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S671 close (11-Dec, 15:3x)
 
-*Detail: `S642_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_671.md` (R&M on the machine's own page; the Stationery stock).*
+*Detail: `S671_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_673.md` (the stationery build — your mock-up of 11-Dec is the specification).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -534,17 +535,7 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 https://followup.dr-manoj.in/scanapp/procroom/month
 ```
 
-**3 · Your vehicles' papers:** on each row, **Add the paper** keeps the paper you hold (check **Valid till**, **Save the date** if it differs); a paper not on the list: **Add it here**; a renewal done: **Done ✓**. Next: the Wagon R's and the Carnival's papers. Your way in: Scan app → Renewals → **Vehicles ›**.
-
-```
-https://followup.dr-manoj.in/scanapp/rm/vehicles
-```
-
-**3a · The vehicles' missing papers and battery, when convenient:** PUC for each vehicle, the Wagon R's papers and the RC rows on your Renewals page; the Vento's battery on the Batteries page.
-
-```
-https://followup.dr-manoj.in/scanapp/renewals
-```
+**3 · Your repairs and reminders** — now at the top of each vehicle's and machine's page (S1213). The Vento's battery, when convenient, on the Batteries page.
 
 ```
 https://followup.dr-manoj.in/scanapp/batteries
@@ -566,12 +557,6 @@ https://followup.dr-manoj.in/scanapp/rm/fuel
 https://followup.dr-manoj.in/scanapp/desk/month#s551switches
 ```
 
-**8 · The opening shelf count and the Fibrecast reorder levels** — Stock now on your Procedure room page, one Save.
-
-```
-https://followup.dr-manoj.in/scanapp/procroom#s637stock
-```
-
 **9 · B-0100** waits on your sorting desk to be placed (a clinic draft):
 
 ```
@@ -586,10 +571,14 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S642 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S671 close
 
-- **671 (reserved), your words of 10-Dec:** (1) a repair or service you enter, and its reminder, shown at the top of that vehicle's / machine's own page — the same setup for every R&M item (your scooty repair of 09-Dec did not show) — mock-up first; (2) the Stationery page: the items list brought up to date, opening and current stock, and Sukhveer's monthly count as one of his monthly tasks — mock-up first.
-- F-1956 · F-2011 (backlog). F-2045 is the parent's (Darpan's monthly vehicle dates → the Renewals rows).
+- **673 (reserved), your OK of 11-Dec 15:30 on https://claude.ai/artifact/XA5FWDLgtbYxWQ7YHMdMJK:** the Stationery stock (numbered, counted, regular; opening stock; your staff sheet's counts as history) → Sukhveer's count, battery care and Monday diesel percent with reminders + your 'Sukhveer's jobs' page → the monthly sets and the demand order to Variety → the scan-app home (five tiles, Sanjeevni scans, the menu in sections).
+- F-2106 (the genset page's 'Spent ₹0' line; '1 months' on Renewals) · F-1956 · F-2011.
+
+## ✅ DONE AT THE S671 CLOSE — 11-Dec-2026 (the Scan App project)
+
+- **Repairs & upkeep** at the top of every vehicle and machine page — your scooty repair of 09-Dec and its next due 09-01-2027 shown, and on Renewals (S1213, 10:38) · the bike's lower-reading message in Devanagari · Yuvika's bills, the Wagon R's and the Carnival's papers, PUC / RC rows and the procedure-room shelf count — done by you.
 
 ## ✅ DONE AT THE S642 CLOSE — 07 → 10-Dec-2026 (the Scan App project)
 
