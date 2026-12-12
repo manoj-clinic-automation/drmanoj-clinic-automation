@@ -1,0 +1,12 @@
+895c5192701d662902178adc1d321f9b  KIT_ID.txt
+36d9daad5e854160a07ff0c438ef3796  README.md
+730818485853b41e8e89710ee54ff821  TO_PINS.md5
+b8ed70b6a31e706ff24becfc111be6b2  install_S1245_STAFF_JOBS_LINES.sh
+f9a85811933df1616d144fae1149dfd4  make_s1245.py
+e6c27e57f94c1e6273b97f264264601c  rehearse_s1245.sh
+85b575a7459fee0f754b815927cf2a15  to/finance/aaj_duties.json
+95eef21a17b78f40bf48140fd3fb5b54  to/finance/aaj_seed.py
+d841c472d8c99034ac15dec4ff5a5258  to/finance/owner_console.py
+3cc836892d06252ed2d710f1379af493  to/portal/portal.py
+cd58f026d1417a87c233d4ffec592e3d  to/portal/tile_grants.json
+6adced4ebc5770921eae7e1e6d89b2f1  walk_s1245.py
