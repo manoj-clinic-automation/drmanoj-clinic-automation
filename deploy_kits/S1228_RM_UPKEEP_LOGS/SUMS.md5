@@ -1,0 +1,11 @@
+8f8a0c8f5335f34085be23e0a48e0198  KIT_ID.txt
+900a63664a1a81cefaaf3e066cc79a4b  README.md
+7053b53b184f1fda1d6d255238ba8fef  TO_PINS.md5
+4b52e553353ceb6194d5539f29e1bc3b  block_s1228.py
+d1743f75e1750daf22f508457e721fd6  install_S1228_RM_UPKEEP_LOGS.sh
+1cd5cbe4afc64546b9315a819b029ecd  live_s1228.py
+bb5900a8600fd57c45fa6e259b7ca2ed  make_s1228.py
+1401cf1ad9f5c2b885f3bf8a71a3413e  rehearse_s1228.sh
+2387c6340c1312dda99f551e519ba5f9  rm.py
+0906d515e09b3477d9fae2adb8b27bb2  undo_s1228.sh
+4c970be60bdd7c5f7f6532597ce331b7  walk_s1228_app.py
