@@ -1,0 +1,11 @@
+88d585e76e861eb87ad47ae72db0380e  KIT_ID.txt
+4547189229f123aad296a71c58de973e  README.md
+dc9ffdb7921d4ab2a77bce2b1e58b38a  TO_PINS.md5
+d57a27c8c75f0bde9c638c08cbc29568  block_s1221.py
+f95d86fb5b9d315c19b5fa210125bbd2  install_S1221_RM_PAGE_BATCH.sh
+4698599b58da30f4fec97a73d03d476b  live_s1221.py
+59bf8793f2050bb23062190f25ec3fa8  make_s1221.py
+2ab10bca8ebda8f91f9f0de1480dbf98  rehearse_s1221.sh
+b7f039f219bbee9bdaf37270313740b0  rm.py
+718bbf62598a67a8f4bf3172d1d5a322  undo_s1221.sh
+98fde0babe9424b0fe486e1b29bba129  walk_s1221_app.py
