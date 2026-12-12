@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S675 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (S1219 live; the R&M quick log next); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S676 close** (the Scan App chat), 12-Dec-2026, morning — the Scan App sections refreshed here (the R&M quick log live; K3 next); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S675 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (S1219 live; the R&M quick log next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S674 close** (the Scan App chat), 11-Dec-2026, evening — the Scan App sections refreshed here (BL Computers' statement live; S1219 next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S673 close** (the Scan App chat), 11-Dec-2026, evening — the Scan App sections refreshed here (the stationery build K1, K2, K4 live; BL Computers next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S671 close** (the Scan App chat), 11-Dec-2026, afternoon — the Scan App sections refreshed here (repairs & upkeep at the top of each machine's page; the stationery build agreed); the other projects' sections stand as their closes left them
@@ -522,14 +523,20 @@ Mock-up v6 → the reception + lab kit (one install, Opus) → the DTH laptop's 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S675 close (12-Dec, 00:1x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S676 close (12-Dec, 09:0x)
 
-*Detail: `S675_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_676.md` (the R&M quick log, mock-up v3 FINAL).*
+*Detail: `S676_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_677.md` (K3 — Sukhveer's screens).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
+```
+
+**1c · The repair & maintenance quick log for Shavez — when you want him to use it:** open 'Log a service' and press **Switch on**; his portal tile appears with it.
+
+```
+https://followup.dr-manoj.in/scanapp/rm/log
 ```
 
 **1b · BL Computers — when convenient:** the warranty months on the 8 lines still blank (the chip on each line).
@@ -590,12 +597,17 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S675 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S676 close
 
-- **676 (reserved), your 'Looks right' 22:41 — the R&M quick log** (mock-up v3 FINAL, https://claude.ai/artifact/Tu2kt6KQKyGKAzZFkLEKgR): a portal tile for you and Shavez → pick the machine → what was done (ticks) → who did it (name + mobile) → parts and service charge → Cash / UPI → scan or upload → Save; your R&M page reworked (collapsed, machines inline, entries and batch entry from the page).
-- Then **K3 — Sukhveer's screens**; the PCs' details (agents + an About screenshot for three laptops).
+- **677 (reserved) — K3, Sukhveer's screens** (mock-up XA5FWDLgtbYxWQ7YHMdMJK FINAL).
+- Then the PCs' details (agents + an About screenshot for three laptops); before the next R&M kit, one consolidation of rm.py (nine blocks).
 - Waiting on others: the lab's slip / receipt numbers (NK); 'Send from the reception phone' (Sanjeevni's door); the monthly pack reads the paper's payment (the parent).
 - F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S676 CLOSE — 12-Dec-2026 (the Scan App project)
+
+- **The repair & maintenance quick log — live** (S1220 – S1228, nine kits, 02:07 → 09:02): the portal tile with its line; 'Log a service' (machine → work → who → parts / service → paid by → Cash / UPI → slip; Back); the R&M page reworked with batch entry (date picker, type to find); 'Job with a bill or estimate' — the simpler form you finalised; Recurring upkeep and Needs attention show the service logs (the scooty's 09-01).
+- **Your machines put right** — lab machines by lab, the X-ray family and IFT / traction under Clinic, the ACs named, UPS units with their batteries, reagent rows off the list.
 
 ## ✅ DONE AT THE S675 CLOSE — 12-Dec-2026 (the Scan App project)
 
