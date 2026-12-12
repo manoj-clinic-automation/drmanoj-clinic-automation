@@ -1,4 +1,7 @@
-# OWNER TO-DO — LIVE · refreshed at the **S670 close** (the Sanjeevni chat), 12-Dec-2026, evening — the Sanjeevni sections refreshed here (six kits live; Darpan's 26-Nov bill; session 680 on Opus: Singhal's number, the order sheets compared); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S679 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (Darpan's vehicles card installed switched off; Saamaan on every slip of today); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S663 close** (the parent, Opus 5.5, full EOS), 12-Dec-2026, night — the parent's sections refreshed here (the board's Issues & ideas box; the Docterz reports tile; Shavez's checklist waits for your FINAL); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S680 close** (the Sanjeevni chat), 12-Dec-2026, night — the Sanjeevni sections refreshed here (Singhal joined; the wrong-chat guard; LINVIZ settled; session 681 on Opus: Gunina and Shivaaz); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S670 close** (the Sanjeevni chat), 12-Dec-2026, evening — the Sanjeevni sections refreshed here (six kits live; Darpan's 26-Nov bill; session 680 on Opus: Singhal's number, the order sheets compared); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S678 close** (the Scan App chat), 12-Dec-2026, evening — the Scan App sections refreshed here (Darpan's vehicles card settled; its build next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S677 close** (the Scan App chat), 12-Dec-2026, evening — the Scan App sections refreshed here (licences on one list, the saamaan desk, the Yuvika order; Darpan's vehicle checks next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S676 close** (the Scan App chat), 12-Dec-2026, morning — the Scan App sections refreshed here (the R&M quick log live; K3 next); the other projects' sections stand as their closes left them
@@ -526,9 +529,15 @@ Mock-up v6 → the reception + lab kit (one install, Opus) → the DTH laptop's 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S678 close (12-Dec, 19:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S679 close (12-Dec, 21:3x)
 
-*Detail: `S678_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_679.md` (build Darpan's 'गाड़ियाँ' card, kit S1239).*
+*Detail: `S679_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_683.md` (Namit's WhatsApp when the pharmacy chat answers; then Sukhveer's screens).*
+
+**0 · Darpan's vehicles card — when you want it live, one tap 'Switch on for Darpan'** (installed switched off; until then nothing changes for Darpan):
+
+```
+https://followup.dr-manoj.in/finance/monthjobs/gaadiyan
+```
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -614,12 +623,18 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S678 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S679 close
 
-- **679 (reserved) — build Darpan's 'गाड़ियाँ' card** (kit S1239; mock-up v4 FINAL HgW88RiUnNPrFeGxXU61VB; plan `03_WORKING_PAPERS\S678\S678_DARPAN_GAADIYAN_PLAN.md`); installed switched off. Then the jobs behind its buttons, the list lines (the parent's files, PLANNED), Namit's WhatsApp (Sanjeevni's answer).
+- **683 (reserved) — Namit's WhatsApp** (scooty / bike insurance, 1 month and 7 days before; no tap) once the pharmacy chat answers messages/scanapp_S678_sanj; the card's fixes if you report any after switching it on.
 - Then K3 — Sukhveer's screens (mock-up XA5FWDLgtbYxWQ7YHMdMJK FINAL); licence alerts on your morning list (the parent's answer); Yuvika's challan matched against the kept order.
 - Then the PCs' details. Waiting on others: the lab's slip / receipt numbers (NK); the monthly pack reads the paper's payment (the parent).
 - F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S679 CLOSE — 12-Dec-2026 (the Scan App project)
+
+- **Darpan's 'गाड़ियाँ' card built and installed, switched off** (S1239 the card · S1240 PUC / service buttons · S1242 the lines on the lists): the month's check (stepney and jack on every car — your 20:24), PUC with his new date, service done + km, repairs; his one line and your console line appear when you switch it on.
+- **Every slip made today carries Saamaan on the slips desk** (S1241) — slip 1719 (B/E fibre slab) had been hidden because Docterz had no procedure line for it.
+- Today's Marg order sheet compared with reception's (handed to the pharmacy chat).
 
 ## ✅ DONE AT THE S678 CLOSE — 12-Dec-2026 (the Scan App project)
 
@@ -913,7 +928,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S645 close (08-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S663 close (12-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -928,6 +943,18 @@ https://claude.ai/artifact/EtwtRpK4nAbmY98KB4yijk
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
+
+**1a82 · SHAVEZ'S MONTH-END CHECKLIST — SAY FINAL ON MOCK-UP v6.** Dates 3 · 5 · 7 · 10 · 15, his words in Devanagari, LATE after the due day, 'आप टैप करेंगे' or 'सिस्टम देखेगा' on every row, the cheque register in the system. I build it on your FINAL.
+
+```
+https://claude.ai/artifact/T2EM9D7nAFHDqco2sbyJeR#artboard-Checklist
+```
+
+**1a83 · THE 26-NOV PHARMACY BILL A005013 — DARPAN CORRECTS ITS PATIENT ID IN MARG (tell him once).** The system already holds it right since your line of 12:04 12-Dec.
+
+**1a81 · DOCTERZ REPORTS TILE — LIVE, NOTHING TO DO.** Last in your Docterz & clinic day folder; it opens the upload page for any Docterz report.
+
+**1a80 · THE ISSUES & IDEAS BOX ON YOUR BOARD — USE IT WHEN SOMETHING COMES UP.** Add as issue / Add as idea; each item shows its project, date, status and my update; every chat reads it when it starts.
 
 **1a79 · THE SYSTEM BOARD KEEPS ITSELF CLEAN — NOTHING TO DO.** Every Sunday night a scheduled task removes finished sessions' lines and old read messages; each session clears its own lines at its close. A board message reaches you only if something is stuck.
 
@@ -1220,6 +1247,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S663 CLOSE — 12-Dec-2026 (the parent, Opus 5.5)
+
+- **Your board** — an Issues & ideas box at the top, newest first; your December messages in it with where each stands.
+- **The Docterz reports tile** — the upload page one tap from your portal; live 16:48 12-Dec.
+- **A wrong patient name** — the ID you reported at 11:55 put right by your one line; the pharmacy chat added the guard.
+- **The reception PC's reinstall kit** — current again on the Clinic PCs page.
 
 ## ✅ DONE AT THE S645 CLOSE — 08-Dec-2026 (the parent, Opus 5.5)
 
@@ -2301,27 +2335,34 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S670 close (12-Dec, 20:xx)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S680 close (12-Dec, 21:3x)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START` — Singhal Agencies' number, then today's order sheets compared.
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — Gunina's and Shivaaz's 10-Dec Marg orders, then the carried items.
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Darpan:** correct the patient ID on the 26-Nov Marg bill (the one typed with a wrong ID).
-4. **Ram Singh / Marg support:** Marg's November bill-wise statement still leaves out four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531); after his fix, November exported once more. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
-5. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
-6. **Amir, next visit:** his list now comes to him on WhatsApp by itself; nothing to forward.
+3. **The Scan App's kit "S1242_GAADIYAN_LINES":** do not run its server line until the Scan App chat renumbers it (it reused S1242).
+4. **Darpan:** correct the patient ID on the 26-Nov Marg bill (the one typed with a wrong ID).
+5. **Ram Singh / Marg support:** Marg's November bill-wise statement still leaves out four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531); after his fix, November exported once more. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
+6. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
 7. **System orders stay on hold** — you will be asked only for the restart.
 8. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S670 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S680 close
 
-1. Singhal Agencies: why Marg's number is not reaching ordering — the cause in one line, then the lasting fix.
-2. Today's Darpan Marg order sheet against the system's — a short table for you.
-3. The PCs page: one line per PC and phone saying whether it is up to date (mock-up first).
-4. Marg online purchase message; Shavez on the medical-offline alert.
+1. Gunina's and Shivaaz's 10-Dec Marg orders missing from reception's cards — the reason in one line (13-Dec copy).
+2. Yuvika's Unison substitute — one question to you.
+3. The bill-desk phantom order (F-2118) into plan v2's order work; LINVIZ's line gone on 15-Dec — checked.
+4. The renewals road for the Scan App; the PCs page; Marg online purchase; Shavez on the medical alert.
 5. Night checks 5 – 7, then kit 6 (16-Dec at the earliest); kit 9; the clean rewrite (step 5) with the purchase reports panel.
+
+## ✅ DONE AT THE S680 CLOSE — 12-Dec-2026 (the Sanjeevni project)
+
+- The Scan App's order-sheet comparison checked against the live record — right but for two small slips.
+- Singhal's order card has its number (your SHINGHAL record joined to Marg's SINGHAL; S1242).
+- LINVIZ settled: came 07-Dec as the new pack; the 11-Dec line is a phantom that drops on 15-Dec.
+- Every chat names its project first and hands back another project's ask (D1374).
 
 ## ✅ DONE AT THE S670 CLOSE — 12-Dec-2026 (the Sanjeevni project)
 
