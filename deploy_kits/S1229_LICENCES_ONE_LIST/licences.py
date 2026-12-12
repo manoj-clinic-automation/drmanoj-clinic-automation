@@ -1,0 +1,913 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""licences.py -- S1229_LICENCES_ONE_LIST (the Scan App, S677, 12-Dec-2026).
+
+THE OWNER'S WORD
+    09:19 (after S676's close): Envirad (biomedical waste agreement) sat in the asset register with no reminder -- every agreement,
+    licence and certificate listed properly with its renewal date, reminders and the renewal flow. 09:38: alerts to him and Shavez,
+    to the vendors by WhatsApp and/or e-mail, the renewal logged when done, a new document uploaded. 10:43: mock-up
+    https://claude.ai/artifact/HERDuX2LXX9BLbjJCxiFW4 FINAL (boards 1-4); Nagar Nigam valid till 31-03-2027; Envirad two rows
+    (NK Pathology 31-12-2026, Clinic 31-03-2027); Marg ERP licence valid till 03-12-2027 under Sanjeevni; AERB, fire NOC and the
+    pollution board not needed; GST and the drug licence -- he will add their papers.
+
+WHAT IT IS
+    A part of the asset app, mounted from scanapp_home.py's init (one guarded block, after S1218's): if this file is absent or cannot
+    load, the app runs exactly as before. It edits no other file. ONE date per licence: the renewals list's own row (renewal_item,
+    renewals_one.py) -- this page is a view of those rows with what a licence needs beside them. At mount it re-binds, as S1216 does:
+      renewals_one.GROUPS        + 'Sanjeevni' (the medical store's licences)
+      renewals_one.renew_item    the licence's settings follow it to the next period (a Done on /renewals too)
+      the /renewals page's top   + one link 'Licences & agreements ›'
+      sorting_desk._s838_parts   Go to: 'Licences & agreements' in group 4 (Machines & renewals)
+    Its pages (the /scanapp prefix is added by the app's middleware): the owner always; a manager (Shavez) only while the switch
+    lic.on is ON (absent = OFF; the owner's button at the foot of the list); a manager never sees Personal or Vehicle rows.
+      GET  /licences                       the list (board 1): by place, collapsible; papers still to add; Shavez's switch
+      GET  /licences/<id>                  one licence (board 2): the date, the issuer, the paper, who is reminded, the vendor message,
+                                           Renewed ✓ (renewed on, new valid till, paid, paid from, paper now / to come), history
+      POST /licences/<id>/settings         who is reminded, remind before, the issuer, the vendor message (off / on my tap / automatic)
+      POST /licences/<id>/ask              ask the vendor now: WhatsApp (the tapping phone's own wa.me) or e-mail (mailto) -- logged
+      POST /licences/<id>/renewed          renewals_one.done_item + the day it was renewed + the account; then the new period's page
+      GET|POST /licences/add               add a licence / agreement (board 3) -- the paper (file / scan / a scanned paper), dates, who
+      POST /licences/switch                the owner: Shavez's switch
+WHERE IT WRITES
+    renewal_item / renewal_done / renewal_paper only through renewals_one's own functions (add_item, done_item, fix_expiry, add_paper,
+    keep_paper); its own tables (additive, made at mount): lic_meta (one row per open licence: issuer, asset, vendor, who is
+    reminded, the vendor message), lic_event (its history: added, settings, asked, renewed), lic_pending (a licence still without a
+    date or a paper), lic_done_acct (the account a renewal was paid from). Never deletes a row.
+NOT YET (the next kits of plan S677): the push to his phone and Shavez's (the parent's), the line on Shavez's morning list, the
+    automatic vendor message from the reception phone (Sanjeevni's queue). Until then: the 08:42 renewals mail and 'Ask now'.
+THE DATA STEP (installer, once, guarded): heal_s1229(db) -- his 10:43 answers applied; a second run changes nothing.
+"""
+import datetime
+import re
+import sqlite3
+import sys
+import urllib.parse
+
+from flask import abort, g, redirect, render_template_string, request, url_for
+
+VERSION = "S1229"
+SWITCH = "lic.on"
+AR = None
+RN = None
+MOUNTED = False
+TODAY = None
+OLD = {}
+WHO_STEP = "S1229 (his word 10:43 12-Dec)"
+PLACES = (("Clinic", "Dr Manoj Clinic"), ("NK Pathology", "NK Pathology"), ("Civic", "Civic (Nagar Nigam)"), ("Sanjeevni", "Sanjeevni"))
+ADD_PLACES = ("Clinic", "NK Pathology", "Sanjeevni", "Civic", "Personal")
+SUBS = re.compile(r"docterz|myoperator|hostinger|webuzo|godaddy|domain|\bvps\b|subscription|\bserver\b|claude|\bemr\b", re.I)
+SKIP = re.compile(r"\bservice\b", re.I)
+REMIND = (30, 45, 60, 90)
+ACCOUNTS = ("Clinic account", "NK account", "Sanjeevni account", "Dr MK", "Cash")
+VMODES = (("off", "Off"), ("tap", "On my tap"), ("auto", "Automatic"))
+CLINIC = "Dr Manoj Agarwal Clinic, Bareilly"
+DDL = (
+    """CREATE TABLE IF NOT EXISTS lic_meta(
+         item_id INTEGER PRIMARY KEY, kind TEXT NOT NULL DEFAULT 'licence', asset_id INTEGER, vendor_id INTEGER,
+         issuer TEXT NOT NULL DEFAULT '', remind_mk INTEGER NOT NULL DEFAULT 1, remind_sh INTEGER NOT NULL DEFAULT 1,
+         vmode TEXT NOT NULL DEFAULT 'off', v_wa INTEGER NOT NULL DEFAULT 1, v_em INTEGER NOT NULL DEFAULT 1,
+         updated_at TEXT NOT NULL DEFAULT '', updated_by TEXT NOT NULL DEFAULT '')""",
+    """CREATE TABLE IF NOT EXISTS lic_event(
+         id INTEGER PRIMARY KEY, item_id INTEGER NOT NULL, at TEXT NOT NULL, what TEXT NOT NULL, channel TEXT NOT NULL DEFAULT '',
+         by_whom TEXT NOT NULL DEFAULT '', text TEXT NOT NULL DEFAULT '')""",
+    "CREATE INDEX IF NOT EXISTS lic_event_item ON lic_event(item_id, id)",
+    """CREATE TABLE IF NOT EXISTS lic_pending(
+         id INTEGER PRIMARY KEY, what TEXT NOT NULL UNIQUE, grp TEXT NOT NULL DEFAULT '', asset_id INTEGER, issuer TEXT NOT NULL DEFAULT '',
+         note TEXT NOT NULL DEFAULT '', item_id INTEGER, created_at TEXT NOT NULL, closed_at TEXT)""",
+    """CREATE TABLE IF NOT EXISTS lic_done_acct(done_id INTEGER PRIMARY KEY, account TEXT NOT NULL)""",
+)
+TABLES = ("lic_meta", "lic_event", "lic_pending", "lic_done_acct")
+
+
+# ------------------------------------------------------------------------------------------------------------- small helpers
+def today():
+    if TODAY:
+        return datetime.date.fromisoformat(TODAY)
+    return RN.today() if RN is not None else datetime.date.today()
+
+
+def now_s():
+    return RN.now_s() if RN is not None else datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def esc(s):
+    return (str(s if s is not None else "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;").replace("'", "&#39;"))
+
+
+def dmy(iso):
+    try:
+        return datetime.date.fromisoformat(str(iso)[:10]).strftime("%d-%m-%Y")
+    except (TypeError, ValueError):
+        return str(iso or "")
+
+
+def to_iso(s):
+    """'2027-03-31' or '31-03-2027' / '31/03/2027' -> '2027-03-31'; '' when not a date."""
+    s = str(s or "").strip()
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", s)
+    if not m:
+        m2 = re.fullmatch(r"(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})", s)
+        if not m2:
+            return ""
+        s = "%s-%02d-%02d" % (m2.group(3), int(m2.group(2)), int(m2.group(1)))
+    try:
+        return datetime.date.fromisoformat(s).isoformat()
+    except ValueError:
+        return ""
+
+
+def add_months(iso, n):
+    d = datetime.date.fromisoformat(iso)
+    y, m = divmod(d.month - 1 + int(n or 0), 12)
+    for day in (d.day, 30, 29, 28):
+        try:
+            return datetime.date(d.year + y, m + 1, day).isoformat()
+        except ValueError:
+            continue
+    return iso
+
+
+def days_word(d):
+    if d < 0:
+        return "%d day%s over" % (-d, "" if d == -1 else "s")
+    if d == 0:
+        return "today"
+    if d > 400:
+        return "%d years" % round(d / 365.0) if d > 700 else "%d days" % d
+    return "%d day%s" % (d, "" if d == 1 else "s")
+
+
+def _who():
+    try:
+        return g.user["display_name"] or g.user["username"]
+    except Exception:                                                # noqa: BLE001
+        return ""
+
+
+def _role():
+    try:
+        return AR._s559_role(g.user)
+    except Exception:                                                # noqa: BLE001
+        return ""
+
+
+def _setting(db, key):
+    try:
+        r = db.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+        return r[0] if r else None
+    except sqlite3.Error:
+        return None
+
+
+def switch_on(db):
+    return (_setting(db, SWITCH) or "").strip().lower() in ("1", "on", "yes", "true")
+
+
+def may_use(db, role):
+    return role == "owner" or (role == "manager" and switch_on(db))
+
+
+def ensure(db):
+    for s in DDL:
+        db.execute(s)
+    db.commit()
+
+
+def ensure_path(path):
+    c = sqlite3.connect(path, timeout=30)
+    try:
+        ensure(c)
+    finally:
+        c.close()
+
+
+def event(db, item_id, what, channel="", text="", who=""):
+    db.execute("INSERT INTO lic_event(item_id, at, what, channel, by_whom, text) VALUES(?,?,?,?,?,?)",
+               (item_id, now_s(), what, channel, who or "", str(text or "")[:400]))
+
+
+def vendor_of(db, vid):
+    if not vid:
+        return None
+    return db.execute("SELECT * FROM vendors WHERE id=?", (vid,)).fetchone()
+
+
+def vendor_by_name(db, name):
+    n = str(name or "").strip()
+    if not n:
+        return None
+    rows = db.execute("SELECT * FROM vendors WHERE LOWER(TRIM(name))=LOWER(?)", (n,)).fetchall()
+    return rows[0] if len(rows) == 1 else None
+
+
+def wa_digits(phone):
+    d = re.sub(r"\D", "", str(phone or ""))
+    if len(d) == 10:
+        d = "91" + d
+    return d if len(d) >= 11 else ""
+
+
+def email_of(v):
+    e = str((v["email"] if v is not None else "") or "").strip()
+    return e if re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", e) else ""
+
+
+# ------------------------------------------------------------------------------------------------------------- the data
+def meta(db, r):
+    """The licence's settings: its lic_meta row, else the defaults (nothing is written by reading)."""
+    m = db.execute("SELECT * FROM lic_meta WHERE item_id=?", (r["id"],)).fetchone()
+    if m is not None:
+        return dict(m)
+    return {"item_id": r["id"], "kind": "subscription" if SUBS.search(r["what"] or "") else "licence", "asset_id": None,
+            "vendor_id": None, "issuer": "", "remind_mk": 1, "remind_sh": 0 if r["grp"] in RN.OWNER_ONLY else 1,
+            "vmode": "off", "v_wa": 1, "v_em": 1, "updated_at": "", "updated_by": ""}
+
+
+def put_meta(db, item_id, **kw):
+    r = db.execute("SELECT * FROM renewal_item WHERE id=?", (item_id,)).fetchone()
+    m = meta(db, r)
+    m.update(kw)
+    m["item_id"] = item_id
+    cols = ("item_id", "kind", "asset_id", "vendor_id", "issuer", "remind_mk", "remind_sh", "vmode", "v_wa", "v_em", "updated_at", "updated_by")
+    m["updated_at"] = now_s()
+    db.execute("INSERT OR REPLACE INTO lic_meta(%s) VALUES(%s)" % (",".join(cols), ",".join("?" * len(cols))), tuple(m.get(c) for c in cols))
+
+
+def carry(db, old_id, new_id):
+    """The settings follow the licence to its next period (renew_item made new_id from old_id)."""
+    m = db.execute("SELECT * FROM lic_meta WHERE item_id=?", (old_id,)).fetchone()
+    if m is not None and db.execute("SELECT 1 FROM lic_meta WHERE item_id=?", (new_id,)).fetchone() is None:
+        d = dict(m)
+        d["item_id"] = new_id
+        db.execute("INSERT INTO lic_meta(%s) VALUES(%s)" % (",".join(d), ",".join("?" * len(d))), tuple(d.values()))
+
+
+def is_licence(db, r, role):
+    if r["grp"] not in RN.groups_for(role):
+        return False
+    if db.execute("SELECT 1 FROM lic_meta WHERE item_id=?", (r["id"],)).fetchone():
+        return True
+    if r["grp"] not in dict(PLACES):
+        return False
+    return (r["source"] or "") != "rm" and not SKIP.search(r["what"] or "")
+
+
+def paper_state(db, r, m):
+    """('kept', href) | ('asset', href) | ('', '')."""
+    p = RN.paper_of(db, r["id"])
+    if p is not None:
+        try:
+            return "kept", url_for("s1130_paper_file", pid=p["id"])
+        except Exception:                                            # noqa: BLE001
+            return "kept", ""
+    if m.get("asset_id"):
+        a = db.execute("SELECT id FROM attachments WHERE entity='asset' AND entity_id=? ORDER BY id DESC LIMIT 1", (m["asset_id"],)).fetchone()
+        if a is not None:
+            return "asset", url_for("asset_view", aid=m["asset_id"]) if "asset_view" in AR.app.view_functions else ""
+    return "", ""
+
+
+def row_view(db, r):
+    m = meta(db, r)
+    d = RN.days_left(r["expires_on"], today())
+    st = "red" if d <= 30 else ("amber" if d <= int(r["remind_days"] or 45) else "")      # board 1: inside 30 days red
+    ps, phref = paper_state(db, r, m)
+    v = vendor_of(db, m.get("vendor_id"))
+    by = (v["name"] if v is not None else "") or m.get("issuer") or ""
+    vm = dict(VMODES).get(m.get("vmode") or "off", "Off")
+    if (m.get("vmode") or "off") != "off":
+        ch = [w for k, w in (("v_wa", "WhatsApp"), ("v_em", "e-mail")) if m.get(k)]
+        vm += (" · " + " + ".join(ch)) if ch else ""
+    return {"id": r["id"], "what": r["what"], "grp": r["grp"], "by": by, "till": dmy(r["expires_on"]), "days": d,
+            "left": days_word(d), "state": st or "", "paper": {"kept": "✓ kept", "asset": "scan on the asset"}.get(ps, "missing"),
+            "paper_href": phref, "msg": vm, "kind": m["kind"], "remind": int(r["remind_days"] or 45)}
+
+
+def licences(db, role):
+    out = []
+    for r in db.execute("SELECT * FROM renewal_item WHERE closed=0 ORDER BY expires_on, what").fetchall():
+        if is_licence(db, r, role):
+            out.append(row_view(db, r))
+    return out
+
+
+def pending(db, role):
+    gs = set(RN.groups_for(role)) | {""}
+    return [dict(p) for p in db.execute("SELECT * FROM lic_pending WHERE closed_at IS NULL ORDER BY id").fetchall() if p["grp"] in gs]
+
+
+def history(db, r):
+    """The licence's earlier periods (newest first) and its events, for the page."""
+    periods, cur = [], r["id"]
+    for _ in range(40):
+        p = db.execute("SELECT * FROM renewal_item WHERE replaced_by=? ORDER BY id DESC LIMIT 1", (cur,)).fetchone()
+        if p is None:
+            break
+        dn = db.execute("SELECT d.*, a.account FROM renewal_done d LEFT JOIN lic_done_acct a ON a.done_id=d.id WHERE d.item_id=? "
+                        "ORDER BY d.id DESC LIMIT 1", (p["id"],)).fetchone()
+        pp = RN.paper_of(db, p["id"])
+        periods.append({"till": dmy(p["expires_on"]), "renewed": dmy(p["renewed_on"]) if p["renewed_on"] else "",
+                        "paid": ("Rs %s" % _inr(dn["paid"])) if dn is not None and dn["paid"] not in (None, "") else "",
+                        "account": (dn["account"] or "") if dn is not None else "",
+                        "paper": url_for("s1130_paper_file", pid=pp["id"]) if pp is not None else ""})
+        cur = p["id"]
+    ids = [r["id"]] + [x for x in _chain_ids(db, r["id"])]
+    evs = db.execute("SELECT * FROM lic_event WHERE item_id IN (%s) ORDER BY id DESC LIMIT 40" % ",".join("?" * len(ids)), ids).fetchall()
+    events = [{"at": dmy(e["at"][:10]) + " " + e["at"][11:16], "line": _ev_line(e)} for e in evs]
+    return periods, events
+
+
+def _chain_ids(db, item_id):
+    out, cur = [], item_id
+    for _ in range(40):
+        p = db.execute("SELECT id FROM renewal_item WHERE replaced_by=? ORDER BY id DESC LIMIT 1", (cur,)).fetchone()
+        if p is None:
+            break
+        out.append(p["id"])
+        cur = p["id"]
+    return out
+
+
+def _ev_line(e):
+    by = (" · by %s" % e["by_whom"]) if e["by_whom"] else ""
+    w = e["what"]
+    if w == "asked":
+        return "asked the vendor (%s)%s" % ({"wa": "WhatsApp", "em": "e-mail"}.get(e["channel"], e["channel"]), by)
+    if w == "renewed":
+        return "renewed — %s%s" % (e["text"], by)
+    if w == "settings":
+        return "settings changed — %s%s" % (e["text"], by)
+    if w == "added":
+        return "added to the list%s" % by
+    return "%s %s%s" % (w, e["text"], by)
+
+
+def _inr(x):
+    try:
+        v = int(round(float(x)))
+    except (TypeError, ValueError):
+        return str(x or "")
+    s = "%d" % v
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        parts = []
+        while len(head) > 2:
+            parts.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            parts.insert(0, head)
+        s = ",".join(parts) + "," + tail
+    return s
+
+
+def ask_text(r, v, who):
+    what = r["what"]
+    till = dmy(r["expires_on"])
+    wa = ("Namaste, this is %s. Our %s is valid till %s. Please send the renewal and the new certificate. — %s, the clinic"
+          % (CLINIC, what, till, who or "Dr Manoj Agarwal"))
+    subj = "Renewal — %s (valid till %s)" % (what, till)
+    body = ("Dear %s team,\n\nOur %s ends on %s. Kindly share the renewal amount and the new certificate.\n\nRegards,\n%s"
+            % ((v["name"] if v is not None else "") or "", what, till, CLINIC))
+    return wa, subj, body
+
+
+# ------------------------------------------------------------------------------------------------------------- the data step
+def heal_s1229(db, dry=False):
+    """His 10:43 answers applied, once (a second run changes nothing). Returns (changes, lines). No commit."""
+    lines, n = [], 0
+    who = WHO_STEP
+
+    def one(sql, args=()):
+        rows = db.execute(sql, args).fetchall()
+        return rows[0] if len(rows) == 1 else None
+
+    def ent_asset(name_like, ent_like):
+        return one("SELECT a.* FROM assets a LEFT JOIN entities e ON e.id=a.entity_id WHERE a.category='Document / Licence' "
+                   "AND LOWER(a.name) LIKE ? AND LOWER(COALESCE(e.name,'')) LIKE ?", (name_like, ent_like))
+
+    def resolve_asset_dates(a):
+        c = 0
+        if a is not None:
+            c = db.execute("UPDATE expiries SET resolved=1 WHERE entity='asset' AND entity_id=? AND resolved=0", (a["id"],)).rowcount
+        return c
+
+    env = one("SELECT * FROM vendors WHERE UPPER(name) LIKE 'ENVIRAD MEDICARE%'")
+    fuj = one("SELECT * FROM vendors WHERE UPPER(name) LIKE 'FUJIFILM INDIA%'")
+    # 1 . Nagar Nigam -- valid till 31-03-2027 (both), each linked to its asset, the asset's own date retired
+    for place, el in (("Clinic", "%clinic%"), ("NK Pathology", "%nk%")):
+        r = one("SELECT * FROM renewal_item WHERE closed=0 AND LOWER(what) LIKE 'nagar nigam renewal%' AND LOWER(what) LIKE ?",
+                ("%clinic%" if place == "Clinic" else "%nk%",))
+        a = ent_asset("nagar nigam%", el)
+        if r is None:
+            lines.append("  nagar nigam %s: the renewal row NOT FOUND exactly once" % place)
+            continue
+        ch = 0
+        if r["expires_on"] != "2027-03-31":
+            if not dry:
+                RN.fix_expiry(db, r["id"], "2027-03-31", who=who)
+            ch += 1
+        if db.execute("SELECT 1 FROM lic_meta WHERE item_id=?", (r["id"],)).fetchone() is None:
+            if not dry:
+                put_meta(db, r["id"], kind="licence", asset_id=a["id"] if a is not None else None, issuer="Nagar Nigam", vmode="off",
+                         updated_by=who)
+            ch += 1
+        ch += resolve_asset_dates(a) if not dry else 0
+        n += ch
+        lines.append("  nagar nigam %s: valid till 31-03-2027, the asset %s (%d change%s)"
+                     % (place, "linked" if a is not None else "NOT FOUND", ch, "" if ch == 1 else "s"))
+    # 2 . Envirad -- the one 'x2' row becomes two: NK Pathology 31-12-2026, Clinic 31-03-2027
+    x2 = one("SELECT * FROM renewal_item WHERE closed=0 AND LOWER(what) LIKE 'biomedical waste authori%'")
+    if x2 is not None:
+        if not dry:
+            db.execute("UPDATE renewal_item SET closed=1, closed_at=?, note=TRIM(note || ' -- S1229: split into two rows (Clinic, NK "
+                       "Pathology), his word 12-Dec') WHERE id=? AND closed=0", (now_s(), x2["id"]))
+            db.execute("DELETE FROM renewal_nag WHERE item_id=?", (x2["id"],))
+        n += 1
+        lines.append("  biomedical waste: the one row for both places closed (kept as history)")
+    for place, el, till in (("NK Pathology", "%nk%", "2026-12-31"), ("Clinic", "%clinic%", "2027-03-31")):
+        a = ent_asset("envirad%", el)
+        what = "Biomedical waste agreement — %s (Envirad)" % place
+        have = one("SELECT r.* FROM renewal_item r WHERE r.closed=0 AND r.what=?", (what,))
+        if have is None:
+            if not dry:
+                iid = RN.add_item(db, what, place, till, remind_days=30, every_months=12, source="licences", who=who)
+                put_meta(db, iid, kind="licence", asset_id=a["id"] if a is not None else None, vendor_id=env["id"] if env is not None else None,
+                         issuer=env["name"] if env is not None else "Envirad", remind_mk=1, remind_sh=1, vmode="tap", v_wa=1, v_em=1,
+                         updated_by=who)
+                event(db, iid, "added", who=who)
+            n += 1
+            n += resolve_asset_dates(a) if not dry else 0
+            lines.append("  biomedical waste %s: valid till %s, Envirad, the asset %s" % (place, dmy(till), "linked" if a is not None else "NOT FOUND"))
+        else:
+            lines.append("  biomedical waste %s: already there" % place)
+    # 3 . Marg ERP licence -- Sanjeevni, valid till 03-12-2027
+    mg = one("SELECT * FROM renewal_item WHERE closed=0 AND LOWER(what) LIKE 'marg erp licen%'")
+    if mg is None:
+        lines.append("  marg: the row NOT FOUND exactly once")
+    else:
+        ch = 0
+        if mg["grp"] != "Sanjeevni":
+            if not dry:
+                db.execute("UPDATE renewal_item SET grp='Sanjeevni' WHERE id=? AND closed=0", (mg["id"],))
+            ch += 1
+        if mg["expires_on"] != "2027-12-03":
+            if not dry:
+                RN.fix_expiry(db, mg["id"], "2027-12-03", who=who)
+            ch += 1
+        if db.execute("SELECT 1 FROM lic_meta WHERE item_id=?", (mg["id"],)).fetchone() is None:
+            if not dry:
+                put_meta(db, mg["id"], kind="licence", issuer="Marg", vmode="off", updated_by=who)
+            ch += 1
+        n += ch
+        lines.append("  marg ERP licence: Sanjeevni, valid till 03-12-2027 (%d change%s)" % (ch, "" if ch == 1 else "s"))
+    # 4 . the two vendor doubles: the assets point at the full name; the double is marked, never deleted
+    for short, main in (("Envirad", env), ("Fujifilm", fuj)):
+        dup = one("SELECT * FROM vendors WHERE LOWER(TRIM(name))=LOWER(?)", (short,))
+        if main is None or dup is None:
+            lines.append("  vendor %s: nothing to merge" % short)
+            continue
+        c = db.execute("SELECT COUNT(*) FROM assets WHERE TRIM(vendor)=?", (dup["name"],)).fetchone()[0]
+        mark = "merged into %s (S1229)" % main["name"]
+        c2 = 0 if mark in (dup["notes"] or "") else 1
+        c3 = db.execute("SELECT COUNT(*) FROM vendor_contacts WHERE vendor_id=?", (dup["id"],)).fetchone()[0]
+        if not dry:
+            db.execute("UPDATE assets SET vendor=? WHERE TRIM(vendor)=?", (main["name"], dup["name"]))
+            db.execute("UPDATE vendor_contacts SET vendor_id=? WHERE vendor_id=?", (main["id"], dup["id"]))
+            if c2:
+                db.execute("UPDATE vendors SET notes=TRIM(COALESCE(notes,'') || ' ' || ?) WHERE id=?", (mark, dup["id"]))
+        n += c + c2 + c3
+        lines.append("  vendor %s -> %s: %d asset%s, %d contact%s moved%s" % (short, main["name"], c, "" if c == 1 else "s", c3,
+                                                                                "" if c3 == 1 else "s", ", the double marked" if c2 else ""))
+    # 5 . papers he will add (no date yet)
+    lab_nk = one("SELECT * FROM assets WHERE LOWER(name) LIKE '%labmate%' AND LOWER(name) LIKE '%lab pc%'")
+    lab_dth = one("SELECT * FROM assets WHERE LOWER(name) LIKE '%labmate%' AND LOWER(name) LIKE '%dth%'")
+    for what, grp, a, issuer, note in (("Labmate ERP licence — lab PC (under AMC)", "NK Pathology", lab_nk, "Labmate", "details to come"),
+                                        ("Labmate ERP licence — DTH laptop", "NK Pathology", lab_dth, "Labmate", "details to come"),
+                                        ("Drug licence", "Sanjeevni", None, "", "he will add the paper"),
+                                        ("GST registration", "", None, "", "he will add the paper; the place is chosen when added")):
+        if db.execute("SELECT 1 FROM lic_pending WHERE what=?", (what,)).fetchone() is None:
+            if not dry:
+                db.execute("INSERT INTO lic_pending(what, grp, asset_id, issuer, note, created_at) VALUES(?,?,?,?,?,?)",
+                           (what, grp, a["id"] if a is not None else None, issuer, note, now_s()))
+            n += 1
+            lines.append("  to add: %s" % what)
+    lines.append("DATA: %d change%s%s" % (n, "" if n == 1 else "s", " (dry)" if dry else ""))
+    return n, lines
+
+
+# ------------------------------------------------------------------------------------------------------------- the pages
+STYLE = """<style>
+.s1229{max-width:960px;margin:0 auto;font-size:15px}
+.s1229 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.s1229 h2{margin:0}.s1229 .m{color:#5A5A5A;font-size:13px}
+.s1229 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.s1229 .chip{border-radius:999px;padding:6px 12px;font-size:13px;background:#fff;border:1px solid #C9CFCF}
+.s1229 .chip.red{background:#FDECEC;color:#8A0016;border-color:#F2C4C4;font-weight:600}.s1229 .chip.amber{background:#FFF4E5;color:#8A4B00;border-color:#F0D3A6;font-weight:600}
+.s1229 details.grp,.s1229 .box{background:#fff;border:1px solid #DDE2E2;border-radius:12px;margin:0 0 12px}
+.s1229 details.grp>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;min-height:24px}
+.s1229 table{width:100%;border-collapse:collapse;font-size:14px}.s1229 th{text-align:left;font-size:12px;color:#5A5A5A;font-weight:600;padding:6px 14px;border-top:1px solid #EEF1F1}
+.s1229 td{padding:9px 14px;border-top:1px solid #EEF1F1;vertical-align:top}.s1229 tr.red td{background:#FDF5F5}
+.s1229 .d-red{color:#8A0016;font-weight:700}.s1229 .d-amber{color:#8A4B00;font-weight:700}
+.s1229 .box{padding:12px 14px}.s1229 .btn{display:inline-block;background:#0B5F5F;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;min-height:24px}
+.s1229 .btn.ghost{background:#fff;color:#0B5F5F;border:1px solid #0B5F5F}.s1229 .btn.small{padding:6px 10px;font-size:13px}
+.s1229 label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;margin:0 0 10px}
+.s1229 input[type=text],.s1229 input[type=date],.s1229 select{font:inherit;padding:8px 10px;border:1px solid #C9CFCF;border-radius:8px;min-height:24px;max-width:420px}
+.s1229 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.s1229 .opt{font-weight:400;flex-direction:row;align-items:center;gap:6px;margin:0}
+.s1229 .big{border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+.s1229 .err{background:#FDECEC;color:#8A0016;border-radius:10px;padding:10px 12px;margin:0 0 12px}
+</style>"""
+
+LIST_TPL = STYLE + """<div class=s1229>
+<div class=hd><div><h2>Licences &amp; agreements</h2><div class=m>Every licence, agreement, certificate and contract — one list, one date each (the renewals list's own row)</div></div>
+<a class=btn href="{{url_for('s1229_add')}}">+ Add new</a></div>
+<div class=chips>{% if n_red %}<span class="chip red">{{n_red}} due inside 30 days or over</span>{% endif %}{% if n_amber %}<span class="chip amber">{{n_amber}} inside their reminder time</span>{% endif %}
+{% if pend %}<span class=chip>{{pend|length}} still to add</span>{% endif %}<span class=chip>{{n_nopaper}} without the current paper</span></div>
+{% if pend %}<div class=box id=s1229pend><b>Still to add — a paper or a date</b>
+{% for p in pend %}<div class=row style="justify-content:space-between;border-top:1px solid #EEF1F1;padding:8px 0;margin-top:6px"><span>{{p.what}}{% if p.grp %} <span class=m>· {{p.grp}}</span>{% endif %}{% if p.note %} <span class=m>· {{p.note}}</span>{% endif %}</span>
+<a class="btn small ghost" href="{{url_for('s1229_add', pending=p.id)}}">Add it</a></div>{% endfor %}</div>{% endif %}
+{% for g in groups %}<details class=grp {{'open' if g.open}} id="s1229g{{loop.index}}"><summary>{{g.name}} <span class=m>({{g.rows|length}})</span></summary>
+<div style="overflow-x:auto"><table><tr><th style="width:34%">What</th><th style="width:20%">Issued by</th><th style="width:16%">Valid till</th><th style="width:12%">Paper</th><th style="width:18%">Vendor message</th></tr>
+{% for r in g.rows %}<tr class="{{'red' if r.state=='red'}}"><td><a href="{{url_for('s1229_item', item_id=r.id)}}" style="font-weight:600">{{r.what}}</a></td><td>{{r.by}}</td>
+<td><span class="{{'d-red' if r.state=='red' else ('d-amber' if r.state=='amber' else '')}}">{{r.till}}</span><div class=m>{{r.left}}</div></td>
+<td>{% if r.paper_href %}<a href="{{r.paper_href}}">{{r.paper}}</a>{% else %}{{r.paper}}{% endif %}</td><td class=m>{{r.msg}}</td></tr>{% endfor %}
+</table></div></details>{% endfor %}
+{% if not groups %}<div class=box>Nothing on the list yet.</div>{% endif %}
+<div class=m style="margin:4px 0 10px">Shavez sees Clinic, NK Pathology, Civic and Sanjeevni; your personal papers and the vehicles stay yours alone (Vehicles: Repair &amp; maintenance → Vehicles). Reminders today: the 08:42 renewals mail; the phone and Shavez's morning list come with the next step.</div>
+{% if is_owner %}<form method=post action="{{url_for('s1229_switch')}}" class=box id=s1229sw><b>Shavez sees this page:</b> {{'ON' if sw else 'OFF'}}
+<button class="btn small {{'ghost' if sw}}" name=on value="{{'0' if sw else '1'}}">{{'Switch off' if sw else 'Switch on'}}</button></form>{% endif %}
+</div>"""
+
+ITEM_TPL = STYLE + """<div class=s1229>
+<div class=m><a href="{{url_for('s1229_list')}}">‹ Licences &amp; agreements</a></div>
+<h2 style="margin:4px 0 10px">{{r.what}} <span class=m style="font-weight:400">· {{r.grp}}</span></h2>
+{% if msg %}<div class=err>{{msg}}</div>{% endif %}
+<div class=big style="background:{{'#FDECEC' if v.state=='red' else ('#FFF4E5' if v.state=='amber' else '#EEF5F5')}}"><div><div class=m>Valid till</div><b style="font-size:20px">{{v.till}}</b></div><b>{{v.left}}</b></div>
+<div class=box><div><span class=m>Issued by</span> · <b>{{v.by or '—'}}</b>{% if vend %} <span class=m>· phone {{'✓' if wa else '✗'}} · e-mail {{'✓' if em else '✗'}} (from the Vendors page)</span>{% endif %}</div>
+<div><span class=m>Number</span> · {{('…' + r.last4) if r.last4 else '—'}} <span class=m>· repeats {{every}} · remind {{v.remind}} days before</span></div>
+{% if asset_href %}<div><a href="{{asset_href}}">Its asset page (the scan kept there) ›</a></div>{% endif %}
+{% if v.paper_href %}<div style="margin-top:6px"><a href="{{v.paper_href}}" style="font-weight:600">View the current paper ›</a></div>{% else %}<div class=m style="margin-top:6px">No paper kept with this row yet.</div>{% endif %}
+{% if can %}<details id=paper {{'open' if open_paper}}><summary style="cursor:pointer;margin-top:8px;font-weight:600;color:#0B5F5F">Add the paper</summary>{{keep|safe}}</details>{% endif %}</div>
+{% if can %}<form method=post action="{{url_for('s1229_settings', item_id=r.id)}}" class=box id=s1229set>
+<b>Who is reminded</b><div class=row style="margin:6px 0 10px"><label class=opt><input type=checkbox name=mk value=1 {{'checked' if m.remind_mk}}> Dr Manoj</label><label class=opt><input type=checkbox name=sh value=1 {{'checked' if m.remind_sh}}> Shavez</label>
+<label class=opt>Remind before <select name=remind>{% for d in remind_opts %}<option value="{{d}}" {{'selected' if d==v.remind}}>{{d}} days</option>{% endfor %}</select></label></div>
+<b>Message to the vendor</b><div class=row style="margin:6px 0">{% for k, w in vmodes %}<label class=opt><input type=radio name=vmode value="{{k}}" {{'checked' if m.vmode==k}}> {{w}}</label>{% endfor %}</div>
+<div class=row style="margin:0 0 8px"><label class=opt><input type=checkbox name=v_wa value=1 {{'checked' if m.v_wa}}> WhatsApp</label><label class=opt><input type=checkbox name=v_em value=1 {{'checked' if m.v_em}}> E-mail</label></div>
+<label>Issued by (a name on the Vendors page joins its phone and e-mail)<input type=text name=issuer value="{{v.by}}" list=s1229vendors></label>
+<datalist id=s1229vendors>{% for n in vendor_names %}<option value="{{n}}">{% endfor %}</datalist>
+<div class=m style="margin:0 0 8px">Automatic sending starts when the reception phone's queue is joined (the next step); until then you get the reminder and tap Ask.</div>
+<button class="btn small">Save</button></form>
+<div class=box id=s1229ask><b>Ask {{v.by or 'the vendor'}} to renew now</b><div class=row style="margin-top:8px">
+{% if wa %}<form method=post action="{{url_for('s1229_ask', item_id=r.id)}}" target=_blank style="margin:0"><input type=hidden name=ch value=wa><button class="btn ghost">WhatsApp</button></form>{% endif %}
+{% if em %}<form method=post action="{{url_for('s1229_ask', item_id=r.id)}}" target=_blank style="margin:0"><input type=hidden name=ch value=em><button class="btn ghost">E-mail</button></form>{% endif %}
+{% if not wa and not em %}<span class=m>No phone or e-mail for the issuer — add them on the Vendors page, or choose the issuer above.</span>{% endif %}</div>
+<div class=m style="margin-top:6px">WhatsApp / your mail opens on the phone that taps, with the message ready; the tap is written in the history.</div></div>
+<details class=box id=s1229done {{'open' if open_done}}><summary style="cursor:pointer;font-weight:700;color:#0B5F5F">Renewed ✓</summary>
+<form method=post action="{{url_for('s1229_renewed', item_id=r.id)}}" style="margin-top:10px">
+<div class=row><label>Renewed on<input type=date name=renewed_on value="{{today}}" required></label><label>New valid till<input type=date name=new_till value="{{next_till}}"></label></div>
+<div class=m style="margin:-4px 0 8px">Valid till is filled one period on; change it if the paper says otherwise.</div>
+<div class=row><label>Paid Rs<input type=text name=paid inputmode=decimal placeholder="optional" style="max-width:160px"></label>
+<label>Paid from<select name=account><option value="">—</option>{% for a in accounts %}<option>{{a}}</option>{% endfor %}</select></label></div>
+<div class=row style="margin:0 0 10px"><label class=opt><input type=radio name=how value=renewed checked> The new paper is here (add it on the next page)</label><label class=opt><input type=radio name=how value=paper_to_come> The paper is to come</label></div>
+<button class=btn>Save</button></form></details>{% endif %}
+<div class=box><b>History</b>
+{% for p in periods %}<div style="border-top:1px solid #EEF1F1;padding:7px 0;font-size:14px">Valid till {{p.till}}{% if p.renewed %} · renewed {{p.renewed}}{% endif %}{% if p.paid %} · {{p.paid}}{% endif %}{% if p.account %} · {{p.account}}{% endif %} · {% if p.paper %}<a href="{{p.paper}}">paper ✓</a>{% else %}paper — none kept{% endif %}</div>{% endfor %}
+{% for e in events %}<div style="border-top:1px solid #EEF1F1;padding:7px 0;font-size:14px">{{e.at}} · {{e.line}}</div>{% endfor %}
+{% if not periods and not events %}<div class=m>Nothing yet.</div>{% endif %}</div>
+</div>"""
+
+ADD_TPL = STYLE + """<div class=s1229>
+<div class=m><a href="{{url_for('s1229_list')}}">‹ Licences &amp; agreements</a></div>
+<h2 style="margin:4px 0 10px">Add a licence or agreement</h2>
+{% if msg %}<div class=err>{{msg}}</div>{% endif %}
+<form method=post enctype="multipart/form-data" action="{{url_for('s1229_add')}}" class=box id=s1229add>
+<input type=hidden name=pending value="{{f.pending}}">
+<b>The paper first</b><div class=row style="margin:6px 0 10px"><label class=opt><input type=radio name=how value=file {{'checked' if f.how=='file'}}> A file / photo</label>
+<label class=opt><input type=radio name=how value=scan {{'checked' if f.how=='scan'}}> Scan it now (after Save)</label><label class=opt><input type=radio name=how value=pick {{'checked' if f.how=='pick'}}> Already scanned</label>
+<label class=opt><input type=radio name=how value=later {{'checked' if f.how=='later'}}> Later</label></div>
+<div class=row><input type=file name=file accept="application/pdf,image/*"><input type=text name=pick value="{{f.pick}}" placeholder="B-0412 (already scanned)" style="max-width:200px"></div>
+<label style="margin-top:10px">What is it<input type=text name=what value="{{f.what}}" required></label>
+<b>For which place</b><div class=row style="margin:6px 0 10px">{% for p in places %}<label class=opt><input type=radio name=grp value="{{p}}" {{'checked' if f.grp==p}}> {{p}}</label>{% endfor %}</div>
+<label>Issued by (from the Vendors page, or a new name)<input type=text name=issuer value="{{f.issuer}}" list=s1229vendors></label>
+<datalist id=s1229vendors>{% for n in vendor_names %}<option value="{{n}}">{% endfor %}</datalist>
+<label>Number on it (last 4 kept)<input type=text name=number value="{{f.number}}" style="max-width:220px"></label>
+<div class=row><label>Valid from<input type=date name=valid_from value="{{f.valid_from}}"></label><label>Valid till<input type=date name=valid_till value="{{f.valid_till}}" required></label></div>
+<div class=row><label>Remind before<select name=remind>{% for d in remind_opts %}<option value="{{d}}" {{'selected' if d|string==f.remind|string}}>{{d}} days</option>{% endfor %}</select></label></div>
+<b>Remind</b><div class=row style="margin:6px 0 10px"><label class=opt><input type=checkbox name=mk value=1 {{'checked' if f.mk}}> Dr Manoj</label><label class=opt><input type=checkbox name=sh value=1 {{'checked' if f.sh}}> Shavez</label></div>
+<b>Message the issuer</b><div class=row style="margin:6px 0 12px">{% for k, w in vmodes %}<label class=opt><input type=radio name=vmode value="{{k}}" {{'checked' if f.vmode==k}}> {{w}}</label>{% endfor %}</div>
+<button class=btn>Save</button><div class=m style="margin-top:8px">Repeats: worked out from the two dates (a year when 'valid from' is empty).</div>
+</form></div>"""
+
+
+def _gate():
+    db = AR.get_db()
+    if not may_use(db, _role()):
+        abort(403)
+    return db
+
+
+def page_list():
+    db = _gate()
+    role = _role()
+    rows = licences(db, role)
+    groups = []
+    for k, w in PLACES:
+        rs = [r for r in rows if r["grp"] == k and r["kind"] != "subscription"]
+        if rs:
+            groups.append({"name": w, "rows": rs})
+    extra = [r for r in rows if r["grp"] not in dict(PLACES) and r["kind"] != "subscription"]
+    if extra:
+        groups.append({"name": "Personal", "rows": extra})
+    subs = [r for r in rows if r["kind"] == "subscription"]
+    if subs:
+        groups.append({"name": "Software & web subscriptions", "rows": subs})
+    for i, gp in enumerate(groups):
+        gp["open"] = i < 2 or any(r["state"] in ("red", "amber") for r in gp["rows"])
+    n_red = sum(1 for r in rows if r["days"] <= 30)
+    n_amber = sum(1 for r in rows if 30 < r["days"] <= r["remind"])
+    n_nopaper = sum(1 for r in rows if r["paper"] == "missing")
+    return AR.page(LIST_TPL, groups=groups, pend=pending(db, role), n_red=n_red, n_amber=n_amber, n_nopaper=n_nopaper,
+                   sw=switch_on(db), flow=AR._flow("Licences & agreements", url_for("renewals")))
+
+
+def _item_or_404(db, item_id, role):
+    r = db.execute("SELECT * FROM renewal_item WHERE id=?", (item_id,)).fetchone()
+    if r is None or r["grp"] not in RN.groups_for(role):
+        abort(404)
+    return r
+
+
+def page_item(item_id, msg="", code=200):
+    db = _gate()
+    role = _role()
+    r = _item_or_404(db, item_id, role)
+    if r["closed"] and r["replaced_by"]:
+        return redirect(url_for("s1229_item", item_id=r["replaced_by"]))
+    m = meta(db, r)
+    v = row_view(db, r)
+    vend = vendor_of(db, m.get("vendor_id")) or vendor_by_name(db, m.get("issuer"))
+    can = (not r["closed"]) and RN.may_edit(role, r["grp"])
+    back = url_for("s1229_item", item_id=r["id"]) + "#paper"
+    keep = RN._keep_form(r, back) + RN.CSS1142 if can else ""
+    periods, events = history(db, r)
+    asset_href = url_for("asset_view", aid=m["asset_id"]) if m.get("asset_id") and "asset_view" in AR.app.view_functions else ""
+    every = RN.every_word(r["every_months"]) if r["every_months"] else "once"
+    nt = add_months(r["expires_on"], r["every_months"] or 12)
+    names = [x["name"] for x in db.execute("SELECT name FROM vendors ORDER BY name").fetchall()]
+    body = AR.page(ITEM_TPL, r=r, v=v, m=m, vend=vend, wa=wa_digits(vend["phone"]) if vend is not None else "",
+                   em=email_of(vend), can=can, keep=keep, periods=periods, events=events, asset_href=asset_href, every=every,
+                   today=today().isoformat(), next_till=nt, accounts=ACCOUNTS, remind_opts=sorted(set(REMIND) | {v["remind"]}),
+                   vmodes=VMODES, vendor_names=names, msg=msg, open_paper=request.args.get("paper") == "1",
+                   open_done=request.args.get("done") == "1", flow=AR._flow(r["what"], url_for("s1229_list")))
+    return (body, code) if code != 200 else body
+
+
+def post_settings(item_id):
+    db = _gate()
+    role = _role()
+    r = _item_or_404(db, item_id, role)
+    if r["closed"] or not RN.may_edit(role, r["grp"]):
+        abort(403)
+    f = request.form
+    try:
+        remind = int(f.get("remind") or r["remind_days"] or 45)
+    except ValueError:
+        remind = int(r["remind_days"] or 45)
+    remind = max(1, min(remind, 400))
+    vmode = f.get("vmode") if f.get("vmode") in dict(VMODES) else "off"
+    issuer = str(f.get("issuer") or "").strip()[:120]
+    vend = vendor_by_name(db, issuer)
+    kw = dict(remind_mk=1 if f.get("mk") else 0, remind_sh=1 if f.get("sh") else 0, vmode=vmode, v_wa=1 if f.get("v_wa") else 0,
+              v_em=1 if f.get("v_em") else 0, issuer=(vend["name"] if vend is not None else issuer),
+              vendor_id=vend["id"] if vend is not None else None, updated_by=_who())
+    old = meta(db, r)
+    changed = [k for k in ("remind_mk", "remind_sh", "vmode", "v_wa", "v_em", "issuer") if str(old.get(k)) != str(kw[k])]
+    if remind != int(r["remind_days"] or 45):
+        db.execute("UPDATE renewal_item SET remind_days=? WHERE id=? AND closed=0", (remind, item_id))
+        changed.append("remind %d days" % remind)
+    put_meta(db, item_id, **kw)
+    if changed:
+        event(db, item_id, "settings", text=", ".join(changed), who=_who())
+    db.commit()
+    RN._state_quiet(db)
+    return redirect(url_for("s1229_item", item_id=item_id))
+
+
+def post_ask(item_id):
+    db = _gate()
+    role = _role()
+    r = _item_or_404(db, item_id, role)
+    if r["closed"] or not RN.may_edit(role, r["grp"]):
+        abort(403)
+    m = meta(db, r)
+    vend = vendor_of(db, m.get("vendor_id")) or vendor_by_name(db, m.get("issuer"))
+    ch = request.form.get("ch")
+    wa, subj, body = ask_text(r, vend, _who())
+    if ch == "wa" and vend is not None and wa_digits(vend["phone"]):
+        event(db, item_id, "asked", channel="wa", text=wa, who=_who())
+        db.commit()
+        return redirect("https://wa.me/%s?text=%s" % (wa_digits(vend["phone"]), urllib.parse.quote(wa)))
+    if ch == "em" and email_of(vend):
+        event(db, item_id, "asked", channel="em", text=subj, who=_who())
+        db.commit()
+        return redirect("mailto:%s?subject=%s&body=%s" % (email_of(vend), urllib.parse.quote(subj), urllib.parse.quote(body)))
+    return page_item(item_id, msg="The issuer has no %s on the Vendors page." % ("WhatsApp number" if ch == "wa" else "e-mail"), code=400)
+
+
+def post_renewed(item_id):
+    db = _gate()
+    role = _role()
+    r = _item_or_404(db, item_id, role)
+    if r["closed"]:
+        if r["replaced_by"]:
+            return redirect(url_for("s1229_item", item_id=r["replaced_by"]))
+        abort(404)
+    if not RN.may_edit(role, r["grp"]):
+        abort(403)
+    f = request.form
+    how = f.get("how") if f.get("how") in ("renewed", "paper_to_come") else "renewed"
+    on = to_iso(f.get("renewed_on")) or today().isoformat()
+    if on > today().isoformat():
+        return page_item(item_id, msg="Not saved: 'Renewed on' is after today.", code=400)
+    till = to_iso(f.get("new_till"))
+    acct = f.get("account") if f.get("account") in ACCOUNTS else ""
+    try:
+        did, target = RN.done_item(db, item_id, how, new_expiry=till, paid=f.get("paid"), who=_who())
+        db.execute("UPDATE renewal_item SET renewed_on=? WHERE id=?", (on, item_id))
+        if acct:
+            db.execute("INSERT OR REPLACE INTO lic_done_acct(done_id, account) VALUES(?,?)", (did, acct))
+        event(db, target, "renewed", text="valid till %s%s%s" % (dmy(till), (" · Rs %s" % _inr(f.get("paid"))) if (f.get("paid") or "").strip() else "",
+                                                                  (" · " + acct) if acct else ""), who=_who())
+        db.commit()
+    except ValueError as ex:
+        db.rollback()
+        return page_item(item_id, msg="Not saved: %s" % ex, code=400)
+    RN._state_quiet(db)
+    return redirect(url_for("s1229_item", item_id=target, paper="1" if how == "renewed" else None) + ("#paper" if how == "renewed" else ""))
+
+
+def _months_between(a, b):
+    da, db_ = datetime.date.fromisoformat(a), datetime.date.fromisoformat(b)
+    n = (db_.year - da.year) * 12 + (db_.month - da.month) + (1 if db_.day >= da.day - 1 else 0)
+    choices = [k for k, _w in RN.EVERY if k]
+    return min(choices, key=lambda k: abs(k - n)) if n > 0 else 12
+
+
+def page_add():
+    db = _gate()
+    role = _role()
+    places = [p for p in ADD_PLACES if p in RN.groups_for(role)]
+    names = [x["name"] for x in db.execute("SELECT name FROM vendors ORDER BY name").fetchall()]
+    pend = None
+    pid = request.values.get("pending") or ""
+    if pid.isdigit():
+        pend = db.execute("SELECT * FROM lic_pending WHERE id=? AND closed_at IS NULL", (int(pid),)).fetchone()
+    f = {"how": "file", "pick": "", "what": "", "grp": "", "issuer": "", "number": "", "valid_from": "", "valid_till": "", "remind": 45,
+         "mk": 1, "sh": 1, "vmode": "off", "pending": pend["id"] if pend is not None else ""}
+    if pend is not None:
+        f.update(what=pend["what"], grp=pend["grp"], issuer=pend["issuer"])
+
+    def again(msg):
+        body = AR.page(ADD_TPL, f=f, places=places, vendor_names=names, remind_opts=REMIND, vmodes=VMODES, msg=msg,
+                       flow=AR._flow("Add a licence", url_for("s1229_list")))
+        return body, 400
+
+    if request.method == "GET":
+        return AR.page(ADD_TPL, f=f, places=places, vendor_names=names, remind_opts=REMIND, vmodes=VMODES, msg="",
+                       flow=AR._flow("Add a licence", url_for("s1229_list")))
+    rf = request.form
+    for k in ("how", "pick", "what", "grp", "issuer", "number", "valid_from", "valid_till", "remind", "vmode"):
+        f[k] = str(rf.get(k) or "").strip()
+    f["mk"], f["sh"] = (1 if rf.get("mk") else 0), (1 if rf.get("sh") else 0)
+    if not f["what"]:
+        return again("Not saved: say what it is.")
+    if f["grp"] not in places:
+        return again("Not saved: choose the place.")
+    till = to_iso(f["valid_till"])
+    if not till:
+        return again("Not saved: 'Valid till' is not a date.")
+    frm = to_iso(f["valid_from"])
+    if frm and frm >= till:
+        return again("Not saved: 'Valid from' must be before 'Valid till'.")
+    every = _months_between(frm, till) if frm else 12
+    try:
+        remind = int(f["remind"] or 45)
+    except ValueError:
+        remind = 45
+    vend = vendor_by_name(db, f["issuer"])
+    how = f["how"] if f["how"] in ("file", "scan", "pick", "later") else "later"
+    name, bill = "", None
+    try:
+        if how == "pick":
+            bill = RN.find_paper(db, f["pick"])
+            if bill is None:
+                return again("Not saved: type the scanned paper's number, e.g. B-0412.")
+        if how == "file":
+            name = RN._save_file(request.files.get("file"))
+            if not name:
+                return again("Not saved: choose the file or the photo (or 'Later').")
+        iid = RN.add_item(db, f["what"], f["grp"], till, remind_days=remind, every_months=every,
+                          note=("valid from %s" % dmy(frm)) if frm else "", number=f["number"], source="licences", who=_who())
+        put_meta(db, iid, kind="subscription" if SUBS.search(f["what"]) else "licence", vendor_id=vend["id"] if vend is not None else None,
+                 issuer=(vend["name"] if vend is not None else f["issuer"][:120]), remind_mk=f["mk"], remind_sh=f["sh"],
+                 vmode=f["vmode"] if f["vmode"] in dict(VMODES) else "off",
+                 asset_id=pend["asset_id"] if pend is not None else None, updated_by=_who())
+        if name or bill is not None:
+            RN.add_paper(db, iid, file=name, bill=bill, who=_who())
+        if pend is not None:
+            db.execute("UPDATE lic_pending SET item_id=?, closed_at=? WHERE id=? AND closed_at IS NULL", (iid, now_s(), pend["id"]))
+        event(db, iid, "added", who=_who())
+        db.commit()
+    except ValueError as ex:
+        db.rollback()
+        RN._drop(name)
+        return again("Not saved: %s" % ex)
+    RN._state_quiet(db)
+    if how == "scan":
+        return redirect(url_for("s1142_scan", item_id=iid, back=url_for("s1229_item", item_id=iid)))
+    return redirect(url_for("s1229_item", item_id=iid))
+
+
+def post_switch():
+    db = AR.get_db()
+    if _role() != "owner":
+        abort(403)
+    on = request.form.get("on") == "1"
+    db.execute("INSERT OR REPLACE INTO settings(key, value) VALUES(?,?)", (SWITCH, "on" if on else "off"))
+    db.commit()
+    return redirect(url_for("s1229_list"))
+
+
+# ------------------------------------------------------------------------------------------------------------- the re-binds
+def renew_item(db, item_id, new_expiry, *a, **k):
+    nid = OLD["renew_item"](db, item_id, new_expiry, *a, **k)
+    try:
+        carry(db, item_id, nid)
+    except sqlite3.Error as ex:
+        print("S1229 carry: %s" % ex, file=sys.stderr)
+    return nid
+
+
+def section_top(show_all=False):
+    out = OLD["section_top"](show_all)
+    try:
+        if may_use(AR.get_db(), _role()):
+            out = ('<p id=s1229link style="margin:0 0 8px"><a href="%s" style="font-weight:700">Licences &amp; agreements ›</a> '
+                   '<span class=muted>every licence, agreement and certificate in one place</span></p>' % esc(url_for("s1229_list"))) + str(out)
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1229 renewals link: %s" % ex, file=sys.stderr)
+    return out
+
+
+def parts(u):
+    pin, tail, groups = OLD["parts"](u)
+    try:
+        if may_use(AR.get_db(), AR._s559_role(u)):
+            item = ("s1229_list", "Licences & agreements", url_for("s1229_list"), "", "")
+            out, put = [], False
+            for title, rs in groups:
+                if not put and title.strip()[:1] == "4":
+                    rs, put = list(rs) + [item], True
+                out.append((title, rs))
+            if not put:
+                out.append(("Other pages", [item]))
+            groups = out
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1229 Go to: %s" % ex, file=sys.stderr)
+    return pin, tail, groups
+
+
+def init(ar, home_mod=None):
+    """Called from scanapp_home.py's init (S1229): the tables, the pages, then Sanjeevni, renew_item, the renewals link, Go to."""
+    global AR, RN, MOUNTED
+    AR = ar
+    RN = sys.modules.get("renewals_one")
+    if RN is None:
+        import renewals_one as RN                                    # noqa: N811
+    try:
+        ensure_path(ar.DB_PATH if hasattr(ar, "DB_PATH") else ar.app.config.get("DATABASE"))
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1229 ensure at mount: %s" % ex, file=sys.stderr)
+    gate = ar.checker_required
+    ar.app.add_url_rule("/licences", "s1229_list", gate(page_list))
+    ar.app.add_url_rule("/licences/<int:item_id>", "s1229_item", gate(page_item))
+    ar.app.add_url_rule("/licences/<int:item_id>/settings", "s1229_settings", gate(post_settings), methods=["POST"])
+    ar.app.add_url_rule("/licences/<int:item_id>/ask", "s1229_ask", gate(post_ask), methods=["POST"])
+    ar.app.add_url_rule("/licences/<int:item_id>/renewed", "s1229_renewed", gate(post_renewed), methods=["POST"])
+    ar.app.add_url_rule("/licences/add", "s1229_add", gate(page_add), methods=["GET", "POST"])
+    ar.app.add_url_rule("/licences/switch", "s1229_switch", gate(post_switch), methods=["POST"])
+    if "Sanjeevni" not in RN.GROUPS:
+        RN.GROUPS = tuple(RN.GROUPS) + ("Sanjeevni",)
+    if "renew_item" not in OLD and callable(getattr(RN, "renew_item", None)):
+        OLD["renew_item"] = RN.renew_item
+        RN.renew_item = renew_item
+    if "section_top" not in OLD and callable(getattr(RN, "section_top", None)):
+        OLD["section_top"] = RN.section_top
+        RN.section_top = section_top
+        ar.app.jinja_env.globals["s890_top"] = RN._wrap(section_top)
+    sd = sys.modules.get("sorting_desk")
+    if sd is not None and callable(getattr(sd, "_s838_parts", None)) and "parts" not in OLD:
+        OLD["parts"] = sd._s838_parts
+        sd._s838_parts = parts
+    MOUNTED = all(k in OLD for k in ("renew_item", "section_top", "parts"))
+    return VERSION
