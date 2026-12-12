@@ -7,7 +7,8 @@ finance modules). <ref root> is the code as it is live (the FROM); <new root> is
   P -- the REAL portal in its own process per root (Flask test client, a made-up user store and signing key in the scratch, made-up
        passwords): every login's home drawn and compared.
   A -- aaj_duties.json / aaj_seed.py: the one new row and the one placed line; the list engine (aaj_kaam.build_all) on the finance copy.
-  C -- the owner's console built by owner_console's own builder (--build) on copies, with a MADE-UP asset database (staff_jobs' own tables,
+  C -- the owner's console built by owner_console's own builder (--build) on copies (today's files built before AND after the new ones, so
+       a section the clock moves between two builds -- 'phone asked the server N min ago' -- is never read as a change), with a MADE-UP asset database (staff_jobs' own tables,
        the switch ON, one made-up battery problem; no clinic row) and the Scan App's real staff_jobs.py: 'Needs you' gains ONE line.
 No network; nothing of the clinic written. The control: <new root> = the live code must go RED."""
 import hashlib, importlib.util, io, json, os, re, secrets, shutil, sqlite3, subprocess, sys
@@ -281,6 +282,7 @@ def main(new, ref, scr, db, sj, control):
         ac.close()
         So, _e = build(os.path.join(ref, "finance"), "old", scr, db, assets, sj)
         Sn, err = build(os.path.join(new, "finance"), "new", scr, db, assets, sj)
+        So2, _e = build(os.path.join(ref, "finance"), "old2", scr, db, assets, sj)   # today's again, AFTER the new: a section the clock moves
         Sx, _e = build(os.path.join(new, "finance"), "nosj", scr, db, assets, os.path.join(scr, "no_such_staff_jobs.py"))
         off = os.path.join(scr, "assets_off.db")
         mk_assets(off, sj, on=False)
@@ -303,10 +305,11 @@ def main(new, ref, scr, db, sj, control):
         wn = dict(Sn.get("work") or {})
         extra = [l for l in (wn.get("lines") or []) if str(l.get("text") or "").startswith(HJ)]
         wn["lines"] = [l for l in (wn.get("lines") or []) if not str(l.get("text") or "").startswith(HJ)]
-        diff = [k for k in So if k not in ("needs", "work") and mask(So[k]) != mask(Sn.get(k))]
+        moved = [k for k in So if mask(So[k]) != mask(So2.get(k))]       # e.g. 'phone asked the server N min ago' crossing a boundary
+        diff = [k for k in So if k not in ("needs", "work") and mask(Sn.get(k)) not in (mask(So[k]), mask(So2.get(k)))]
         check("C03 'Today's work' gains only Sukhveer's new list line (grey, under his panel); every other section the same",
-              len(extra) == 1 and extra[0].get("dot") == "n" and extra[0].get("sub") and mask(wn) == mask(So.get("work"))
-              and not diff and set(So) == set(Sn), ",".join(diff) + " extra=%d" % len(extra))
+              len(extra) == 1 and extra[0].get("dot") == "n" and extra[0].get("sub") and mask(wn) in (mask(So.get("work")), mask(So2.get("work")))
+              and not diff and set(So) == set(Sn), ",".join(diff) + " extra=%d moved_by_the_clock=%s" % (len(extra), ",".join(moved) or "none"))
         check("C04 staff_jobs.py absent: 'Needs you' exactly as today", mask(Sx["needs"]) == mask(no))
         check("C05 the switch OFF: 'Needs you' exactly as today", mask(Sf["needs"]) == mask(no))
         check("C06 read only: the asset database unchanged, staff_jobs.py unchanged, no .pyc made beside it",
