@@ -1,0 +1,11 @@
+26950204b2be3bdd4388c7a1f7e09289  KIT_ID.txt
+4bbe8fd088fa665932855247f4ecf3de  README.md
+705b90fc068a11f5523a8af8ba44ebfb  TO_PINS.md5
+cec9f13965227436c32183498eacbb0f  block_s1226.py
+b76c7fd26108b4901447cd8cffdfa554  install_S1226_RM_BATCH_PICKERS.sh
+1c7bdf802a1a1bdada65fbca19ea9aaa  live_s1226.py
+dee4db86d4269f7cbaa55110af1531db  make_s1226.py
+e58855d770bf4ed656f79e95e6693c7d  rehearse_s1226.sh
+3861aa01b8196bf54976048f7d53e2cc  rm.py
+c1ac12f8646015f471d2ed512cfc4b0e  undo_s1226.sh
+61114cd6b00e0046d978dded5d632226  walk_s1226_app.py
