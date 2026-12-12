@@ -383,3 +383,5 @@ _scratch/
 !deploy_kits/S1201_LAB_MASTERS/to/masters_sources.json
 # S1203 (NK Pathology S664): the kit carries tile_grants.json v53 (tile names, masks, groups only; no number, no secret; in SUMS.md5). Exact path.
 !deploy_kits/S1203_LAB_GO_LIVE/to/tile_grants.json
+# S1224 (Scan App S676, the parent's files): the kit carries tile_grants.json v54 (tile names, masks, groups only; no number, no secret; in SUMS.md5). Exact path.
+!deploy_kits/S1224_RM_TILE/to/tile_grants.json
