@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S678 close** (the Scan App chat), 12-Dec-2026, evening — the Scan App sections refreshed here (Darpan's vehicles card settled; its build next); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S670 close** (the Sanjeevni chat), 12-Dec-2026, evening — the Sanjeevni sections refreshed here (six kits live; Darpan's 26-Nov bill; session 680 on Opus: Singhal's number, the order sheets compared); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S678 close** (the Scan App chat), 12-Dec-2026, evening — the Scan App sections refreshed here (Darpan's vehicles card settled; its build next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S677 close** (the Scan App chat), 12-Dec-2026, evening — the Scan App sections refreshed here (licences on one list, the saamaan desk, the Yuvika order; Darpan's vehicle checks next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S676 close** (the Scan App chat), 12-Dec-2026, morning — the Scan App sections refreshed here (the R&M quick log live; K3 next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S675 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (S1219 live; the R&M quick log next); the other projects' sections stand as their closes left them
@@ -2300,28 +2301,37 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S669 close (10-Dec, 06:2x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S670 close (12-Dec, 20:xx)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START` — the PCs page's freshness line, your screen first.
+1. **Next session:** open a new chat in this project on **Opus** and type `START` — Singhal Agencies' number, then today's order sheets compared.
 2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Ram Singh / Marg support:** Marg's November bill-wise statement leaves out four 10-Nov bills Marg holds (Daanshi 243, Bass 8037, Gunina 94390, 94531). After his fix, November's bill-wise report exported once more. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
-4. **The medical PC:** from today it may be shut down at closing; switched on 08:30 – 09:00, signed in as "user". Staff lock it (Windows + L), never "Sign out". Its Wi-Fi dongle shows disconnected — a look only if you want the backup connection.
-5. **The supplier message for Marg online purchase:** your choice — English or Hinglish; and the mobile number registered with our Marg licence (ask Ram Singh). Ram Singh then sets our side once.
-6. **Your alerts on Purchase orders** — as before (POWERGESIC 200, LINVIZ; Yuvika 877 clears itself once Amir fixes Marg).
-7. **Amir, next visit:** Yuvika bill 877 — Knee Support **M** in Marg; Gunina's bill number 103255 → 103225; R-0001, R-0003 and the Tynor ankle binder L bill of 20-Nov; TRAMATEE P (Mannat) if not yet entered.
-8. **System orders stay on hold** — you will be asked only for the restart.
-9. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+3. **Darpan:** correct the patient ID on the 26-Nov Marg bill (the one typed with a wrong ID).
+4. **Ram Singh / Marg support:** Marg's November bill-wise statement still leaves out four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531); after his fix, November exported once more. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
+5. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
+6. **Amir, next visit:** his list now comes to him on WhatsApp by itself; nothing to forward.
+7. **System orders stay on hold** — you will be asked only for the restart.
+8. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S669 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S670 close
 
-1. The PCs page: one line per PC and phone saying accurately whether it is up to date, made from what each PC reports — never typed by hand (mock-up first).
-2. The supplier message sent through the reception phone, with a "Done" list.
-3. The medical-offline alert to Shavez too, with his steps on his work screen.
-4. Night checks 3 – 7, then the old writers off (kit 6, 16-Dec at the earliest); kit 9; the system order's restart on your word; the clean rewrite (step 5) — with the purchase reports panel on the check page (Raise to Ram Singh · Raise to Amir · Proceed with NEFT).
-5. Only if Marg is not fixed before November's NEFT: the "Proceed with NEFT" override for November alone.
+1. Singhal Agencies: why Marg's number is not reaching ordering — the cause in one line, then the lasting fix.
+2. Today's Darpan Marg order sheet against the system's — a short table for you.
+3. The PCs page: one line per PC and phone saying whether it is up to date (mock-up first).
+4. Marg online purchase message; Shavez on the medical-offline alert.
+5. Night checks 5 – 7, then kit 6 (16-Dec at the earliest); kit 9; the clean rewrite (step 5) with the purchase reports panel.
+
+## ✅ DONE AT THE S670 CLOSE — 12-Dec-2026 (the Sanjeevni project)
+
+- The spine gate alert fixed (S1212).
+- Darpan's order sheet no longer refused on Marg's "-" (S1230, the medical PC updated itself).
+- No patient ever made from a wrong ID on a Marg bill (S1232).
+- The reception phone sends the Scan App's orders (S1233; stationery and procedure room).
+- Amir's messages: your clearer report, Amir's own copy, the 5+ bills alert (S1234).
+- Your Needs-you stock lines short and plain (S1237).
+- Night checks 2, 3 and 4 clean.
 
 ## ✅ DONE AT THE S669 CLOSE — 10-Dec-2026 (the Sanjeevni project)
 
