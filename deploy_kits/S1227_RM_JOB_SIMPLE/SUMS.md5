@@ -1,0 +1,14 @@
+dfd3872c8b4c09521158bc0b64b2ef52  KIT_ID.txt
+58e0ba627f7ca6ed7f31a0ea1da0e0b8  README.md
+abbf111a408dee3a6fd4ab94d6b10258  TO_PINS.md5
+48565edda3a74dfad77af5cfe3249d87  block_s1227.py
+2ab4f96c69ee1116daaff88561195a0f  install_S1227_RM_JOB_SIMPLE.sh
+73137c88e58728c219c11f29d3032b73  live_s1227.py
+78f095d2f9cf6e66642a487087bc701a  make_s1227.py
+6e26ddf9bcd1f89cec5b983486dedca9  rehearse_s1227.sh
+ca716e92e4e390e1e8a69f00cebea5bb  rm.py
+53c6061cb6a84b28729c1845cd035ad8  undo_s1227.sh
+e6b87d7be09748a7935ee1f5271f04c6  walk_s1227_app.py
+609f56dcf1edf306900a0cf439bccd49  old_form_walks/walk_s1059_old.py
+2c0dbeeb3ea2620addd3e3b12c5642f3  old_form_walks/walk_s1068_old.py
+e478c2599fdcfacb4609327b575b56b5  old_form_walks/walk_s1213_old.py
