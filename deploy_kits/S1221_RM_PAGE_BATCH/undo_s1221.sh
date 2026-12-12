@@ -1,10 +1,10 @@
 #!/bin/bash
-# undo_s1221.sh · kit S1221_RM_PAGE_BATCH -- rm.py back from rm.py.bak_S1221_cebf7f38 (S1222's); the scan app restarted. The R&M page
+# undo_s1221.sh · kit S1221_RM_PAGE_BATCH -- rm.py back from rm.py.bak_S1221_329848ce (S1223's); the scan app restarted. The R&M page
 # as it was; the services a batch saved stay as R&M jobs. Refused when a later kit has changed rm.py since.
 set -u
 KIT="S1221_RM_PAGE_BATCH"; KDIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="${ROOT:-/root}"; ASVC="${ASVC:-assetapp}"; A_PORT="${A_PORT:-8030}"; SYSTEMCTL="${SYSTEMCTL:-systemctl}"; APY="${APY:-/usr/bin/python3}"
-FILES=("assetapp/rm.py cebf7f38")
+FILES=("assetapp/rm.py 329848ce")
 m5() { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
 to_of() { awk -v f="$1" '$2==f{print $1}' "$KDIR/TO_PINS.md5"; }
 hz() { if [ -n "${HEALTH_CMD:-}" ]; then $HEALTH_CMD "$1" "$2"; else curl -s -o /dev/null -m 8 -w '%{http_code}' "http://127.0.0.1:$1$2"; fi; }

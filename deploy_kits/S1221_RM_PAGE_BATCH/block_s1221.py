@@ -15,6 +15,7 @@
 #         ALL rows saved or NONE (a refusal names the row and keeps what was typed). Each row is the quick log's own save (S1220).
 # Who: as the R&M page today (the owner whole; Shavez without the Dr MK personal entries while rm.on is ON); the inline entry and the
 # batch only for whoever may use the quick log (the owner; Shavez while rm.quick_on is ON). Nothing new is stored: no table, no column.
+# S1223 (built on it): a UPS / inverter place's jobs (bplace_id) show under that place; the inline entry has the battery box.
 # Re-bound at load (F-2038): page_main (the old one kept for ?view=list), QUICK_TPL (one counted anchor: 'back'), init (the quick log's
 # door re-pointed so a save from this page comes back here). Nothing above this line changes.
 K13 = "S1221"
@@ -50,6 +51,8 @@ def s1221_model(db, owner):
                 keyed[k] = {"k": k, "id": a["id"], "name": a["name"], "g": qgroup(a, vids), "fw": j["for_whom"] or "clinic",
                             "where": PAYER_WORD.get(j["for_whom"], "Clinic"), "place": j["place"] or "", "rows": [], "gone": True}
                 order.append(k)
+        elif _jcol(j, "bplace_id") and ("b%d" % j["bplace_id"]) in keyed:      # S1223: a UPS / inverter from the Batteries page
+            k = "b%d" % j["bplace_id"]
         else:
             k = "p" + (j["for_whom"] if j["for_whom"] in PAYER_WORD else "clinic")
             if k not in keyed:                                        # Home for Shavez is not offered; its jobs are not his to see anyway
@@ -191,6 +194,12 @@ function inline(box){
   var f = el("form", "lf"); f.method = "post"; f.action = Q.log; f.enctype = "multipart/form-data";
   var wk = el("div"); wk.style.cssText = "display:flex;flex-wrap:wrap;gap:6px"; f.appendChild(wk);
   var other = el("input"); other.name = "other"; other.placeholder = "Other — what was done"; other.hidden = true; f.appendChild(other);
+  var bb = el("div"); bb.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#E6F2EE;border-radius:8px;padding:8px"; bb.hidden = true;
+  var nbl = el("label"); nbl.style.cssText = "display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600"; var nb = el("input"); nb.type = "checkbox"; nb.name = "newbat"; nb.value = "1"; nb.checked = true; nb.style.width = "auto";
+  nbl.appendChild(nb); nbl.appendChild(document.createTextNode("New battery fitted — record it on the Batteries page" + (it.bpw ? " (" + it.bpw + ")" : ""))); bb.appendChild(nbl);
+  var bbr = el("input"); bbr.name = "bat_brand"; bbr.placeholder = "Battery make / model"; bbr.style.maxWidth = "220px"; bb.appendChild(bbr);
+  var bwm = el("input"); bwm.name = "bat_wm"; bwm.placeholder = "Warranty (months)"; bwm.inputMode = "numeric"; bwm.style.maxWidth = "160px"; if (it.bpwm) bwm.value = it.bpwm; bb.appendChild(bwm);
+  f.appendChild(bb);
   var pp = el("div"); pp.style.cssText = "display:flex;flex-wrap:wrap;gap:6px"; f.appendChild(pp);
   var known = el("div", "sub"); f.appendChild(known);
   var g4 = el("div"); g4.style.cssText = "display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px";
@@ -208,7 +217,7 @@ function inline(box){
   var go = hid(f, "go", "save"); hid(f, "item", k); hid(f, "back", "rm"); var mo = hid(f, "mode", "cash"); var wh = hid(f, "who", "");
   function draw(){
     wk.innerHTML = ""; works(it.g).forEach(function(w){ var b = el("button", "chip" + (S.works[w] ? " on" : ""), (S.works[w] ? "✓ " : "") + w); b.type = "button"; b.onclick = function(){ S.works[w] = !S.works[w]; draw(); }; wk.appendChild(b); });
-    other.hidden = !S.works["Other"];
+    other.hidden = !S.works["Other"]; bb.hidden = !(S.works["Battery"] && it.bp);
     pp.innerHTML = ""; Q.people.slice(0, 8).forEach(function(p){ var b = el("button", "chip" + (String(S.who) === String(p.id) ? " on" : ""), p.name); b.type = "button"; b.onclick = function(){ S.who = String(p.id); draw(); }; pp.appendChild(b); });
     var nb = el("button", "chip" + (S.who === "new" ? " on" : ""), "+ New person"); nb.type = "button"; nb.onclick = function(){ S.who = "new"; draw(); }; pp.appendChild(nb);
     var kp = null; for (var i = 0; i < Q.people.length; i++) if (String(Q.people[i].id) === String(S.who)) kp = Q.people[i];

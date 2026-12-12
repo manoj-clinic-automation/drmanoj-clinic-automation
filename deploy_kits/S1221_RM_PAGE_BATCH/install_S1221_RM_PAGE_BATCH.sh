@@ -2,7 +2,7 @@
 # =============================================================================
 #  install_S1221_RM_PAGE_BATCH.sh · kit S1221 (12-Dec-2026, Scan App session 676) · the owner's 'Looks right' 22:41 IST 11-Dec on mock-up v3
 #   https://claude.ai/artifact/Tu2kt6KQKyGKAzZFkLEKgR (boards 2 'the R&M page reworked' and 3 'Batch entry'; D1364) and his 'Go' 02:05 12-Dec.
-#   /root/assetapp/rm.py cebf7f38 (S1222) -> the TO in TO_PINS.md5: /rm reworked -- one totals line, + Log a service / + Batch entry /
+#   /root/assetapp/rm.py 329848ce (S1223) -> the TO in TO_PINS.md5: /rm reworked -- one totals line, + Log a service / + Batch entry /
 #   + Job with a bill / search, 'Needs attention' collapsed, machines by group collapsed with their history and '+ Log a service' inline,
 #   four tiles; the page as it was at /rm?view=list. POST /rm/batch: several services at once, all or none. Nothing stored new.
 #  One line:
@@ -16,12 +16,13 @@ APY="${APY:-/usr/bin/python3}"
 ROOT="${ROOT:-/root}"; LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; REPO="${REPO:-/root/deploy/repo}"
 ASVC="${ASVC:-assetapp}"; A_PORT="${A_PORT:-8030}"; SYSTEMCTL="${SYSTEMCTL:-systemctl}"
 ADB="${ADB:-$ROOT/assetapp/assets.db}"
-FILES=("assetapp/rm.py cebf7f38")
+FILES=("assetapp/rm.py 329848ce")
 READS=("assetapp/asset_register.py de3707e7" "assetapp/asset_machine.py 542e2649" "assetapp/sorting_desk.py fda55ebe" "assetapp/clinic_papers.py f65085aa"
        "assetapp/renewals_one.py 500176b9" "assetapp/batteries.py bb082b4c")
-WALK_N="${WALK_N:-13}"
+WALK_N="${WALK_N:-14}"
 # the other kits' walks on the new files: name · walk · files folder · the exact last line · the ids that must be red (by design)
-OTHERS=("S1222 S1222_RM_GROUPS_BY_NAME/walk_s1222_app.py to WALK:_8_green,_0_red -"
+OTHERS=("S1223 S1223_RM_MACHINES_RIGHT/walk_s1223_app.py to WALK:_15_green,_0_red -"
+        "S1222 S1222_RM_GROUPS_BY_NAME/walk_s1222_app.py to WALK:_7_green,_1_red G1"
         "S1220 S1220_RM_QUICK_LOG/walk_s1220_app.py to WALK:_13_green,_1_red Q5"
         "S1213 S1213_RM_TOP_BLOCK/walk_s1213_app.py to WALK:_15_green,_0_red -"
         "S1120 S1120_VEHICLES_CORE/walk_s1120_app.py to WALK:_18_green,_2_red J2,R2"
@@ -38,7 +39,7 @@ OTHERS=("S1222 S1222_RM_GROUPS_BY_NAME/walk_s1222_app.py to WALK:_8_green,_0_red
 # by design since S1213: S1120's J2 read the old 'Next service:' line (now in the block); S1124's M3 the old Hinglish lower-reading words;
 # S1077 P1 and S1124 O2/X1 by design since S1150. By design since S1221: S1120 R2, S1059 U1/R4, S1068 V2 and S1220 Q5 read the old page's
 # sections (Recurring upkeep, papers not yet a job, the Vehicles / + New job buttons) on /rm -- that page is now /rm?view=list; each of
-# those walks pointed there goes fully green again (S676's evidence).
+# those walks pointed there goes fully green again (S676's evidence). S1222's G1 red by design since S1223.
 STAMP="$(date +%Y%m%d_%H%M%S)"; SCR="${TMPW:-/tmp}/s1221_inst_$STAMP"; TOOK_LOCK=0; PLACING=0
 m5() { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
 p8() { m5 "$1" | cut -c1-8; }
@@ -142,4 +143,4 @@ say "[4/6] rm.py placed and read back; $ASVC restarted $(TZ=Asia/Kolkata date '+
 say "[5/6] no data to move: the page reads the jobs and service logs as they are"
 say "[6/6] $KIT INSTALLED $(TZ=Asia/Kolkata date '+%d-%b %H:%M IST'). The R&M page reworked (the old one under 'The list view'):"
 say "      https://followup.dr-manoj.in/scanapp/rm"
-say "      Backup: rm.py.bak_S1221_cebf7f38; the database $(basename "$DBB"). Undo: bash $KDIR/undo_s1221.sh"
+say "      Backup: rm.py.bak_S1221_329848ce; the database $(basename "$DBB"). Undo: bash $KDIR/undo_s1221.sh"

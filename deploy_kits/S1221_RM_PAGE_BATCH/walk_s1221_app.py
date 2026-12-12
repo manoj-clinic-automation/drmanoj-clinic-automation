@@ -301,6 +301,15 @@ db.commit()
 HM2 = html(mgr.get("/rm"))
 ck("P10 Shavez with the quick log ON: + Log a service, + Batch entry and the inline entry appear; Home is not offered to him",
    lambda: "+ Log a service" in HM2 and "id=batch" in HM2 and "lfopen" in HM2 and "pmk" not in [i["k"] for i in Q(HM2).get("items", [])])
+PB0 = db.execute("INSERT INTO battery_place(grp, name, payer, supplier, made_at) VALUES('online_ups', 'Walk Digital X-ray 2031', 'clinic', 'B.L. Computers', 'x')").lastrowid
+db.commit()
+r = own.post("/rm/log", data={"item": "b%d" % PB0, "work": ["Service"], "who": "new", "new_name": "Walk BL tech 2031", "new_mobile": MOB2[:-1] + "7",
+                              "parts": "", "service": "350", "mode": "cash", "fw": "clinic", "go": "save", "back": "rm"})
+H11 = html(own.get("/rm"))
+ck("P11 a service on a UPS from the Batteries page shows under that UPS on the page (Genset / UPS group), the inline entry's battery box there",
+   lambda: r.status_code == 302 and ("open=b%d" % PB0) in r.headers["Location"] and "Online UPS — Walk Digital X-ray 2031" in mblock(H11, "b%d" % PB0)
+   and "Rs 350" in mblock(H11, "b%d" % PB0) and ('data-k="b%d"' % PB0) in H11[H11.find('data-g="power"'):H11.find('data-g="lab"')]
+   and "New battery fitted — record it on the Batteries page" in H11, lambda: (r.status_code, r.headers.get("Location"), re.sub(r"<[^>]+>", " ", mblock(H11, "b%d" % PB0))[:300]))
 red = [k for k, ok in RES.items() if not ok]
 if EXPECT_RED:
     must = [k for k in RES if k not in GREEN_BOTH]

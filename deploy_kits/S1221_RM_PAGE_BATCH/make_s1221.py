@@ -4,7 +4,7 @@
 
     python3 -B make_s1221.py <from dir (the live assetapp)> <to dir>
 
-FROM pin: rm.py cebf7f38 (S1222's TO, live 04:43 12-Dec). E1: the block (block_s1221.py, beside this file) inserted ONCE before the file's run section.
+FROM pin: rm.py 329848ce (S1223's TO, live 06:14 12-Dec). E1: the block (block_s1221.py, beside this file) inserted ONCE before the file's run section.
 Nothing else of rm.py changes; page_main (the old one kept for ?view=list), QUICK_TPL (one counted anchor) and init are RE-BOUND by the
 block at load (F-2038), never edited in place.
 """
@@ -13,7 +13,7 @@ import os
 import sys
 
 FROM, TO = sys.argv[1], sys.argv[2]
-PINS = {"rm.py": "cebf7f38"}
+PINS = {"rm.py": "329848ce"}
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
