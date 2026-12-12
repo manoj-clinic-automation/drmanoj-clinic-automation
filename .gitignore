@@ -387,3 +387,5 @@ _scratch/
 !deploy_kits/S1224_RM_TILE/to/tile_grants.json
 # S1231 (the parent S663): the kit carries tile_grants.json v55 (tile names, masks, groups only; no number, no secret; in SUMS.md5). Exact path.
 !deploy_kits/S1231_DOCTERZ_REPORTS_TILE/to/tile_grants.json
+# S1242 (Scan App S679, the parent's files): the kit carries aaj_duties.json (duty wording, read-only SELECTs, door paths; no number, no secret; in SUMS.md5). Exact path.
+!deploy_kits/S1242_GAADIYAN_LINES/to/aaj_duties.json

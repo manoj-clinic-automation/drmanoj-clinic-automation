@@ -1,0 +1,12 @@
+b66b72105cb1b897fef10a7dafb4454c  KIT_ID.txt
+4b3d4e1fe1d1a37abc39a6507feb8740  FROM_PINS.md5
+70af1461f251e4612b49aa9b61e1ac0a  TO_PINS.md5
+d0e0471680fe18b8d96802f28970755e  README.md
+543b02436762cb2053e92e127c3f4e56  install_S1242_GAADIYAN_LINES.sh
+d785036eba57f73a4f22225103d227ee  undo_s1242.sh
+e888cc6ca2c6a77b342d1d632464bea8  walk_s1242.py
+512c4ed319a5f9681435c4e1fc862354  mutate_s1242.py
+1105a8410c2f6a766973165b206090df  make_s1242.py
+b45aabc6ce84782b03a19ba4a32cae8a  to/month_jobs.py
+fdc905d5d0658fdb18b3e7f9c6ed9ce3  to/aaj_duties.json
+ce9eda9afd09b03b591b54c98e6c91bf  to/aaj_seed.py
