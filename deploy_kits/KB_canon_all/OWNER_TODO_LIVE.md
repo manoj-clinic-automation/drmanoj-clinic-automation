@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S677 close** (the Scan App chat), 12-Dec-2026, evening — the Scan App sections refreshed here (licences on one list, the saamaan desk, the Yuvika order; Darpan's vehicle checks next); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S678 close** (the Scan App chat), 12-Dec-2026, evening — the Scan App sections refreshed here (Darpan's vehicles card settled; its build next); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S677 close** (the Scan App chat), 12-Dec-2026, evening — the Scan App sections refreshed here (licences on one list, the saamaan desk, the Yuvika order; Darpan's vehicle checks next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S676 close** (the Scan App chat), 12-Dec-2026, morning — the Scan App sections refreshed here (the R&M quick log live; K3 next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S675 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (S1219 live; the R&M quick log next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S674 close** (the Scan App chat), 11-Dec-2026, evening — the Scan App sections refreshed here (BL Computers' statement live; S1219 next); the other projects' sections stand as their closes left them
@@ -524,9 +525,9 @@ Mock-up v6 → the reception + lab kit (one install, Opus) → the DTH laptop's 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S677 close (12-Dec, 18:3x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S678 close (12-Dec, 19:5x)
 
-*Detail: `S677_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_678.md` (Darpan's monthly vehicle checks first).*
+*Detail: `S678_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_679.md` (build Darpan's 'गाड़ियाँ' card, kit S1239).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
@@ -612,12 +613,16 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S677 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S678 close
 
-- **678 (reserved) — Darpan's monthly vehicle checks first** (his word 18:33; a mock-up for his look first; `rm.py` read whole and consolidated before any rm.py kit).
+- **679 (reserved) — build Darpan's 'गाड़ियाँ' card** (kit S1239; mock-up v4 FINAL HgW88RiUnNPrFeGxXU61VB; plan `03_WORKING_PAPERS\S678\S678_DARPAN_GAADIYAN_PLAN.md`); installed switched off. Then the jobs behind its buttons, the list lines (the parent's files, PLANNED), Namit's WhatsApp (Sanjeevni's answer).
 - Then K3 — Sukhveer's screens (mock-up XA5FWDLgtbYxWQ7YHMdMJK FINAL); licence alerts on your morning list (the parent's answer); Yuvika's challan matched against the kept order.
 - Then the PCs' details. Waiting on others: the lab's slip / receipt numbers (NK); the monthly pack reads the paper's payment (the parent).
 - F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S678 CLOSE — 12-Dec-2026 (the Scan App project)
+
+- **Darpan's vehicles card settled** — mock-up v4, your 'final' 19:43: one 'गाड़ियाँ' card in Devanagari (check one tap per vehicle; PUC his, with the new date; service done + km; repairs fixed); your console only his problems with Fixed; insurance off his card (cars — Renewals as now; scooty/bike — WhatsApp to Namit). Nothing installed yet.
 
 ## ✅ DONE AT THE S677 CLOSE — 12-Dec-2026 (the Scan App project)
 
