@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S676 close** (the Scan App chat), 12-Dec-2026, morning — the Scan App sections refreshed here (the R&M quick log live; K3 next); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S677 close** (the Scan App chat), 12-Dec-2026, evening — the Scan App sections refreshed here (licences on one list, the saamaan desk, the Yuvika order; Darpan's vehicle checks next); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S676 close** (the Scan App chat), 12-Dec-2026, morning — the Scan App sections refreshed here (the R&M quick log live; K3 next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S675 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (S1219 live; the R&M quick log next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S674 close** (the Scan App chat), 11-Dec-2026, evening — the Scan App sections refreshed here (BL Computers' statement live; S1219 next); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S673 close** (the Scan App chat), 11-Dec-2026, evening — the Scan App sections refreshed here (the stationery build K1, K2, K4 live; BL Computers next); the other projects' sections stand as their closes left them
@@ -523,15 +524,29 @@ Mock-up v6 → the reception + lab kit (one install, Opus) → the DTH laptop's 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S676 close (12-Dec, 09:0x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S677 close (12-Dec, 18:3x)
 
-*Detail: `S676_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_677.md` (K3 — Sukhveer's screens).*
+*Detail: `S677_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_678.md` (Darpan's monthly vehicle checks first).*
 
 **1 · The publish:** this close's papers (nothing follows it).
 
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
+
+**1d · Procedure room — 'order when below' for the other products** (your word: you set them): in 'Your product list and allowances'. Only the four fibrecast sizes have one today; 'Order from Yuvika' appears when a product falls under its level.
+
+```
+https://followup.dr-manoj.in/scanapp/procroom
+```
+
+**1e · Licences — the GST and drug licence papers** (your word: you upload): open the licences page → Add.
+
+```
+https://followup.dr-manoj.in/scanapp/licences
+```
+
+**1f · Two slips of 12-11** (…1514 and …1517, A/K fibre slab R, Rs 4,500 each) look like one procedure entered twice — tell me if one should go.
 
 **1c · The repair & maintenance quick log for Shavez — when you want him to use it:** open 'Log a service' and press **Switch on**; his portal tile appears with it.
 
@@ -597,12 +612,20 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S676 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S677 close
 
-- **677 (reserved) — K3, Sukhveer's screens** (mock-up XA5FWDLgtbYxWQ7YHMdMJK FINAL).
-- Then the PCs' details (agents + an About screenshot for three laptops); before the next R&M kit, one consolidation of rm.py (nine blocks).
-- Waiting on others: the lab's slip / receipt numbers (NK); 'Send from the reception phone' (Sanjeevni's door); the monthly pack reads the paper's payment (the parent).
+- **678 (reserved) — Darpan's monthly vehicle checks first** (his word 18:33; a mock-up for his look first; `rm.py` read whole and consolidated before any rm.py kit).
+- Then K3 — Sukhveer's screens (mock-up XA5FWDLgtbYxWQ7YHMdMJK FINAL); licence alerts on your morning list (the parent's answer); Yuvika's challan matched against the kept order.
+- Then the PCs' details. Waiting on others: the lab's slip / receipt numbers (NK); the monthly pack reads the paper's payment (the parent).
 - F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S677 CLOSE — 12-Dec-2026 (the Scan App project)
+
+- **Licences & agreements on one list** (S1229, 11:38) — your FINAL mock-up; Nagar Nigam 31-03-2027, Envirad two rows (NK 31-12-2026, Clinic 31-03-2027), Marg ERP 03-12-2027 under Sanjeevni; ask the vendor by WhatsApp / e-mail, Renewed, Add; reached from Go to (no new tile).
+- **The stationery order sent from the reception phone** (S1235, 17:49).
+- **The procedure's saamaan the same day** (S1236, 18:13) — 'Saamaan' on each procedure slip on the slips desk; 'Fill now' on your page.
+- **Order from Yuvika** (S1238, 18:30) — on your Procedure room page when a product is under its level; Send from the reception phone or Copy; each order kept.
+- Shavez's one-time stationery count page given (16:49).
 
 ## ✅ DONE AT THE S676 CLOSE — 12-Dec-2026 (the Scan App project)
 
