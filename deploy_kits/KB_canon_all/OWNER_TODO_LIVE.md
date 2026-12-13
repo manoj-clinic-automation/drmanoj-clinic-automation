@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S682 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, afternoon — the parent's sections refreshed here (the console build on your FINAL; Shavez's checklist on hold); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S686 close** (the Scan App chat), 13-Dec-2026, afternoon — the Scan App sections refreshed here (the licences 'Papers to upload' box; ten papers attached); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S682 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, afternoon — the parent's sections refreshed here (the console build on your FINAL; Shavez's checklist on hold); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S685 close** (the Sanjeevni chat), 13-Dec-2026, afternoon — the Sanjeevni sections refreshed here (K4's door, the PCs page freshness line, KT ROS DT 15T; session 687 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S684 close** (the Scan App chat), 13-Dec-2026, afternoon — the Scan App sections refreshed here (stationery numbers and sets; Namit's WhatsApp on); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S681 close** (the Sanjeevni chat), 13-Dec-2026, midday — the Sanjeevni sections refreshed here (Amir's steps, purchase before scan, AnyDesk, each bill told; session 685 on Opus); the other projects' sections as their closes left them.
@@ -534,9 +535,19 @@ Mock-up v6 → the reception + lab kit (one install, Opus) → the DTH laptop's 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S684 close (13-Dec, 13:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S686 close (13-Dec, 16:2x)
 
-*Detail: `S684_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_686.md` (your reports on the stationery pages and Namit's messages; then the licences 'papers to upload' list).*
+*Detail: `S686_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_689.md` (papers kept with a licence — the CMO sets and Nagar Nigam's 3 bills + 3 receipts a year; then the Nagar Nigam bills read when scanned).*
+
+**00 · The licences page — upload the six papers when you have them** (the two fire refill bills, both Professional Indemnity, the Nagar Nigam bills, GST), or tap **No paper** where there is none:
+
+```
+https://followup.dr-manoj.in/scanapp/licences
+```
+
+**00b · NK Pathology's CMO certificate** — get the printed end (30-04-2026) corrected at the CMO office; press **Done ✓** on its line when settled. The government portal now: `https://janhit.dgmhup.in/online`.
+
+**00c · The CMO portal password** sits in plain text in `CMO REGISTRATION.docx` (`D:\Downloads\Clinic-Admin\`, both CMO folders) — move it into your password manager (F-2143).
 
 **000 · The Lab (NK) monthly set — add its items when you want** (the set is there, empty; '+ Add item to the set'):
 
@@ -640,12 +651,19 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S684 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S686 close
 
-- **686 (reserved)** — anything you report on the stationery pages or Namit's messages (the first goes 19-12-2026); then the licences page's 'Papers to upload' list (your Issues item).
-- Then licence alerts on your morning list (the parent's answer); Yuvika's challan matched against the kept order; the PCs' details.
-- Waiting on others: the lab's slip / receipt numbers (NK) — the booking slip and NK receipt book then show what is left; the monthly pack reads the paper's payment (the parent).
+- **689 (reserved)** — anything you report on the licences page; then **part 2: papers kept with a licence** (the CMO 2025 sets, 'fresh in 2030' only at the next renewal; Nagar Nigam's 3 bills + 3 receipts a year) and loading the 2025 CMO files; then **part 3: Nagar Nigam bills read when scanned**, shown to you before saving.
+- Then the reception-phone messages mock-up when you say final; licence alerts on your morning list (the parent's answer); Yuvika's challan.
+- Waiting on others: the lab's slip / receipt numbers (NK); the monthly pack reads the paper's payment (the parent).
 - F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S686 CLOSE — 13-Dec-2026 (the Scan App project)
+
+- **'Papers to upload' at the top of your licences page**, with **No paper** (kept so, folded, with Undo) and a follow-up line with **Done ✓** (S1265).
+- **Ten papers attached:** both CMO certificates (the clinic's to 06-06-2030), both Pollution Board authorisations, GoDaddy, MyOperator, Hostinger VPS + domain, the Labmate AMC (lab PC, yearly), Docterz (5-year).
+- **The fire extinguisher as two rows** (Clinic, NK); Marg ERP, Webuzo and the DTH laptop's Labmate kept without paper.
+- **The CMO 2025 inventory** — `D:\Downloads\Clinic-Admin\CMO_2025_INVENTORY.md`.
 
 ## ✅ DONE AT THE S684 CLOSE — 13-Dec-2026 (the Scan App project)
 
