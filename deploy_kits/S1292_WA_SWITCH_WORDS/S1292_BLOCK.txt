@@ -1,0 +1,45 @@
+
+
+# =================================================================================================== S1292_WA_SWITCH_WORDS
+# Scan App S689, 13-Dec-2026, his 23:04 ('do 2 now'): the Switches card describes renewal_wa.on as S1262 left it ('Insurance WhatsApp
+#   to Namit' -- scooty and bike only), but since S1279 the same switch also sends the indemnity WhatsApps (Dr Bhawna's to Namit, his
+#   own to Rajesh (HICL), S1290). The words are set again after every other mount, before the first request (renewals_one's own
+#   register at its init would otherwise put the old words back). Nothing else changes; the switch's state is untouched.
+S1292 = "S1292"
+S1292_DONE = {"n": 0}
+S1292_LABEL = "Insurance WhatsApp to the agents"
+S1292_WHAT = ("From the reception phone, before the expiry: scooty, bike and Dr Bhawna's indemnity to Namit (Variety Stationers), "
+              "1 month and 7 days before; your indemnity to Rajesh (HICL), 1 month before. Cars stay on the Renewals list.")
+
+
+def s1292_words():
+    """Put the switch's words on the card (idempotent: switches.register updates by key). Never raises."""
+    try:
+        import switches as _sw1292                                   # noqa: PLC0415
+        _sw1292.register(getattr(RN, "WA_KEY_S1262", "renewal_wa.on"), S1292_LABEL, "Machines, vehicles & repairs", S1292_WHAT, "off")
+        S1292_DONE["n"] += 1
+        return True
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1292 switch words: %s" % ex, file=sys.stderr)
+        return False
+
+
+def _s1292_before():
+    if S1292_DONE["n"] < 2:                                          # once at mount, once more before the first request
+        s1292_words()
+
+
+_s1265_mount_pre1292 = _s1265_mount
+
+
+def _s1265_mount(ar, gate):                                          # noqa: F811 -- S1292: every earlier mount, then the words
+    _s1265_mount_pre1292(ar, gate)
+    if "s1292" in OLD:
+        return
+    OLD["s1292"] = True
+    s1292_words()
+    try:
+        ar.app.before_request(_s1292_before)
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1292 before_request: %s" % ex, file=sys.stderr)
+# =================================================================================================== S1292 end

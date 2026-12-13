@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S692 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, night — the NK Pathology sections refreshed here (install 1 of the journey installed, switch OFF; session 694 builds session B on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S693 close** (the parent, full EOS), 13-Dec-2026, night — the parent's sections refreshed here (the income tax page and the packs WhatsApp lines live); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S692 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, night — the NK Pathology sections refreshed here (install 1 of the journey installed, switch OFF; session 694 builds session B on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S690 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, evening — the parent's sections refreshed here (the console layout and Due soon live; the income tax page reserved); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S691 close** (the NK Pathology chat, Fable 5.1, EOS-light), 13-Dec-2026, night — the NK Pathology sections refreshed here (mock-up v6 settled; the journey build plan; session 692 builds install 1 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S672 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, evening — the NK Pathology sections refreshed here (the closing-time copies; the DTH laptop on its own account; the refined flow + mock-up v6 next); the other projects' sections as their closes left them.
@@ -1005,7 +1006,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S690 close (13-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S693 close (13-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1025,7 +1026,19 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a90 · INCOME TAX — NOTHING TO DO NOW.** Your design is approved; session 693 builds the page and gives you one publish and one line. Vikrant's statement requests are scheduled in your Gmail (1 Jan – 1 Apr 2027, 10:00) — see or cancel them in Scheduled.
+**1a92 · 15-DEC ADVANCE TAX — PRESS MARK PAID WHEN YOU PAY.** On your income tax page, one card each for you, the HUF and Dr Bhawna. November is already marked received (your word 22:06). Type the CA's figures there only if you want a daily reminder until you pay.
+
+```
+https://followup.dr-manoj.in/finance/packs/tax
+```
+
+**1a91 · VIKRANT'S AND SHADAB'S WHATSAPP NUMBERS — TYPE THEM ONCE.** In the card "WhatsApp from the reception phone" on the packs page. Both accountants are already there. Typed by the 5th, the bank request still goes that month.
+
+```
+https://followup.dr-manoj.in/finance/packs
+```
+
+**1a90 · `D:\dr-manoj-git\_to_delete_S693\` — DELETE WHEN YOU LIKE.** An old copy of the income tax kit and the old .gitignore; the note inside says why it is safe.
 
 **1a89 · YOUR CONSOLE — NEW LAYOUT AND DUE SOON, NOTHING TO DO.** Cards, two columns, Yesterday at a glance, Due soon (licences, renewals, upkeep, Sukhveer's jobs, GST); the Docterz Revenue tile shows its day's line.
 
@@ -1328,6 +1341,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S693 CLOSE — 13-Dec-2026 (the parent)
+
+- **Your income tax page** — the Income tax tile; advance tax for you, the HUF and Dr Bhawna; CA's figure, Mark paid, the accountants' months, tax files, the Income Tax site button; the reminders by WhatsApp from the reception phone.
+- **November** marked received on your word (22:06).
+- **The packs page's WhatsApp lines** — the accountants told when you press Send; Vikrant and Shadab asked for statements on the 1st.
 
 ## ✅ DONE AT THE S690 CLOSE — 13-Dec-2026 (the parent, Opus 5.5)
 
