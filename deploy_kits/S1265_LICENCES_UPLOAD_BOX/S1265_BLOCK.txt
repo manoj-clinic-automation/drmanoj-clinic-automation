@@ -1,0 +1,297 @@
+
+
+
+# =================================================================================================== S1265_LICENCES_UPLOAD_BOX
+# Scan App S686, 13-Dec-2026, his 'okay to build now' 15:59 IST on mock-up QqcpfkUppgWynD382EeBPr (screen 1). On the list, one box at the
+# top: 'Papers to upload' -- every open licence with no paper (Add the paper . No paper) and every 'still to add' row (Add it . No paper);
+# under it, folded, 'No paper -- kept so' with Undo. 'No paper' is the owner's alone and follows the licence through its renewals. A
+# follow-up note on a licence: an orange line on its page with Done, and 'Follow up' beside its name on the list. Tables (additive):
+# lic_nopaper (a mark is undone, never deleted) and lic_followup. Data step heal_s1265 (once, guarded): the NK cylinder's own fire row;
+# Marg ERP, Webuzo and the DTH laptop's Labmate kept without paper (his word 13-12); NK's CMO follow-up moved out of its 'Issued by' line.
+S1265 = "S1265"
+S1265_MOUNTED = False
+S1265_LIST_TPL = None
+S1265_WHO = "S1265 (his word 13-12)"
+NOPAPER_TXT = "no paper · kept so"
+S1265_DDL = (
+    """CREATE TABLE IF NOT EXISTS lic_nopaper(
+         id INTEGER PRIMARY KEY, kind TEXT NOT NULL, ref INTEGER NOT NULL, why TEXT NOT NULL DEFAULT '', at TEXT NOT NULL,
+         by_whom TEXT NOT NULL DEFAULT '', undone_at TEXT, undone_by TEXT NOT NULL DEFAULT '')""",
+    "CREATE INDEX IF NOT EXISTS lic_nopaper_ref ON lic_nopaper(kind, ref)",
+    """CREATE TABLE IF NOT EXISTS lic_followup(
+         id INTEGER PRIMARY KEY, item_id INTEGER NOT NULL, text TEXT NOT NULL, at TEXT NOT NULL, by_whom TEXT NOT NULL DEFAULT '',
+         done_at TEXT, done_by TEXT NOT NULL DEFAULT '')""",
+    "CREATE INDEX IF NOT EXISTS lic_followup_item ON lic_followup(item_id, id)",
+)
+S1265_BOX = """<div class=box id=s1265up style="border:2px solid #0B5F5F"><b style="font-size:17px;color:#0B5F5F">Papers to upload ({{up|length + pend|length}})</b>
+{% for r in up %}<div class=row style="justify-content:space-between;border-top:1px solid #EEF1F1;padding:8px 0;margin-top:6px"><span><b>{{r.what}}</b><br><span class=m>{{r.gname}} · till {{r.till}}</span></span>
+<span class=row><a class="btn small" href="{{url_for('s1229_item', item_id=r.id, paper=1)}}#paper">Add the paper</a>{% if is_owner %}<form method=post action="{{url_for('s1265_nopaper', kind='item', ref=r.id)}}" style="margin:0"><button class="btn small ghost" name=on value=1 style="color:#5A3D00;border-color:#B08A3E">No paper</button></form>{% endif %}</span></div>{% endfor %}
+{% for p in pend %}<div class=row style="justify-content:space-between;border-top:1px solid #EEF1F1;padding:8px 0;margin-top:6px"><span><b>{{p.what}}</b><br><span class=m>{{p.grp or '—'}} · no date yet{% if p.note %} · {{p.note}}{% endif %}</span></span>
+<span class=row><a class="btn small ghost" href="{{url_for('s1229_add', pending=p.id)}}">Add it</a>{% if is_owner %}<form method=post action="{{url_for('s1265_nopaper', kind='pending', ref=p.id)}}" style="margin:0"><button class="btn small ghost" name=on value=1 style="color:#5A3D00;border-color:#B08A3E">No paper</button></form>{% endif %}</span></div>{% endfor %}
+{% if not up and not pend %}<div class=m style="padding-top:6px">Nothing to upload — every licence has its paper, or is kept without one.</div>{% endif %}
+{% if kept %}<details style="border-top:1px solid #EEF1F1;margin-top:8px;padding-top:8px"><summary style="cursor:pointer;font-weight:600;color:#5A3D00">No paper — kept so ({{kept|length}})</summary>
+{% for k in kept %}<div class=row style="justify-content:space-between;padding:6px 0"><span>{{k.what}}{% if k.why %} <span class=m>· {{k.why}}</span>{% endif %}</span>{% if is_owner %}<form method=post action="{{url_for('s1265_nopaper', kind=k.kind, ref=k.id)}}" style="margin:0"><button class="btn small ghost" name=on value=0>Undo</button></form>{% endif %}</div>{% endfor %}</details>{% endif %}
+</div>
+"""
+S1265_PEND_FROM = "{% if pend %}<div class=box id=s1229pend>"
+S1265_PEND_TO = "{% for g in groups %}"
+S1265_NAME_AT = """<a href="{{url_for('s1229_item', item_id=r.id)}}" style="font-weight:600">{{r.what}}</a></td>"""
+S1265_NAME_TO = ("""<a href="{{url_for('s1229_item', item_id=r.id)}}" style="font-weight:600">{{r.what}}</a>{% if r.fu %} <span style="background:#FFF4E5;"""
+                 """color:#7A4200;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap">Follow up</span>{% endif %}</td>""")
+
+
+def s1265_tpl():
+    """The list template with the box in place of the old 'Still to add' box; None if the template is not the one this was built on."""
+    t = LIST_TPL
+    if t.count(S1265_PEND_FROM) != 1 or t.count(S1265_NAME_AT) != 1:
+        return None
+    a = t.index(S1265_PEND_FROM)
+    b = t.find(S1265_PEND_TO, a)
+    if b < 0 or t.count(S1265_PEND_TO) != 1:
+        return None
+    return (t[:a] + S1265_BOX + t[b:]).replace(S1265_NAME_AT, S1265_NAME_TO, 1)
+
+
+def s1265_ensure(db):
+    for s in S1265_DDL:
+        db.execute(s)
+    db.commit()
+
+
+def nopaper_map(db, kind):
+    """{ref: why} of the open 'no paper' marks of one kind ('item' -- a licence row, or 'pending' -- a 'still to add' row)."""
+    try:
+        return {r[0]: r[1] for r in db.execute("SELECT ref, why FROM lic_nopaper WHERE kind=? AND undone_at IS NULL ORDER BY id", (kind,))}
+    except sqlite3.Error:
+        return {}
+
+
+def set_nopaper(db, kind, ref, on, why="", who=""):
+    """Mark or unmark; True when something changed. An undo marks the row undone -- nothing is deleted."""
+    cur = nopaper_map(db, kind)
+    if on and ref not in cur:
+        db.execute("INSERT INTO lic_nopaper(kind, ref, why, at, by_whom) VALUES(?,?,?,?,?)", (kind, ref, str(why or "")[:200], now_s(), who or ""))
+        return True
+    if not on and ref in cur:
+        db.execute("UPDATE lic_nopaper SET undone_at=?, undone_by=? WHERE kind=? AND ref=? AND undone_at IS NULL", (now_s(), who or "", kind, ref))
+        return True
+    return False
+
+
+def open_followups(db, item_id=None):
+    try:
+        if item_id is None:
+            return [dict(r) for r in db.execute("SELECT * FROM lic_followup WHERE done_at IS NULL ORDER BY id")]
+        return [dict(r) for r in db.execute("SELECT * FROM lic_followup WHERE item_id=? AND done_at IS NULL ORDER BY id", (item_id,))]
+    except sqlite3.Error:
+        return []
+
+
+def s1265_page_list():
+    db = _gate()
+    role = _role()
+    rows = licences(db, role)
+    npi, npp = nopaper_map(db, "item"), nopaper_map(db, "pending")
+    fu = {f["item_id"] for f in open_followups(db)}
+    names = dict(PLACES)
+    up, kept = [], []
+    for r in rows:
+        r["fu"] = r["id"] in fu
+        if r["paper"] == "missing":
+            if r["id"] in npi:
+                r["paper"] = NOPAPER_TXT
+                kept.append({"kind": "item", "id": r["id"], "what": r["what"], "why": npi[r["id"]]})
+            else:
+                up.append(dict(r, gname="Subscriptions" if r["kind"] == "subscription" else names.get(r["grp"], r["grp"] or "Personal")))
+    pend_all = pending(db, role)
+    pend = [p for p in pend_all if p["id"] not in npp]
+    kept += [{"kind": "pending", "id": p["id"], "what": p["what"], "why": npp[p["id"]]} for p in pend_all if p["id"] in npp]
+    groups = []
+    for k, w in PLACES:
+        rs = [r for r in rows if r["grp"] == k and r["kind"] != "subscription"]
+        if rs:
+            groups.append({"name": w, "rows": rs})
+    extra = [r for r in rows if r["grp"] not in dict(PLACES) and r["kind"] != "subscription"]
+    if extra:
+        groups.append({"name": "Personal", "rows": extra})
+    subs = [r for r in rows if r["kind"] == "subscription"]
+    if subs:
+        groups.append({"name": "Software & web subscriptions", "rows": subs})
+    for i, gp in enumerate(groups):
+        gp["open"] = i < 2 or any(r["state"] in ("red", "amber") or r["fu"] for r in gp["rows"])
+    n_red = sum(1 for r in rows if r["days"] <= 30)
+    n_amber = sum(1 for r in rows if 30 < r["days"] <= r["remind"])
+    return AR.page(S1265_LIST_TPL, groups=groups, pend=pend, up=up, kept=kept, n_red=n_red, n_amber=n_amber, n_nopaper=len(up),
+                   sw=switch_on(db), flow=AR._flow("Licences & agreements", url_for("renewals")))
+
+
+def s1265_post_nopaper(kind, ref):
+    db = AR.get_db()
+    if _role() != "owner" or kind not in ("item", "pending"):
+        abort(403)
+    if kind == "item":
+        r = db.execute("SELECT id FROM renewal_item WHERE id=? AND closed=0", (ref,)).fetchone()
+    else:
+        r = db.execute("SELECT id FROM lic_pending WHERE id=? AND closed_at IS NULL", (ref,)).fetchone()
+    if r is None:
+        abort(404)
+    on = request.form.get("on") == "1"
+    if set_nopaper(db, kind, ref, on, request.form.get("why") or "", _who()) and kind == "item":
+        event(db, ref, "no paper", text="kept without a paper" if on else "undone -- a paper will come", who=_who())
+    db.commit()
+    return redirect(url_for("s1229_list") + "#s1265up")
+
+
+def s1265_post_followup(item_id):
+    db = AR.get_db()
+    if _role() != "owner":
+        abort(403)
+    if db.execute("SELECT 1 FROM renewal_item WHERE id=? AND closed=0", (item_id,)).fetchone() is None:
+        abort(404)
+    t = str(request.form.get("text") or "").strip()[:300]
+    if t:
+        db.execute("INSERT INTO lic_followup(item_id, text, at, by_whom) VALUES(?,?,?,?)", (item_id, t, now_s(), _who()))
+        event(db, item_id, "follow up", text=t, who=_who())
+        db.commit()
+    return redirect(url_for("s1229_item", item_id=item_id))
+
+
+def s1265_post_followup_done(fid):
+    db = AR.get_db()
+    if _role() != "owner":
+        abort(403)
+    f = db.execute("SELECT * FROM lic_followup WHERE id=? AND done_at IS NULL", (fid,)).fetchone()
+    if f is None:
+        abort(404)
+    db.execute("UPDATE lic_followup SET done_at=?, done_by=? WHERE id=? AND done_at IS NULL", (now_s(), _who(), fid))
+    event(db, f["item_id"], "follow up done --", text=f["text"], who=_who())
+    db.commit()
+    return redirect(url_for("s1229_item", item_id=f["item_id"]))
+
+
+def s1265_banner(db, item_id):
+    """The follow-up lines for one licence's page (owner: Done + a box to add one); '' when there is nothing to show."""
+    owner = _role() == "owner"
+    out = []
+    for f in open_followups(db, item_id):
+        done = ('<form method=post action="%s" style="margin:0"><button class="btn small ghost" style="color:#5A3300;border-color:#B08A3E">'
+                'Done ✓</button></form>' % esc(url_for("s1265_followup_done", fid=f["id"]))) if owner else ""
+        out.append('<div class=row id=s1265fu style="justify-content:space-between;background:#FFF4E5;border:1px solid #F0D3A6;border-radius:12px;'
+                   'padding:10px 14px;margin:0 0 12px"><span style="color:#5A3300"><b>Follow up:</b> %s</span>%s</div>' % (esc(f["text"]), done))
+    if owner:
+        out.append('<details style="margin:0 0 12px"><summary class=m style="cursor:pointer">+ Add a follow-up note</summary>'
+                   '<form method=post action="%s" class=row style="margin-top:6px"><input type=text name=text maxlength=300 '
+                   'placeholder="e.g. get the printed period corrected at the office" style="min-width:280px">'
+                   '<button class="btn small">Save</button></form></details>' % esc(url_for("s1265_followup", item_id=item_id)))
+    return "".join(out)
+
+
+def s1265_item_view(**kw):
+    out = OLD["s1265_item"](**kw)
+    try:
+        body, rest = (out[0], out[1:]) if isinstance(out, tuple) else (out, None)
+        if isinstance(body, str) and body.count("<div class=big") >= 1:
+            b = s1265_banner(AR.get_db(), int(kw.get("item_id")))
+            if b:
+                i = body.index("<div class=big")
+                body = body[:i] + b + body[i:]
+            return (body,) + rest if rest is not None else body
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1265 item banner: %s" % ex, file=sys.stderr)
+    return out
+
+
+def s1265_renew_item(db, item_id, new_expiry, *a, **k):
+    """renew_item as before; a 'no paper' mark and any open follow-up go with the licence to its next period."""
+    nid = OLD["s1265_renew_item"](db, item_id, new_expiry, *a, **k)
+    try:
+        why = nopaper_map(db, "item").get(item_id)
+        if why is not None:
+            set_nopaper(db, "item", nid, True, why, "carried from the last period")
+        db.execute("UPDATE lic_followup SET item_id=? WHERE item_id=? AND done_at IS NULL", (nid, item_id))
+    except sqlite3.Error as ex:
+        print("S1265 carry: %s" % ex, file=sys.stderr)
+    return nid
+
+
+def heal_s1265(db, dry=False):
+    """The data step (once, guarded; a second run changes nothing). Returns the lines it did, or would do on dry."""
+    out = []
+    if not dry:
+        s1265_ensure(db)
+    fire = db.execute("SELECT * FROM renewal_item WHERE closed=0 AND grp='Clinic' AND lower(what) LIKE 'fire extinguisher%' ORDER BY id").fetchall()
+    nkf = db.execute("SELECT 1 FROM renewal_item WHERE closed=0 AND grp='NK Pathology' AND lower(what) LIKE 'fire extinguisher%'").fetchone()
+    if len(fire) == 1 and nkf is None:
+        f = fire[0]
+        if not dry:
+            iid = RN.add_item(db, "Fire extinguisher cylinder refill — NK Pathology", "NK Pathology", f["expires_on"], remind_days=f["remind_days"],
+                              every_months=f["every_months"], source="licences", who=S1265_WHO)
+            put_meta(db, iid, kind="licence", updated_by=S1265_WHO)
+            event(db, iid, "added", who=S1265_WHO)
+        out.append("added: Fire extinguisher cylinder refill — NK Pathology, till %s (its own row; the clinic's row as it was)" % dmy(f["expires_on"]))
+    marks = (("item", "SELECT id, what FROM renewal_item WHERE closed=0 AND grp='Sanjeevni' AND lower(what) LIKE 'marg erp licence%'", "no paper issued"),
+             ("item", "SELECT id, what FROM renewal_item WHERE closed=0 AND lower(what) LIKE '%webuzo%'", "auto-renew off, no paper"),
+             ("pending", "SELECT id, what FROM lic_pending WHERE closed_at IS NULL AND lower(what) LIKE 'labmate%' AND lower(what) LIKE '%dth laptop%'",
+              "one-time purchase, no AMC"))
+    try:
+        have = {"item": nopaper_map(db, "item"), "pending": nopaper_map(db, "pending")}
+    except sqlite3.Error:
+        have = {"item": {}, "pending": {}}
+    for kind, q, why in marks:
+        for r in db.execute(q).fetchall():
+            if r[0] in have[kind] or (kind == "item" and RN.paper_of(db, r[0]) is not None):
+                continue
+            if not dry:
+                set_nopaper(db, kind, r[0], True, why, S1265_WHO)
+                if kind == "item":
+                    event(db, r[0], "no paper", text="kept without a paper -- " + why, who=S1265_WHO)
+            out.append("kept without paper: %s (%s)" % (RN.mask(r[1]) if hasattr(RN, "mask") else r[1], why))
+    nk = db.execute("SELECT * FROM renewal_item WHERE closed=0 AND grp='NK Pathology' AND lower(what) LIKE 'nk pathology registration cmo%' ORDER BY id").fetchall()
+    if len(nk) == 1:
+        r = nk[0]
+        try:
+            fu = db.execute("SELECT 1 FROM lic_followup WHERE item_id=?", (r["id"],)).fetchone()
+        except sqlite3.Error:
+            fu = None
+        if fu is None:
+            t = "The certificate prints 30-04-2026 as its end although it is a 5-year renewal: get the period corrected at the CMO office."
+            if not dry:
+                db.execute("INSERT INTO lic_followup(item_id, text, at, by_whom) VALUES(?,?,?,?)", (r["id"], t, now_s(), S1265_WHO))
+                event(db, r["id"], "follow up", text=t, who=S1265_WHO)
+            out.append("follow-up on NK Pathology's CMO registration: " + t)
+        m = meta(db, r)
+        if "FOLLOW UP" in (m.get("issuer") or ""):
+            if not dry:
+                put_meta(db, r["id"], issuer="CMO Bareilly", updated_by=S1265_WHO)
+            out.append("NK Pathology's CMO registration: 'Issued by' back to 'CMO Bareilly' (the note is now its follow-up line)")
+    if not dry:
+        db.commit()
+    return out
+
+
+def _s1265_mount(ar, gate):
+    """Called once, at the end of init: the tables, the list with the box, the item page's follow-up line, the three doors."""
+    global S1265_MOUNTED, S1265_LIST_TPL
+    try:
+        c = sqlite3.connect(ar.DB_PATH if hasattr(ar, "DB_PATH") else ar.app.config.get("DATABASE"), timeout=30)
+        try:
+            s1265_ensure(c)
+        finally:
+            c.close()
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1265 ensure at mount: %s" % ex, file=sys.stderr)
+    tpl = s1265_tpl()
+    if tpl is None or "s1265_item" in OLD:
+        print("S1265 NOT mounted: the list template is not the one S1265 was built on", file=sys.stderr)
+        return
+    S1265_LIST_TPL = tpl
+    ar.app.view_functions["s1229_list"] = gate(s1265_page_list)
+    OLD["s1265_item"] = ar.app.view_functions["s1229_item"]
+    ar.app.view_functions["s1229_item"] = s1265_item_view
+    ar.app.add_url_rule("/licences/nopaper/<kind>/<int:ref>", "s1265_nopaper", gate(s1265_post_nopaper), methods=["POST"])
+    ar.app.add_url_rule("/licences/<int:item_id>/followup", "s1265_followup", gate(s1265_post_followup), methods=["POST"])
+    ar.app.add_url_rule("/licences/followup/<int:fid>/done", "s1265_followup_done", gate(s1265_post_followup_done), methods=["POST"])
+    if "s1265_renew_item" not in OLD:
+        OLD["s1265_renew_item"] = RN.renew_item
+        RN.renew_item = s1265_renew_item
+    S1265_MOUNTED = True
