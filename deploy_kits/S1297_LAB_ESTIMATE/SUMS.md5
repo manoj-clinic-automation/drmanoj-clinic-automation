@@ -1,0 +1,15 @@
+a25ee7951783fc5f495417b3e08cc5dc  KIT_ID.txt
+c3ef884d1749534086f085891d6a2219  README.md
+daa23582bf690905c76a5ede6d9bdd5b  TO_PINS.md5
+691e8e368a8a2865edbb8553ee8bfe38  control_s1297.py
+6f0dd4f89bfa5064dfe4a720e63a55e5  live_s1297.py
+e0d0660bc0c0ae9327adb342dffddd9b  walk_s1291.py
+579e7e9412bca7d6d6a0225498237850  walk_s1293.py
+f13d3c37af6b416e2d63a5c1260dee5b  walk_s1295.py
+802e4703390178ed954b7b00926a7898  walk_s1297.py
+f5e661c6ed25ecac9107d2434f78f341  install_S1297_LAB_ESTIMATE.sh
+c7807594f76438fbf667724a45150d92  undo_s1297.sh
+5a19e9c00340866eee04d69dc707dedc  to/lab_journey_web.py
+e9b351596d421ed305ccaef561c5920c  to/lab_masters_page.py
+39f83a8971c11bfec8210dda01dcf28f  was/lab_journey_web.py
+21c52f6a2b7303d831b500e23dd490e1  was/lab_masters_page.py

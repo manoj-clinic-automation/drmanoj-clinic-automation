@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""control_s1297.py -- runs walk_s1297.py on copies of the kit with one rule broken in each; every one must go red on
+its own check. Then the old files (the control proper): the walk must be red on 13 of 14.
+  python3 control_s1297.py <to folder> <live folder>   -> 'CONTROL n/m red' last."""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+TO, LIVE = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
+HERE = os.path.dirname(os.path.abspath(__file__))
+WALK = os.path.join(HERE, "walk_s1297.py")
+MUT = [  # name, file, old, new, the check that must go red
+    ("m1 discount on a package", "lab_journey_web.py", "if(x.k!=='package'){dsb+=x.r;}", "dsb+=x.r;", "E10"),
+    ("m2 one source called agree", "lab_masters_page.py", "    if len(s) >= 2:\n        return \"all sources agree\"",
+     "    if len(s) >= 1:\n        return \"all sources agree\"", "E2"),
+    ("m3 members counted", "lab_journey_web.py", "x in codes_ok and x not in inside and", "x in codes_ok and", "E7"),
+    ("m4 markup not escaped", "lab_journey_web.py", ".replace(\"</\", \"<\\\\/\")", "", "E12"),
+    ("m5 his set overwritten", "lab_masters_page.py", " or (\"m_mka\", key, \"all\") in have:", ":", "E1"),
+    ("m6 open to every login", "lab_journey_web.py", "    if not may_rec(u):\n        return closed(\"Reception — Lab\")\n"
+     "    try:\n        c = J.con()\n    except Exception as ex:                                                # noqa: BLE001\n"
+     "        return broken(\"Reception — Lab\", ex)\n    try:\n        try:\n            items, often",
+     "    try:\n        c = J.con()\n    except Exception as ex:                                                # noqa: BLE001\n"
+     "        return broken(\"Reception — Lab\", ex)\n    try:\n        try:\n            items, often", "E4"),
+    ("m7 no name rule for fasting", "lab_journey_web.py", "return v if v is not None else bool(FAST_RX.search((n or \"\").upper()))",
+     "return bool(v)", "E9"),
+]
+
+
+def run(folder):
+    p = subprocess.run([sys.executable, WALK, folder, LIVE], capture_output=True, text=True, timeout=170)
+    return p.stdout + p.stderr
+
+
+reds, n = 0, 0
+for name, fn, old, new, want in MUT:
+    n += 1
+    d = tempfile.mkdtemp(prefix="c1297_")
+    for x in os.listdir(TO):
+        if x.endswith(".py"):
+            shutil.copy(os.path.join(TO, x), d)
+    p = os.path.join(d, fn)
+    s = open(p, encoding="utf-8").read()
+    if s.count(old) != 1:
+        print("BAD   %s (anchor found %d times)" % (name, s.count(old)))
+        continue
+    open(p, "w", encoding="utf-8").write(s.replace(old, new))
+    out = run(d)
+    red = ("RED   %s" % want) in out
+    reds += red
+    print("%s %s -> %s %s" % ("RED  " if red else "GREEN", name, want, "" if red else out[-300:]))
+    shutil.rmtree(d, ignore_errors=True)
+out = run(LIVE)
+nred = out.count("\nRED") + (1 if out.startswith("RED") else 0)
+n += 1
+ok = nred >= 13
+reds += ok
+print("%s the old files: %d of 14 red" % ("RED  " if ok else "GREEN", nred))
+print("CONTROL %d/%d red" % (reds, n))
