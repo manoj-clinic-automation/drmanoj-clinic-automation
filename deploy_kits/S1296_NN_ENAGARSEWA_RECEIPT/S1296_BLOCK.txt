@@ -1,0 +1,145 @@
+# =================================================================================================== S1296_NN_ENAGARSEWA_RECEIPT
+# Scan App S696, 14-Dec-2026: he paid the third property on e-NagarSewa (the Nagar Nigam's own portal showed a lapsed certificate)
+#   and its receipt would not save. The e-NagarSewa receipt prints no tax year, a dd-mm-yyyy date and 'Fees(Rs.)'; the reader left the
+#   year empty and the save refuses a year typed '2026-27'. This block (nothing above it changes):
+#   (1) parse_receipt reads the e-NagarSewa layout too -- property ID, transaction date, fees, its reference number and transaction
+#       number; the year from the reference (PT + the city's 3 digits + '2627' = 2026-27); never the owner's name or mobile;
+#   (2) on the reading, a year still empty is filled with that property's oldest unpaid year, and the note says so;
+#   (3) the save takes '2026-27', '2026–27' or '2026/27' as 2026-2027;
+#   (4) e-NagarSewa's HOME page is the first button (its login page refuses a direct link: 'Invalid Referrer'), with the login steps;
+#       the Nagar Nigam's own portal stays as the second link;
+#   (5) a receipt with no tax or rebate printed shows what was paid, without empty 'tax ₹ · rebate ₹'.
+S1296 = "S1296"
+NN_PORTAL = ("https://e-nagarsewaup.gov.in/", "Pay on e-NagarSewa")
+NN_PORTAL2 = ("https://ptms-citizen.nagarnigambareilly.com/", "the Nagar Nigam's own portal")
+S1296_HELP_OLD = '<div class=m style="margin:0 0 8px">On the portal, search by the property number (below).</div>'
+S1296_HELP = ('<div class=m style="margin:0 0 8px">e-NagarSewa: the home page · <b>Citizen Login</b> · <b>Proceed to Citizen Login</b> · '
+              'sign in with your mobile and password (the first time: <b>Register</b> — Nagar Nigam, Bareilly) · '
+              '<b>View Your Property Bill &amp; Pay Online</b> · the property number (below). After paying, download the receipt and '
+              'add it here with <b>+ Add a receipt</b>.</div>')
+S1296_LINE_OLD = "{{c.period_word}} · tax ₹{{c.demand_s}} · rebate ₹{{c.rebate_s}} · paid"
+S1296_LINE = ("{{c.period_word}}{% if c.demand_s %} · tax ₹{{c.demand_s}}{% endif %}{% if c.rebate_s %} · rebate ₹{{c.rebate_s}}{% endif %}"
+              " · paid")
+S1296_BOX_OK = S1285_BOX.count(S1296_HELP_OLD) == 1 and S1285_BOX.count(S1296_LINE_OLD) == 1
+if S1296_BOX_OK:
+    S1285_BOX = S1285_BOX.replace(S1296_HELP_OLD, S1296_HELP).replace(S1296_LINE_OLD, S1296_LINE)
+else:
+    print("S1296: the properties box is not as S1285 left it -- its words not changed", file=sys.stderr)
+
+
+def _lab(s):
+    """A printed label, matched with any spacing inside it (the box's older pypdf splits words: 'Pr operty', 'Bar eilly')."""
+    return r"\s*".join(re.escape(ch) for ch in s.replace(" ", ""))
+
+
+def is_enagarsewa(t):
+    return bool(re.search(_lab("NagarSewa"), t, re.I) and re.search(_lab("Property ID"), t, re.I))
+
+
+def parse_enagarsewa(t):
+    """The figures an e-NagarSewa receipt prints; nothing guessed. The owner's name and the mobile number are never read."""
+    out = {"mode": "ONLINE", "portal": "e-NagarSewa"}
+    m = re.search(_lab("Property ID") + r"\.?\s*\[?\s*([0-9]{12,20}[A-Z])(?![0-9a-z])(?![A-Z]{2})", t)
+    if m:
+        out["prop_no"] = m.group(1)
+    m = re.search(_lab("Transaction Date") + r"\s*:?\s*([0-9]{1,2})[-/.]([0-9]{1,2})[-/.]([0-9]{4})", t, re.I)
+    if m:
+        out["paid_on"] = "%02d-%02d-%s" % (int(m.group(1)), int(m.group(2)), m.group(3))
+    m = re.search(_lab("Fees") + r"\s*\(\s*" + _lab("Rs") + r"\.?\s*\)\s*:?\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)(?![0-9.])(?!\s+[0-9])", t, re.I)
+    if m:
+        out["paid"] = "%.2f" % float(m.group(1).replace(",", ""))
+    m = re.search(_lab("NagarSewa Ref No") + r"\.?\s*:?\s*([A-Z]{1,4}[0-9]{4,}[A-Z]?[0-9]*)", t, re.I)
+    if m:
+        out["receipt_no"] = m.group(1)[:40]
+        y = re.fullmatch(r"PT[0-9]{3}([0-9]{2})([0-9]{2})[A-Z][0-9]*", m.group(1))
+        if y and int(y.group(2)) == (int(y.group(1)) + 1) % 100:
+            out["period"] = "20%s-%d" % (y.group(1), 2000 + int(y.group(1)) + 1)
+    m = re.search(_lab("Transaction Number") + r"\s*:?\s*([A-Z0-9]{6,30}?)(?=\s|" + _lab("Property") + r"|$)", t)
+    if m:
+        out["txn"] = m.group(1)
+    m = re.search(_lab("Address") + r"\s*:?\s*([^\n]+?)\s*(?:" + _lab("Pincode") + r"|\n|$)", t)
+    if m:
+        out["address"] = re.sub(r"\s+", " ", m.group(1)).strip(" ,-")[:80]
+    return out
+
+
+_parse_receipt_pre1296 = parse_receipt
+
+
+def parse_receipt(text):                                             # noqa: F811 -- S1296: the e-NagarSewa receipt too
+    t = str(text or "")
+    return parse_enagarsewa(t) if is_enagarsewa(t) else _parse_receipt_pre1296(t)
+
+
+_receipt_note_pre1296 = receipt_note
+
+
+def receipt_note(d):                                                 # noqa: F811 -- S1296: say which portal's receipt, and where the year came from
+    n = _receipt_note_pre1296(d)
+    if d.get("portal") != "e-NagarSewa":
+        return n
+    w = "an e-NagarSewa receipt: no tax or rebate printed" + ("; the year read from its reference number -- check it" if d.get("period") else "")
+    return w + ((" -- " + n) if n else "")
+
+
+def norm_period(s):
+    """'2026-27', '2026–27', '2026/27', '2026 - 2027' -> '2026-2027'; anything else is returned as typed (the save then refuses it)."""
+    t = re.sub(r"\s+", "", str(s or "")).replace("–", "-").replace("—", "-").replace("/", "-")
+    m = re.fullmatch(r"([0-9]{4})-([0-9]{2}|[0-9]{4})", t)
+    if not m:
+        return t
+    y1, e = int(m.group(1)), m.group(2)
+    if len(e) == 2:
+        if int(e) != (y1 + 1) % 100:
+            return t
+        return "%d-%d" % (y1, y1 + 1)
+    return "%d-%s" % (y1, e)
+
+
+def oldest_unpaid(db, item_id, prop_no):
+    """The property's oldest year not yet kept (an earlier year owed first, else the year due); '' for a property not on this page."""
+    r = db.execute("SELECT * FROM renewal_item WHERE id=?", (item_id,)).fetchone()
+    p = db.execute("SELECT * FROM lic_prop WHERE prop_no=? AND item_id=? AND voided_at IS NULL",
+                   (re.sub(r"\s+", "", str(prop_no or "")).upper(), item_id)).fetchone()
+    if r is None or p is None:
+        return ""
+    have = {x[0] for x in db.execute("SELECT period FROM lic_prop_rcpt WHERE prop_id=? AND voided_at IS NULL", (p["id"],))}
+    for per in arrears(db, p["id"], r) + [due_period(r)]:
+        if per not in have:
+            return per
+    return ""
+
+
+_keep_receipt_pre1296 = keep_receipt
+
+
+def keep_receipt(db, item_id, d, file="", who=""):                   # noqa: F811 -- S1296: '2026-27' is 2026-2027
+    d["period"] = norm_period(d.get("period"))
+    return _keep_receipt_pre1296(db, item_id, d, file, who)
+
+
+_s1285_box_pre1296 = s1285_box
+
+
+def s1285_box(db, item_id, read=None):                               # noqa: F811 -- S1296: an empty year filled with the oldest unpaid one
+    if read and not str(read.get("period") or "").strip() and read.get("prop_no"):
+        try:
+            per = oldest_unpaid(db, item_id, read.get("prop_no"))
+        except sqlite3.Error:
+            per = ""
+        if per:
+            read = dict(read, period=per)
+            w = "the year is not printed: filled with this property's oldest unpaid year, %s -- check" % year_word(per)
+            n = re.sub(r"(^|; | -- )not read: Tax year \(e\.g\. 2027-2028\)$", "", str(read.get("note") or ""))
+            n = re.sub(r"Tax year \(e\.g\. 2027-2028\), |, Tax year \(e\.g\. 2027-2028\)", "", n)
+            read["note"] = w + ((" -- " + n) if n else "")
+    elif read and read.get("portal") == "e-NagarSewa" and read.get("prop_no") and read.get("period"):
+        try:
+            per = oldest_unpaid(db, item_id, read.get("prop_no"))
+        except sqlite3.Error:
+            per = ""
+        if per and per != norm_period(read.get("period")):
+            read = dict(read, note="the reference says %s, but this property's oldest unpaid year is %s -- check which year was paid; %s"
+                        % (year_word(norm_period(read.get("period"))), year_word(per), read.get("note") or ""))
+    return _s1285_box_pre1296(db, item_id, read)
+# =================================================================================================== S1296 end
