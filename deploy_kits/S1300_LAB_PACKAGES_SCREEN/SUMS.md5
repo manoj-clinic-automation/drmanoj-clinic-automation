@@ -1,0 +1,14 @@
+c170df2009bdf185f287f9d8d234749e  KIT_ID.txt
+b56b76b6ce230472a8b4b4867a44c659  README.md
+b9f6e8619e04117215917b94f96b6c3c  TO_PINS.md5
+23499a912cd49321c5ee2b8c7bac42ca  control_s1300.py
+ec1382bf1105988fa7acc81db1da6fa9  live_s1300.py
+7d148ac9b1d5d440c5bdae0027a579c1  walk_s1300.py
+e0d0660bc0c0ae9327adb342dffddd9b  walk_s1291.py
+0c60227c3bc40a7d439c0a9903a84ff1  walk_s1293.py
+f13d3c37af6b416e2d63a5c1260dee5b  walk_s1295.py
+de3eeb4a6fa947b978a2ca24810a2227  walk_s1297.py
+3909174f22c358bd8f50978890dd20c2  install_S1300_LAB_PACKAGES_SCREEN.sh
+2541298f8a7f0923034966579e262e48  undo_s1300.sh
+43cd643a98d1674cdbb6a5d566be8219  to/lab_masters_page.py
+e2842196322a09e640b29691f1f8ed5d  was/lab_masters_page.py
