@@ -1,0 +1,130 @@
+# ---- S1277 (kit S1277_CONSOLE_K3_DUE . the parent S690 . 13-Dec-2026 . K3 of the console build, his FINAL Gf3dwM8bLqctqmjaw7ZrU5) ---------
+#  'DUE SOON -- renewals, licences, machines': one more section, under Yesterday at a glance, read from the Scan App's own door
+#  /root/assetapp/due_door.py (S1270, d00f29cf) -- loaded by path under a private name the S1079 way (no .pyc, never left in sys.modules),
+#  its read() opening assets.db READ-ONLY. Its own rules decide every line (licences, renewals, R&M upkeep, Sukhveer's jobs); this block
+#  only draws them: red (past, or a licence inside 30 days) first, then amber (inside its reminder time), then the to-do lines (a
+#  follow-up, papers to upload). Each line opens its own Scan App page. A line handed to staff (Sukhveer's jobs) is one grey count line
+#  here -- his late ones already reach Needs you (S1245). The top bar gains 'Sources: N of 6 connected' -- the door's four, then GST
+#  (packs.py) and NK's lab lines, not yet connected. Fail-soft: the door missing or faulty = one grey line; never an exception.
+DUE_PY = _env("CONSOLE_DUE_PY", "/root/assetapp/due_door.py")
+S1277_LATER = ("GST (packs)", "NK lab lines")
+S1277_PAGE = (("/scanapp/rm/vehicles", "Vehicles"), ("/scanapp/staff-jobs", "Staff jobs"), ("/scanapp/licences", "Licences"),
+              ("/scanapp/renewals", "Renewals"), ("/scanapp/rm", "Repair & maintenance"))
+S1277_SRC = {"licences": "Licences", "renewals": "Renewals", "rm": "Repair & maintenance", "staff_jobs": "Staff jobs"}
+S1277_KIND = {"licence": "Licence", "renewal": "Renewal", "upkeep": "Upkeep", "followup": "Follow-up", "papers": "Papers",
+              "battery_problem": "Battery", "staff_job": "Staff job"}
+
+
+def s1277_door():
+    import importlib.util                                            # noqa: PLC0415
+    if not os.path.isfile(DUE_PY):
+        raise FileNotFoundError(DUE_PY)
+    spec = importlib.util.spec_from_file_location("s1277_scanapp_due", DUE_PY)
+    if spec is None or spec.loader is None:
+        raise ImportError(DUE_PY)
+    mod = importlib.util.module_from_spec(spec)
+    was = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec.loader.exec_module(mod)
+        return mod.read(ASSETS_DB, role="owner")
+    finally:
+        sys.dont_write_bytecode = was
+
+
+def s1277_link(url):
+    u = str(url or "")
+    for p, name in S1277_PAGE:
+        if u.startswith(p):
+            return name
+    return "Scan App"
+
+
+def s1277_when(it):
+    d, n = str(it.get("due") or ""), it.get("days")
+    if not d or n is None:
+        return ""
+    n = int(n)
+    w = "overdue %d day%s" % (-n, "" if n == -1 else "s") if n < 0 else ("due today" if n == 0 else "%d day%s left" % (n, "" if n == 1 else "s"))
+    return "%s · %s" % (dm(d), w)
+
+
+def s1277_section(out, cx):
+    srcs = list(out.get("sources") or [])
+    up = sum(1 for s in srcs if s.get("ok"))
+    cx["s1277_sources"] = (up, len(srcs), [str(s.get("key")) for s in srcs if not s.get("ok")])
+    items = [i for i in (out.get("items") or []) if isinstance(i, dict)]
+    mine = [i for i in items if not i.get("staff")]
+    staff = [i for i in items if i.get("staff")]
+    lines = []
+    for i in mine:
+        st = str(i.get("state") or "")
+        bits = [b for b in (s1277_when(i), str(i.get("group") or ""), str(i.get("note") or "")) if b]
+        lines.append(L("b" if st == "red" else ("w" if st == "amber" else "n"), str(i.get("what") or ""),
+                       b="%s · " % S1277_KIND.get(str(i.get("kind") or ""), str(i.get("kind") or "").title()), who=" · ".join(bits),
+                       href=i.get("url") or None, link=s1277_link(i.get("url"))))
+    if staff:
+        lines.append(L("n", "Handed to staff: %d (%s) — a late one also reaches Needs you" % (len(staff), ", ".join(sorted({
+            ", ".join(str(w).title() for w in i.get("who") or []) if isinstance(i.get("who"), list) else str(i.get("who") or "").title()
+            for i in staff}))),
+            href="/scanapp/staff-jobs", link="Staff jobs"))
+    whole = bool(srcs) and up == len(srcs)                         # a source not read is never 'nothing due'
+    if not mine:
+        lines.insert(0, L("g", "Nothing due in its reminder time.") if whole else
+                     L("w", "Only %d of %d sources could be read -- what the others hold is not shown" % (up, len(srcs))))
+    for s in srcs:
+        if not s.get("ok"):
+            lines.append(L("w", "%s could not be read just now." % S1277_SRC.get(str(s.get("key")), str(s.get("key") or "?").replace("_", " ").capitalize()),
+                           why=str(s.get("error") or "")[:200]))
+    red = sum(1 for i in mine if i.get("state") == "red")
+    amb = sum(1 for i in mine if i.get("state") == "amber")
+    todo = len(mine) - red - amb
+    chip = ("%d due" % (red + amb)) if (red + amb) else ("%d to do" % todo if todo else ("clear" if whole else "%d of %d read" % (up, len(srcs))))
+    word = " · ".join(x for x in (("%d red" % red) if red else "", ("%d coming up" % amb) if amb else "", ("%d to do" % todo) if todo else "",
+                                  "sources %d of %d" % (up, len(srcs))) if x)
+    return dict(ok=True, name="Due soon — renewals, licences, machines", chip=chip, cls="b" if red else ("w" if (amb or not whole) else "g"),
+                word=word, open=True, lines=lines)
+
+
+def sec_due(con, cx):
+    try:
+        out = s1277_door()
+        if not out.get("ok"):
+            raise RuntimeError(str(out.get("error") or "the door answered not ok"))
+        return s1277_section(out, cx)
+    except Exception as e:                                           # noqa: BLE001 -- never raises: build() has no name for this key
+        cx["s1277_sources"] = (0, 4, ["the Scan App's due list"])
+        print("S1277 due: %r" % (e,), file=sys.stderr)
+        return dict(ok=False, name="Due soon — renewals, licences, machines", chip="not read", cls="n", word="", open=True,
+                    lines=[unread("The Scan App's due list", e)])
+
+
+_sec_cards_before_s1277 = sec_cards
+
+
+def sec_cards(con, cx):                                  # noqa: F811 -- S1277: + 'Sources: N of 6 connected'
+    r = _sec_cards_before_s1277(con, cx)
+    try:
+        if not r.get("head"):
+            return r
+        up, n, down = cx.get("s1277_sources") or (0, 4, ["the Scan App's due list"])
+        total = n + len(S1277_LATER)
+        chip = dict(t="Sources: %d of %d connected" % (up, total), c="g" if up == total else "w", href="#s-due",
+                    why="not yet: " + ", ".join(list(down) + list(S1277_LATER)))
+        head = dict(r["head"], chips=list(r["head"].get("chips") or [])[:1] + [chip] + list(r["head"].get("chips") or [])[1:])
+        lay = dict(r.get("layout") or {})
+        right = [k for k in (lay.get("right") or []) if k != "due"]
+        right.insert(right.index("glance") + 1 if "glance" in right else len(right), "due")
+        lay["right"] = right
+        lay["open"] = list(lay.get("open") or []) + (["due"] if "due" not in (lay.get("open") or []) else [])
+        return dict(r, head=head, layout=lay)
+    except Exception as e:                               # noqa: BLE001
+        print("S1277 cards: %r" % (e,), file=sys.stderr)
+        return r
+
+
+_o1277 = [[k, sec_cards if k == "cards" else f] for k, f in ORDER]
+_k1277 = [k for k, _f in _o1277]
+_o1277.insert(_k1277.index("cards") if "cards" in _k1277 else len(_o1277), ["due", sec_due])    # before the cards: they read its sources
+ORDER = tuple((k, f) for k, f in _o1277)
+# ---- S1277 end ---------------------------------------------------------------------------------------------------------------------------
