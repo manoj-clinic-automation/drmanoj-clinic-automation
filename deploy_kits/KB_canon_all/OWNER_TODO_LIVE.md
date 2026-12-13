@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S689 close** (the Scan App chat), 13-Dec-2026, night — the Scan App sections refreshed here (the licence reminders; the Nagar Nigam page; the third property overdue); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S694 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, night — the NK Pathology sections refreshed here (the SRL section fixed, the rates page live, the outsource list met to Labmate; session 698 builds the Estimate on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S695 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, night — the parent's sections refreshed here (the e-Pay Tax link on the income tax page live); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S689 close** (the Scan App chat), 13-Dec-2026, night — the Scan App sections refreshed here (the licence reminders; the Nagar Nigam page; the third property overdue); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S693 close** (the parent, full EOS), 13-Dec-2026, night — the parent's sections refreshed here (the income tax page and the packs WhatsApp lines live); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S692 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, night — the NK Pathology sections refreshed here (install 1 of the journey installed, switch OFF; session 694 builds session B on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S690 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, evening — the parent's sections refreshed here (the console layout and Due soon live; the income tax page reserved); the other projects' sections as their closes left them.
@@ -456,20 +458,26 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S692 close (13-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S694 close (13-Dec, night)
 
 1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Session 694 (Opus):** say "start" in a fresh NK chat — it builds session B (your rates page, then the Estimate).
-3. **Install 1:** look at the four new pages when convenient (only you see them); say **"live"** when you want staff on them.
-4. **When kit 5 comes:** your picks on the rates page, row by row.
+2. **Your rates page, when convenient:** the 7 rows left to decide, and "Keep this" on one code each for LFT, KFT, WIDAL and GBP — `https://followup.dr-manoj.in/finance/lab/masters`.
+3. **Session 698 (Opus):** say "start" in a fresh NK chat — it builds kit 6, the Estimate screen.
+4. **Install 1:** say **"live"** when you want staff on the new lab pages.
 5. **When kits 7–9 come:** who at DTH and the collection centres gets a login; the collectors' names.
 6. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC, and your word for the agent job.
 7. **Labmate:** their reply on the 13 log codes · a screenshot of Labmate's authority checklist, when convenient.
 8. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S692 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S694 close
 
-Session 694: F-2150 (the SRL section) → kit 5 Rates — finalise → kit 6 the Estimate (the MKA sets from your clinic Google spreadsheets) → then kits 7 · 9 · 8 → 10 · 11 → alongside: the DTH server door, the 2-minute push + monitor, the parent's and the Scan App's door asks, phone alerts for Dr Bhawna.
+Session 698: kit 6 the Estimate (the MKA set contents from your clinic Google spreadsheets; F-2156 relabel) → kits 7 · 9 · 8 → 10 · 11 → alongside: the DTH server door, the 2-minute push + monitor, the parent's and the Scan App's door asks, phone alerts for Dr Bhawna; the Book §1 rewrite.
+
+## ✅ DONE AT THE S694 CLOSE — 13-Dec-2026 (the NK Pathology project)
+
+- **The lab's SRL section fixed** (23:02): only tests marked SRL, or tapped "SRL को भेजा"; a 48-hour culture stays on the lab's own list.
+- **Your rates page** (23:20): only the 141 tests and 15 profiles the lab bills; Labmate · card · website side by side; pick or type; duplicates; the MKA sets; the Estimate table, the website list and the engineer's list, each printable.
+- **The outsource list met to Labmate** (23:32): 17 of its short names now point at the right tests, so SRL marks and agreed report times work.
 
 ## ✅ DONE AT THE S692 CLOSE — 13-Dec-2026 (the NK Pathology project)
 
@@ -1021,7 +1029,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S693 close (13-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S695 close (13-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1041,7 +1049,7 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a92 · 15-DEC ADVANCE TAX — PRESS MARK PAID WHEN YOU PAY.** On your income tax page, one card each for you, the HUF and Dr Bhawna. November is already marked received (your word 22:06). Type the CA's figures there only if you want a daily reminder until you pay.
+**1a93 · 15-DEC ADVANCE TAX — PRESS MARK PAID WHEN YOU PAY.** On your income tax page, one card each for you, the HUF and Dr Bhawna; pay with "Pay" (your login) or the new "e-Pay Tax" (without login). November is already marked received (your word 22:06). Type the CA's figures there only if you want a daily reminder until you pay.
 
 ```
 https://followup.dr-manoj.in/finance/packs/tax
@@ -1356,6 +1364,10 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S695 CLOSE — 13-Dec-2026 (the parent, Opus 5.5)
+
+- **The e-Pay Tax link** on your income tax page — "e-Pay Tax (without login)" in the header and "e-Pay Tax" on each card (your word 23:19); the old buttons stay.
 
 ## ✅ DONE AT THE S693 CLOSE — 13-Dec-2026 (the parent)
 
