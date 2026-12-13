@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S686 close** (the Scan App chat), 13-Dec-2026, afternoon — the Scan App sections refreshed here (the licences 'Papers to upload' box; ten papers attached); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S688 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, evening — the parent's sections refreshed here (Waiting on staff live; the console's next part reserved); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S686 close** (the Scan App chat), 13-Dec-2026, afternoon — the Scan App sections refreshed here (the licences 'Papers to upload' box; ten papers attached); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S682 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, afternoon — the parent's sections refreshed here (the console build on your FINAL; Shavez's checklist on hold); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S685 close** (the Sanjeevni chat), 13-Dec-2026, afternoon — the Sanjeevni sections refreshed here (K4's door, the PCs page freshness line, KT ROS DT 15T; session 687 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S684 close** (the Scan App chat), 13-Dec-2026, afternoon — the Scan App sections refreshed here (stationery numbers and sets; Namit's WhatsApp on); the other projects' sections stand as their closes left them
@@ -977,7 +978,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S682 close (13-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S688 close (13-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -997,10 +998,12 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a84 · THE CONSOLE BUILD — NOTHING TO DO NOW.** Your FINAL is in (13-Dec 15:32); the next session builds it and gives you one publish and one line per kit.
+**1a88 · WAITING ON STAFF — NOTHING TO DO.** It is live. From Monday each late staff job reaches you 1 hour after that person's punch; use the buttons on the line (Open · Remind now · Tomorrow · I've handled it · Give to). Tell me if a stand-in should change.
+
+**1a87 · THE CONSOLE'S LAYOUT (K2b) — NOTHING TO DO NOW.** Session 690 builds it and gives you one publish and one line.
 
 ```
-https://claude.ai/artifact/Gf3dwM8bLqctqmjaw7ZrU5
+https://followup.dr-manoj.in/finance/console
 ```
 
 **1a82 · (ON HOLD, your word 13-Dec 08:22) SHAVEZ'S MONTH-END CHECKLIST — SAY FINAL ON MOCK-UP v6.** Dates 3 · 5 · 7 · 10 · 15, his words in Devanagari, LATE after the due day, 'आप टैप करेंगे' or 'सिस्टम देखेगा' on every row, the cheque register in the system. I build it on your FINAL.
@@ -1296,6 +1299,14 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S688 CLOSE — 13-Dec-2026 (the parent, Opus 5.5)
+
+- **Waiting on staff** — live under Needs you; a late staff job reaches you 1 h after that person's punch; one notification per person a day; five buttons.
+- **Every day a working day** — Sundays included; a day nobody punches stays quiet.
+- **The old backlog** — set aside in one grey line; back only if it grows.
+- **Needs you** — new first, older than 7 days folded; buttons name their page.
+- **The console refreshes itself** — every 2 minutes on the page, every 4 minutes on the server; the home tile agrees with the page.
 
 ## ✅ DONE AT THE S682 CLOSE — 13-Dec-2026 (the parent, Opus 5.5)
 
