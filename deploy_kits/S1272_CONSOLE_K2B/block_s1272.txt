@@ -1,0 +1,421 @@
+# ---- S1272 (kit S1272_CONSOLE_K2B . the parent S690 . 13-Dec-2026 . K2 part b, on his FINAL mock-up Gf3dwM8bLqctqmjaw7ZrU5) ------------
+#  The layout of his FINAL (boards Console and ConsoleFold; claude/S682_CONSOLE_REVIEW.md):
+#  (1) SUMMARY CARDS -- one more piece of the reading, 'cards', drawn above the columns and never as a section: Clinic and Sanjeevni with
+#      the bank's settlement SMS and the MPR email (bank_sms.sms_total_p and bank_mpr_status.mpr_state, their own readers), Physio, and
+#      Staff -- N of M in, who punched in and when, who is not in yet, Amir remote (his 'AnyDesk se kaam' tap), Bhati no biometric. No
+#      'December so far' card (his word). The header's chips: System, and 'N need you . M staff jobs late'.
+#  (2) TWO COLUMNS on the laptop: Needs you and Waiting on staff left; Clinic day, Yesterday at a glance, Sanjeevni, The month, Scans &
+#      papers, Today's entries, Attendance, System right. One column on the fold phone. Open on arrival: Needs you, Waiting on staff,
+#      Clinic day, Yesterday at a glance; the rest folded.
+#  (3) NEEDS YOU: 'Sanjeevni days to approve' and 'Darpan cash not marked received' at the bottom (his word); the older lines fold under
+#      one grey line with its Show button; the chip, the word and the home tile count what is shown.
+#  (4) CLINIC DAY (was Money): the day's Docterz report lines move in from Today's work; cash keyed as UPI (or the other way) is 'same
+#      total, not a gap', never a flag (his 27-Nov ruling); the month-so-far line is the month view's own figures, the three parts
+#      summing to the total (F-2139).
+#  (5) YESTERDAY AT A GLANCE (new): patients seen / new / returning, X-rays, procedures, physio sessions, and the calls & WhatsApp line
+#      with two buttons -- the tracked call list and the WhatsApp inbox.
+#  (6) SANJEEVNI: no line Needs you already carries; to act first; his pages and the for-your-information lines folded.
+#  (7) WAITING ON STAFF: a door still holding '{since}' opens on that line's own date.
+#  Fail-soft throughout: a fault in a part leaves that section as it was (said on stderr); the two new pieces never raise.
+import re as _re1272
+
+S1272_LEFT = ("needs", "waiting")
+S1272_RIGHT = ("money", "glance", "sanj", "month", "papers", "work", "att", "system")
+S1272_OPEN = ("needs", "waiting", "money", "glance")
+S1272_TOPIC = (("approve", _re1272.compile(r"\bdays? to approve\b", _re1272.I)),
+               ("dcash", _re1272.compile(r"Darpan'?s cash not marked received", _re1272.I)),
+               ("palert", _re1272.compile(r"\bpharmacy alerts?\b", _re1272.I)),
+               ("scanamt", _re1272.compile(r"\bscan amounts? to settle\b", _re1272.I)))
+S1272_BOTTOM = {"approve", "dcash"}
+S1272_MOVE = _re1272.compile(r"^(Docterz (Consultation report|Follow-up log) of |No consultations on |Not sitting today|Any Docterz CSV|Call list:)")
+S1272_INFO = _re1272.compile(r"above its 90-day pace|^This week:|review \(\d|nothing for you", _re1272.I)
+S1272_VISITS = ("SELECT COUNT(*), COALESCE(SUM(CASE WHEN EXISTS (SELECT 1 FROM patient_visit p2 WHERE p2.visit_date < v.visit_date AND "
+                "((COALESCE(v.patient_uid,'') <> '' AND p2.patient_uid = v.patient_uid) OR (COALESCE(v.clinic_id,'') <> '' AND "
+                "p2.clinic_id = v.clinic_id))) THEN 1 ELSE 0 END), 0) FROM patient_visit v WHERE v.visit_date = ?")
+
+
+def s1272_topics(ln):
+    t = "%s %s" % (ln.get("b") or "", ln.get("text") or "")
+    return {k for k, rx in S1272_TOPIC if rx.search(t)}
+
+
+S1272_PAGES = {"corrections": "Corrections", "approvals": "Approvals", "physiotherapy": "Physiotherapy", "packs": "Packs",
+               "bill check": "Bill check", "purchase orders": "Purchase orders", "review queue": "Review queue", "expiry watch": "Expiry watch",
+               "stock check": "Stock check", "petty book": "Petty book", "daily collection": "Docterz daily collection"}
+
+
+def s1272_named(lines):
+    return [dict(l, link=S1272_PAGES[str(l.get("link"))]) if str(l.get("link") or "") in S1272_PAGES else l for l in lines]
+
+
+def s1272_say(what, e):
+    print("S1272 %s: %r" % (what, e), file=sys.stderr)
+
+
+# ------------------------------------------------------------------------------------------- (3) Needs you
+def s1272_needs(r, cx):
+    lines = list(r.get("lines") or [])
+    hi = next((i for i, l in enumerate(lines) if str(l.get("b") or "").startswith("Older — ")), None)
+    new = lines if hi is None else lines[:hi]
+    head = None if hi is None else lines[hi]
+    old = [] if hi is None else lines[hi + 1:]
+    tops = set()
+    for l in lines:
+        tops |= s1272_topics(l)
+    cx["s1272_topics"] = tops
+    bottom = [l for l in new if l.get("dot") in ("b", "w") and (s1272_topics(l) & S1272_BOTTOM)]
+    lifted = [dict(l, dot="w", sub=False) for l in old if (s1272_topics(l) & S1272_BOTTOM)]
+    if not bottom and not lifted and head is None:
+        return r
+    new = [l for l in new if not any(l is b for b in bottom)]
+    old = [l for l in old if not (s1272_topics(l) & S1272_BOTTOM)]
+    bottom = sorted(bottom + lifted, key=lambda l: 0 if "approve" in s1272_topics(l) else 1)
+    out = list(new)
+    if old:
+        out.append(dict(head or L("n", ""), b="Older — %d" % len(old), who="waiting more than %d days; each still opens its page" % S1269_DAYS,
+                        grp="needs-old", gshow="Show %d" % len(old)))
+        out.extend(dict(l, ingrp="needs-old") for l in old)
+    out.extend(bottom)
+    real = [l for l in out if l.get("dot") in ("b", "w") and not l.get("ingrp")]
+    if real:
+        out = [l for l in out if not (l.get("dot") == "g" and str(l.get("text") or "").startswith("Nothing"))]
+    elif not any(l.get("dot") == "g" for l in out):
+        out.insert(0, L("g", "Nothing new is waiting for you."))
+    late = [l for l in real if l.get("dot") == "b"]
+    tl = cx.get("tile")
+    if isinstance(tl, dict):
+        tl["needs_n"], tl["needs_late"], tl["needs_old"] = len(real), len(late), len(old)
+    word = ("%d to act" % len(real)) + (" · %d late" % len(late) if late else "") + (" · %d older" % len(old) if old else "")
+    return dict(r, lines=out, chip=str(len(real)), cls=("b" if late else ("w" if real else "g")), word=word, open=True)
+
+
+_sec_needs_before_s1272 = sec_needs
+
+
+def sec_needs(con, cx):                                  # noqa: F811 -- S1272
+    r = _sec_needs_before_s1272(con, cx)
+    try:
+        return s1272_needs(r, cx)
+    except Exception as e:                               # noqa: BLE001
+        s1272_say("needs", e)
+        return r
+
+
+# ------------------------------------------------------------------------------------------- (7) Waiting on staff
+_sec_waiting_before_s1272 = sec_waiting
+
+
+def sec_waiting(con, cx):                                # noqa: F811 -- S1272
+    r = _sec_waiting_before_s1272(con, cx)
+    try:
+        out = []
+        for l in r.get("lines") or []:
+            h = str(l.get("href") or "")
+            if "{since}" in h:
+                s = str(((l.get("act") or {}).get("since")) or "")[:10]
+                l = dict(l, href=h.replace("{since}", s) if _re1272.match(r"\d{4}-\d{2}-\d{2}$", s) else h.split("?")[0])
+            out.append(l)
+        return dict(r, lines=out)
+    except Exception as e:                               # noqa: BLE001
+        s1272_say("waiting", e)
+        return r
+
+
+# ------------------------------------------------------------------------------------------- (4) Today's work gives its Docterz lines
+_sec_work_before_s1272 = sec_work
+
+
+def sec_work(con, cx):                                   # noqa: F811 -- S1272
+    r = _sec_work_before_s1272(con, cx)
+    try:
+        keep, mv = [], []
+        for l in r.get("lines") or []:
+            (mv if (not l.get("sub") and S1272_MOVE.match(str(l.get("text") or ""))) else keep).append(l)
+        cx["s1272_moved"] = mv
+        chip, cls = r.get("chip"), r.get("cls")
+        m = _re1272.match(r"(\d+) late$", str(chip or ""))
+        red = sum(1 for l in mv if l.get("dot") == "b")
+        if m and red:
+            left = max(int(m.group(1)) - red, 0)
+            chip = ("%d late" % left) if left else "up to date"
+            if not any(l.get("dot") == "b" for l in keep):
+                cls = "w" if left else "g"
+        return dict(r, lines=s1272_named(keep), name="Today's entries & staff lists", chip=chip, cls=cls, open=False)
+    except Exception as e:                               # noqa: BLE001
+        s1272_say("work", e)
+        return r
+
+
+# ------------------------------------------------------------------------------------------- (4) Clinic day
+def s1272_month_line(l, cx):
+    if not _re1272.match(r"^[A-Z][a-z]{2} so far: clinic ", str(l.get("text") or "")):
+        return l
+    run = next((x for x in ((cx.get("month") or {}).get("months") or []) if x.get("state") == "running"), None)
+    rv = (run or {}).get("revenue") or {}
+    heads = {h.get("key"): int(((h.get("sub") or {}).get("total")) or 0) for h in (rv.get("heads") or [])}
+    if not run or not heads or not rv.get("total"):
+        return l
+    tot = int(rv["total"].get("total") or 0)
+    parts = sum(heads.values())
+    t = "%s so far: clinic %s · Sanjeevni %s (net of home and procedure medicines, returns) · physiotherapy %s" % (
+        MON[int(str(run["ym"])[5:7]) - 1], inr(heads.get("clinic", 0)), inr(heads.get("sanj", 0)), inr(heads.get("physio", 0)))
+    if parts != tot:
+        t += " — the parts make %s, the month view says %s" % (inr(parts), inr(tot))
+    return L("n" if parts == tot else "w", t, href="/finance/console/month#%s" % run["ym"], link="The month", fig=inr(tot))
+
+
+def s1272_money(r, con, cx):
+    D = cx["clinic_day"]
+    lines = list(r.get("lines") or [])
+    try:
+        import clinic_money as CM                                    # noqa: PLC0415
+        m = CM.match_day(con, D)
+        sw = [e for e in (m.get("explained") or []) if e.get("code") in ("tender_swap", "tender_mix")]
+        if sw and lines and str(lines[0].get("b") or "").startswith("Clinic "):
+            words = "; ".join(str(e.get("text") or "").rstrip(". ") for e in sw) + " — same total, not a gap"
+            lines[0] = dict(lines[0], who=((lines[0].get("who") + " · ") if lines[0].get("who") else "") + tidy(words))
+    except Exception as e:                                           # noqa: BLE001
+        s1272_say("money swap words", e)
+    mv = cx.get("s1272_moved") or []
+    if mv:
+        i = 1
+        while i < len(lines) and lines[i].get("sub"):
+            i += 1
+        lines[i:i] = mv
+    lines = s1272_named([s1272_month_line(l, cx) for l in lines])
+    T = cx.get("tile") or {}
+    word = str(T.get("clinic_word") or "").split(" · ")[-1]
+    chip = word or r.get("chip")
+    cls = T.get("clinic_cls") or r.get("cls")
+    if (chip == "matched" and r.get("cls") == "b") or any(l.get("dot") == "b" for l in mv):
+        cls = "b"                                                    # a red line moved in (a Docterz report not in) turns the bar red
+    return dict(r, lines=lines, name="Clinic day · %s" % dmy(D), chip=chip, cls=cls, open=True)
+
+
+_sec_money_before_s1272 = sec_money
+
+
+def sec_money(con, cx):                                  # noqa: F811 -- S1272
+    mv = list(cx.get("s1272_moved") or [])                 # Today's work gave these up: they are never lost, whatever fails below
+    try:
+        r = _sec_money_before_s1272(con, cx)
+    except Exception as e:                               # noqa: BLE001
+        s1272_say("money (its own reading)", e)
+        return dict(ok=False, name="Clinic day", chip="not read", cls="b" if any(l.get("dot") == "b" for l in mv) else "n", word="",
+                    open=True, lines=[unread("The clinic's day", e)] + mv, why="%s: %s" % (type(e).__name__, str(e)[:160]))
+    try:
+        return s1272_money(r, con, cx)
+    except Exception as e:                               # noqa: BLE001
+        s1272_say("money", e)
+        return dict(r, lines=list(r.get("lines") or []) + mv)
+
+
+# ------------------------------------------------------------------------------------------- (5) Yesterday at a glance
+def sec_glance(con, cx):
+    try:
+        D = cx["clinic_day"]
+        lines = []
+
+        def patients():
+            r = con.execute("SELECT cons_count, free_revisits, morning, evening FROM clinic_day_revenue WHERE business_date=?", (D,)).fetchone()
+            v = con.execute(S1272_VISITS, (D,)).fetchone()
+            n, back = int(v[0] or 0), int(v[1] or 0)
+            who = []
+            if r is not None:
+                who.append("%d paid consultation%s · %d free revisit%s" % (int(r[0] or 0), "" if int(r[0] or 0) == 1 else "s",
+                                                                        int(r[1] or 0), "" if int(r[1] or 0) == 1 else "s"))
+                if r[2] is not None or r[3] is not None:
+                    who.append("morning %d · evening %d" % (int(r[2] or 0), int(r[3] or 0)))
+            if not n and r is None:
+                return L("w", "Patients of %s: Docterz's report is not in yet" % dmy(D), href="/finance/console/patients", link="Patients")
+            who.append("new = no earlier visit on record")
+            return L("g", "Patients: %d seen · %d new · %d returning" % (n, n - back, back), who=" · ".join(who),
+                     href="/finance/console/patients", link="Patients")
+
+        def rooms():
+            r = con.execute("SELECT xray_count, proc_count FROM clinic_day_revenue WHERE business_date=?", (D,)).fetchone()
+            ps = 0
+            try:
+                ps = int(con.execute("SELECT COUNT(*) FROM physio_session WHERE day=? AND COALESCE(voided_at,'')=''", (D,)).fetchone()[0] or 0)
+            except Exception:                                          # noqa: BLE001 -- no physio tables yet
+                pass
+            if r is None:
+                return L("n", "X-rays and procedures of %s: Docterz's report is not in yet · physiotherapy %d session%s" % (dmy(D), ps, "" if ps == 1 else "s"),
+                         href="/finance/slips/lists", link="X-ray & procedure lists")
+            return L("g", "X-rays %d · procedures %d · physiotherapy %d session%s" % (int(r[0] or 0), int(r[1] or 0), ps, "" if ps == 1 else "s"),
+                     href="/finance/slips/lists", link="X-ray & procedure lists")
+
+        piece(lines, "Yesterday's patients", patients)
+        piece(lines, "Yesterday's X-rays and procedures", rooms)
+        lines.append(dict(L("n", "Calls & WhatsApp of %s" % dmy(D), who="the tracked call list and the WhatsApp inbox", href="/portal/console",
+                            link="Call list"), href2="/portal/inbox", link2="WhatsApp inbox"))
+        return dict(ok=True, name="Yesterday at a glance", chip=dmy(D), cls="n", word="patients, X-rays, procedures, calls", open=True, lines=lines)
+    except Exception as e:                                           # noqa: BLE001 -- never raises: build() has no name for this key
+        s1272_say("glance", e)
+        return dict(ok=False, name="Yesterday at a glance", chip="not read", cls="n", word="", lines=[unread("Yesterday at a glance", e)])
+
+
+# ------------------------------------------------------------------------------------------- (6) Sanjeevni
+def s1272_sanj(r, cx):
+    seen = cx.get("s1272_topics") or set()
+    allx = list(r.get("lines") or [])
+    lines = [l for l in allx if not (s1272_topics(l) & seen)]
+    dropped = len(allx) - len(lines)
+    act, pages, info = [], [], []
+    for l in lines:
+        lk = str(l.get("link") or "")
+        if lk and lk != "open":
+            pages.append(l)
+        elif l.get("dot") in ("n", "g") or S1272_INFO.search(str(l.get("text") or "")):
+            info.append(l)
+        else:
+            act.append(l)
+    act.sort(key=lambda l: 0 if l.get("dot") == "b" else 1)
+    out = list(act) if act else [L("g", "Nothing here to act on.")]
+    if pages:
+        out.append(dict(L("n", "", b="Your Sanjeevni pages — %d" % len(pages), who="each with its own count"), grp="sanj-pages",
+                        gshow="Show %d" % len(pages)))
+        out.extend(dict(l, ingrp="sanj-pages") for l in s1272_named(pages))
+    if info:
+        out.append(dict(L("n", "", b="For your information — %d" % len(info), who="nothing to act on"), grp="sanj-info",
+                        gshow="Show %d" % len(info)))
+        out.extend(dict(l, ingrp="sanj-info") for l in info)
+    m = _re1272.search(r"(\d+) reports? due", str(r.get("chip") or ""))
+    chip = "%d to act" % len(act) + ((" · %s" % m.group(0)) if m else "")
+    word = "%d to act · %d page%s · %d for information" % (len(act), len(pages), "" if len(pages) == 1 else "s", len(info))
+    if dropped:
+        word += " · %d already in Needs you" % dropped
+    tl = cx.get("tile")
+    if isinstance(tl, dict):
+        tl["sanj_open"] = len(act)
+    cls = "b" if any(l.get("dot") == "b" for l in act) else ("w" if (act or m) else "g")
+    return dict(r, lines=out, chip=chip, cls=cls, word=word, open=False)
+
+
+_sec_sanj_before_s1272 = sec_sanj
+
+
+def sec_sanj(con, cx):                                   # noqa: F811 -- S1272
+    r = _sec_sanj_before_s1272(con, cx)
+    try:
+        return s1272_sanj(r, cx)
+    except Exception as e:                               # noqa: BLE001
+        s1272_say("sanj", e)
+        return r
+
+
+# ------------------------------------------------------------------------------------------- (1) the cards and the header
+def s1272_sms(con, unit, day):
+    import bank_sms as BS                                            # noqa: PLC0415
+    p = BS.sms_total_p(con, unit, day)
+    if p is None:
+        return dict(t="bank SMS: not yet", c="w")
+    at = con.execute("SELECT MAX(received_at) FROM bank_sms_settlement WHERE unit=? AND business_date=?", (unit, day)).fetchone()[0]
+    return dict(t="SMS UPI %s%s" % (inr(p), (" · %s" % hm(at)) if hm(at) else ""), c="g")
+
+
+def s1272_mpr(con, unit, day):
+    import bank_mpr_status as BM                                     # noqa: PLC0415
+    st = BM.mpr_state(con, day, unit=unit)
+    s = str(st.get("state") or "")
+    at = hm(st.get("applied_at") or st.get("received_at") or "")
+    return {"applied": dict(t="MPR email %s" % (at or "in"), c="g"), "late": dict(t="MPR email late · %s" % (at or "in"), c="w"),
+            "rejected": dict(t="MPR email refused", c="b"), "no_rows": dict(t="MPR: no UPI that day", c="n"),
+            "waiting": dict(t="MPR email: not yet", c="w"), "not_received": dict(t="MPR email: not received", c="b")
+            }.get(s, dict(t="MPR: %s" % (s.replace("_", " ") or "not read"), c="n"))
+
+
+def s1272_pill(fn, *a):
+    try:
+        return fn(*a)
+    except Exception as e:                                           # noqa: BLE001
+        return dict(t="not read", c="n", why="%s: %s" % (type(e).__name__, str(e)[:80]))
+
+
+def s1272_first(name):
+    w = str(name or "?").strip().split(" ")[0]
+    return w.title() if w.isupper() or w.islower() else w
+
+
+def s1272_staff(con, cx):
+    T, att = cx.get("tile") or {}, cx.get("att")
+    late_jobs = int(T.get("wait_flagged") or 0)
+    card = dict(k="Staff", st="%d job%s late" % (late_jobs, "" if late_jobs == 1 else "s"), sc="b" if late_jobs else "g", v="–", pills=[],
+                href="#s-waiting", wide=True)
+    remote = None
+    try:
+        import escalate as _e1272                                    # noqa: PLC0415
+        remote = _e1272.amir_remote(con, cx["today"])
+    except Exception:                                                # noqa: BLE001
+        remote = None
+    if not att:
+        card["pills"].append(dict(t="today's punches not read", c="n"))
+    else:
+        day, usual = att["day"], att.get("usual") or {}
+        nowm = cx["now"].hour * 60 + cx["now"].minute
+        card["k"] = "Staff · %d of %d in" % (int(day.get("present_count") or 0), int(day.get("total") or 0))
+        card["v"] = "In now" if day.get("present") else "Nobody in yet"
+        for p in sorted(day.get("present") or [], key=lambda x: x["first"]):
+            card["pills"].append(dict(t="%s %s" % (s1272_first(p.get("name")), p["first"].strftime("%H:%M")), c="w" if p.get("late") else "g"))
+        for p in day.get("absent") or []:
+            nm = s1272_first(p.get("name"))
+            if remote is not None and nm.lower() == "amir":
+                continue
+            u = usual.get(p.get("uid"))
+            if u is None or nowm > u[0] + 30:
+                card["pills"].append(dict(t="%s — not yet" % nm, c="w"))
+    if remote is not None:
+        card["pills"].append(dict(t="Amir — remote %s" % remote.strftime("%H:%M"), c="g"))
+    names = " ".join(str(p.get("name") or "") for p in (((att or {}).get("day") or {}).get("present") or []) + (((att or {}).get("day") or {}).get("absent") or []))
+    if "bhati" not in names.lower():
+        card["pills"].append(dict(t="Bhati — no biometric", c="n"))
+    return card
+
+
+def sec_cards(con, cx):
+    try:
+        T, D, S = cx.get("tile") or {}, cx["clinic_day"], cx["sanj_day"]
+        cards = []
+        cl = str(T.get("clinic_word") or "").split(" · ")[-1] or "not read"
+        cards.append(dict(k="Clinic · %s" % dmy(D), st=cl, sc=T.get("clinic_cls") or "n", v=T.get("clinic") or "–",
+                          pills=[s1272_pill(s1272_sms, con, "clinic", D), s1272_pill(s1272_mpr, con, "clinic", D)], href="/finance/clinic/match"))
+        sw = str(T.get("sanj_word") or "").split(" · ")[-1] or "not read"
+        sv = T.get("sanj") if T.get("sanj") not in (None, "", "–") else "–"
+        cards.append(dict(k="Sanjeevni · %s" % dmy(S), st=sw, sc=T.get("sanj_cls") or "n", v=sv,
+                          pills=[s1272_pill(s1272_sms, con, "medical", S), s1272_pill(s1272_mpr, con, "medical", S)], href="/finance/approvals"))
+        try:
+            import clinic_register as CR                             # noqa: PLC0415
+            p = CR.physio_row(con, D)
+            ps = int(con.execute("SELECT COUNT(*) FROM physio_session WHERE day=? AND COALESCE(voided_at,'')=''", (D,)).fetchone()[0] or 0)
+            tot = (int(p["cash_p"] or 0) + int(p["upi_p"] or 0)) if p else 0
+            st, sc = (("received", "g") if p["received_at"] else (("not marked received", "w") if tot else ("nothing taken", "n"))) if p else ("nothing entered", "n")
+            cards.append(dict(k="Physio · %s" % dmy(D), st=st, sc=sc, v=inr(tot), pills=[dict(t="%d session%s" % (ps, "" if ps == 1 else "s"), c="n")],
+                              href="/finance/physio"))
+        except Exception as e:                                       # noqa: BLE001
+            cards.append(dict(k="Physio", st="not read", sc="n", v="–", pills=[], href="/finance/physio", why=str(e)[:80]))
+        try:
+            cards.append(s1272_staff(con, cx))
+        except Exception as e:                                       # noqa: BLE001
+            cards.append(dict(k="Staff", st="not read", sc="n", v="–", pills=[], href="#s-waiting", wide=True, why=str(e)[:80]))
+        nn, nl, wf = int(T.get("needs_n") or 0), int(T.get("needs_late") or 0), int(T.get("wait_flagged") or 0)
+        head = dict(chips=[dict(t="System: %s" % (T.get("sys_word") or "not read"), c=T.get("sys_cls") or "n", href="#s-system"),
+                           dict(t="%d need%s you · %d staff job%s late" % (nn, "s" if nn == 1 else "", wf, "" if wf == 1 else "s"),
+                                c="b" if (nl or wf) else ("w" if nn else "g"), href="#s-needs")],
+                    refresh="refreshes every 2 min")
+        layout = dict(left=list(S1272_LEFT), right=list(S1272_RIGHT), open=list(S1272_OPEN), hide=["cards"])
+        lines = [L(c["sc"] if c["sc"] in ("b", "w", "g") else "n", " %s · %s" % (c["v"], c["st"]), b=c["k"],
+                   who=" · ".join(p["t"] for p in c["pills"])) for c in cards]
+        return dict(ok=True, name="Summary", chip="", cls="n", word="", open=False, lines=lines, cards=cards, head=head, layout=layout)
+    except Exception as e:                                           # noqa: BLE001 -- never raises: build() has no name for this key
+        s1272_say("cards", e)
+        return dict(ok=False, name="Summary", chip="not read", cls="n", word="", lines=[unread("The summary cards", e)])
+
+
+_o1272 = [[k, {"needs": sec_needs, "waiting": sec_waiting, "work": sec_work, "money": sec_money, "sanj": sec_sanj}.get(k, f)] for k, f in ORDER]
+_k1272 = [k for k, _f in _o1272]
+if "work" in _k1272 and "money" in _k1272 and _k1272.index("work") > _k1272.index("money"):
+    _o1272.insert(_k1272.index("money"), _o1272.pop(_k1272.index("work")))       # Today's work is read first: its Docterz lines go to Clinic day
+_o1272.insert([k for k, _f in _o1272].index("money") + 1 if "money" in [k for k, _f in _o1272] else len(_o1272), ["glance", sec_glance])
+_o1272.append(["cards", sec_cards])                                              # last: the cards read the figures every section set
+ORDER = tuple((k, f) for k, f in _o1272)
+# ---- S1272 end ---------------------------------------------------------------------------------------------------------------------------
