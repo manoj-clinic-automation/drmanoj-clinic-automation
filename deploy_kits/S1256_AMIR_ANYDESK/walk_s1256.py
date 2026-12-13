@@ -66,8 +66,9 @@ con.execute("UPDATE purchase_bill SET first_seen_day=? WHERE id IN (%s)" % ",".j
 con.commit()
 # F3 -- on the AnyDesk day nothing is asked about the register
 S, h1, h2, h7 = st(D0)
-case("F3_nothing_on_anydesk_day", len(getattr(S, "s1256_register", []) or []) == 2 and "s1256reg" not in h2,
-     "pending %d, card on the AnyDesk day %s" % (len(getattr(S, "s1256_register", []) or []), "s1256reg" in h2))
+pend = {int(x["id"]) for x in (getattr(S, "s1256_register", []) or [])}
+case("F3_nothing_on_anydesk_day", set(bills) <= pend and "s1256reg" not in h2,
+     "the walk's bills pending %s (of %d), card on the AnyDesk day %s" % (set(bills) <= pend, len(pend), "s1256reg" in h2))
 # F4 -- the next desk day: the card on Bill entry with both bills, and Band's undone list names it
 con.execute("INSERT INTO amir_step_log (day, step, done_at, by_user, note, replaces) VALUES (?,1,?,?,?,NULL)", (D1, D1 + "T08:15:00", "walk", "punched"))
 con.commit()
@@ -75,8 +76,9 @@ S, h1, h2, h7 = st(D1)
 case("F4_card_on_desk_day", "s1256reg" in h2 and h2.count("AnyDesk ") >= 2 and "Register mein Marg number" in h7,
      "card %s, Band line %s" % ("s1256reg" in h2, "Register mein Marg number" in h7))
 # F5 -- one tap 'Register mein likh diya' clears it
+allp = [int(x["id"]) for x in (getattr(S, "s1256_register", []) or [])]   # the copy may hold today's real bills too
 with app.test_request_context("/"):
-    A._s494_tap(con, "amir", "s1256reg:" + ",".join(str(b) for b in bills))
+    A._s494_tap(con, "amir", "s1256reg:" + ",".join(str(b) for b in allp))
 S, h1, h2, h7 = st(D1)
 case("F5_tap_clears", "s1256reg" not in h2 and not (getattr(S, "s1256_register", None) or []), "still listed %d" % len(getattr(S, "s1256_register", []) or []))
 # F6 -- the visit report says AnyDesk
