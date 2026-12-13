@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S683 close** (the Scan App chat), 13-Dec-2026, morning — the Scan App sections refreshed here (Sukhveer's jobs installed switched off; every switch on one card); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S681 close** (the Sanjeevni chat), 13-Dec-2026, midday — the Sanjeevni sections refreshed here (Amir's steps, purchase before scan, AnyDesk, each bill told; session 685 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S683 close** (the Scan App chat), 13-Dec-2026, morning — the Scan App sections refreshed here (Sukhveer's jobs installed switched off; every switch on one card); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S679 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (Darpan's vehicles card installed switched off; Saamaan on every slip of today); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S663 close** (the parent, Opus 5.5, full EOS), 12-Dec-2026, night — the parent's sections refreshed here (the board's Issues & ideas box; the Docterz reports tile; Shavez's checklist waits for your FINAL); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S680 close** (the Sanjeevni chat), 12-Dec-2026, night — the Sanjeevni sections refreshed here (Singhal joined; the wrong-chat guard; LINVIZ settled; session 681 on Opus: Gunina and Shivaaz); the other projects' sections as their closes left them.
@@ -2349,27 +2350,36 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S680 close (12-Dec, 21:3x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S681 close (13-Dec, 12:xx)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START` — Gunina's and Shivaaz's 10-Dec Marg orders, then the carried items.
-2. **Publish the records** when convenient: double-click on manojz — nothing follows it.
+1. **Next session:** open a new chat in this project on **Opus** and type `START`. It checks Amir's per-bill messages, then the carried items.
+2. **Publish the records** when convenient. Double-click this on manojz; nothing follows it:
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **The Scan App's kit "S1242_GAADIYAN_LINES":** do not run its server line until the Scan App chat renumbers it (it reused S1242).
-4. **Darpan:** correct the patient ID on the 26-Nov Marg bill (the one typed with a wrong ID).
-5. **Ram Singh / Marg support:** Marg's November bill-wise statement still leaves out four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531); after his fix, November exported once more. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
+3. **Amir:** tell him three things. Each step's own work is now on top. Every new bill reaches him by WhatsApp, phone notification and app. On AnyDesk days he punches "AnyDesk se kaam".
+4. **Darpan:** pause the counter while Amir works remotely, and correct the patient ID on the 26-Nov Marg bill.
+5. **Ram Singh / Marg support:** Marg's November bill-wise statement leaves out four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531). After his fix, export November once more. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
 6. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
-7. **System orders stay on hold** — you will be asked only for the restart.
+7. **System orders stay on hold.** You will be asked only for the restart.
 8. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S680 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S681 close
 
-1. Gunina's and Shivaaz's 10-Dec Marg orders missing from reception's cards — the reason in one line (13-Dec copy).
-2. Yuvika's Unison substitute — one question to you.
-3. The bill-desk phantom order (F-2118) into plan v2's order work; LINVIZ's line gone on 15-Dec — checked.
-4. The renewals road for the Scan App; the PCs page; Marg online purchase; Shavez on the medical alert.
-5. Night checks 5 – 7, then kit 6 (16-Dec at the earliest); kit 9; the clean rewrite (step 5) with the purchase reports panel.
+1. Check that Amir's per-bill messages went out once each, and that no false "not in Marg" appeared (14-Dec copy).
+2. Night checks 6 – 7, then kit 6 (16-Dec at the earliest, on your word); kit 9; the clean rewrite (step 5) with the purchase reports panel.
+3. The Scan App's door for renewal messages; the bill-desk phantom order (F-2118); the PCs page; Marg online purchase; Shavez on the medical alert.
+4. Step 5 list: catch a pack change at purchase entry (ONKET DT), and correct BRUTAFLAM's batch spelling.
+
+## ✅ DONE AT THE S681 CLOSE — 13-Dec-2026 (the Sanjeevni project)
+
+- Gunina's and Shivaaz's 10-Dec orders explained: no fault.
+- Yuvika's Unison items accepted as substitutes.
+- Amir's step pages show his own work first, and the closing step lists what is undone.
+- A purchase entered in Marg before its scan now matches properly. False "not in Marg" notices stopped.
+- CROCAL's false short delivery is closed; free strips are no longer counted as short.
+- Amir can work by AnyDesk, and the register task is set for his desk day.
+- Amir is told of each new bill by WhatsApp, phone notification and app.
 
 ## ✅ DONE AT THE S680 CLOSE — 12-Dec-2026 (the Sanjeevni project)
 

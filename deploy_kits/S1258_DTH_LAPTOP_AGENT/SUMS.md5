@@ -1,0 +1,9 @@
+44b765f7cea60633cb5ea671293ad546  ./KIT_ID.txt
+088f78d94e5749527fa9480ea3842ca6  ./README.md
+b72cbc34132de508ccc974e10fa74217  ./dthpc/INSTALL_DTH_AGENT.bat
+b9b34417b03329441f904bc4dc77d21e  ./dthpc/agent_guard.py
+740b323996083399d5fc19d91035a11f  ./dthpc/authorized_keys.txt
+3c8a76bcb7f5cb83d243fd65c526c427  ./dthpc/config_dth.json.kit
+b7b624183acc514629f11768f432f66a  ./dthpc/lab_agent.py
+f8eeabb191f2836e566204e988253c58  ./walk_dth_s1258.py
+c536ee02ae10cf486e82b6c6053e4c2b  ./was/lab_agent.py
