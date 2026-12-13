@@ -1,0 +1,22 @@
+/* S1289: WhatsApp from the reception phone -- the two accountants when the pack is emailed (Send), Vikrant (Yes Bank) and Shadab (ICICI)
+   on the 1st at 09:05 for last month's statements. Numbers typed once here (the accountants' are the income tax page's too); shown as
+   their last 4 only. Two taps to clear a number, no dialog. */
+function s1289Load(){fetch("/finance/packs/api/wa?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){$("wa").innerHTML=d.ok?s1289Draw(d):'<span class="bad">'+esc(d.message||d.error)+'</span>'}).catch(function(){$("wa").innerHTML='<span class="bad">could not be read</span>'})}
+function s1289Draw(d){
+  var chip={queued:"cr",waiting:"cw",new:"cw",skipped:"cn",refused:"cm",error:"cm"}, word={queued:"on the phone",waiting:"waiting",new:"waiting",skipped:"not sent",refused:"refused",error:"not sent (fault)"};
+  var h='<table class="t99"><tr><th>Who</th><th>WhatsApp</th><th>Gets</th><th>Change</th></tr>';
+  (d.contacts||[]).forEach(function(c){
+    var gets=c.code.indexOf("acct")===0?"a short line each time you press Send to accountants: the pack is emailed, check your mail":"on the 1st at 09:05: please mail last month's statements";
+    h+='<tr><td><b>'+esc(c.name||c.label)+'</b><br><span class="mut">'+esc(c.label)+'</span></td><td>'+(c.set?'<span class="ok">ends '+esc(c.ends)+'</span>'+(c.source==="gst"?'<br><span class="mut">Hemant\'s number from the GST box</span>':''):'<span class="bad">not set &mdash; nothing is sent</span>')+
+      '</td><td class="mut">'+gets+'</td><td><input id="wan_'+c.code+'" value="'+esc(c.name)+'" placeholder="name" style="width:150px"> <input id="wap_'+c.code+'" type="tel" inputmode="numeric" placeholder="'+(c.set?"replace it":"10-digit mobile")+'" style="width:130px"> <button class="ghost" onclick="s1289Save(\''+c.code+'\')">Save</button>'+
+      (c.set&&c.source!=="gst"?' <button class="ghost" onclick="s1289Clear(\''+c.code+'\',this)">Clear</button>':'')+'</td></tr>'});
+  h+='</table>';
+  var rs=d.rows||[];
+  h+='<div class="mut" style="margin-top:8px">'+(rs.length?'Last messages:':'No message yet.')+'</div>';
+  if(rs.length){h+='<table class="sub">'+rs.map(function(r){return '<tr><td class="mut">'+esc(r.at)+'</td><td>'+esc(r.name||r.who)+'</td><td>'+(r.what==="bank_ask"?"statements of "+esc(r.month)+" asked":"pack of "+esc(r.month)+" emailed")+'</td><td><span class="c99 '+(chip[r.status]||"cn")+'">'+esc(word[r.status]||r.status)+'</span> <span class="mut">'+esc(r.note||"")+'</span></td></tr>'}).join("")+'</table>'}
+  h+='<div class="mut" style="margin-top:6px">WhatsApp goes from the reception phone between 08:00 and 21:00; a message pressed later goes at 09:05 the next morning. Numbers are kept on the server and shown as their last 4 only.</div>';
+  return h}
+function s1289Save(code){var n=($("wan_"+code).value||"").trim(), p=($("wap_"+code).value||"").trim();
+  post("/finance/packs/api/wa/number",{code:code,name:n,number:p}).then(function(j){flash(j.ok?("Saved"+(j.ends?" -- the number ends "+j.ends:"")+"."):(j.message||j.error)); s1289Load()}).catch(function(){flash("Not saved -- the server did not answer.")})}
+function s1289Clear(code,b){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Tap again: clear";setTimeout(function(){if(b.dataset.armed==="1"){b.dataset.armed="";b.textContent="Clear"}},6000);return}
+  b.disabled=true;post("/finance/packs/api/wa/number",{code:code,clear:true}).then(function(j){flash(!j.ok?(j.message||j.error):(j.source==="gst"&&j.ends?"Cleared -- accountant 1 now uses Hemant's number from the GST box (ends "+j.ends+").":"Cleared -- nothing will be sent to this number.")); s1289Load()}).catch(function(){flash("Not cleared -- the server did not answer.")})}

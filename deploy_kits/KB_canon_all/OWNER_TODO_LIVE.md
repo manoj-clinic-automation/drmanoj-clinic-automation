@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S690 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, evening — the parent's sections refreshed here (the console layout and Due soon live; the income tax page reserved); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S692 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, night — the NK Pathology sections refreshed here (install 1 of the journey installed, switch OFF; session 694 builds session B on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S690 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, evening — the parent's sections refreshed here (the console layout and Due soon live; the income tax page reserved); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S691 close** (the NK Pathology chat, Fable 5.1, EOS-light), 13-Dec-2026, night — the NK Pathology sections refreshed here (mock-up v6 settled; the journey build plan; session 692 builds install 1 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S672 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, evening — the NK Pathology sections refreshed here (the closing-time copies; the DTH laptop on its own account; the refined flow + mock-up v6 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S688 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, evening — the parent's sections refreshed here (Waiting on staff live; the console's next part reserved); the other projects' sections as their closes left them.
@@ -453,19 +454,26 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S691 close (13-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S692 close (13-Dec, night)
 
-1. **Session 692 (Opus):** say "start" — it builds install 1 of the journey (reception + lab + Dr Bhawna + your check page) from the mock-up and the plan; your one word when it is ready to go live.
-2. **When kit 5 comes:** your picks on the rates card (row by row; nothing is chosen for you).
-3. **When kit 6 comes:** the contents of **RAM · PP3 · A1 plus · VBHP**, and any package rate the master lacks.
-4. **When kits 7–9 come:** who at DTH and the collection centres gets a login; the collectors' names as drawn (Sandeep · Surendra · Vikki · Ranjit · Shavez · Avdesh).
-5. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC, and your word for the agent job.
-6. **Labmate:** their reply on the 13 log codes (your message of 10-Dec) · a screenshot of Labmate's authority checklist, when convenient.
-7. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
+1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
+2. **Session 694 (Opus):** say "start" in a fresh NK chat — it builds session B (your rates page, then the Estimate).
+3. **Install 1:** look at the four new pages when convenient (only you see them); say **"live"** when you want staff on them.
+4. **When kit 5 comes:** your picks on the rates page, row by row.
+5. **When kits 7–9 come:** who at DTH and the collection centres gets a login; the collectors' names.
+6. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC, and your word for the agent job.
+7. **Labmate:** their reply on the 13 log codes · a screenshot of Labmate's authority checklist, when convenient.
+8. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S691 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S692 close
 
-`S691_NK_JOURNEY_BUILD_PLAN_v1.md`: install 1 = kits 1–4 (the journey: server tables + matcher + timeline → reception → lab → Dr Bhawna's desk + your check page) → kit 5 Rates — finalise → kit 6 the Estimate → kits 7 · 9 · 8 (home collection · centre staff · DTH staff) → kits 10 · 11 (WhatsApp reports · the reminder store) → alongside: the DTH server door + the laptop's copies, the 2-minute push + the monitor, the two door asks from the parent and the Scan App. The Book (`NK_PATHOLOGY_BOOK_v3_S691.md`) is the one place.
+Session 694: F-2150 (the SRL section) → kit 5 Rates — finalise → kit 6 the Estimate (the MKA sets from your clinic Google spreadsheets) → then kits 7 · 9 · 8 → 10 · 11 → alongside: the DTH server door, the 2-minute push + monitor, the parent's and the Scan App's door asks, phone alerts for Dr Bhawna.
+
+## ✅ DONE AT THE S692 CLOSE — 13-Dec-2026 (the NK Pathology project)
+
+- **Install 1 of the lab journey** built and installed (22:03), switched OFF: reception's Samples · Reports · Slip books, the lab's list by due time, Dr Bhawna's desk and PS page, your check page — the server matching reception's entry to Labmate, the timeline, balances, alerts.
+- **Read from your login and corrected twice** (22:10, 22:2x): every test by its name, one line each, with its own due time.
+- **The VM measured before the build** (your ask): room to spare on your PC's shell and on mine.
 
 ## ✅ DONE AT THE S691 CLOSE — 13-Dec-2026 (the NK Pathology project)
 
