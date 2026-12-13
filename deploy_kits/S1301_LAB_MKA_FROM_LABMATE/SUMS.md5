@@ -1,0 +1,14 @@
+1c3cd5e25d440c979b86387dbe60e22c  KIT_ID.txt
+eab5ca2bc2455e4b206602d2a186bc4a  README.md
+be9fc66979d5d22a018bd1323910d65d  TO_PINS.md5
+4502541537959e5e18cf6f6f45405758  control_s1301.py
+14e0e52a34e4e2a51c75ded0e8566fb9  live_s1301.py
+ca999805c9bc810ba13ae8ae63b3d27a  walk_s1301.py
+e0d0660bc0c0ae9327adb342dffddd9b  walk_s1291.py
+0c60227c3bc40a7d439c0a9903a84ff1  walk_s1293.py
+f13d3c37af6b416e2d63a5c1260dee5b  walk_s1295.py
+de3eeb4a6fa947b978a2ca24810a2227  walk_s1297.py
+23a3d5c0d7c3e5296843c9989761d8a8  install_S1301_LAB_MKA_FROM_LABMATE.sh
+b66ddc54a232f47f223045c6c53b90d1  undo_s1301.sh
+c56a5a6e848f4c64754e9aab6a1fe2c5  to/lab_masters_page.py
+43cd643a98d1674cdbb6a5d566be8219  was/lab_masters_page.py
