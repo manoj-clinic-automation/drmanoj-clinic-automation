@@ -1,0 +1,416 @@
+
+
+# =================================================================================================== S1285_NN_PROPERTIES
+# Scan App S689, 13-Dec-2026, part 3 of D1392 (his 21:25: the two current receipts; 'bills are not compulsory').
+#   On the Nagar Nigam taxes licence: 'Your properties' -- each property (its number as the Nagar Nigam prints it, ward, address) with
+#   its receipts year by year (tax, rebate, paid, the date, the receipt to view); this year's line says paid or not yet; 'Pay on the
+#   portal'. '+ Add a receipt': the PDF is read from its own text (no guess; a photo or a page without text is left for him to type),
+#   what was read is SHOWN before anything is saved, and Save keeps it -- a new property number makes the property. When every
+#   property has its receipt for the year due (30 June Y -> year Y-(Y+1)), the licence moves on to the next 30 June by itself.
+#   Tables (additive): lic_prop, lic_prop_rcpt. No number of any kind in this file (F-185): every figure comes from his receipts.
+#   Mounted by re-binding _s1265_mount again: no line above this block changes.
+S1285 = "S1285"
+S1285_MOUNTED = False
+NN_PORTAL = ("https://ptms-citizen.nagarnigambareilly.com/", "Pay on the Nagar Nigam portal")
+NN_PORTAL2 = ("https://e-nagarsewaup.gov.in/onlinepay/citlogin", "e-NagarSewa (the state portal)")
+NN_NAME = re.compile(r"nagar\s*nigam.*tax", re.I)
+NN_FILE = re.compile(r"^renewals/[0-9a-f]{32}\.(pdf|jpg|jpeg|png)$")
+VENV_PY = "/root/wa/venv/bin/python3"
+S1285_DDL = ("""CREATE TABLE IF NOT EXISTS lic_prop(
+         id INTEGER PRIMARY KEY, item_id INTEGER NOT NULL, prop_no TEXT NOT NULL, ward TEXT NOT NULL DEFAULT '',
+         address TEXT NOT NULL DEFAULT '', at TEXT NOT NULL DEFAULT '', by_whom TEXT NOT NULL DEFAULT '', voided_at TEXT)""",
+             """CREATE TABLE IF NOT EXISTS lic_prop_rcpt(
+         id INTEGER PRIMARY KEY, prop_id INTEGER NOT NULL, period TEXT NOT NULL, receipt_no TEXT NOT NULL DEFAULT '',
+         txn TEXT NOT NULL DEFAULT '', demand REAL, rebate REAL, paid REAL, mode TEXT NOT NULL DEFAULT '', paid_on TEXT NOT NULL DEFAULT '',
+         file TEXT NOT NULL DEFAULT '', at TEXT NOT NULL DEFAULT '', by_whom TEXT NOT NULL DEFAULT '', voided_at TEXT)""",
+             "CREATE UNIQUE INDEX IF NOT EXISTS lic_prop_no ON lic_prop(prop_no) WHERE voided_at IS NULL",
+             "CREATE UNIQUE INDEX IF NOT EXISTS lic_prop_rcpt_no ON lic_prop_rcpt(receipt_no) WHERE voided_at IS NULL AND receipt_no<>''",
+             "CREATE UNIQUE INDEX IF NOT EXISTS lic_prop_rcpt_year ON lic_prop_rcpt(prop_id, period) WHERE voided_at IS NULL")
+S1285_BOX = """<div class=box id=s1285><b>Your properties</b> <span class=m>· {{props|length}} · this year due: {{due_word}} {% if overdue %}<b style="color:#b35900">— overdue since {{due_by}}</b>{% else %}(by {{due_by}}){% endif %}</span>
+<div class=row style="margin:8px 0"><a class="btn small" href="{{portal[0]}}" target=_blank rel=noopener>{{portal[1]}}</a>
+<a class=m href="{{portal2[0]}}" target=_blank rel=noopener style="align-self:center">{{portal2[1]}}</a></div>
+<div class=m style="margin:0 0 8px">On the portal, search by the property number (below).</div>
+{% for p in props %}<div style="border-top:1px solid #ddd;padding:8px 0"><b>{{p.prop_no}}</b> <span class=m>· {{p.ward}}{% if p.address %} · {{p.address}}{% endif %}</span>
+{% if owner %}<form method=post action="{{url_for('s1285_remove', pid=p.id)}}" style="display:inline" onsubmit="return confirm('Remove this property (sold or not yours)? Its receipts stay in the history.')"><button class="m" style="background:none;border:0;color:#b35900;cursor:pointer">Remove</button></form>{% endif %}
+<div style="margin:4px 0">{% if p.due_paid %}<span style="color:#1a7f37">✓ {{due_word}} paid on {{p.due_paid}}</span>{% else %}<span style="color:#b35900">{{due_word}} not paid yet</span>{% endif %}</div>
+{% for c in p.rcpts %}<div class=m>{{c.period_word}} · tax ₹{{c.demand_s}} · rebate ₹{{c.rebate_s}} · paid ₹{{c.paid_s}} on {{c.paid_on_s}}{% if c.mode %} ({{c.mode}}){% endif %}{% if c.file %} · <a href="{{url_for('s1285_file', rid=c.id)}}" target=_blank>View receipt</a>{% endif %}</div>{% endfor %}
+</div>{% endfor %}
+{% if read %}<form method=post action="{{url_for('s1285_save', item_id=r.id)}}" class=box style="background:#fffbe6;margin-top:10px">
+<b>What the receipt says — check, then Save</b>{% if read.note %} <span style="color:#b35900">· {{read.note}}</span>{% endif %}
+<input type=hidden name="file" value="{{read.file}}">
+{% for k, w in fields %}<label style="margin:4px 0">{{w}}<input type=text name="{{k}}" value="{{read.get(k, '')}}" maxlength=80></label>{% endfor %}
+<div class=row style="margin-top:8px"><button class="btn small">Save</button> <a class=m href="{{url_for('s1229_item', item_id=r.id)}}#s1285">Cancel</a></div></form>
+{% elif owner %}<form method=post enctype=multipart/form-data action="{{url_for('s1285_read', item_id=r.id)}}" style="margin-top:10px">
+<b>+ Add a receipt</b> <span class=m>· the PDF from the portal (a photo works too: you type the figures)</span>
+<div class=row style="margin:6px 0"><input type=file name=file accept=".pdf,.jpg,.jpeg,.png" required> <button class="btn small">Read it</button></div></form>{% endif %}
+</div>"""
+NN_FIELDS = (("prop_no", "Property number (as printed)"), ("ward", "Ward / mohalla"), ("address", "Address"),
+             ("period", "Tax year (e.g. 2027-2028)"), ("receipt_no", "Receipt number"), ("txn", "Transaction ID"),
+             ("demand", "Tax (₹)"), ("rebate", "Rebate (₹)"), ("paid", "Paid (₹)"), ("paid_on", "Paid on (dd-mm-yyyy)"), ("mode", "Paid by"))
+
+
+def s1285_ensure(db):
+    for s in S1285_DDL:
+        db.execute(s)
+    db.commit()
+
+
+def is_nn(r):
+    return r is not None and r["grp"] == "Civic" and bool(NN_NAME.search(r["what"] or ""))
+
+
+def due_period(r):
+    y = int((r["expires_on"] or "0000")[:4])
+    return "%d-%d" % (y, y + 1)
+
+
+def year_word(per):
+    """'2026-2027' -> '2026–27'; '2099-2100' -> '2099–2100'."""
+    m = re.fullmatch(r"(\d{4})-(\d{4})", str(per or ""))
+    if not m:
+        return str(per or "")
+    return "%s–%s" % (m.group(1), m.group(2)[2:] if m.group(2)[:2] == m.group(1)[:2] else m.group(2))
+
+
+def _money(x):
+    try:
+        return "{:,.2f}".format(float(x))
+    except (TypeError, ValueError):
+        return ""
+
+
+def _num(s):
+    s = str(s or "").replace(",", "").replace("₹", "").strip()
+    if not s:
+        return None
+    try:
+        return round(float(s), 2)
+    except ValueError:
+        raise ValueError("'%s' is not an amount" % str(s)[:20])
+
+
+# ------------------------------------------------------------------------------------------------ reading a receipt
+def pdf_text(path):
+    """The PDF's own text (no OCR), read in a separate python with a time limit (the venv's, which has pypdf; else this one's).
+    '' when there is none or the reading fails."""
+    import subprocess                                                # noqa: PLC0415
+    src = "import sys\nfrom pypdf import PdfReader\nprint('\\n'.join((p.extract_text() or '') for p in PdfReader(sys.argv[1]).pages[:3]))\n"
+    for py in ([VENV_PY] if os.path.exists(VENV_PY) else []) + [sys.executable]:
+        try:
+            r = subprocess.run([py, "-c", src, path], capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if r.returncode == 0:
+            return r.stdout
+    return ""
+
+
+def parse_receipt(text):
+    """The figures a Nagar Nigam receipt prints, read only where the text plainly holds them; nothing is guessed."""
+    t = str(text or "")
+    out = {}
+    m = re.search(r"(?<![\w])(\d{10,20}[A-Z])(?![\w])", t)
+    if m:
+        out["prop_no"] = m.group(1)
+        a = re.search(re.escape(m.group(1)) + r"[ \t]+([^\n]+)", t)
+        if a:
+            addr = re.split(r"\s+\d{4}\s*-\s*\d{4}", a.group(1))[0].strip(" ,-")
+            out["address"] = re.sub(r",?\s*Pin\W*$", "", addr, flags=re.I)[:80]
+    for m in re.finditer(r"(?<!\d)(\d{4})\s*-\s*(\d{4})(?!\d)", t):
+        if int(m.group(2)) == int(m.group(1)) + 1:
+            out["period"] = "%s-%s" % (m.group(1), m.group(2))
+            break
+    m = re.search(r"(?<![\w])([A-Z]{2,6}TX[0-9A-Z]{8,})(?![\w])", t)
+    if m:
+        out["txn"] = m.group(1)
+    lab = re.search(r"(?:रसीद|Receipt)[^\n0-9]{0,20}([0-9]{13,17})(?![0-9])", t, re.I)
+    nums = [x for x in re.findall(r"(?<![\w.])(\d{13,17})(?![\w.])", t) if x not in out.get("prop_no", "")]
+    if lab and lab.group(1) not in out.get("prop_no", ""):
+        out["receipt_no"] = lab.group(1)
+    elif nums:
+        out["receipt_no"] = nums[0]
+    m = re.search(r"(?<![\w/])(\d{1,3}/[A-Z][A-Z .]{2,40}?)\s*$", t, re.M)
+    if m:
+        out["ward"] = m.group(1).strip()
+    m = re.search(r"\(\s*\d+(?:\.\d+)?\s*%\s*\)\s*:\s*([\d,]+\.\d{2})", t)
+    if m:
+        out["rebate"] = m.group(1).replace(",", "")
+    for ln in t.splitlines():
+        if "%" in ln and "/-" in ln:
+            v = re.findall(r"([\d,]+\.\d{2})\s*/-", ln)
+            if v:
+                out["paid"] = v[-1].replace(",", "")
+            mm = re.search(r":\s*(UPI|CASH|CHEQUE|DD|NEFT|RTGS|CARD|NET\s*BANKING|ONLINE)\b", ln, re.I)
+            if mm:
+                out["mode"] = mm.group(1).upper()
+            break
+    if "period" in out:
+        m = re.search(re.escape(out["period"]).replace("\\-", r"\s*-\s*") + r"[^\n]*?([\d,]+\.\d{2})", t)
+        if m:
+            out["demand"] = m.group(1).replace(",", "")
+    lab = re.search(r"(?:\u0924\u093f\u0925|\u0924\u093f\u0925\u093f|\u093f\u0924\u093f\u0925|Payment\s*Date|Paid\s*on)[^\n0-9]{0,12}([0-9]{2})/([0-9]{2})/([0-9]{4})", t, re.I)
+    if lab:
+        out["paid_on"] = "%s-%s-%s" % lab.groups()
+        return out
+    dates = [(m.group(0), m.start()) for m in re.finditer(r"(?<!\d)(\d{2})/(\d{2})/(\d{4})(?!\d)", t)]
+    plain = [d for d, i in dates if not re.match(r"[^\n]*?\b(am|pm)\b", t[i:i + 40], re.I)]
+    if plain or dates:
+        dd, mo, yy = (plain or [dates[-1][0]])[-1].split("/")
+        out["paid_on"] = "%s-%s-%s" % (dd, mo, yy)
+    return out
+
+
+def receipt_note(d):
+    if not d.get("prop_no") and not d.get("paid"):
+        return "this file has no text to read -- type the figures from the receipt"
+    try:
+        dm, rb, pd = (float(d[k]) if d.get(k) else None for k in ("demand", "rebate", "paid"))
+    except ValueError:
+        return "check the figures"
+    if dm is not None and pd is not None and abs(dm - (rb or 0) - pd) > 0.05:
+        return "the tax less the rebate is not the amount paid -- check the figures"
+    missing = [w for k, w in NN_FIELDS if k in ("prop_no", "period", "paid", "paid_on") and not d.get(k)]
+    return ("not read: " + ", ".join(missing)) if missing else ""
+
+
+# ------------------------------------------------------------------------------------------------ the data
+def props_of(db, item_id):
+    try:
+        return [dict(x) for x in db.execute("SELECT * FROM lic_prop WHERE item_id=? AND voided_at IS NULL ORDER BY id", (item_id,))]
+    except sqlite3.Error:
+        return []
+
+
+def rcpts_of(db, prop_id):
+    return [dict(x) for x in db.execute("SELECT * FROM lic_prop_rcpt WHERE prop_id=? AND voided_at IS NULL ORDER BY period DESC, id DESC",
+                                        (prop_id,))]
+
+
+def keep_receipt(db, item_id, d, file="", who=""):
+    """Keep one receipt (no commit). A new property number makes the property. Returns (prop_id, rcpt_id). ValueError on a bad field."""
+    pno = re.sub(r"\s+", "", str(d.get("prop_no") or "")).upper()
+    if not re.fullmatch(r"[0-9A-Z/-]{4,30}", pno):
+        raise ValueError("the property number is missing or not as printed")
+    per = re.sub(r"\s+", "", str(d.get("period") or ""))
+    m = re.fullmatch(r"(\d{4})-(\d{4})", per)
+    if not m or int(m.group(2)) != int(m.group(1)) + 1:
+        raise ValueError("the tax year should read like 2027-2028")
+    po = to_iso(d.get("paid_on"))
+    if not po:
+        raise ValueError("the date paid is not a date")
+    paid = _num(d.get("paid"))
+    if paid is None or paid <= 0:
+        raise ValueError("the amount paid is missing")
+    rno = re.sub(r"\s+", "", str(d.get("receipt_no") or ""))[:40]
+    if rno and db.execute("SELECT 1 FROM lic_prop_rcpt WHERE receipt_no=? AND voided_at IS NULL", (rno,)).fetchone():
+        raise ValueError("this receipt is already kept")
+    p = db.execute("SELECT * FROM lic_prop WHERE prop_no=? AND voided_at IS NULL", (pno,)).fetchone()
+    if p is not None and p["item_id"] != item_id:
+        raise ValueError("this property is kept on an older Nagar Nigam entry -- tell Claude")
+    if p is None:
+        cur = db.execute("INSERT INTO lic_prop(item_id, prop_no, ward, address, at, by_whom) VALUES(?,?,?,?,?,?)",
+                         (item_id, pno, str(d.get("ward") or "")[:60], str(d.get("address") or "")[:80], now_s(), who))
+        pid = cur.lastrowid
+    else:
+        pid = p["id"]
+    if db.execute("SELECT 1 FROM lic_prop_rcpt WHERE prop_id=? AND period=? AND voided_at IS NULL", (pid, per)).fetchone():
+        raise ValueError("a receipt for %s is already kept for this property" % per)
+    cur = db.execute("INSERT INTO lic_prop_rcpt(prop_id, period, receipt_no, txn, demand, rebate, paid, mode, paid_on, file, at, by_whom) "
+                     "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                     (pid, per, rno, str(d.get("txn") or "")[:40], _num(d.get("demand")), _num(d.get("rebate")), paid,
+                      str(d.get("mode") or "")[:20].upper(), po, file, now_s(), who))
+    return pid, cur.lastrowid
+
+
+def all_paid(db, r):
+    """True when there is at least one property and every one has its receipt for the year due."""
+    ps = props_of(db, r["id"])
+    per = due_period(r)
+    return bool(ps) and all(db.execute("SELECT 1 FROM lic_prop_rcpt WHERE prop_id=? AND period=? AND voided_at IS NULL",
+                                       (p["id"], per)).fetchone() for p in ps)
+
+
+def s1285_box(db, item_id, read=None):
+    r = db.execute("SELECT * FROM renewal_item WHERE id=?", (item_id,)).fetchone()
+    props = props_of(db, item_id) if r is not None else []
+    if r is None or not (is_nn(r) or props):
+        return ""
+    per = due_period(r)
+    for p in props:
+        p["rcpts"] = []
+        p["due_paid"] = ""
+        for c in rcpts_of(db, p["id"]):
+            c.update(period_word=year_word(c["period"]),
+                     demand_s=_money(c["demand"]), rebate_s=_money(c["rebate"]), paid_s=_money(c["paid"]), paid_on_s=dmy(c["paid_on"]))
+            p["rcpts"].append(c)
+            if c["period"] == per and not p["due_paid"]:
+                p["due_paid"] = dmy(c["paid_on"])
+    return render_template_string(S1285_BOX, r=r, props=props, owner=_role() == "owner" and not r["closed"], read=read,
+                                  fields=NN_FIELDS, portal=NN_PORTAL, portal2=NN_PORTAL2, due_word=year_word(per),
+                                  due_by=dmy(r["expires_on"]), overdue=r["expires_on"] < RN.today().isoformat())
+
+
+def s1285_item_view(**kw):
+    read = kw.pop("_s1285_read", None)
+    out = OLD["s1285_item"](**kw)
+    try:
+        body, rest = (out[0], out[1:]) if isinstance(out, tuple) else (out, None)
+        if isinstance(body, str):
+            i = body.find("id=s1229set")
+            i = body.rfind("<form", 0, i) if i >= 0 else body.find("<div class=box><b>History</b>")
+            if i >= 0:
+                b = s1285_box(AR.get_db(), int(kw.get("item_id")), read)
+                if b:
+                    body = body[:i] + b + body[i:]
+            return (body,) + rest if rest is not None else body
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1285 item box: %s" % ex, file=sys.stderr)
+    return out
+
+
+def _s1285_row(db, item_id):
+    if _role() != "owner":
+        abort(403)
+    r = _item_or_404(db, item_id, "owner")
+    if r["closed"] or not (is_nn(r) or props_of(db, item_id)):
+        abort(404)
+    return r
+
+
+def s1285_post_read(item_id):
+    db = _gate()
+    _s1285_row(db, item_id)
+    from flask import session                                        # noqa: PLC0415
+    f = ""
+    try:
+        f = RN._save_file(request.files.get("file"))
+        if not f:
+            raise ValueError("no file was chosen")
+        if not NN_FILE.match(f):
+            raise ValueError("a receipt is kept as a PDF or a photo (jpg, png)")
+    except ValueError as ex:
+        if f:
+            RN._drop(f)
+        return s1285_item_view(item_id=item_id, msg="Not read: %s." % ex, code=400)
+    session["s1285_files"] = (list(session.get("s1285_files") or []) + [f])[-10:]
+    d = parse_receipt(pdf_text(os.path.join(AR.UPLOAD_DIR, f))) if f.endswith(".pdf") else {}
+    d["file"] = f
+    d["note"] = receipt_note(d)
+    return s1285_item_view(item_id=item_id, _s1285_read=d)
+
+
+def renew_if_paid(db, r, who):
+    """After a receipt (or a removal): when every property has paid the year due, move the licence on to the next 30 June.
+    Returns (new id or None, a message for him or ''). Its own transaction: a refusal leaves the receipts as kept."""
+    r = db.execute("SELECT * FROM renewal_item WHERE id=?", (r["id"],)).fetchone()
+    if r is None or r["closed"] or not all_paid(db, r):
+        return None, ""
+    y = int(r["expires_on"][:4]) + 1
+    try:
+        nid = RN.renew_item(db, r["id"], "%d-06-30" % y, who=who, source="licences")
+        event(db, r["id"], "renewed", text="every property paid for %s; next due 30-06-%d" % (due_period(r), y), who=who)
+        db.commit()
+    except (ValueError, sqlite3.Error) as ex:
+        db.rollback()
+        return None, "Receipt kept. The licence could not move on by itself (%s) -- use Renew on this page." % ex
+    RN._state_quiet(db)
+    return nid, ""
+
+
+def s1285_post_save(item_id):
+    from flask import session                                        # noqa: PLC0415
+    db = _gate()
+    r = _s1285_row(db, item_id)
+    fm = request.form
+    d = {k: (fm.get(k) or "").strip() for k, _ in NN_FIELDS}
+    f = (fm.get("file") or "").strip()
+    if f and (f not in (session.get("s1285_files") or []) or not NN_FILE.match(f) or not os.path.isfile(os.path.join(AR.UPLOAD_DIR, f))
+              or db.execute("SELECT 1 FROM lic_prop_rcpt WHERE file=?", (f,)).fetchone()):
+        f = ""
+    who = _who()
+    try:
+        keep_receipt(db, item_id, d, f, who)
+        event(db, item_id, "paper kept", text="Nagar Nigam receipt %s for %s, paid %s" % (d["period"], d["prop_no"][-6:], dmy(to_iso(d["paid_on"]))), who=who)
+        db.commit()
+    except (ValueError, sqlite3.Error) as ex:
+        db.rollback()
+        d["file"], d["note"] = f, "Not saved: %s." % (ex if isinstance(ex, ValueError) else "this receipt or year is already kept")
+        return s1285_item_view(item_id=item_id, _s1285_read=d, code=400)
+    session["s1285_files"] = [x for x in (session.get("s1285_files") or []) if x != f]
+    nid, msg = renew_if_paid(db, r, who)
+    if msg:
+        return s1285_item_view(item_id=item_id, msg=msg, code=200)
+    return redirect(url_for("s1229_item", item_id=nid or item_id) + "#s1285")
+
+
+def s1285_post_remove(pid):
+    db = _gate()
+    if _role() != "owner":
+        abort(403)
+    p = db.execute("SELECT * FROM lic_prop WHERE id=? AND voided_at IS NULL", (pid,)).fetchone()
+    if p is None:
+        abort(404)
+    r = _s1285_row(db, p["item_id"])
+    db.execute("UPDATE lic_prop SET voided_at=? WHERE id=?", (now_s(), pid))
+    event(db, r["id"], "settings", text="property %s removed from the list (its receipts kept)" % p["prop_no"][-6:], who=_who())
+    db.commit()
+    nid, msg = renew_if_paid(db, r, _who())
+    if msg:
+        return s1285_item_view(item_id=r["id"], msg=msg, code=200)
+    return redirect(url_for("s1229_item", item_id=nid or r["id"]) + "#s1285")
+
+
+def s1285_get_file(rid):
+    from flask import send_file
+    db = _gate()
+    c = db.execute("SELECT c.file, i.grp FROM lic_prop_rcpt c JOIN lic_prop p ON p.id=c.prop_id JOIN renewal_item i ON i.id=p.item_id "
+                   "WHERE c.id=? AND c.voided_at IS NULL", (rid,)).fetchone()
+    if c is None or not c["file"]:
+        abort(404)
+    if c["grp"] not in RN.groups_for(_role()):
+        abort(403)
+    fp = os.path.join(AR.UPLOAD_DIR, c["file"])
+    if not NN_FILE.match(c["file"]) or not os.path.isfile(fp):
+        abort(404)
+    return send_file(fp)
+
+
+def s1285_renew_item(db, item_id, new_expiry, *a, **k):
+    """renew_item as before; the properties go with the licence to its next period."""
+    nid = OLD["s1285_renew_item"](db, item_id, new_expiry, *a, **k)
+    try:
+        if nid and nid != item_id:
+            db.execute("UPDATE lic_prop SET item_id=? WHERE item_id=? AND voided_at IS NULL", (nid, item_id))
+    except sqlite3.Error as ex:
+        print("S1285 carry: %s" % ex, file=sys.stderr)
+    return nid
+
+
+_s1265_mount_pre1285 = _s1265_mount
+
+
+def _s1265_mount(ar, gate):                                          # noqa: F811 -- S1285: S1265's, S1273's and S1279's mounts, then this
+    global S1285_MOUNTED
+    _s1265_mount_pre1285(ar, gate)
+    if not S1279_MOUNTED or "s1285_item" in OLD:
+        print("S1285 NOT mounted: S1279 did not mount", file=sys.stderr)
+        return
+    try:
+        c = sqlite3.connect(ar.DB_PATH if hasattr(ar, "DB_PATH") else ar.app.config.get("DATABASE"), timeout=30)
+        try:
+            s1285_ensure(c)
+        finally:
+            c.close()
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1285 ensure at mount: %s" % ex, file=sys.stderr)
+    OLD["s1285_item"] = ar.app.view_functions["s1229_item"]
+    ar.app.view_functions["s1229_item"] = s1285_item_view
+    ar.app.add_url_rule("/licences/<int:item_id>/nn/read", "s1285_read", gate(s1285_post_read), methods=["POST"])
+    ar.app.add_url_rule("/licences/<int:item_id>/nn/save", "s1285_save", gate(s1285_post_save), methods=["POST"])
+    ar.app.add_url_rule("/licences/nn/receipt/<int:rid>", "s1285_file", gate(s1285_get_file))
+    ar.app.add_url_rule("/licences/nn/prop/<int:pid>/remove", "s1285_remove", gate(s1285_post_remove), methods=["POST"])
+    if "s1285_renew_item" not in OLD:
+        OLD["s1285_renew_item"] = RN.renew_item
+        RN.renew_item = s1285_renew_item
+    S1285_MOUNTED = True
+# =================================================================================================== S1285 end

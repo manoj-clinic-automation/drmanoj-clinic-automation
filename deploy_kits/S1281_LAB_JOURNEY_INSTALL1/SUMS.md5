@@ -1,0 +1,13 @@
+e58368bffdb56dcf0466ccd41f790284  KIT_ID.txt
+8c3421c5cc1906ed417c78b7b5da5811  README.md
+52933ed7713688d165dfe3e0436d91ed  TO_PINS.md5
+f43b98d3fd65a4b8dff6675d8fbd2b31  control_s1281.py
+54688e606742920500eb685c6c511a01  golive_s1281.sh
+cec58e02ea119a8ceddcde067116a03d  install_S1281_LAB_JOURNEY_INSTALL1.sh
+a645a760a0e3ba7a61328eede776d766  live_s1281.py
+b50818be6b7e6cbbbecacd7ce4798841  undo_s1281.sh
+0bec3e7794d832343937d349afe40d87  walk_s1281.py
+e4bd42095bab5692c9c8393f673f8701  to/lab_door.py
+ccff77611a9f0e9a1b99b0dc07851dbb  to/lab_journey.py
+b16c8137ef76132b4fa8dcc938f5c64a  to/lab_journey_web.py
+95fb7a8b311460040cb255fab7d7c7a6  was/lab_door.py

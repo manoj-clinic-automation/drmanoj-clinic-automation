@@ -392,3 +392,5 @@ _scratch/
 # S1245 (Scan App S683, the parent's files): the kit carries tile_grants.json v56 and aaj_duties.json (tile names; duty wording and a door path; no number, no secret; in SUMS.md5). Exact paths.
 !deploy_kits/S1245_STAFF_JOBS_LINES/to/portal/tile_grants.json
 !deploy_kits/S1245_STAFF_JOBS_LINES/to/finance/aaj_duties.json
+# S1280 (the parent S693): the kit carries tile_grants.json v57 (tile names, masks, groups only; no number, no secret; in SUMS.md5). Exact path.
+!deploy_kits/S1280_INCOME_TAX_PAGE/to/portal/tile_grants.json

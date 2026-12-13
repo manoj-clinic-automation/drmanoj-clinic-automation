@@ -1,0 +1,13 @@
+68232ea7a58b13cad35e860108b0bbd8  ./KIT_ID.txt
+c45ce6c0d88da2f597aaedb508f95e52  ./README.md
+99408d0bf71890b0d71ae63e53d3bd3c  ./TO_PINS.md5
+5d545998a34e61c1b7751a0583a61fca  ./data_s1280.py
+a6b69145a150d7f3e78c83e97f9e1ff2  ./income_tax.py
+5e4f7d0f416281cfd111883f0607131a  ./install_S1280_INCOME_TAX_PAGE.sh
+0fe1ab65c1839196d0f6ec7c24f8cbc0  ./make_s1280.py
+ecde8fa61b0fd61380c739066d135b66  ./rehearse_s1280.sh
+b7c33af1d893faed7a471baf0650cd9c  ./walk_s1280.py
+dbf2ef3c28d7732dc5eeec2415418f58  ./walk_s1280_portal.py
+a6b69145a150d7f3e78c83e97f9e1ff2  ./to/finance/income_tax.py
+cde93b06bb1bc2630d4e4983421ca22c  ./to/portal/portal.py
+c873df9aafae09e903a23c521f2763e9  ./to/portal/tile_grants.json
