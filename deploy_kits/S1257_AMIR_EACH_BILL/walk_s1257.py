@@ -46,8 +46,7 @@ def run(now):
     con.execute("DELETE FROM setting WHERE key='amir_visit.bill_each_checked_at'")
     if f:
         return f(con, now)
-    V.tick(con, now)
-    return None
+    return None                                                  # the old file has no per-bill notice: nothing is told
 
 
 def sent():
