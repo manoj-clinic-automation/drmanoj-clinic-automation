@@ -1,4 +1,4 @@
-# S1259_DTH_OWN_ACCOUNT — the DTH laptop off the clinic Drive (NK Pathology, session 672, 13-Dec-2026)
+# S1271_DTH_OWN_ACCOUNT (taken in the chat as S1259 — clash with the Scan App's S1259, F-2146; RECORD S1271) — the DTH laptop off the clinic Drive (NK Pathology, session 672, 13-Dec-2026)
 
 **Why.** His "make it safer" (13-Dec 12:33): with Drive for desktop signed in as drmka.ortho, anyone at the DTH laptop
 could open the whole clinic Drive (Clinic Records, Docterz exports, X-rays). The agent needs one folder.

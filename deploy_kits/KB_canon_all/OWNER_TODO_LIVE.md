@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S688 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, evening — the parent's sections refreshed here (Waiting on staff live; the console's next part reserved); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S672 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, evening — the NK Pathology sections refreshed here (the closing-time copies; the DTH laptop on its own account; the refined flow + mock-up v6 next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S688 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, evening — the parent's sections refreshed here (Waiting on staff live; the console's next part reserved); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S686 close** (the Scan App chat), 13-Dec-2026, afternoon — the Scan App sections refreshed here (the licences 'Papers to upload' box; ten papers attached); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S682 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, afternoon — the parent's sections refreshed here (the console build on your FINAL; Shavez's checklist on hold); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S685 close** (the Sanjeevni chat), 13-Dec-2026, afternoon — the Sanjeevni sections refreshed here (K4's door, the PCs page freshness line, KT ROS DT 15T; session 687 on Opus); the other projects' sections as their closes left them.
@@ -450,17 +451,25 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S668 close (10-Dec, 10:3x)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S672 close (13-Dec, evening)
 
-1. **Sunday 13-Dec:** hand over the DTH laptop (the proven lab PC agent goes on it; its Labmate is copied too).
-2. **Labmate:** your message on the 13 log codes (A, M, P, SR, MR, DP, RA, BR, RM, D, DR, RD, RC) — sent 10-Dec; their reply folds into the monitor.
-3. **When convenient:** a screenshot of Labmate's authority checklist (which login may delete a bill, a receipt, edit after print) — for the monitor's design.
-4. **Session 672:** one look at mock-up v6 (reception + lab + the DTH taps); then "build".
+1. **Session 691:** one look at the refined flow + mock-up v6 (reception carries DTH entries until the DTH module; slips from Labmate's Req. No; the DTH check button); then "build".
+2. **Labmate:** their reply on the 13 log codes (your message of 10-Dec) — it folds into the monitor.
+3. **When convenient:** a screenshot of Labmate's authority checklist (which login may delete a bill or a receipt, edit after print).
+4. **The DTH laptop at DTH:** keep it plugged in, on the internet, nkpathology signed in to Google Drive — nothing else.
 5. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S668 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S672 close
 
-Mock-up v6 → the reception + lab kit (one install, Opus) → the DTH laptop's agent (K8) → the 2-minute push + the curated monitor (D1356) → the masters page "in use" switch → Dr Bhawna's Report texts (GBP) page → K6 the day page → K7 the month reports → K9 the closing button. The Book (`NK_PATHOLOGY_BOOK_v1.md`) is the one place; it bumps a version at each close that changes it.
+The refined flow + mock-up v6 (Fable) → the reception + lab kit (one install, Opus) → the DTH server door + the laptop's 15-minute copies, internet and sign-in log (no look needed) → the 2-minute push + the curated monitor (with the 8000-series checks per machine) → the masters "in use" switch → Dr Bhawna's Report texts → K6 → K7 → K9. The Book (`NK_PATHOLOGY_BOOK_v2_S672.md`) is the one place.
+
+## ✅ DONE AT THE S672 CLOSE — 13-Dec-2026 (the NK Pathology project)
+
+- **The lab PC's closing-time copies** — a copy about a minute after Labmate goes still (S1250, proven: 9 copies, 0 failures).
+- **The road checked** — 79 of 79 copies kept since 08-Dec; the server's figures equal the lab PC's.
+- **The DTH laptop set up** — its own agent (S1258), on its own account `NK DTH Link` with the clinic Drive removed (S1271), Labmate found at `D:\Labmate_982`, never sleeps on mains.
+- **The new data read** — 10–12 Dec on the lab PC, and the laptop's Labmate (the Ayushman sugar bulk, ~41 a day); papers `S672_LABMATE_NEW_DATA_10-12DEC.md` and `S672_DTH_LAPTOP_LABMATE.md`.
+- **Your rulings recorded** — Req. No / Ref. No for DTH OPD and indoor; no staff login opened yet.
 
 ## ✅ DONE AT THE S668 CLOSE — 10-Dec-2026 (the NK Pathology project)
 
