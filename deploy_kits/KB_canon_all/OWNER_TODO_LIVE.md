@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S679 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (Darpan's vehicles card installed switched off; Saamaan on every slip of today); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S683 close** (the Scan App chat), 13-Dec-2026, morning — the Scan App sections refreshed here (Sukhveer's jobs installed switched off; every switch on one card); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S679 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (Darpan's vehicles card installed switched off; Saamaan on every slip of today); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S663 close** (the parent, Opus 5.5, full EOS), 12-Dec-2026, night — the parent's sections refreshed here (the board's Issues & ideas box; the Docterz reports tile; Shavez's checklist waits for your FINAL); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S680 close** (the Sanjeevni chat), 12-Dec-2026, night — the Sanjeevni sections refreshed here (Singhal joined; the wrong-chat guard; LINVIZ settled; session 681 on Opus: Gunina and Shivaaz); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S670 close** (the Sanjeevni chat), 12-Dec-2026, evening — the Sanjeevni sections refreshed here (six kits live; Darpan's 26-Nov bill; session 680 on Opus: Singhal's number, the order sheets compared); the other projects' sections as their closes left them.
@@ -529,9 +530,15 @@ Mock-up v6 → the reception + lab kit (one install, Opus) → the DTH laptop's 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S679 close (12-Dec, 21:3x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S683 close (13-Dec, 08:5x)
 
-*Detail: `S679_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_683.md` (Namit's WhatsApp when the pharmacy chat answers; then Sukhveer's screens).*
+*Detail: `S683_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_684.md` (Namit's WhatsApp when the pharmacy chat answers; your reports on Sukhveer's jobs).*
+
+**00 · Sukhveer's jobs — when you want him to start, tap 'Sukhveer's jobs' on the Switches card** (installed switched off; his page, count screen, morning line and your Needs-you line all follow this one switch; nothing before that day shows late):
+
+```
+https://followup.dr-manoj.in/scanapp/desk/month#s551switches
+```
 
 **0 · Darpan's vehicles card — when you want it live, one tap 'Switch on for Darpan'** (installed switched off; until then nothing changes for Darpan):
 
@@ -551,7 +558,7 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 https://followup.dr-manoj.in/scanapp/procroom
 ```
 
-**1e · Licences — the GST and drug licence papers** (your word: you upload): open the licences page → Add.
+**1e · Licences — the papers still to scan** (your list of 13-Dec: 12 shown 'missing' and 3 'still to add', GST and drug licence among them): open the licences page → Add.
 
 ```
 https://followup.dr-manoj.in/scanapp/licences
@@ -623,12 +630,19 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S679 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S683 close
 
-- **683 (reserved) — Namit's WhatsApp** (scooty / bike insurance, 1 month and 7 days before; no tap) once the pharmacy chat answers messages/scanapp_S678_sanj; the card's fixes if you report any after switching it on.
-- Then K3 — Sukhveer's screens (mock-up XA5FWDLgtbYxWQ7YHMdMJK FINAL); licence alerts on your morning list (the parent's answer); Yuvika's challan matched against the kept order.
-- Then the PCs' details. Waiting on others: the lab's slip / receipt numbers (NK); the monthly pack reads the paper's payment (the parent).
+- **684 (reserved) — Namit's WhatsApp** (scooty / bike insurance, 1 month and 7 days before; no tap) once the pharmacy chat answers messages/scanapp_S678_sanj; any fix you report on Sukhveer's jobs or the Switches card.
+- Then licence alerts on your morning list (the parent's answer); Yuvika's challan matched against the kept order; the PCs' details.
+- Waiting on others: the lab's slip / receipt numbers (NK); the monthly pack reads the paper's payment (the parent).
 - F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S683 CLOSE — 13-Dec-2026 (the Scan App project)
+
+- **Sukhveer's jobs built and installed, switched off** (S1244 his Hindi page, count screen, your Staff jobs page · S1245 your portal tile, his morning line, your Needs-you line): one switch on the Switches card.
+- **Go to → 5 · Yours only** holds Licences & agreements and Sukhveer's jobs (S1246).
+- **Every switch on one card** (S1247 · S1248): grouped, each with what it does; a new switch a later build forgets is listed by itself.
+- The licences without a paper listed for you (12 missing + 3 still to add).
 
 ## ✅ DONE AT THE S679 CLOSE — 12-Dec-2026 (the Scan App project)
 
