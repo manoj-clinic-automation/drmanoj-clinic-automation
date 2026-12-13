@@ -1,0 +1,33 @@
+# ================================================================ S1273 (the parent S690, 13-Dec-2026; his FINAL mock-up Gf3dwM8bLqctqmjaw7ZrU5,
+# board PortalTiles; his 'Go' 17:23 IST): THE DOCTERZ REVENUE TILE'S LINE. One script on the home page gives the tile (/finance/clinic/day) its
+# line from /finance/console/api/revenue-tile ('Sat 12-Dec ₹25,400 · report in 20:58', a pill in the tile's own colour; a red pill when the
+# report is late: 'Mon 14-Dec report not in — 21:45 alert sent'). Readable on a flat tile and inside an open folder alike; the tile's own
+# colours are not touched. The door is his login's alone: for every other login it refuses and the tile keeps its
+# own words. Nothing else on the home changes. A fault here: the home as before, and said.
+S1273_JS = r"""<script>/* S1273 */(function(){
+var as=document.querySelectorAll('a.tile[href$="/finance/clinic/day"]');if(!as.length)return;
+fetch('/finance/console/api/revenue-tile',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+ if(!j||!j.ok||!j.line)return;Array.prototype.forEach.call(as,function(a){var tx=a.querySelector('.tx')||a;
+ var b=tx.querySelector('.s1273line');if(!b){b=document.createElement('div');b.className='s1273line';tx.appendChild(b);}
+ b.style.cssText='display:inline-block;font-size:12px;font-weight:600;margin-top:5px;padding:2px 9px;border-radius:999px;'+
+  (j.tone==='b'?'background:#b42318;color:#fff;border:1px solid #b42318':'border:1px solid currentColor'+(j.tone==='n'?';opacity:.8':''));
+ b.textContent=j.line;});
+}).catch(function(){});})();</script>"""
+
+
+def _s1273_add_js():
+    global PORTAL_HTML
+    if "/* S1273 */" in PORTAL_HTML:
+        return
+    if PORTAL_HTML.count("</body>") != 1:
+        raise RuntimeError("PORTAL_HTML has %d </body>" % PORTAL_HTML.count("</body>"))
+    PORTAL_HTML = PORTAL_HTML.replace("</body>", S1273_JS + "</body>", 1)
+
+
+try:
+    _s1273_add_js()
+except Exception as _ex_s1273:                           # noqa: BLE001 -- the home as before, and said
+    import sys as _s1273_sys                             # noqa: PLC0415
+    _s1273_sys.stderr.write("portal S1273: the Docterz Revenue tile line was not added: %s\n" % _ex_s1273)
+
+

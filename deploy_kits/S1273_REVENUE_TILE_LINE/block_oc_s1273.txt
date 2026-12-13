@@ -1,0 +1,83 @@
+# ---- S1273 (kit S1273_REVENUE_TILE_LINE . the parent S690 . 13-Dec-2026 . his FINAL mock-up Gf3dwM8bLqctqmjaw7ZrU5, board PortalTiles; 'Go' 17:23)
+#  THE DOCTERZ REVENUE TILE'S LINE: one door, /finance/console/api/revenue-tile (his login alone, the console's own gate), answering for
+#  today from 21:45, before that for yesterday -- every day of the week (his 13-Dec word: every day is a working day; a day with no slip
+#  and no report reads 'no clinic day'). The alert words follow /root/portal/docterz_missing_alert.py, which says nothing on a Sunday:
+#    the consultation report in        -> 'Sat 12-Dec ₹25,400 · report in 20:58'                     (green)
+#    his not-sitting mark              -> 'Sat 12-Dec · you were not sitting'                         (grey)
+#    no report, and slips were logged  -> 'Mon 14-Dec report not in — 21:45 alert sent'               (red; after 08:15 the next
+#                                          morning: '— 08:15 reminder sent'; a Sunday's: 'report not in', no alert named)
+#    no report and no slip             -> 'Sun 13-Dec · no clinic day'                                (grey; the alert says nothing either)
+#  Read-only: three plain SELECTs on the live database (docterz_export, clinic_day_revenue, slip, clinic_off_day). The portal's own
+#  block (S1273 in portal.py) draws it on the tile. Fail-soft: a fault answers ok:false and the tile keeps its own words.
+S1273_EVE = (21, 45)
+S1273_MORN = (8, 15)
+
+
+def s1273_now():
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).replace(tzinfo=None)
+
+
+def s1273_day(now):
+    """(the day the tile speaks about, 'evening' | 'morning') -- today from 21:45, else yesterday; Sundays included."""
+    today = now.date()
+    if (now.hour, now.minute) >= S1273_EVE:
+        return today, "evening"
+    return today - dt.timedelta(days=1), "morning"
+
+
+def s1273_line(con, now):
+    day, slot = s1273_day(now)
+    iso = day.isoformat()
+    ex = con.execute("SELECT taken_at, rows, drive_id FROM docterz_export WHERE kind='consultation' AND business_date=? AND status='current' "
+                     "ORDER BY id DESC LIMIT 1", (iso,)).fetchone()
+    if ex is not None and str(ex[2] or "").startswith("offday:"):
+        return dict(line="%s · you were not sitting" % dmy(iso), tone="n", day=iso)
+    if ex is not None:
+        try:
+            rev = con.execute("SELECT total_amount_p FROM clinic_day_revenue WHERE business_date=?", (iso,)).fetchone()
+        except sqlite3.Error:
+            rev = None
+        amt = (" %s" % inr(rev[0])) if (rev is not None and rev[0] is not None) else ""
+        return dict(line="%s%s · report in %s" % (dmy(iso), amt, hm(ex[0]) or "?"), tone="g", day=iso)
+    try:
+        if con.execute("SELECT 1 FROM clinic_off_day WHERE day=?", (iso,)).fetchone():
+            return dict(line="%s · you were not sitting" % dmy(iso), tone="n", day=iso)
+    except sqlite3.Error:
+        pass
+    try:
+        slips = int(con.execute("SELECT COUNT(*) FROM slip WHERE day=? AND state='ok'", (iso,)).fetchone()[0] or 0)
+    except sqlite3.Error:
+        slips = None
+    if slips == 0:
+        return dict(line="%s · no clinic day" % dmy(iso), tone="n", day=iso)
+    if day.weekday() == 6:
+        told = ""                                                    # the alert says nothing about a Sunday: none is named
+    elif slot == "morning" and (now.hour, now.minute) >= S1273_MORN and now.date().weekday() != 6:
+        told = " — 08:15 reminder sent"
+    else:
+        told = " — 21:45 alert sent"
+    return dict(line="%s report not in%s" % (dmy(iso), told), tone="b", day=iso)
+
+
+_init_before_s1273 = init
+
+
+def init(app, db_getter, require_fn, unit="packs"):                  # noqa: F811 -- S1273: + the revenue tile's door
+    _init_before_s1273(app, db_getter, require_fn, unit)
+    try:
+        from flask import jsonify                                    # noqa: PLC0415
+
+        def s1273_revenue_tile():
+            _u, err = _require("checker", unit=_unit)
+            if err:
+                return err
+            try:
+                r = jsonify(dict(s1273_line(_db(), s1273_now()), ok=True))
+            except Exception as e:                                   # noqa: BLE001 -- the tile keeps its own words
+                r = jsonify(ok=False, error="%s: %s" % (type(e).__name__, str(e)[:120]))
+            r.headers["Cache-Control"] = "no-store"
+            return r
+        app.add_url_rule("/finance/console/api/revenue-tile", "s1273_revenue_tile", s1273_revenue_tile)
+    except Exception as e:                                           # noqa: BLE001
+        print("S1273 revenue tile door NOT mounted: %r" % (e,), file=sys.stderr)
+# ---- S1273 end ---------------------------------------------------------------------------------------------------------------------------

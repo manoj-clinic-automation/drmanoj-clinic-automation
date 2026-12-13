@@ -1,0 +1,10 @@
+fc707921bc191a71f354bb7b7553fff0  ./KIT_ID.txt
+db5afea58b316826d42f4bc348833a2f  ./README.md
+1ee99824833b483f507fb77a8f923c37  ./TO_PINS.md5
+f44ccc3af8c62a90aea55e9b2b1b57e8  ./install_S1273_REVENUE_TILE_LINE.sh
+5e772ebd4f0609ab439bd94d6a903d4e  ./make_s1273.py
+e2d8748183ce155c28ca19a276dc366a  ./block_oc_s1273.txt
+801abef49fd9ac51b55b912104f08043  ./block_portal_s1273.txt
+86a1a3a0f82865c4b7b450ca89224cbf  ./walk_s1273.py
+a423c40971b06aa1eb6fb5688fba1622  ./to/portal/portal.py
+e9916c95ecf290848ee103d98971f0a3  ./to/finance/owner_console.py

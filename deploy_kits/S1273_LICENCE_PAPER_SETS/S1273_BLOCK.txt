@@ -1,0 +1,297 @@
+
+
+# =================================================================================================== S1273_LICENCE_PAPER_SETS
+# Scan App S689, 13-Dec-2026, his 'go' 17:10 IST on part 2 of D1392 -- mock-up QqcpfkUppgWynD382EeBPr screen 2 ('A CMO licence --
+# one page', his 'okay to build now' 15:59). On a licence's page, the papers KEPT WITH IT as a set per period: 'Papers submitted in
+# 2025 (N)', folded, each paper by name (its file one tap away), 'fresh in <year>' on those that need a new copy at the next renewal,
+# the line 'Nothing to do now ...', and '+ Add papers'; above it 'View the certificate' and 'Open the CMO portal'. A paper with no file
+# yet says so and takes its file ('add the file'). '+ Keep a set of papers with this licence' starts a set on any licence. Only the
+# owner adds; Shavez sees while his licences page is open to him. Sets follow the licence to its next period (renew). Tables
+# (additive): lic_set, lic_set_paper. Data step heal_s1273 (once, guarded): the two CMO registrations (clinic, NK Pathology) get their
+# 2025 set by name from D:\Downloads\Clinic-Admin\CMO_2025_INVENTORY.md -- names and marks only, no file (the files come through the
+# page). The portal button opens the mock-up's address, janhit.dgmhup.in/online -- his word 17:41: up-health.in is no longer current.
+# Mounted by re-binding _s1265_mount at load (init calls it by name): no line above this block changes.
+import os                                                            # noqa: E402 -- S1273 (the file serves its papers)
+S1273 = "S1273"
+S1273_MOUNTED = False
+S1273_WHO = "S1273 (his word 17:10 13-Dec)"
+S1273_FILE_EXT = ".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif"
+CMO_PORTAL = ("https://janhit.dgmhup.in/online", "Open the CMO portal")
+CMO_SET_TITLE = "Papers submitted in 2025"
+CMO_MKA = (("Application (06-06-2025)", 1), ("Previous CMO registration 2024-25", 1), ("Owner’s affidavit", 1), ("Doctor’s affidavit", 1),
+           ("MBBS degree", 0), ("MBBS registration (UPMC)", 0), ("Additional degree registration", 0), ("HPR ID", 0), ("HFR certificate", 0),
+           ("Pollution Board authorisation (one-time)", 0), ("Envirad waste certificate", 1), ("Fire extinguisher bill", 1),
+           ("Electricity bill", 1), ("Clinic layout", 0), ("Yellow board", 0), ("Photo and signature", 1))
+CMO_NK = (("Application (06-06-2025)", 1), ("Previous CMO registration 2024-25", 1), ("Owner’s affidavit", 1), ("Doctor’s affidavit", 1),
+          ("MBBS degree and registration", 0), ("Aadhaar and HPR card", 0), ("HFR", 0), ("Paramedic Parvesh Kumari: affidavit", 1),
+          ("Paramedic Parvesh Kumari: 8 certificates", 0), ("Pollution Board authorisation (one-time)", 0), ("Envirad waste certificate", 1),
+          ("Fire extinguisher bill (missing)", 1), ("Electricity bill", 1), ("Lab layout", 0), ("Yellow board", 0), ("Photo and signature", 1))
+S1273_DDL = (
+    """CREATE TABLE IF NOT EXISTS lic_set(
+         id INTEGER PRIMARY KEY, item_id INTEGER NOT NULL, title TEXT NOT NULL, portal_url TEXT NOT NULL DEFAULT '',
+         portal_label TEXT NOT NULL DEFAULT '', at TEXT NOT NULL, by_whom TEXT NOT NULL DEFAULT '', voided_at TEXT)""",
+    "CREATE INDEX IF NOT EXISTS lic_set_item ON lic_set(item_id, id)",
+    """CREATE TABLE IF NOT EXISTS lic_set_paper(
+         id INTEGER PRIMARY KEY, set_id INTEGER NOT NULL, name TEXT NOT NULL, fresh INTEGER NOT NULL DEFAULT 0, file TEXT NOT NULL DEFAULT '',
+         sort INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL, by_whom TEXT NOT NULL DEFAULT '', file_at TEXT, file_by TEXT NOT NULL DEFAULT '',
+         voided_at TEXT)""",
+    "CREATE INDEX IF NOT EXISTS lic_set_paper_set ON lic_set_paper(set_id, sort, id)",
+)
+S1273_BOX = """<div id=s1273>
+{% if cert or portal %}<div class=row style="margin:0 0 12px">{% if cert %}<a class=btn href="{{cert}}">View the certificate</a>{% endif %}
+{% if portal %}<a class="btn ghost" href="{{portal.url}}" target=_blank rel=noopener>{{portal.label}}</a>{% endif %}</div>{% endif %}
+{% for s in sets %}<details class=box id="s1273set{{s.id}}" {{'open' if s.id == open_id}}><summary style="cursor:pointer;font-weight:700;font-size:16px">{{s.title}} ({{s.papers|length}}) <span class=m style="font-weight:400">— tap to open</span></summary>
+{% if s.n_fresh %}<div style="font-size:14px;color:#3A4444;margin:8px 0 6px"><b>Nothing to do now.</b> At the next renewal ({{year}}), get a fresh copy of the papers marked 'fresh in {{year}}'. The rest go again as they are.</div>{% endif %}
+{% for p in s.papers %}<div class=row style="justify-content:space-between;border-top:1px solid #EEF1F1;padding:8px 0">
+<span>{% if p.file %}<a href="{{url_for('s1273_file', pid=p.id)}}" style="font-size:15px">{{p.name}}</a>{% else %}<span style="font-size:15px">{{p.name}}</span> <span class=m>· file not added yet</span>{% endif %}</span>
+<span class=row>{% if p.fresh %}<span style="font-size:12px;background:#FFF4E5;color:#7A4200;border-radius:999px;padding:3px 9px;font-weight:700">fresh in {{year}}</span>{% endif %}
+{% if owner and not p.file %}<details><summary class=m style="cursor:pointer">add the file</summary><form method=post enctype=multipart/form-data action="{{url_for('s1273_pfile', pid=p.id)}}" class=row style="margin-top:6px">
+<input type=file name=file accept="{{ext}}" required><button class="btn small">Save</button></form></details>{% endif %}</span></div>{% endfor %}
+{% if owner %}<details style="border-top:1px solid #EEF1F1;margin-top:8px;padding-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:14px;color:#0B5F5F">+ Add papers</summary>
+<form method=post enctype=multipart/form-data action="{{url_for('s1273_add', item_id=r.id)}}" style="margin-top:8px"><input type=hidden name=set_id value="{{s.id}}">
+<label>The paper's name<input type=text name=name maxlength=120 required></label>
+<label class=opt style="margin:0 0 10px"><input type=checkbox name=fresh value=1> fresh in {{year}} — a new copy is needed at the next renewal</label>
+<label>The file — a PDF or a photo (it can be added later)<input type=file name=file accept="{{ext}}"></label>
+<button class="btn small">Save</button></form></details>{% endif %}
+</details>{% endfor %}
+{% if owner %}<details class=box id=s1273new><summary style="cursor:pointer;font-weight:700;color:#0B5F5F">+ Keep a set of papers with this licence</summary>
+<form method=post enctype=multipart/form-data action="{{url_for('s1273_add', item_id=r.id)}}" style="margin-top:8px">
+<label>The set's name<input type=text name=title maxlength=80 placeholder="e.g. Papers submitted in 2025" required></label>
+<label>The first paper's name<input type=text name=name maxlength=120 required></label>
+<label class=opt style="margin:0 0 10px"><input type=checkbox name=fresh value=1> fresh in {{year}} — a new copy is needed at the next renewal</label>
+<label>The file — a PDF or a photo (it can be added later)<input type=file name=file accept="{{ext}}"></label>
+<button class="btn small">Save</button></form></details>{% endif %}
+</div>"""
+
+
+def s1273_ensure(db):
+    for s in S1273_DDL:
+        db.execute(s)
+    db.commit()
+
+
+def sets_of(db, item_id):
+    """The sets kept with one licence row, each with its papers (voided ones left out); [] when the tables are not there yet."""
+    try:
+        sets = [dict(s) for s in db.execute("SELECT * FROM lic_set WHERE item_id=? AND voided_at IS NULL ORDER BY id", (item_id,))]
+        for s in sets:
+            s["papers"] = [dict(p) for p in db.execute("SELECT * FROM lic_set_paper WHERE set_id=? AND voided_at IS NULL ORDER BY sort, id",
+                                                       (s["id"],))]
+            s["n_fresh"] = sum(1 for p in s["papers"] if p["fresh"])
+        return sets
+    except sqlite3.Error:
+        return []
+
+
+def add_set(db, item_id, title, portal=("", ""), who=""):
+    t = str(title or "").strip()[:80]
+    if not t:
+        raise ValueError("the set needs a name")
+    return db.execute("INSERT INTO lic_set(item_id, title, portal_url, portal_label, at, by_whom) VALUES(?,?,?,?,?,?)",
+                      (item_id, t, portal[0], portal[1], now_s(), who or "")).lastrowid
+
+
+def add_set_paper(db, set_id, name, fresh=0, file="", who=""):
+    n = str(name or "").strip()[:120]
+    if not n:
+        raise ValueError("the paper needs a name")
+    srt = (db.execute("SELECT COALESCE(MAX(sort), 0) FROM lic_set_paper WHERE set_id=?", (set_id,)).fetchone()[0] or 0) + 1
+    return db.execute("INSERT INTO lic_set_paper(set_id, name, fresh, file, sort, at, by_whom, file_at, file_by) VALUES(?,?,?,?,?,?,?,?,?)",
+                      (set_id, n, 1 if fresh else 0, file or "", srt, now_s(), who or "", now_s() if file else None,
+                       (who or "") if file else "")).lastrowid
+
+
+def _set_row(db, set_id):
+    return db.execute("SELECT s.*, i.grp FROM lic_set s JOIN renewal_item i ON i.id=s.item_id WHERE s.id=? AND s.voided_at IS NULL",
+                      (set_id,)).fetchone()
+
+
+def _paper_row(db, pid):
+    return db.execute("SELECT p.*, s.item_id, i.grp FROM lic_set_paper p JOIN lic_set s ON s.id=p.set_id JOIN renewal_item i ON i.id=s.item_id "
+                      "WHERE p.id=? AND p.voided_at IS NULL AND s.voided_at IS NULL", (pid,)).fetchone()
+
+
+def s1273_box(db, item_id):
+    r = db.execute("SELECT * FROM renewal_item WHERE id=?", (item_id,)).fetchone()
+    if r is None:
+        return ""
+    owner = _role() == "owner"
+    sets = sets_of(db, item_id)
+    if not sets and not (owner and not r["closed"]):
+        return ""
+    v = row_view(db, r)
+    portal = next(({"url": s["portal_url"], "label": s["portal_label"] or "Open the portal"} for s in sets
+                   if re.match(r"^https://[A-Za-z0-9.-]+(/[^\s\"'<>]*)?$", s["portal_url"] or "")), None)
+    try:
+        open_id = int(request.args.get("set") or 0)
+    except ValueError:
+        open_id = 0
+    return render_template_string(S1273_BOX, r=r, sets=sets, owner=owner and not r["closed"], year=(r["expires_on"] or "")[:4],
+                                  cert=v["paper_href"] if (sets and v["paper"] != "missing") else "", portal=portal, open_id=open_id,
+                                  ext=S1273_FILE_EXT)
+
+
+def s1273_item_view(**kw):
+    out = OLD["s1273_item"](**kw)
+    try:
+        body, rest = (out[0], out[1:]) if isinstance(out, tuple) else (out, None)
+        if isinstance(body, str):
+            i = body.find("id=s1229set")
+            i = body.rfind("<form", 0, i) if i >= 0 else body.find("<div class=box><b>History</b>")
+            if i >= 0:
+                b = s1273_box(AR.get_db(), int(kw.get("item_id")))
+                if b:
+                    body = body[:i] + b + body[i:]
+            return (body,) + rest if rest is not None else body
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1273 item sets: %s" % ex, file=sys.stderr)
+    return out
+
+
+def _s1273_back(item_id, set_id=None, msg=""):
+    if msg:
+        return s1273_item_view(item_id=item_id, msg=msg, code=400)
+    return redirect(url_for("s1229_item", item_id=item_id, set=set_id or None) + ("#s1273set%d" % set_id if set_id else "#s1273"))
+
+
+def s1273_post_add(item_id):
+    db = _gate()
+    if _role() != "owner":
+        abort(403)
+    r = _item_or_404(db, item_id, "owner")
+    if r["closed"]:
+        return _s1273_back(item_id, msg="This period is closed — add papers on the licence's current page.")
+    who = _who()
+    try:
+        sid = request.form.get("set_id")
+        if sid:
+            s = _set_row(db, int(sid))
+            if s is None or s["item_id"] != item_id:
+                abort(404)
+            sid = s["id"]
+            name = request.form.get("name")
+            if not str(name or "").strip():
+                raise ValueError("the paper needs a name")
+            f = RN._save_file(request.files.get("file"))
+        else:
+            title = request.form.get("title")
+            if not str(title or "").strip():
+                raise ValueError("the set needs a name")
+            if not str(request.form.get("name") or "").strip():
+                raise ValueError("the paper needs a name")
+            f = RN._save_file(request.files.get("file"))
+            sid = add_set(db, item_id, title, who=who)
+        add_set_paper(db, sid, request.form.get("name"), request.form.get("fresh") == "1", f, who)
+        event(db, item_id, "paper kept", text="kept with the licence: %s" % str(request.form.get("name") or "")[:120], who=who)
+        db.commit()
+    except ValueError as ex:
+        db.rollback()
+        return _s1273_back(item_id, msg="Not saved: %s." % ex)
+    return _s1273_back(item_id, sid)
+
+
+def s1273_post_file(pid):
+    db = _gate()
+    if _role() != "owner":
+        abort(403)
+    p = _paper_row(db, pid)
+    if p is None:
+        abort(404)
+    if p["file"]:
+        return _s1273_back(p["item_id"], p["set_id"])
+    try:
+        f = RN._save_file(request.files.get("file"))
+        if not f:
+            raise ValueError("no file was chosen")
+    except ValueError as ex:
+        return _s1273_back(p["item_id"], msg="Not saved: %s." % ex)
+    db.execute("UPDATE lic_set_paper SET file=?, file_at=?, file_by=? WHERE id=? AND file=''", (f, now_s(), _who(), pid))
+    event(db, p["item_id"], "paper kept", text="file added: %s" % p["name"][:120], who=_who())
+    db.commit()
+    return _s1273_back(p["item_id"], p["set_id"])
+
+
+def s1273_get_file(pid):
+    from flask import send_file
+    db = _gate()
+    p = _paper_row(db, pid)
+    if p is None or not p["file"]:
+        abort(404)
+    if p["grp"] not in RN.groups_for(_role()):
+        abort(403)
+    fp = os.path.join(AR.UPLOAD_DIR, p["file"])
+    if ".." in p["file"] or not os.path.isfile(fp):
+        abort(404)
+    return send_file(fp)
+
+
+def s1273_renew_item(db, item_id, new_expiry, *a, **k):
+    """renew_item as before; the papers kept with the licence go with it to its next period."""
+    nid = OLD["s1273_renew_item"](db, item_id, new_expiry, *a, **k)
+    try:
+        if nid and nid != item_id:
+            db.execute("UPDATE lic_set SET item_id=? WHERE item_id=? AND voided_at IS NULL", (nid, item_id))
+    except sqlite3.Error as ex:
+        print("S1273 carry: %s" % ex, file=sys.stderr)
+    return nid
+
+
+def heal_s1273(db, dry=False, notes=None):
+    """The data step (once, guarded; a second run changes nothing): each CMO registration's 2025 set, by name, no file. A row not found
+    exactly once is left for the page and said in notes (a list the caller passes), never in the lines it returns."""
+    out = []
+    if not dry:
+        s1273_ensure(db)
+    for grp, like, papers, label in (("Clinic", "clinic registration cmo%", CMO_MKA, "the clinic's"),
+                                     ("NK Pathology", "nk pathology registration cmo%", CMO_NK, "NK Pathology's")):
+        rows = db.execute("SELECT * FROM renewal_item WHERE closed=0 AND grp=? AND lower(what) LIKE ?", (grp, like)).fetchall()
+        if len(rows) != 1:
+            if notes is not None:
+                notes.append("NOT seeded: %s CMO registration -- %d open rows match, not exactly one (left for the page)" % (label, len(rows)))
+            continue
+        r = rows[0]
+        try:
+            have = db.execute("SELECT 1 FROM lic_set WHERE item_id=? AND voided_at IS NULL", (r["id"],)).fetchone()
+        except sqlite3.Error:
+            have = None
+        if have is not None:
+            continue
+        if not dry:
+            sid = add_set(db, r["id"], CMO_SET_TITLE, CMO_PORTAL, S1273_WHO)
+            for n, fr in papers:
+                add_set_paper(db, sid, n, fr, "", S1273_WHO)
+            event(db, r["id"], "paper kept", text="the 2025 submission kept as a set (%d papers, names only)" % len(papers), who=S1273_WHO)
+        out.append("set kept: %s CMO registration -- '%s', %d papers (%d marked fresh), files to add" % (
+            label, CMO_SET_TITLE, len(papers), sum(1 for _n, fr in papers if fr)))
+    if not dry:
+        db.commit()
+    return out
+
+
+_s1265_mount_pre1273 = _s1265_mount
+
+
+def _s1265_mount(ar, gate):                                          # noqa: F811 -- S1273: S1265's mount, then the sets
+    global S1273_MOUNTED
+    _s1265_mount_pre1273(ar, gate)
+    if not S1265_MOUNTED or "s1273_item" in OLD:
+        print("S1273 NOT mounted: S1265 did not mount", file=sys.stderr)
+        return
+    try:
+        c = sqlite3.connect(ar.DB_PATH if hasattr(ar, "DB_PATH") else ar.app.config.get("DATABASE"), timeout=30)
+        try:
+            s1273_ensure(c)
+        finally:
+            c.close()
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1273 ensure at mount: %s" % ex, file=sys.stderr)
+    OLD["s1273_item"] = ar.app.view_functions["s1229_item"]
+    ar.app.view_functions["s1229_item"] = s1273_item_view
+    ar.app.add_url_rule("/licences/<int:item_id>/papers/add", "s1273_add", gate(s1273_post_add), methods=["POST"])
+    ar.app.add_url_rule("/licences/papers/<int:pid>/file", "s1273_pfile", gate(s1273_post_file), methods=["POST"])
+    ar.app.add_url_rule("/licences/papers/<int:pid>", "s1273_file", gate(s1273_get_file))
+    if "s1273_renew_item" not in OLD:
+        OLD["s1273_renew_item"] = RN.renew_item
+        RN.renew_item = s1273_renew_item
+    S1273_MOUNTED = True
+# =================================================================================================== S1273 end
