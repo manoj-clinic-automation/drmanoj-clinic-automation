@@ -1,0 +1,12 @@
+6ee456858784d8109ca8be43c4d18436  KIT_ID.txt
+a0cc4ba08f0d7d78d9720e783e1ac99e  README.md
+4d207e73ec9671cc6e277feabb20e304  TO_PINS.md5
+d81cc8cf1c84cc4530d3781ea69c11ef  control_s1288.py
+b33b6e525b98e2a0891cc2eef06f3645  install_S1288_LAB_JOURNEY_TEST_LINES.sh
+9002c59e414530b5447e4a0682cdca83  live_s1288.py
+1f652bcf90e045d1dc8485a9bf8dcbb0  undo_s1288.sh
+904a58d95683d60455439f67556fe748  walk_s1288.py
+e3876b98943672251fdc88860db5d77c  to/lab_journey.py
+8500bd7047907a53ff2789ce711318de  to/lab_journey_web.py
+203a52706ae2cb8e7f38ab765b8561d9  was/lab_journey.py
+8500bd7047907a53ff2789ce711318de  was/lab_journey_web.py
