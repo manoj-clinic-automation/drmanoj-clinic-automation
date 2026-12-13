@@ -1,0 +1,13 @@
+06516dd541856849db10a0a9140b0cdf  KIT_ID.txt
+afda07c8d06533850964cff3607d2a1e  README.md
+22483d53f1a513b11e301127a2a38bd7  TO_PINS.md5
+055165165a6ea5a9b0a6ca4bb900ef88  control_s1298.py
+6f0dd4f89bfa5064dfe4a720e63a55e5  live_s1297.py
+e0d0660bc0c0ae9327adb342dffddd9b  walk_s1291.py
+579e7e9412bca7d6d6a0225498237850  walk_s1293.py
+f13d3c37af6b416e2d63a5c1260dee5b  walk_s1295.py
+82b7aabb65002646b8e9c8b9dda92334  walk_s1297.py
+42d5abb63cd72bd0e194765ba9097731  install_S1298_LAB_ESTIMATE_OFTEN.sh
+5b16626e10cb2a28b97c4e233ea0eaa5  undo_s1298.sh
+5c4537e3635ea35e0993d58282f0563e  to/lab_journey_web.py
+5a19e9c00340866eee04d69dc707dedc  was/lab_journey_web.py
