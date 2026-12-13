@@ -388,7 +388,14 @@ def b11():
     src = getattr(WEB, "EST_BK_JS", "") + getattr(WEB, "BK_JS", "")
     if not src:
         return False, "no script"
-    p = subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=src, text=True,
+    nj = shutil.which("node") or shutil.which("nodejs")
+    if not nj:                           # no node on this machine (the server): read the script (proven in node offline)
+        bare = re.sub(r"'[^'\\]*'|\"[^\"\\]*\"", "''", src)
+        ok = (all(bare.count(a) == bare.count(b) for a, b in (("(", ")"), ("{", "}"), ("[", "]"))) and
+              all(f in src for f in ("function book(el)", "function when(w,el)", "function bkx(el,id)")))
+        print("      (no node here -- B11 reads the added scripts: brackets balanced, the three functions there)")
+        return ok, "brackets or functions"
+    p = subprocess.run([nj, "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=src, text=True,
                        capture_output=True, timeout=30)
     return p.returncode == 0, p.stderr[-300:]
 
