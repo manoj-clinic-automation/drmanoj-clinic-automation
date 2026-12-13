@@ -1,0 +1,15 @@
+0b3656f2fcb79d7cf6a7f560a5376a9f  KIT_ID.txt
+63be4340e72e35205958a895f6d1b6f6  README.md
+d31d3777db6bb995d1d7ea9e19d5f159  TO_PINS.md5
+ae1c9f0e9a832c9a9a31a8bb1d00b724  control_s1302.py
+03c2b7ed0f9ca5aea573f7212e69a638  live_s1302.py
+fc413f7be4f8a91261af3d5b11b86654  walk_s1302.py
+e0d0660bc0c0ae9327adb342dffddd9b  walk_s1291.py
+0c60227c3bc40a7d439c0a9903a84ff1  walk_s1293.py
+f13d3c37af6b416e2d63a5c1260dee5b  walk_s1295.py
+8e20f79906e5a8e32543e4105c956c1a  walk_s1297.py
+ca999805c9bc810ba13ae8ae63b3d27a  walk_s1301.py
+4c21abf8f53436e8f654e5f4f31c9218  install_S1302_LAB_ESTIMATE_BOOK.sh
+da947f0f9bc0dfcf66b79ab09f71fe24  undo_s1302.sh
+b1cb76462b54c9b9943053e6dbc20968  to/lab_journey_web.py
+8f58f8a001edd1583e9dcad81f3a57c3  was/lab_journey_web.py

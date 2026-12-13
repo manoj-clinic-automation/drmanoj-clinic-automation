@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S698 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, after midnight — the NK Pathology sections refreshed here (the Estimate screen live; the 113 one-source rates to verify; any discount; session 699 builds the packages screen on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S696 close** (the Scan App chat), 14-Dec-2026, night — the Scan App sections refreshed here (all three Nagar Nigam properties paid; the e-NagarSewa receipt); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S698 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, after midnight — the NK Pathology sections refreshed here (the Estimate screen live; the 113 one-source rates to verify; any discount; session 699 builds the packages screen on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S694 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, night — the NK Pathology sections refreshed here (the SRL section fixed, the rates page live, the outsource list met to Labmate; session 698 builds the Estimate on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S695 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, night — the parent's sections refreshed here (the e-Pay Tax link on the income tax page live); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S689 close** (the Scan App chat), 13-Dec-2026, night — the Scan App sections refreshed here (the licence reminders; the Nagar Nigam page; the third property overdue); the other projects' sections stand as their closes left them
@@ -581,14 +582,14 @@ Session 699: the packages / MKA screen (each NK package ✓ / change; Labmate's 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S689 close (13-Dec, 23:3x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S696 close (14-Dec, 02:0x)
 
-*Detail: `S689_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_696.md` (his reports on the licences and Nagar Nigam pages; the messages mock-up; Yuvika's challan).*
+*Detail: `S696_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_700.md` (his reports on the licences and Nagar Nigam pages; the messages mock-up; Yuvika's challan).*
 
-**00 · Nagar Nigam — the third property (Veena Agarwal, 0913702035403393N): 2026–27 is unpaid, overdue since 30-06-2026.** Pay it on the portal, then **+ Add a receipt** on the page (it reads the PDF and shows it to you before saving):
+**00 · One folder to delete when convenient** (a stray copy of a kit I could not delete):
 
 ```
-https://followup.dr-manoj.in/scanapp/licences/27
+D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S696\_to_delete
 ```
 
 **00a · Scan the papers that exist only on paper:** the five signed 2025 CMO affidavits (owner and doctor for the clinic and NK; Parvesh's) and NK's fire extinguisher refill bill — add each on its line of the CMO set / the licence:
@@ -703,12 +704,18 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S689 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S696 close
 
-- **696 (reserved)** — anything you report on the licences or Nagar Nigam pages; the third property's receipt when you pay.
+- **700 (reserved)** — anything you report on the licences or Nagar Nigam pages.
 - Then the reception-phone messages mock-up when you say final; licence alerts on your morning list (the parent's answer); Yuvika's challan.
-- Before the next licences kit: `licences.py` read whole and consolidated (eight blocks since its whole read).
+- Before the next licences kit: `licences.py` read whole and consolidated (nine blocks since its whole read).
 - F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S696 CLOSE — 14-Dec-2026 (the Scan App project)
+
+- **The Nagar Nigam page reads the e-NagarSewa receipt** (the year from its reference, marked 'check'; '2026-27' accepted) — S1296.
+- **Pay on e-NagarSewa** is the first button (its home page), with the login steps; the Nagar Nigam's own portal second.
+- **All three properties paid 2026–27** — Veena Agarwal's receipt (₹757, 13-12-2026) kept; next 2027–28 by 30-06-2027.
 
 ## ✅ DONE AT THE S689 CLOSE — 13-Dec-2026 (the Scan App project)
 
