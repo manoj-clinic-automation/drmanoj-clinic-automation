@@ -1,0 +1,396 @@
+
+
+# =================================================================================================== S1279_LICENCE_REMINDERS
+# Scan App S689, 13-Dec-2026, his word 19:53 IST and 'Daily right after the 3rd':
+#   Reminder pattern, per licence (the 08:42 renewals mail's pace for that row; the console shows every due row anyway):
+#     std     the renewals list's own pace (as before)
+#     fire    1 month before, a week later, a week later again (30 . 23 . 16 days), then DAILY from 15 days before until done
+#     weekly  weekly from the reminder start until done; daily once overdue
+#   Vendor WhatsApp from the reception phone (S1262's road: reception_phone_queue, kind 'renewal', 08:00-21:00 IST, each stage once per
+#   expiry date in renewal_wa; the switch renewal_wa.on, his, already ON): a licence set to 'Automatic' with WhatsApp, its issuer on the
+#   Vendors page with a number, and stages '1m' (1 month before) or '1m,7d' (+ 7 days before). Who and what are on the licence's page.
+#   Table (additive): lic_plan. The plan follows the licence to its next period. The hourly run is licence_wa.py (cron # S1279_LICENCE_WA).
+#   Data step heal_s1279 (once, guarded): fire refills (both) -> 'fire', remind 30 days; Nagar Nigam taxes -> due 30-06 each year,
+#   'weekly' from 1 May (remind 60 days); PI Dr Bhawna -> Namit on Variety Stationers' number, 1m + 7d; PI Dr Manoj -> Rakesh (HICL),
+#   1m (the vendor row made, his number to be added on the Vendors page); NK's paramedic line 'provisional registration' -> 'provisional
+#   degree (B.Sc. MLT)' (the paper is a degree, S689's read). Mounted by re-binding _s1265_mount again: no line above this block changes.
+S1279 = "S1279"
+S1279_MOUNTED = False
+S1279_WHO = "S1279 (his word 19:53 13-Dec)"
+PLANS = (("std", "Standard (the renewals list's own pace)"),
+         ("fire", "1 month before, then a week later twice, then daily from 15 days before"),
+         ("weekly", "Weekly until done (daily once overdue)"))
+WA_STAGES = (("", "No message"), ("1m", "1 month before"), ("1m,7d", "1 month and 7 days before"))
+S1279_DDL = ("""CREATE TABLE IF NOT EXISTS lic_plan(
+         item_id INTEGER PRIMARY KEY, plan TEXT NOT NULL DEFAULT 'std', wa_stages TEXT NOT NULL DEFAULT '', wa_name TEXT NOT NULL DEFAULT '',
+         wa_label TEXT NOT NULL DEFAULT '', at TEXT NOT NULL DEFAULT '', by_whom TEXT NOT NULL DEFAULT '')""",)
+S1279_BOX = """<form method=post action="{{url_for('s1279_plan', item_id=r.id)}}" class=box id=s1279>
+<b>How you are reminded</b> <span class=m>· in the 08:42 renewals mail (your console shows it every day it is due)</span>
+<div style="margin:6px 0 10px">{% if owner %}{% for k, w in plans %}<label class=opt style="margin:0 0 4px"><input type=radio name=plan value="{{k}}" {{'checked' if p.plan == k}}> {{w}}</label>{% endfor %}
+{% else %}{{plan_word}}{% endif %}</div>
+<b>WhatsApp to the vendor</b> <span class=m>· from the reception phone, 8 am to 9 pm</span>
+{% if owner %}<div class=row style="margin:6px 0">{% for k, w in stages %}<label class=opt><input type=radio name=wa_stages value="{{k}}" {{'checked' if p.wa_stages == k}}> {{w}}</label>{% endfor %}</div>
+<div class=row style="margin:0 0 6px"><label style="margin:0">Say Namaste to<input type=text name=wa_name value="{{p.wa_name}}" maxlength=40 placeholder="e.g. Namit" style="max-width:160px"></label>
+<label style="margin:0">The policy, as the message names it<input type=text name=wa_label value="{{p.wa_label}}" maxlength=90 placeholder="{{r.what}}" style="min-width:280px"></label></div>{% endif %}
+<div class=m style="margin:4px 0 8px">{{wa_line}}</div>
+{% if owner %}<button class="btn small">Save</button>{% endif %}
+</form>"""
+
+
+def s1279_ensure(db):
+    for s in S1279_DDL:
+        db.execute(s)
+    db.commit()
+
+
+def plan_of(db, item_id):
+    try:
+        r = db.execute("SELECT * FROM lic_plan WHERE item_id=?", (item_id,)).fetchone()
+    except sqlite3.Error:
+        r = None
+    if r is None:
+        return {"item_id": item_id, "plan": "std", "wa_stages": "", "wa_name": "", "wa_label": ""}
+    return dict(r)
+
+
+def put_plan(db, item_id, who="", **kw):
+    p = plan_of(db, item_id)
+    p.update({k: v for k, v in kw.items() if k in ("plan", "wa_stages", "wa_name", "wa_label")})
+    if p["plan"] not in dict(PLANS) or p["wa_stages"] not in dict(WA_STAGES):
+        raise ValueError("not a known reminder pattern")
+    db.execute("INSERT OR REPLACE INTO lic_plan(item_id, plan, wa_stages, wa_name, wa_label, at, by_whom) VALUES(?,?,?,?,?,?,?)",
+               (item_id, p["plan"], p["wa_stages"], str(p["wa_name"] or "")[:40], str(p["wa_label"] or "")[:90], now_s(), who or ""))
+
+
+def plan_gap(plan, d):
+    """Days between two mails for a row on this pattern; None = the renewals list's own pace."""
+    if plan == "fire":
+        return 1 if d <= 15 else 7
+    if plan == "weekly":
+        return 1 if d < 0 else 7
+    return None
+
+
+def s1279_due_list(db, on=None):
+    """renewals_one.due_list with each row's own pattern (the 08:42 mail): its exact shape, the gap per row."""
+    on = on or RN.today()
+    nags = {r["item_id"]: r["last_nag_on"] for r in db.execute("SELECT * FROM renewal_nag")}
+    try:
+        plans = {r[0]: r[1] for r in db.execute("SELECT item_id, plan FROM lic_plan")}
+    except sqlite3.Error:
+        plans = {}
+    items, nag_now = [], False
+    for r, d in RN.due_rows(db, on):
+        gap = plan_gap(plans.get(r["id"], "std"), d) or RN.gap_for(d, int(r["remind_days"]))
+        last = nags.get(r["id"])
+        since = (on - datetime.date.fromisoformat(last)).days if last else 999
+        nag = since >= gap
+        nag_now = nag_now or nag
+        items.append({"id": r["id"], "what": r["what"], "group": r["grp"], "expires_on": r["expires_on"], "days": d,
+                      "remind_days": int(r["remind_days"]), "last4": r["last4"], "note": r["note"], "nag_today": nag})
+    return items, nag_now
+
+
+def wa_vendor(db, r):
+    """(vendor row or None, its phone as the Vendors page holds it, or '') for a licence: the vendor its settings name, else the issuer
+    by name. The phone goes to the queue as stored (S1262's own way; the queue normalises it); '' when it holds no usable number."""
+    m = meta(db, r)
+    v = vendor_of(db, m.get("vendor_id")) or vendor_by_name(db, m.get("issuer"))
+    return v, ((v["phone"] or "").strip() if v is not None and wa_digits(v["phone"]) else "")
+
+
+def wa_stage(stages, exp_iso, on):
+    """The stage to send today ('1m' | '7d' | None): S1262's own clock; '7d' falls back to '1m' when only '1m' is asked."""
+    st, d = RN.s1262_stage(exp_iso, on)
+    if st == "7d" and "7d" not in stages.split(","):
+        st = "1m"
+    return (st if st and st in stages.split(",") else None), d
+
+
+def wa_text(p, r, st, d):
+    name = (p.get("wa_name") or "").strip() or "Sir"
+    what = (p.get("wa_label") or "").strip() or r["what"]
+    left = "lagbhag 1 mahina baaki hai" if d > 21 else ("aaj aakhri din hai" if d == 0 else "sirf %d din baaki hain" % d)
+    return ("Namaste %s ji,\nDr Manoj Agarwal Clinic: %s %s ko khatam ho rahi hai — %s.\n"
+            "Kripya renewal karwa dein aur nayi policy / paper bhej dein.\nDhanyavaad." % (name, RN.mask(what), dmy(r["expires_on"]), left))
+
+
+def wa_sent(db, item_id, stage, exp_iso):
+    """The day (IST 'YYYY-MM-DD') this stage went for this expiry date, or ''."""
+    r = db.execute("SELECT at FROM renewal_wa WHERE item_id=? AND stage=? AND expires_on=?", (item_id, stage, exp_iso)).fetchone()
+    return (r[0] or "")[:10] if r is not None else ""
+
+
+def wa_due(db, on=None):
+    """[(row, plan, vendor, number, stage, days)] still to send, each stage once per expiry date."""
+    on = on or RN.today()
+    out = []
+    try:
+        ps = [dict(x) for x in db.execute("SELECT * FROM lic_plan WHERE wa_stages<>''")]
+    except sqlite3.Error:
+        return out
+    for p in ps:
+        r = db.execute("SELECT * FROM renewal_item WHERE id=? AND closed=0", (p["item_id"],)).fetchone()
+        if r is None:
+            continue
+        m = meta(db, r)
+        if (m.get("vmode") or "off") != "auto" or not m.get("v_wa"):
+            continue
+        st, d = wa_stage(p["wa_stages"], r["expires_on"], on)
+        if not st or wa_sent(db, r["id"], st, r["expires_on"]):
+            continue
+        if st == "7d":                                               # the 1-month one went late (within 3 days): not two days running
+            m1 = wa_sent(db, r["id"], "1m", r["expires_on"])
+            if m1 and (on - datetime.date.fromisoformat(m1)).days < 3:
+                continue
+        v, num = wa_vendor(db, r)
+        out.append((r, p, v, num, st, d))
+    return out
+
+
+def s1279_run(db_path, on=None, now_dt=None, out=print):
+    """The hourly run (licence_wa.py). Switch renewal_wa.on off -> nothing. A refusal (hours, busy, off, no number) records nothing."""
+    db = sqlite3.connect(db_path, timeout=30)
+    db.row_factory = sqlite3.Row
+    try:
+        db.execute(RN.WA_DDL_S1262)
+        db.commit()
+        if not RN.s1262_on(db):
+            out("licence_wa %s: switched OFF (renewal_wa.on) -- nothing sent" % S1279)
+            return 0
+        due = wa_due(db, on)
+        if not due:
+            out("licence_wa %s: nothing due" % S1279)
+            return 0
+        q = RN._s1262_queue_mod()
+        for r, p, v, num, st, d in due:
+            vname = v["name"] if v is not None else (meta(db, r).get("issuer") or "")
+            kw = {"now": now_dt} if now_dt is not None else {}
+            res = q.queue(kind="renewal", vendor=vname or "(no vendor)", to=num, text=wa_text(p, r, st, d), caller="renewals_one", **kw)
+            if res.get("ok"):
+                try:
+                    db.execute("INSERT OR IGNORE INTO renewal_wa(item_id, stage, expires_on, at, msg_id, status) VALUES(?,?,?,?,?,?)",
+                               (r["id"], st, r["expires_on"], now_dt.strftime("%Y-%m-%d %H:%M:%S") if now_dt is not None else now_s(),
+                                res.get("id"), res.get("status") or ""))
+                    event(db, r["id"], "asked", channel="WhatsApp (reception phone)", text="to %s, %s" % (vname, st), who=S1279_WHO)
+                    db.commit()
+                except sqlite3.Error as ex:
+                    db.rollback()
+                    out("licence_wa %s: %s (%s) queued as message %s but NOT recorded: %s" % (S1279, RN.mask(r["what"]), st, res.get("id"), ex))
+                    continue
+                out("licence_wa %s: %s (%s, %s) to %s queued as message %s" % (S1279, RN.mask(r["what"]), dmy(r["expires_on"]), st, vname, res.get("id")))
+            else:
+                out("licence_wa %s: %s (%s, %s) to %s NOT queued: %s" % (S1279, RN.mask(r["what"]), dmy(r["expires_on"]), st, vname or "?", res.get("error")))
+        return 0
+    finally:
+        db.close()
+
+
+def wa_check(db_path, on=None):
+    """Reads only: the switch, each licence with a vendor message -- its vendor, whether a number is there (never shown), its next send."""
+    db = sqlite3.connect("file:%s?mode=ro" % db_path, uri=True, timeout=10)
+    db.row_factory = sqlite3.Row
+    try:
+        on = on or RN.today()
+        lines = ["switch renewal_wa.on %s" % ("ON" if RN.s1262_on(db) else "OFF")]
+        for p in [dict(x) for x in db.execute("SELECT * FROM lic_plan WHERE wa_stages<>'' ORDER BY item_id")]:
+            r = db.execute("SELECT * FROM renewal_item WHERE id=? AND closed=0", (p["item_id"],)).fetchone()
+            if r is None:
+                continue
+            v, num = wa_vendor(db, r)
+            st, d = wa_stage(p["wa_stages"], r["expires_on"], on)
+            if st and wa_sent(db, r["id"], st, r["expires_on"]):
+                st = None
+                d = -1 if d < 0 else d
+            sent = ", ".join("%s sent %s" % (k, dmy(wa_sent(db, r["id"], k, r["expires_on"]))) for k in ("1m", "7d") if wa_sent(db, r["id"], k, r["expires_on"]))
+            first = add_months(r["expires_on"], -1)
+            lines.append("%s till %s -> %s (%s), number %s, %s -- %s" % (
+                RN.mask(r["what"]), dmy(r["expires_on"]), v["name"] if v is not None else "NO VENDOR", p["wa_stages"],
+                "there" if num else "MISSING", "Automatic" if (meta(db, r).get("vmode") == "auto") else "NOT Automatic",
+                ("due now (%s)" % st) if st else (sent or ("first on %s" % dmy(first) if d > 0 else "expired"))))
+        return lines
+    finally:
+        db.close()
+
+
+def s1279_box(db, item_id):
+    r = db.execute("SELECT * FROM renewal_item WHERE id=?", (item_id,)).fetchone()
+    if r is None or r["closed"]:
+        return ""
+    p = plan_of(db, item_id)
+    v, num = wa_vendor(db, r)
+    m = meta(db, r)
+    if not p["wa_stages"]:
+        wa_line = "No vendor message for this licence."
+    elif v is None:
+        wa_line = "Choose who issues it (Issued by, below, with a name on the Vendors page) -- no message can go without a number."
+    elif not num:
+        wa_line = "%s's number is not on the Vendors page yet -- add it there and the messages start." % v["name"]
+    elif (m.get("vmode") or "off") != "auto" or not m.get("v_wa"):
+        wa_line = "Set 'Message to the vendor' below to Automatic with WhatsApp for these to go."
+    else:
+        wa_line = "Goes to %s on %s's number: %s (the first on %s)." % (p["wa_name"] or v["name"], v["name"], dict(WA_STAGES)[p["wa_stages"]].lower(),
+                                                                    dmy(add_months(r["expires_on"], -1)))
+    return render_template_string(S1279_BOX, r=r, p=p, owner=_role() == "owner", plans=PLANS, stages=WA_STAGES,
+                                  plan_word=dict(PLANS).get(p["plan"], ""), wa_line=wa_line)
+
+
+def s1279_item_view(**kw):
+    out = OLD["s1279_item"](**kw)
+    try:
+        body, rest = (out[0], out[1:]) if isinstance(out, tuple) else (out, None)
+        if isinstance(body, str):
+            i = body.find("id=s1229set")
+            i = body.rfind("<form", 0, i) if i >= 0 else -1
+            if i >= 0:
+                b = s1279_box(AR.get_db(), int(kw.get("item_id")))
+                if b:
+                    body = body[:i] + b + body[i:]
+            return (body,) + rest if rest is not None else body
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1279 item box: %s" % ex, file=sys.stderr)
+    return out
+
+
+def s1279_post_plan(item_id):
+    db = _gate()
+    if _role() != "owner":
+        abort(403)
+    r = _item_or_404(db, item_id, "owner")
+    if r["closed"]:
+        abort(404)
+    f = request.form
+    try:
+        put_plan(db, item_id, who=_who(), plan=f.get("plan") or "std", wa_stages=f.get("wa_stages") or "",
+                 wa_name=(f.get("wa_name") or "").strip(), wa_label=(f.get("wa_label") or "").strip())
+        event(db, item_id, "settings", text="reminder pattern %s; vendor WhatsApp %s" % (f.get("plan") or "std", f.get("wa_stages") or "none"), who=_who())
+        db.commit()
+    except ValueError as ex:
+        db.rollback()
+        return s1279_item_view(item_id=item_id, msg="Not saved: %s." % ex, code=400)
+    return redirect(url_for("s1229_item", item_id=item_id) + "#s1279")
+
+
+def s1279_renew_item(db, item_id, new_expiry, *a, **k):
+    """renew_item as before; the licence's reminder pattern and vendor message go with it to its next period."""
+    nid = OLD["s1279_renew_item"](db, item_id, new_expiry, *a, **k)
+    try:
+        if nid and nid != item_id:
+            p = db.execute("SELECT * FROM lic_plan WHERE item_id=?", (item_id,)).fetchone()
+            if p is not None and db.execute("SELECT 1 FROM lic_plan WHERE item_id=?", (nid,)).fetchone() is None:
+                db.execute("INSERT INTO lic_plan(item_id, plan, wa_stages, wa_name, wa_label, at, by_whom) VALUES(?,?,?,?,?,?,?)",
+                           (nid, p["plan"], p["wa_stages"], p["wa_name"], p["wa_label"], now_s(), "carried from the last period"))
+    except sqlite3.Error as ex:
+        print("S1279 carry: %s" % ex, file=sys.stderr)
+    return nid
+
+
+def _one(db, q, args=()):
+    rows = db.execute(q, args).fetchall()
+    return rows[0] if len(rows) == 1 else None
+
+
+def heal_s1279(db, dry=False, notes=None):
+    """The data step (once, guarded; a second run changes nothing). Lines it did (or would); a row not found once goes in notes."""
+    out = []
+    if not dry:
+        s1279_ensure(db)
+
+    def note(t):
+        if notes is not None:
+            notes.append(t)
+
+    def have_plan(iid):
+        try:
+            return db.execute("SELECT 1 FROM lic_plan WHERE item_id=?", (iid,)).fetchone() is not None
+        except sqlite3.Error:
+            return False
+    fires = db.execute("SELECT * FROM renewal_item WHERE closed=0 AND lower(what) LIKE 'fire extinguisher%' AND grp IN ('Clinic','NK Pathology') ORDER BY id").fetchall()
+    if len(fires) != 2:
+        note("fire refills: %d open rows, not 2 -- left for the page" % len(fires))
+    for r in fires if len(fires) == 2 else ():
+        if have_plan(r["id"]):
+            continue
+        if not dry:
+            put_plan(db, r["id"], who=S1279_WHO, plan="fire")
+            db.execute("UPDATE renewal_item SET remind_days=30 WHERE id=?", (r["id"],))
+            event(db, r["id"], "settings", text="reminders: 1 month before, then weekly twice, then daily", who=S1279_WHO)
+        out.append("%s: 1 month before (%s), a week later twice, then daily" % (r["what"], dmy(add_months(r["expires_on"], -1))))
+    nn = _one(db, "SELECT * FROM renewal_item WHERE closed=0 AND grp='Civic' AND lower(what) LIKE 'nagar nigam%tax%'")
+    if nn is None:
+        note("Nagar Nigam taxes: not one open row -- left for the page")
+    elif not have_plan(nn["id"]):
+        due = "%s-06-30" % nn["expires_on"][:4]
+        if due < RN.today().isoformat():                             # never a date already gone: the next 30 June
+            due = "%d-06-30" % (RN.today().year + (1 if RN.today().isoformat() > "%d-06-30" % RN.today().year else 0))
+        if not dry:
+            RN.fix_expiry(db, nn["id"], due, who=S1279_WHO)
+            db.execute("UPDATE renewal_item SET remind_days=60 WHERE id=?", (nn["id"],))
+            put_plan(db, nn["id"], who=S1279_WHO, plan="weekly")
+            event(db, nn["id"], "settings", text="due 30 June each year; weekly from 1 May", who=S1279_WHO)
+        out.append("%s: due %s (was %s), weekly from %s" % (nn["what"], dmy(due), dmy(nn["expires_on"]), dmy("%s-05-01" % due[:4])))
+    vv = _one(db, "SELECT * FROM vendors WHERE lower(name) LIKE 'variety%'")
+    pb = _one(db, "SELECT * FROM renewal_item WHERE closed=0 AND lower(what) LIKE 'professional indemnity%' AND lower(what) LIKE '%bhawna%'")
+    if pb is None or vv is None:
+        note("PI Dr Bhawna: %s -- left for the page" % ("no single row" if pb is None else "no single Variety Stationers vendor"))
+    elif not have_plan(pb["id"]):
+        if not dry:
+            event(db, pb["id"], "settings", text="WhatsApp to Namit (%s), 1 month and 7 days before; issued by was '%s'" % (vv["name"], meta(db, pb).get("issuer") or ""), who=S1279_WHO)
+            put_meta(db, pb["id"], vendor_id=vv["id"], issuer=vv["name"], vmode="auto", v_wa=1, v_em=0, updated_by=S1279_WHO)
+            put_plan(db, pb["id"], who=S1279_WHO, wa_stages="1m,7d", wa_name="Namit", wa_label="Dr Bhawna Agarwal ki Professional Indemnity policy")
+        out.append("%s: WhatsApp to Namit on %s's number, 1 month and 7 days before (first %s)" % (pb["what"], vv["name"], dmy(add_months(pb["expires_on"], -1))))
+    pm = _one(db, "SELECT * FROM renewal_item WHERE closed=0 AND lower(what) LIKE 'professional indemnity%' AND lower(what) LIKE '%manoj%'")
+    if pm is None:
+        note("PI Dr Manoj: no single row -- left for the page")
+    elif not have_plan(pm["id"]):
+        rk = vendor_by_name(db, "Rakesh (HICL)")
+        if not dry:
+            if rk is None:
+                db.execute("INSERT INTO vendors(name, notes) VALUES(?, ?)", ("Rakesh (HICL)", "Dr Manoj's Professional Indemnity -- his number to be added (S1279)"))
+                rk = vendor_by_name(db, "Rakesh (HICL)")
+            event(db, pm["id"], "settings", text="WhatsApp to Rakesh (HICL), 1 month before; issued by was '%s'" % (meta(db, pm).get("issuer") or ""), who=S1279_WHO)
+            put_meta(db, pm["id"], vendor_id=rk["id"], issuer=rk["name"], vmode="auto", v_wa=1, v_em=0, updated_by=S1279_WHO)
+            put_plan(db, pm["id"], who=S1279_WHO, wa_stages="1m", wa_name="Rakesh", wa_label="Dr Manoj Agarwal ki Professional Indemnity policy")
+        out.append("%s: WhatsApp to Rakesh (HICL), 1 month before (first %s)%s" % (pm["what"], dmy(add_months(pm["expires_on"], -1)),
+                                                                              "" if rk is not None and rk["phone"] else " -- his number to be added on the Vendors page"))
+    try:
+        pv = db.execute("SELECT id FROM lic_set_paper WHERE name='Paramedic Parvesh Kumari: provisional registration' AND voided_at IS NULL").fetchall()
+    except sqlite3.Error:
+        pv = []
+    if len(pv) == 1:
+        if not dry:
+            db.execute("UPDATE lic_set_paper SET name='Paramedic Parvesh Kumari: provisional degree (B.Sc. MLT)' WHERE id=?", (pv[0][0],))
+        out.append("NK Pathology's CMO papers: 'provisional registration' renamed 'provisional degree (B.Sc. MLT)'")
+    if not dry:
+        db.commit()
+    return out
+
+
+_s1265_mount_pre1279 = _s1265_mount
+
+
+def _s1265_mount(ar, gate):                                          # noqa: F811 -- S1279: S1265's and S1273's mounts, then this
+    global S1279_MOUNTED
+    _s1265_mount_pre1279(ar, gate)
+    if not S1273_MOUNTED or "s1279_item" in OLD:
+        print("S1279 NOT mounted: S1273 did not mount", file=sys.stderr)
+        return
+    try:
+        c = sqlite3.connect(ar.DB_PATH if hasattr(ar, "DB_PATH") else ar.app.config.get("DATABASE"), timeout=30)
+        try:
+            s1279_ensure(c)
+        finally:
+            c.close()
+    except Exception as ex:                                          # noqa: BLE001
+        print("S1279 ensure at mount: %s" % ex, file=sys.stderr)
+    OLD["s1279_item"] = ar.app.view_functions["s1229_item"]
+    ar.app.view_functions["s1229_item"] = s1279_item_view
+    ar.app.add_url_rule("/licences/<int:item_id>/reminders", "s1279_plan", gate(s1279_post_plan), methods=["POST"])
+    if "s1279_renew_item" not in OLD:
+        OLD["s1279_renew_item"] = RN.renew_item
+        RN.renew_item = s1279_renew_item
+    if "s1279_due_list" not in OLD and callable(getattr(RN, "due_list", None)):
+        OLD["s1279_due_list"] = RN.due_list
+        RN.due_list = s1279_due_list
+    S1279_MOUNTED = True
+# =================================================================================================== S1279 end
