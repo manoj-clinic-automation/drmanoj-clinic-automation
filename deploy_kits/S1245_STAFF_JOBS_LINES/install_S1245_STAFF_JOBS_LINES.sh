@@ -54,7 +54,7 @@ on_exit() { trap '' INT TERM HUP
 trap on_exit EXIT
 on_sig() { say "!! interrupted"; exit 1; }
 trap on_sig INT TERM HUP
-py() { local p="$1"; shift; (cd "$SCR" && TMPDIR="$SCR" PYTHONDONTWRITEBYTECODE=1 TZ=Asia/Kolkata timeout "${PY_TIMEOUT:-900}" "$p" -W ignore -B "$@" 2>&1); }
+py() { local p="$1"; shift; (cd "$SCR" && TMPDIR="$SCR" PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 TZ=Asia/Kolkata timeout "${PY_TIMEOUT:-900}" "$p" -W ignore -B "$@" 2>&1); }
 lay() { mkdir -p "$1/portal" "$1/wa" "$1/finance" || return 1
   \cp -p "$ROOT"/portal/*.py "$ROOT"/portal/*.html "$ROOT"/portal/*.js "$ROOT/portal/tile_grants.json" "$1/portal/" 2>/dev/null
   \cp -p "$WD"/*.py "$1/wa/" 2>/dev/null
@@ -104,7 +104,7 @@ if [ -n "${WALK_CMD:-}" ]; then W="$($WALK_CMD new)"; WC="$($WALK_CMD old)"; els
   WC="$(py "$VPY" "$KDIR/walk_s1245.py" "$SCR/old" "$SCR/old" "$SCR/wo" --db "$SCR/f.db" --sj "$SJ" --control)"; fi
 rm -f "$SCR/f.db"
 WL="$(echo "$W" | grep -E '^S1245 walk ' | tail -1)"; CL="$(echo "$WC" | grep -E '^CONTROL' | tail -1)"
-[ "$WL" = "S1245 walk 22/22" ] || { echo "$W" | grep -E "FAIL|Error|HALF|AAJ" | head -8 | cut -c1-220; stop "!! [3/6] the walk: ${WL:-no result} - nothing installed. Send a photo to Claude."; }
+[ "$WL" = "S1245 walk 22/22" ] || { echo "$W" | grep -E "FAIL|Error|HALF|AAJ|only-new|only-today| chip:| cls:| word:" | head -14 | cut -c1-220; stop "!! [3/6] the walk: ${WL:-no result} - nothing installed. Send a photo to Claude."; }
 [ "$CL" = "CONTROL: 12 of 22 went red as they must" ] || { echo "$WC" | tail -4 | cut -c1-220; stop "!! [3/6] the control on the live code: ${CL:-no result} - nothing installed"; }
 say "   [3/6] walk 22/22 (portal homes, the list's files and engine, the console on a copy of the finance database); control: 12 of 22 red as they must; the five TOs remade from the live bytes"
 [ "${DRY:-0}" = 1 ] && { say "$KIT: DRY ok - nothing changed"; exit 0; }

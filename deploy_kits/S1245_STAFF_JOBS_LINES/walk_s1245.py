@@ -194,7 +194,7 @@ def build(fin, tag, scr, db, assets, sj):
     d.close()
     s.close()
     out = os.path.join(scr, "c_%s.json" % tag)
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", CONSOLE_ASSETS_DB=assets, CONSOLE_SJ_PY=sj, TZ="Asia/Kolkata")
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", CONSOLE_ASSETS_DB=assets, CONSOLE_SJ_PY=sj, TZ="Asia/Kolkata", PYTHONHASHSEED="0")
     p = subprocess.run([sys.executable, "-W", "ignore", "-B", os.path.join(fin, "owner_console.py"), "--build", "--db", cdb, "--out", out],
                        cwd=fin, env=env, capture_output=True, text=True, timeout=400)
     os.remove(cdb)
@@ -306,7 +306,28 @@ def main(new, ref, scr, db, sj, control):
         extra = [l for l in (wn.get("lines") or []) if str(l.get("text") or "").startswith(HJ)]
         wn["lines"] = [l for l in (wn.get("lines") or []) if not str(l.get("text") or "").startswith(HJ)]
         moved = [k for k in So if mask(So[k]) != mask(So2.get(k))]       # e.g. 'phone asked the server N min ago' crossing a boundary
-        diff = [k for k in So if k not in ("needs", "work") and mask(Sn.get(k)) not in (mask(So[k]), mask(So2.get(k)))]
+        olds = {k: {mask(So[k]), mask(So2.get(k))} for k in So}
+        news = {k: {mask(Sn.get(k))} for k in So}
+        diff = [k for k in So if k not in ("needs", "work") and not (news[k] & olds[k])]
+        for rnd in range(2):                                             # a section that differs: both sides built again, up to twice
+            if not diff:
+                break
+            Sa, _e = build(os.path.join(ref, "finance"), "oldr%d" % rnd, scr, db, assets, sj)
+            Sb, _e = build(os.path.join(new, "finance"), "newr%d" % rnd, scr, db, assets, sj)
+            for k in diff:
+                olds[k].add(mask(Sa.get(k)))
+                news[k].add(mask(Sb.get(k)))
+            moved = sorted(set(moved) | {k for k in diff if len(olds[k]) > 1})
+            diff = [k for k in diff if not (news[k] & olds[k])]
+        for k in diff:                                                   # said on the screen: the lines that differ (digits hidden)
+            ol_ = [plain(l.get("text")) for l in (So[k].get("lines") or [])]
+            nl_ = [plain(l.get("text")) for l in (Sn.get(k, {}).get("lines") or [])]
+            for tag, xs in (("only-new", [x for x in nl_ if x not in ol_]), ("only-today", [x for x in ol_ if x not in nl_])):
+                for x in xs[:3]:
+                    print("   %s %s: %s" % (k, tag, re.sub(r"\d", "#", x)[:170]))
+            for f in ("chip", "cls", "word"):
+                if So[k].get(f) != Sn.get(k, {}).get(f):
+                    print("   %s %s: today %r / new %r" % (k, f, re.sub(r"\d", "#", str(So[k].get(f))), re.sub(r"\d", "#", str(Sn.get(k, {}).get(f)))))
         check("C03 'Today's work' gains only Sukhveer's new list line (grey, under his panel); every other section the same",
               len(extra) == 1 and extra[0].get("dot") == "n" and extra[0].get("sub") and mask(wn) in (mask(So.get("work")), mask(So2.get("work")))
               and not diff and set(So) == set(Sn), ",".join(diff) + " extra=%d moved_by_the_clock=%s" % (len(extra), ",".join(moved) or "none"))
