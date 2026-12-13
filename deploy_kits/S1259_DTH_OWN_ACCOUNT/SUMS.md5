@@ -1,10 +1,13 @@
 d24e0f1d238259944c0994f9516eb3c6  ./KIT_ID.txt
-848e086dea583255492a1cefdaa125c1  ./README.md
+63191303736c6dabd9e6bf2e6769ace1  ./README.md
 dade471fc77c573d405431e8204b3398  ./dthpc/INSTALL_DTH_AGENT.bat
 b9b34417b03329441f904bc4dc77d21e  ./dthpc/agent_guard.py
 740b323996083399d5fc19d91035a11f  ./dthpc/authorized_keys.txt
 33088b5cf702c457604e43cf7b6fec30  ./dthpc/config_dth.json.kit
 2de9eb014746fa5d6d3f27c04c1838ad  ./dthpc/lab_agent.py
 d186d871d0e9145816632f263e2f3904  ./j_dth_S1259.py
+bf9c0a7cb327f04e03d4319206d18c14  ./part_b/FIX_DTH_LINK.bat
+62b884b54bc463d5752d85917b8e6a02  ./part_b/lab_agent_S655_7.py
+ce51ae77c01f7f292ec39fc5792455c4  ./part_b/walk_dth_s1259b.py
 e59e83bb965238ff78115e7eb272e2e3  ./walk_dth_s1259.py
 b7b624183acc514629f11768f432f66a  ./was/lab_agent.py

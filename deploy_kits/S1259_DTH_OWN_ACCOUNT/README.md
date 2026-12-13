@@ -17,3 +17,12 @@ folder) · the job rehearsed: config merged + .new placed; refuses on LABPC.
 while drmka.ortho is still signed in; then at the laptop: Drive for desktop → sign drmka.ortho out; in Chrome as
 nkpathology, Shared with me → `NK DTH Link` → Add shortcut to My Drive. Proof: `NK DTH Link\FromDTH\heartbeat.json`
 with S655.6. **Undo:** a signed job putting S655.5 back and archive_rel to Clinic Data Archive (needs drmka on the laptop).
+
+## Part b (13-Dec 13:3x) — the shortcut is a FILE
+His photo 13:32: in the NK account's `H:\My Drive`, `NK DTH Link` is a **shortcut file** (4 KB), not a folder, so S655.6
+found no Drive (heartbeat "My Drive at NOT FOUND"; no report after 12:37). Drive for desktop keeps a shared folder's
+contents at `<drive>\.shortcut-targets-by-id\<id>\<name>`. **S655.7** 62b884b5 (`part_b/lab_agent_S655_7.py`) also
+looks there on site dth. The laptop could not take a Drive job, so the fix travels through the shared folder itself:
+`NK DTH Link\FIX_DTH_LINK.bat` (refuses on LABPC; checks S655.6 is running and the new file is whole; places
+`lab_agent.py.new`; writes `fix_ran_<PC>.txt` beside itself). Walk `walk_dth_s1259b.py` 6/6 ×2, mutant noshortcut red,
+control S655.6 red, S1205 10/10, the S1259 walk 5/6 (version line, by design).

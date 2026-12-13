@@ -1,0 +1,8 @@
+PC SETUP KITS -- are they what the PCs run? (2026-12-13 03:39 IST, pc_kits_current.py S723+S794+S822)
+pins   : live_pins_S679close.txt
+drive  : ToMedical KIT_MANIFEST read
+the PC : could NOT be listed tonight ([WinError 53] The network path was not found: '\\\\10.0.0.1\\DDrive\\SendToClinic') -- a new program file, if any, waits; nothing new packed
+
+  medical    REPACKED -- kit.zip -> 5c072210: marg_txt.py 5e9d00fb -> 30b891ec; the PC's own folder could not be listed tonight ([WinError 53] The network path was not found: '\\\\10.0.0.1\\DDrive\\SendToClinic') -- a new program file, if any, waits; NEW GUARD_AND_SEND.bat: in the mirror, on the PC unknown tonight (the PC could not be reached) -- not packed; NEW INSTALL_WATCHER.bat: in the mirror, on the PC unknown tonight (the PC could not be reached) -- not packed
+  reception  CURRENT -- 4 pinned files equal the reception PC's own
+  manojz     CURRENT -- restores from the nightly state zip on the SSD by design; nothing to compare

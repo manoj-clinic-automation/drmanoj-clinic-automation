@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S681 close** (the Sanjeevni chat), 13-Dec-2026, midday — the Sanjeevni sections refreshed here (Amir's steps, purchase before scan, AnyDesk, each bill told; session 685 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S684 close** (the Scan App chat), 13-Dec-2026, afternoon — the Scan App sections refreshed here (stationery numbers and sets; Namit's WhatsApp on); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S681 close** (the Sanjeevni chat), 13-Dec-2026, midday — the Sanjeevni sections refreshed here (Amir's steps, purchase before scan, AnyDesk, each bill told; session 685 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S683 close** (the Scan App chat), 13-Dec-2026, morning — the Scan App sections refreshed here (Sukhveer's jobs installed switched off; every switch on one card); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S679 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (Darpan's vehicles card installed switched off; Saamaan on every slip of today); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S663 close** (the parent, Opus 5.5, full EOS), 12-Dec-2026, night — the parent's sections refreshed here (the board's Issues & ideas box; the Docterz reports tile; Shavez's checklist waits for your FINAL); the other projects' sections as their closes left them.
@@ -531,9 +532,15 @@ Mock-up v6 → the reception + lab kit (one install, Opus) → the DTH laptop's 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S683 close (13-Dec, 08:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S684 close (13-Dec, 13:4x)
 
-*Detail: `S683_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_684.md` (Namit's WhatsApp when the pharmacy chat answers; your reports on Sukhveer's jobs).*
+*Detail: `S684_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_686.md` (your reports on the stationery pages and Namit's messages; then the licences 'papers to upload' list).*
+
+**000 · The Lab (NK) monthly set — add its items when you want** (the set is there, empty; '+ Add item to the set'):
+
+```
+https://followup.dr-manoj.in/scanapp/stationery/sets
+```
 
 **00 · Sukhveer's jobs — when you want him to start, tap 'Sukhveer's jobs' on the Switches card** (installed switched off; his page, count screen, morning line and your Needs-you line all follow this one switch; nothing before that day shows late):
 
@@ -631,12 +638,19 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S683 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S684 close
 
-- **684 (reserved) — Namit's WhatsApp** (scooty / bike insurance, 1 month and 7 days before; no tap) once the pharmacy chat answers messages/scanapp_S678_sanj; any fix you report on Sukhveer's jobs or the Switches card.
+- **686 (reserved)** — anything you report on the stationery pages or Namit's messages (the first goes 19-12-2026); then the licences page's 'Papers to upload' list (your Issues item).
 - Then licence alerts on your morning list (the parent's answer); Yuvika's challan matched against the kept order; the PCs' details.
-- Waiting on others: the lab's slip / receipt numbers (NK); the monthly pack reads the paper's payment (the parent).
+- Waiting on others: the lab's slip / receipt numbers (NK) — the booking slip and NK receipt book then show what is left; the monthly pack reads the paper's payment (the parent).
 - F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S684 CLOSE — 13-Dec-2026 (the Scan App project)
+
+- **The Lab's regular stationery at 0, to issue afresh; December's sets shown issued** (S1259): nothing taken from the stock; the old counts kept.
+- **Numbered slips and books by their number ranges** (S1260): OPD 4,400 left (the spare book 18402–18800 counted), X-ray 2,080; Physio slip added; the lab's two listed.
+- **The Lab (NK) monthly set; any set for 1–6 months in one tap**, each month voided on its own (S1260).
+- **Namit's insurance WhatsApp** for the scooty and the bike, 1 month and 7 days before — switched ON by you 13:25 (S1262); the first goes 19-12-2026.
 
 ## ✅ DONE AT THE S683 CLOSE — 13-Dec-2026 (the Scan App project)
 

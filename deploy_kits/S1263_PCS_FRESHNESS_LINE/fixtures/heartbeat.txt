@@ -1,0 +1,20 @@
+MEDICAL PC HEARTBEAT   2026-12-13T13:47:40
+agent S823.1 on MEDICAL (python 3.11.9)
+AGENT   : up to date (matches the copy on Drive)
+
+WATCHER : ALIVE, pid 1
+CAPTURES: 6 today
+IGNORED : 0 file(s) in the watched folders the watcher cannot take
+SLOTS   :
+WATCHER FILE: D:\SendToClinic\marg_watch.py  md5 afcc3fd9
+KIT     : G:\My Drive\Clinic Data Archive\ToMedical\_kit
+            marg_watch.py      up to date (afcc3fd9)
+            xlsx_stdlib.py     up to date (bbe11a89)
+            SEND_TO_CLINIC.bat up to date (fdaf7100)
+            marg_txt.py        up to date (30b891ec)
+BACKUP  : newest backup on the stick is 0.1 day(s) old
+DISK    : 29.6 GB free on D:
+NETWORK : the internet goes through Ethernet (the cable)
+          Wi-Fi 2        Wi-Fi  Disconnected 144.4 Mbps
+          Ethernet       cable  Up           100 Mbps
+          Tailscale      other  Up           100 Gbps
