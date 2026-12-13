@@ -212,6 +212,26 @@ def mask(x):
     return re.sub(r"\d", "#", json.dumps(x, sort_keys=True, ensure_ascii=False))
 
 
+ROOTS = []                                                            # the walk's own folders: never part of what the page shows
+
+
+def _drawn(x):
+    """What the console DRAWS: 'why' is kept in the reading, never drawn (owner_console.L, unread()); the walk's folder names out."""
+    if isinstance(x, dict):
+        return {k: _drawn(v) for k, v in x.items() if k != "why"}
+    if isinstance(x, list):
+        return [_drawn(v) for v in x]
+    if isinstance(x, str):
+        for r in ROOTS:
+            x = x.replace(r, "<root>")
+        return re.sub(r"/(old|new)/(finance|portal|wa)/", r"/<root>/\2/", x)
+    return x
+
+
+def maskv(x):
+    return mask(_drawn(x))
+
+
 def main(new, ref, scr, db, sj, control):
     res = []
 
@@ -220,6 +240,7 @@ def main(new, ref, scr, db, sj, control):
         print("%s %s %s" % ("PASS" if cond else "FAIL", name, str(why)[:200] if not cond else ""))
 
     os.makedirs(scr, exist_ok=True)
+    ROOTS[:] = sorted({os.path.abspath(new), os.path.abspath(ref), os.path.realpath(new), os.path.realpath(ref)}, key=len, reverse=True)
     # P
     N, R = run_half(new, scr, "new"), run_half(ref, scr, "ref")
     if not N or not R:
@@ -305,9 +326,9 @@ def main(new, ref, scr, db, sj, control):
         wn = dict(Sn.get("work") or {})
         extra = [l for l in (wn.get("lines") or []) if str(l.get("text") or "").startswith(HJ)]
         wn["lines"] = [l for l in (wn.get("lines") or []) if not str(l.get("text") or "").startswith(HJ)]
-        moved = [k for k in So if mask(So[k]) != mask(So2.get(k))]       # e.g. 'phone asked the server N min ago' crossing a boundary
-        olds = {k: {mask(So[k]), mask(So2.get(k))} for k in So}
-        news = {k: {mask(Sn.get(k))} for k in So}
+        moved = [k for k in So if maskv(So[k]) != maskv(So2.get(k))]     # e.g. 'phone asked the server N min ago' crossing a boundary
+        olds = {k: {maskv(So[k]), maskv(So2.get(k))} for k in So}
+        news = {k: {maskv(Sn.get(k))} for k in So}
         diff = [k for k in So if k not in ("needs", "work") and not (news[k] & olds[k])]
         for rnd in range(2):                                             # a section that differs: both sides built again, up to twice
             if not diff:
@@ -315,8 +336,8 @@ def main(new, ref, scr, db, sj, control):
             Sa, _e = build(os.path.join(ref, "finance"), "oldr%d" % rnd, scr, db, assets, sj)
             Sb, _e = build(os.path.join(new, "finance"), "newr%d" % rnd, scr, db, assets, sj)
             for k in diff:
-                olds[k].add(mask(Sa.get(k)))
-                news[k].add(mask(Sb.get(k)))
+                olds[k].add(maskv(Sa.get(k)))
+                news[k].add(maskv(Sb.get(k)))
             moved = sorted(set(moved) | {k for k in diff if len(olds[k]) > 1})
             diff = [k for k in diff if not (news[k] & olds[k])]
         for k in diff:                                                   # said on the screen: the lines that differ (digits hidden)
@@ -325,11 +346,20 @@ def main(new, ref, scr, db, sj, control):
             for tag, xs in (("only-new", [x for x in nl_ if x not in ol_]), ("only-today", [x for x in ol_ if x not in nl_])):
                 for x in xs[:3]:
                     print("   %s %s: %s" % (k, tag, re.sub(r"\d", "#", x)[:170]))
+            oL, nL = [_drawn(l) for l in (So[k].get("lines") or [])], [_drawn(l) for l in (Sn.get(k, {}).get("lines") or [])]
+            shown = 0
+            for i, (a_, b_) in enumerate(zip(oL, nL)):
+                for f in sorted(set(a_) | set(b_)):
+                    if f != "text" and mask(a_.get(f)) != mask(b_.get(f)) and shown < 6:
+                        shown += 1
+                        print("   %s line %d %s: today %s / new %s" % (k, i + 1, f, mask(a_.get(f))[:80], mask(b_.get(f))[:80]))
+            if len(oL) != len(nL):
+                print("   %s lines: today %d / new %d" % (k, len(oL), len(nL)))
             for f in ("chip", "cls", "word"):
                 if So[k].get(f) != Sn.get(k, {}).get(f):
                     print("   %s %s: today %r / new %r" % (k, f, re.sub(r"\d", "#", str(So[k].get(f))), re.sub(r"\d", "#", str(Sn.get(k, {}).get(f)))))
         check("C03 'Today's work' gains only Sukhveer's new list line (grey, under his panel); every other section the same",
-              len(extra) == 1 and extra[0].get("dot") == "n" and extra[0].get("sub") and mask(wn) in (mask(So.get("work")), mask(So2.get("work")))
+              len(extra) == 1 and extra[0].get("dot") == "n" and extra[0].get("sub") and maskv(wn) in (maskv(So.get("work")), maskv(So2.get("work")))
               and not diff and set(So) == set(Sn), ",".join(diff) + " extra=%d moved_by_the_clock=%s" % (len(extra), ",".join(moved) or "none"))
         check("C04 staff_jobs.py absent: 'Needs you' exactly as today", mask(Sx["needs"]) == mask(no))
         check("C05 the switch OFF: 'Needs you' exactly as today", mask(Sf["needs"]) == mask(no))
