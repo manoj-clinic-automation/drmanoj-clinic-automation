@@ -1,0 +1,12 @@
+2d8e3229432bb16879d0766cb964e14b  KIT_ID.txt
+a394e7268f225cefedf7e018d5de85e2  README.md
+2ac107c79ced1db52315035e113f1de8  TO_PINS.md5
+cea2cdd0f4a5d330fc920ddfe5be8ca5  control_s1286.py
+62e03d39f2c850b7112e16bb175fe923  install_S1286_LAB_JOURNEY_TEST_NAMES.sh
+ec044ff585433b9dd57e903bf4341964  live_s1286.py
+afc8d8e0a23163aaba618d7d46cea319  undo_s1286.sh
+4f2aaaf002070205287e3ec0ea47530d  walk_s1286.py
+203a52706ae2cb8e7f38ab765b8561d9  to/lab_journey.py
+8500bd7047907a53ff2789ce711318de  to/lab_journey_web.py
+ccff77611a9f0e9a1b99b0dc07851dbb  was/lab_journey.py
+b16c8137ef76132b4fa8dcc938f5c64a  was/lab_journey_web.py
