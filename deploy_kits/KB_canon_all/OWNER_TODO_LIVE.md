@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S684 close** (the Scan App chat), 13-Dec-2026, afternoon — the Scan App sections refreshed here (stationery numbers and sets; Namit's WhatsApp on); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S682 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, afternoon — the parent's sections refreshed here (the console build on your FINAL; Shavez's checklist on hold); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S685 close** (the Sanjeevni chat), 13-Dec-2026, afternoon — the Sanjeevni sections refreshed here (K4's door, the PCs page freshness line, KT ROS DT 15T; session 687 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S684 close** (the Scan App chat), 13-Dec-2026, afternoon — the Scan App sections refreshed here (stationery numbers and sets; Namit's WhatsApp on); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S681 close** (the Sanjeevni chat), 13-Dec-2026, midday — the Sanjeevni sections refreshed here (Amir's steps, purchase before scan, AnyDesk, each bill told; session 685 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S683 close** (the Scan App chat), 13-Dec-2026, morning — the Scan App sections refreshed here (Sukhveer's jobs installed switched off; every switch on one card); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S679 close** (the Scan App chat), 12-Dec-2026, night — the Scan App sections refreshed here (Darpan's vehicles card installed switched off; Saamaan on every slip of today); the other projects' sections stand as their closes left them
@@ -957,7 +959,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S663 close (12-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S682 close (13-Dec, afternoon)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -973,7 +975,17 @@ https://claude.ai/artifact/EtwtRpK4nAbmY98KB4yijk
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
 
-**1a82 · SHAVEZ'S MONTH-END CHECKLIST — SAY FINAL ON MOCK-UP v6.** Dates 3 · 5 · 7 · 10 · 15, his words in Devanagari, LATE after the due day, 'आप टैप करेंगे' or 'सिस्टम देखेगा' on every row, the cheque register in the system. I build it on your FINAL.
+**1a86 · BIKE PUC — ADD ITS DATE WHEN YOU HAVE THE PAPER.** The other vehicle papers are done (your word 13-Dec).
+
+**1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
+
+**1a84 · THE CONSOLE BUILD — NOTHING TO DO NOW.** Your FINAL is in (13-Dec 15:32); the next session builds it and gives you one publish and one line per kit.
+
+```
+https://claude.ai/artifact/Gf3dwM8bLqctqmjaw7ZrU5
+```
+
+**1a82 · (ON HOLD, your word 13-Dec 08:22) SHAVEZ'S MONTH-END CHECKLIST — SAY FINAL ON MOCK-UP v6.** Dates 3 · 5 · 7 · 10 · 15, his words in Devanagari, LATE after the due day, 'आप टैप करेंगे' or 'सिस्टम देखेगा' on every row, the cheque register in the system. I build it on your FINAL.
 
 ```
 https://claude.ai/artifact/T2EM9D7nAFHDqco2sbyJeR#artboard-Checklist
@@ -991,21 +1003,11 @@ https://claude.ai/artifact/T2EM9D7nAFHDqco2sbyJeR#artboard-Checklist
 
 **1a77 · RECEPTION HEARS ABOUT THE FOLLOW-UP LOG AT ONCE — LIVE, NOTHING TO DO.** Since 22:56 07-Dec: the evening consultation report without the follow-up log brings reception and Shavez "Ab Follow-up log export kijiye" within about a minute; when both are in, a second message says the PC can be shut. An identical re-export shows in your message as "same as the earlier export, no new patients".
 
-**1a76 · VEHICLE PAPERS — ANSWER THE ONE-TIME SCREEN ONCE (8 rows).** For the 4 dates that differ, check the paper itself, then Keep Renewals or Use your date; for the 4 not on the list, Add or Leave it off; then Done. Bike PUC has no date anywhere — add it on the bike's page when you have the paper.
-
-```
-https://followup.dr-manoj.in/finance/monthjobs/owner/papers
-```
-
 **1a75 · MORNING ENTRIES — LIVE, NOTHING TO DO.** Since 05:49 07-Dec the staff see their morning lines; missed lines push them and a stand-in; your summary comes at 11:30. Your week:
 
 ```
 https://followup.dr-manoj.in/finance/subah/strip
 ```
-
-**1a74 · BHATI — ENTER 1 – 5 DECEMBER AGAIN (tell him once).** Since 14:51 (06-Dec) his day sheet keeps every correct line and sends back only the one with a mistake; pressing Save twice makes no double slip. His own month table comes as a mock-up for your look first.
-**1a73 · THE LAB PC — DONE, NOTHING TO DO.** The lab PC now stays awake, restarts its helper by itself and reconnects after a network drop; the Labmate data is read from the server's copies by the NK Pathology chat.
-**1a · THE FOLLOW-UP TRACKER ON THE SERVER — ITS FIRST EVENING WAS GOOD, NOTHING TO DO.** On 23-Nov the server made the 24-Nov call list at 21:05 — 120 calls on the sheet out of 352 due — exactly what your PC (now the spare) worked out at the same minute; the PC sent nothing.
 
 **1a03 · THE CALL CONSOLE BUILD — PHASE 0 LIVE, A2 FINISHED (24-Nov), NOTHING TO DO.** Your health page gained two lines: *AI judged within 15 min* (the call pipeline says after every call whether it finished) and *call webhook watchdog* (every morning at 11:15 the server reads its own web log for refused call deliveries — the July-2026 fault that went unnoticed for three days can no longer hide). The 1,374 leftover "failed" August rows are out of the Call Audit sheet (a copy kept on the server). **One small thing when you have a minute:** the watchdog saw deliveries arriving under *two* different keys today — probably two webhook subscriptions in the MyOperator panel, or the old key still in use; I will read the panel's webhook list with you once (nothing is lost meanwhile — both keys are accepted). The paper, if you want it:
 
@@ -1276,6 +1278,15 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S682 CLOSE — 13-Dec-2026 (the parent, Opus 5.5)
+
+- **Your morning check page** — no false red every day; it shows stale server feeds.
+- **The monthly folder clean-up** — keeps every folder a live program uses (the 02-Dec Marg stop cannot repeat).
+- **The 08:00 health mail** — a Data feeds line; a stale feed turns it to ATTENTION.
+- **No 'report missing' alerts on days you don't sit** — 10-Dec recorded as not sitting.
+- **Bhati's 1–5 Dec** entries complete and matching; the vehicle papers done (bike PUC aside).
+- **Waiting on staff + the refined console** — planned and mocked up with you; FINAL.
 
 ## ✅ DONE AT THE S663 CLOSE — 12-Dec-2026 (the parent, Opus 5.5)
 
@@ -2364,26 +2375,32 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S681 close (13-Dec, 12:xx)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S685 close (13-Dec, 14:4x)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START`. It checks Amir's per-bill messages, then the carried items.
+1. **Next session:** open a new chat in this project on **Opus** and type `START`. It runs the 14-Dec checks, then the carried items.
 2. **Publish the records** when convenient. Double-click this on manojz; nothing follows it:
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Amir:** tell him three things. Each step's own work is now on top. Every new bill reaches him by WhatsApp, phone notification and app. On AnyDesk days he punches "AnyDesk se kaam".
+3. **Amir:** tell him three things. Each step's own work is now on top. Every new bill reaches him by WhatsApp, phone notification and app. On AnyDesk days he punches "AnyDesk se kaam". Also: Darpan's sales posted to the 10-tablet KT ROS DT are to be settled with STOCK ISSUE / RECEIVE vouchers.
 4. **Darpan:** pause the counter while Amir works remotely, and correct the patient ID on the 26-Nov Marg bill.
 5. **Ram Singh / Marg support:** Marg's November bill-wise statement leaves out four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531). After his fix, export November once more. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
 6. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
 7. **System orders stay on hold.** You will be asked only for the restart.
 8. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S681 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S685 close
 
-1. Check that Amir's per-bill messages went out once each, and that no false "not in Marg" appeared (14-Dec copy).
-2. Night checks 6 – 7, then kit 6 (16-Dec at the earliest, on your word); kit 9; the clean rewrite (step 5) with the purchase reports panel.
-3. The Scan App's door for renewal messages; the bill-desk phantom order (F-2118); the PCs page; Marg online purchase; Shavez on the medical alert.
+1. The 14-Dec checks: night 6; Amir's per-bill messages went once each; no false "not in Marg"; KT ROS DT and KT ROS DT 15T both arrive and are joined as one medicine (only 15T ordered); the first renewal message on the reception phone; the ten pins.
+2. Night 7, then kit 6 (16-Dec at the earliest, on your word); kit 9; the clean rewrite (step 5) with the purchase reports panel.
+3. The bill-desk phantom order (F-2118); Marg online purchase; Shavez on the medical alert.
 4. Step 5 list: catch a pack change at purchase entry (ONKET DT), and correct BRUTAFLAM's batch spelling.
+
+## ✅ DONE AT THE S685 CLOSE — 13-Dec-2026 (the Sanjeevni project)
+
+- The reception phone can now send the Scan App's renewal reminders (Namit's insurance), with no tap from anyone.
+- The Clinic PCs page says on every card whether that PC is up to date, from live facts; the wrong label and the Wi-Fi note are corrected.
+- KT ROS DT 15T noted as a new pack of KT ROS DT.
 
 ## ✅ DONE AT THE S681 CLOSE — 13-Dec-2026 (the Sanjeevni project)
 
