@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S672 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, evening — the NK Pathology sections refreshed here (the closing-time copies; the DTH laptop on its own account; the refined flow + mock-up v6 next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S690 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, evening — the parent's sections refreshed here (the console layout and Due soon live; the income tax page reserved); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S691 close** (the NK Pathology chat, Fable 5.1, EOS-light), 13-Dec-2026, night — the NK Pathology sections refreshed here (mock-up v6 settled; the journey build plan; session 692 builds install 1 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S672 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, evening — the NK Pathology sections refreshed here (the closing-time copies; the DTH laptop on its own account; the refined flow + mock-up v6 next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S688 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, evening — the parent's sections refreshed here (Waiting on staff live; the console's next part reserved); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S686 close** (the Scan App chat), 13-Dec-2026, afternoon — the Scan App sections refreshed here (the licences 'Papers to upload' box; ten papers attached); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S682 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, afternoon — the parent's sections refreshed here (the console build on your FINAL; Shavez's checklist on hold); the other projects' sections as their closes left them.
@@ -451,17 +453,25 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S672 close (13-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S691 close (13-Dec, night)
 
-1. **Session 691:** one look at the refined flow + mock-up v6 (reception carries DTH entries until the DTH module; slips from Labmate's Req. No; the DTH check button); then "build".
-2. **Labmate:** their reply on the 13 log codes (your message of 10-Dec) — it folds into the monitor.
-3. **When convenient:** a screenshot of Labmate's authority checklist (which login may delete a bill or a receipt, edit after print).
-4. **The DTH laptop at DTH:** keep it plugged in, on the internet, nkpathology signed in to Google Drive — nothing else.
-5. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
+1. **Session 692 (Opus):** say "start" — it builds install 1 of the journey (reception + lab + Dr Bhawna + your check page) from the mock-up and the plan; your one word when it is ready to go live.
+2. **When kit 5 comes:** your picks on the rates card (row by row; nothing is chosen for you).
+3. **When kit 6 comes:** the contents of **RAM · PP3 · A1 plus · VBHP**, and any package rate the master lacks.
+4. **When kits 7–9 come:** who at DTH and the collection centres gets a login; the collectors' names as drawn (Sandeep · Surendra · Vikki · Ranjit · Shavez · Avdesh).
+5. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC, and your word for the agent job.
+6. **Labmate:** their reply on the 13 log codes (your message of 10-Dec) · a screenshot of Labmate's authority checklist, when convenient.
+7. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S672 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S691 close
 
-The refined flow + mock-up v6 (Fable) → the reception + lab kit (one install, Opus) → the DTH server door + the laptop's 15-minute copies, internet and sign-in log (no look needed) → the 2-minute push + the curated monitor (with the 8000-series checks per machine) → the masters "in use" switch → Dr Bhawna's Report texts → K6 → K7 → K9. The Book (`NK_PATHOLOGY_BOOK_v2_S672.md`) is the one place.
+`S691_NK_JOURNEY_BUILD_PLAN_v1.md`: install 1 = kits 1–4 (the journey: server tables + matcher + timeline → reception → lab → Dr Bhawna's desk + your check page) → kit 5 Rates — finalise → kit 6 the Estimate → kits 7 · 9 · 8 (home collection · centre staff · DTH staff) → kits 10 · 11 (WhatsApp reports · the reminder store) → alongside: the DTH server door + the laptop's copies, the 2-minute push + the monitor, the two door asks from the parent and the Scan App. The Book (`NK_PATHOLOGY_BOOK_v3_S691.md`) is the one place.
+
+## ✅ DONE AT THE S691 CLOSE — 13-Dec-2026 (the NK Pathology project)
+
+- **Mock-up v6 of the lab journey** walked with you through twelve rounds to "all seems sorted out now" — reception's entry first, the server matches, the timeline, hand-over by name, balances on the staff's account, the lab's list by due time, Dr Bhawna's desk, your check page; the Estimate, home collection, WhatsApp reports, the DTH / centre / collector screens and the rates page drawn as the next steps. One page, 18 frames; the old pages removed.
+- **The build plan written** for the Opus sessions — eleven kits in order, what the server holds, what waits on you.
+- **Your rulings recorded** (A-D289) in the Archive with their times; the Book brought to v3.
 
 ## ✅ DONE AT THE S672 CLOSE — 13-Dec-2026 (the NK Pathology project)
 
@@ -987,7 +997,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S688 close (13-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S690 close (13-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1007,13 +1017,15 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a88 · WAITING ON STAFF — NOTHING TO DO.** It is live. From Monday each late staff job reaches you 1 hour after that person's punch; use the buttons on the line (Open · Remind now · Tomorrow · I've handled it · Give to). Tell me if a stand-in should change.
+**1a90 · INCOME TAX — NOTHING TO DO NOW.** Your design is approved; session 693 builds the page and gives you one publish and one line. Vikrant's statement requests are scheduled in your Gmail (1 Jan – 1 Apr 2027, 10:00) — see or cancel them in Scheduled.
 
-**1a87 · THE CONSOLE'S LAYOUT (K2b) — NOTHING TO DO NOW.** Session 690 builds it and gives you one publish and one line.
+**1a89 · YOUR CONSOLE — NEW LAYOUT AND DUE SOON, NOTHING TO DO.** Cards, two columns, Yesterday at a glance, Due soon (licences, renewals, upkeep, Sukhveer's jobs, GST); the Docterz Revenue tile shows its day's line.
 
 ```
 https://followup.dr-manoj.in/finance/console
 ```
+
+**1a88 · WAITING ON STAFF — NOTHING TO DO.** It is live. From Monday each late staff job reaches you 1 hour after that person's punch; use the buttons on the line (Open · Remind now · Tomorrow · I've handled it · Give to). Tell me if a stand-in should change.
 
 **1a82 · (ON HOLD, your word 13-Dec 08:22) SHAVEZ'S MONTH-END CHECKLIST — SAY FINAL ON MOCK-UP v6.** Dates 3 · 5 · 7 · 10 · 15, his words in Devanagari, LATE after the due day, 'आप टैप करेंगे' or 'सिस्टम देखेगा' on every row, the cheque register in the system. I build it on your FINAL.
 
@@ -1308,6 +1320,14 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S690 CLOSE — 13-Dec-2026 (the parent, Opus 5.5)
+
+- **The console's new layout** — cards with bank SMS / statement-mail status and who punched in; two columns; Yesterday at a glance; the money wording; the month line matches the month view.
+- **The Docterz Revenue tile's line** — the day's total and report time, or red with the alert that went.
+- **Due soon** — licences, renewals, upkeep and Sukhveer's jobs from the Scan App, and Sanjeevni's GST; "Sources: 5 of 6".
+- **Income tax** — the design approved (20:31).
+- **Vikrant's statement requests** — four mails scheduled in your Gmail, 1 Jan to 1 Apr 2027.
 
 ## ✅ DONE AT THE S688 CLOSE — 13-Dec-2026 (the parent, Opus 5.5)
 
