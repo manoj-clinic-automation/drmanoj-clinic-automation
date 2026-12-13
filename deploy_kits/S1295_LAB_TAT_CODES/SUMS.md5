@@ -1,0 +1,14 @@
+b80a74adee1a3a50d5b6fab8ebd58df4  KIT_ID.txt
+b01c905c3f3c3faed71bd2aeceb3548d  README.md
+8f49fc4f5c9fce9932559ca0365659d9  TO_PINS.md5
+d41236a9c9e20a18cf714549913e31e6  control_s1295.py
+2596cf0bd87fe1efbade02a7f848a65f  live_s1295.py
+e0d0660bc0c0ae9327adb342dffddd9b  walk_s1291.py
+579e7e9412bca7d6d6a0225498237850  walk_s1293.py
+f13d3c37af6b416e2d63a5c1260dee5b  walk_s1295.py
+8aa00fda2aaa5bfd13b4f1232ed4923a  install_S1295_LAB_TAT_CODES.sh
+f75c775fcae909e398717f8d023909ba  undo_s1295.sh
+b5fc85e340d653b6b62f16731312d400  to/lab_journey.py
+21c52f6a2b7303d831b500e23dd490e1  to/lab_masters_page.py
+03738b3439125b0d7c1033be71fe8c75  was/lab_journey.py
+df5d370c2236dd13fd090ad53cdd2a06  was/lab_masters_page.py
