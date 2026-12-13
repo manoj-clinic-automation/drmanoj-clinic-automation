@@ -1,0 +1,11 @@
+0ccbef63ce64cf27f471ac384d5f3f52  KIT_ID.txt
+8870198e5883098b32081f4e26b485cc  FROM_PINS.md5
+9565cf0cad4740556f868c1108d68e51  TO_PINS.md5
+e51a62246f2559d1f906ed099dad36e9  README.md
+359a934234632d0e61f88fc5abeea2f4  install_S1254_AMIR_STEPS_V1.sh
+5ef12d3a65cfc25a1c2705bb5d749b57  undo_s1254.sh
+9cab50abd94a15162007838aa0ff7dfa  walk_s1254.py
+3c39331afdad88fad13edac0ebf40a32  mutate_s1254.py
+cf22678e1d6f31f35a97ffc1185ccbd7  to/amir_day.py
+aee32de19c21967151d9fb3a1fc338c3  to/expiry_watch.py
+f9d88b8a8ae21e1a51dd60b621a95142  to/stock_amir.html
