@@ -1,0 +1,67 @@
+
+
+# =================================================================================================== S1287_NN_READER_OLD_PYPDF
+# Scan App S689, 13-Dec-2026: the live reader missed the property number, the year and the tax on his two December receipts -- the
+#   box's pypdf is older and runs words together ('...418RRampur', 'Pincode-2430012026-2027'). parse_receipt is defined again here
+#   (the later definition is the one the page calls); every other line above stays as it was. Tested on his three real receipts with
+#   an old and a new pypdf (in scratch only).
+S1287 = "S1287"
+
+
+def parse_receipt(text):                                             # noqa: F811 -- S1287: robust to the box's older pypdf (words run together)
+    """The figures a Nagar Nigam receipt prints, read only where the text plainly holds them; nothing is guessed.
+    S1287: the box's pypdf runs words together ('...418RRampur', 'Pincode-2430012026-2027'), so no word boundary is assumed before a
+    year or after a property number's letter."""
+    t = str(text or "")
+    out = {}
+    m = re.search(r"(?<![0-9A-Za-z])([0-9]{12,20}[A-Z])(?![0-9a-z])(?![A-Z]{2})", t)   # '...418RRampur' yes; '...111UPI' no
+    if m:
+        out["prop_no"] = m.group(1)
+        a = re.search(re.escape(m.group(1)) + r"[ \t]*([^\n]+)", t)
+        if a:
+            addr = re.split(r"\s*[0-9]{4}\s*-\s*[0-9]{4}", re.sub(r"Pin-?\s*$", "", a.group(1)))[0].strip(" ,-")
+            out["address"] = re.sub(r",?\s*Pin\W*(code\W*[0-9]*)?$", "", addr, flags=re.I).strip(" ,-")[:80]
+    for m in re.finditer(r"([0-9]{4})\s*-\s*([0-9]{4})(?![0-9])", t):
+        if int(m.group(2)) == int(m.group(1)) + 1 and 1990 < int(m.group(1)) < 2200:
+            out["period"] = "%s-%s" % (m.group(1), m.group(2))
+            break
+    m = re.search(r"(?<![0-9A-Za-z])([A-Z]{2,6}TX[0-9A-Z]{8,})(?![0-9A-Za-z])", t)
+    if m:
+        out["txn"] = m.group(1)
+    lab = re.search(r"(?:रसीद|Receipt)[^\n0-9]{0,20}([0-9]{13,17})(?![0-9])", t, re.I)
+    nums = [x for x in re.findall(r"(?<![0-9A-Za-z.])([0-9]{13,17})(?![0-9A-Za-z.])", t) if x not in out.get("prop_no", "")]
+    if lab and lab.group(1) not in out.get("prop_no", ""):
+        out["receipt_no"] = lab.group(1)
+    elif nums:
+        out["receipt_no"] = nums[0]
+    m = re.search(r"(?<![0-9/])([0-9]{1,3}/[A-Z][A-Z .]{2,40}?)\s*$", t, re.M)
+    if m:
+        out["ward"] = m.group(1).strip()
+    m = re.search(r"\(\s*[0-9]+(?:\.[0-9]+)?\s*%\s*\)\s*:\s*([0-9,]+\.[0-9]{2})", t)
+    if m:
+        out["rebate"] = m.group(1).replace(",", "")
+    for ln in t.splitlines():
+        if "%" in ln and "/-" in ln:
+            v = re.findall(r"([0-9,]+\.[0-9]{2})\s*/-", ln)
+            if v:
+                out["paid"] = v[-1].replace(",", "")
+            mm = re.search(r":\s*(UPI|CASH|CHEQUE|DD|NEFT|RTGS|CARD|NET\s*BANKING|ONLINE)\b", ln, re.I)
+            if mm:
+                out["mode"] = mm.group(1).upper()
+            break
+    if "period" in out:
+        y1, y2 = out["period"].split("-")
+        m = re.search(y1 + r"\s*-\s*" + y2 + r"[^\n]*?([0-9,]+\.[0-9]{2})", t)
+        if m:
+            out["demand"] = m.group(1).replace(",", "")
+    lab = re.search(r"(?:तिथ|ितिथ|Payment\s*Date|Paid\s*on)[^\n0-9]{0,12}([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})", t, re.I)
+    if lab:
+        out["paid_on"] = "%02d-%02d-%s" % (int(lab.group(1)), int(lab.group(2)), lab.group(3))
+        return out
+    dates = [(m.group(0), m.start()) for m in re.finditer(r"(?<![0-9])([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})(?![0-9])", t)]
+    plain = [d for d, i in dates if not re.match(r"[^\n]*?\b(am|pm)\b", t[i:i + 40], re.I)]
+    if plain or dates:
+        dd, mo, yy = (plain or [dates[-1][0]])[-1].split("/")
+        out["paid_on"] = "%02d-%02d-%s" % (int(dd), int(mo), yy)
+    return out
+# =================================================================================================== S1287 end
