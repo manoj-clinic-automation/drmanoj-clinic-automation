@@ -1,0 +1,1208 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""lab_journey.py -- kit S1281_LAB_JOURNEY_SERVER (install 1 of the NK lab journey; NK Pathology, session 692,
+13-Dec-2026). NK PATHOLOGY'S FILE. The specification is the owner's mock-up v6 (46e4jNkwzZgwp2d2vVcKPW, "all seems
+sorted out now" 20:41 13-Dec) and S691_NK_JOURNEY_BUILD_PLAN_v1 section 1.
+
+One sample, one journey: reception's minimal entry FIRST (lab_sample), the lab enters Labmate with the same Lab No.,
+this file matches the two by machine + date + series + Lab No. (D1395) with the slip / IPD / receipt as the second
+check (lab_match), keeps every human tap of the journey (lab_event), the collection staff's running balances
+(staff_balance), the pre-signed sheets (lab_ps), the slip books (lab_book) and the alerts (lab_alert).
+
+Labmate's tables (bills, bill_tests, lm_report, lm_activity, test_master -- lab_reader.py's) are READ, never written;
+Labmate is never written (A-D264). Writes only the tables named in SCHEMA below, all in /root/labdata/lab.db.
+No flask here: the pages are lab_journey_web.py; the cron (# S1281_LAB_JOURNEY, every 2 minutes) runs
+    python3 -I -B /root/finance/lab_journey.py tick
+which matches today's and yesterday's samples and raises the alerts -- only while the finance setting lab.journey.on
+is 1 (read from finance.db, read-only). Off switch: /root/labdata/_off/JOURNEY_OFF (the tick does nothing).
+"""
+import datetime as dt
+import json
+import os
+import re
+import sqlite3
+import sys
+
+KIT = "S1281_LAB_JOURNEY_SERVER"   # + S1286_LAB_JOURNEY_TEST_NAMES (billed items, names from lm_master) + S1288 (subgroups, comment lines)
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAB_HOME = os.environ.get("LAB_HOME", "/root/labdata")
+LAB_DB = os.environ.get("LAB_DB", os.path.join(LAB_HOME, "lab.db"))
+FIN_DB = os.environ.get("FIN_DB", os.path.join(HERE, "finance.db"))
+MASTERS_SRC = os.environ.get("LAB_MASTERS_SRC", os.path.join(LAB_HOME, "masters", "masters_sources.json"))
+OFF_FILE = os.path.join(LAB_HOME, "_off", "JOURNEY_OFF")
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+MACHINE = "labpc"                       # reception's entries are for the lab PC's Labmate (the DTH laptop: kit 8)
+BULK_FROM = 7000                        # the 7000 / 8000 series = the Ayushman sugar bulk, never asked (S668 3.3)
+KINDS = ("lab", "dth_opd", "dth_ipd", "dth_ayushman", "dth_tpa")
+DTH_INDOOR = ("dth_ipd", "dth_ayushman", "dth_tpa")
+KIND_EN = {"lab": "Lab", "dth_opd": "DTH OPD", "dth_ipd": "IPD paid", "dth_ayushman": "Ayushman", "dth_tpa": "TPA"}
+KIND_HI = {"lab": "लैब", "dth_opd": "DTH OPD", "dth_ipd": "IPD paid", "dth_ayushman": "Ayushman", "dth_tpa": "TPA"}
+# the slip families -- the number says the origin (mock-up v6, the keys card). (from, to, english, hindi, who takes
+# the report by name -- Reports tab, his 19:00 + 19:50)
+FAMILIES = ((6601, 6700, "TPA admission", "TPA भर्ती", ()),
+            (7500, 7599, "Dr Bhatia", "Dr Bhatia", ("Vikki", "Ranjit")),
+            (7700, 7799, "DTH OPD", "DTH OPD", ("Sandeep", "Surendra")),
+            (7800, 7899, "Ayushman admission", "Ayushman भर्ती", ()),
+            (7900, 7999, "Dr Mehta", "Dr Mehta", ("Vikki", "Ranjit")),
+            (8000, 8199, "Dr Anju", "Dr Anju", ("Alisha", "Shivani")),
+            (8200, 8299, "Lab counter", "Lab counter", ("मरीज़",)),
+            (8300, 8399, "Dr Renuka", "Dr Renuka", ()))
+ADMISSION_BOOKS = ("TPA admission", "Ayushman admission")
+OTHER_STAFF = ("Vikki", "Ranjit", "Shavez", "Avdesh", "Sandeep", "Surendra", "Alisha", "Shivani")
+DTH_TAKERS = ("Sandeep", "Surendra")
+# report times -- the keys card's defaults (his 19:00, 19:50), the masters page's agreed time first (kit 5 changes)
+DEFAULT_HOURS = 3.0
+KEY_HOURS = ((r"CULTURE|C/S|C\s*&\s*S", 48.0), (r"\bTSH\b|\bT3\b|\bT4\b|THYRO|\bFT3\b|\bFT4\b", 4.0),
+             (r"\bLFT\b|\bKFT\b|\bRFT\b|LIPID|LIVER|KIDNEY|RENAL", 3.0),
+             (r"\bCBC\b|HAEMOGRAM|HEMOGRAM|\bHB\b|HAEMOGLOBIN|HEMOGLOBIN|\bTLC\b|\bDLC\b|\bESR\b|PLATELET", 2.0))
+LATE_FROM = 18                          # received at/after 18:00 (not urgent) -> next morning 10:00
+NEXT_MORNING = 10
+ALERT_LAB_AMBER = 30                    # minutes before due: the lab's list goes amber
+ALERT_TELL = 30                         # minutes after due: Dr Bhawna + reception
+ALERT_OWNER = 60                        # minutes after due: the owner's list
+PS_ISSUE_AT = 20                        # his 18:39: the Issue button + his alert when 20 sheets remain
+PS_PLACES = ("lab", "dth")
+
+SCHEMA = (
+    "CREATE TABLE IF NOT EXISTS lab_sample (id INTEGER PRIMARY KEY AUTOINCREMENT, machine TEXT NOT NULL,"
+    " day TEXT NOT NULL, series TEXT NOT NULL DEFAULT 'd', lab_no TEXT NOT NULL, kind TEXT NOT NULL, slip_no TEXT,"
+    " book TEXT, ipd_no TEXT, receipt_no TEXT, cash REAL, upi REAL, balance REAL, urgent INTEGER NOT NULL DEFAULT 0,"
+    " tests_hint TEXT, who TEXT, at TEXT, offline_at TEXT, cancelled_at TEXT, cancelled_by TEXT)",
+    "CREATE INDEX IF NOT EXISTS lab_sample_k ON lab_sample (machine, day, series, lab_no)",
+    "CREATE INDEX IF NOT EXISTS lab_sample_s ON lab_sample (slip_no)",
+    "CREATE INDEX IF NOT EXISTS lab_sample_i ON lab_sample (ipd_no)",
+    "CREATE TABLE IF NOT EXISTS lab_event (id INTEGER PRIMARY KEY AUTOINCREMENT, sample_id INTEGER, bkey TEXT,"
+    " kind TEXT NOT NULL, who TEXT, at TEXT NOT NULL, value TEXT, detail TEXT)",
+    "CREATE INDEX IF NOT EXISTS lab_event_s ON lab_event (sample_id)",
+    "CREATE INDEX IF NOT EXISTS lab_event_b ON lab_event (bkey)",
+    "CREATE TABLE IF NOT EXISTS lab_match (sample_id INTEGER PRIMARY KEY, bkey TEXT, state TEXT NOT NULL,"
+    " color TEXT, finding TEXT, at TEXT)",
+    "CREATE TABLE IF NOT EXISTS staff_balance (id INTEGER PRIMARY KEY AUTOINCREMENT, staff TEXT NOT NULL,"
+    " sample_id INTEGER, amount REAL NOT NULL, kind TEXT NOT NULL, who TEXT, at TEXT, note TEXT)",
+    "CREATE INDEX IF NOT EXISTS staff_balance_s ON staff_balance (staff)",
+    "CREATE TABLE IF NOT EXISTS lab_ps (id INTEGER PRIMARY KEY AUTOINCREMENT, place TEXT NOT NULL, kind TEXT NOT NULL,"
+    " qty INTEGER NOT NULL DEFAULT 1, sample_id INTEGER, bkey TEXT, who TEXT, at TEXT, note TEXT, ref_id INTEGER)",
+    "CREATE TABLE IF NOT EXISTS lab_book (id INTEGER PRIMARY KEY AUTOINCREMENT, first_no INTEGER NOT NULL,"
+    " last_no INTEGER NOT NULL, family TEXT, since TEXT, who TEXT, at TEXT)",
+    "CREATE TABLE IF NOT EXISTS lab_slip_cancel (slip_no TEXT PRIMARY KEY, who TEXT, at TEXT, note TEXT)",
+    "CREATE TABLE IF NOT EXISTS lab_alert (id INTEGER PRIMARY KEY AUTOINCREMENT, akey TEXT UNIQUE NOT NULL,"
+    " sample_id INTEGER, bkey TEXT, level TEXT, to_whom TEXT, text TEXT, at TEXT, seen_at TEXT, seen_by TEXT)",
+)
+OWN_TABLES = ("lab_sample", "lab_event", "lab_match", "staff_balance", "lab_ps", "lab_book", "lab_slip_cancel",
+              "lab_alert")
+
+
+# --------------------------------------------------------------------------------------------------- time
+def now():
+    return dt.datetime.now(IST)
+
+
+def today():
+    return now().date().isoformat()
+
+
+def stamp(t=None):
+    return (t or now()).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def parse_t(v):
+    """A Labmate / our time -> aware datetime (IST), or None. 'YYYY-MM-DD HH:MM[:SS]', 'YYYY-MM-DDTHH:MM',
+    'DD-MM-YYYY HH:MM', 'DD/MM/YYYY HH:MM'."""
+    s = ("%s" % (v,)).strip() if v is not None else ""
+    if not s:
+        return None
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?", s)
+    if m:
+        y, mo, d, h, mi, se = m.groups()
+    else:
+        m = re.match(r"^(\d{1,2})[-/](\d{1,2})[-/](\d{4})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?", s)
+        if not m:
+            return None
+        d, mo, y, h, mi, se = m.groups()
+    try:
+        return dt.datetime(int(y), int(mo), int(d), int(h), int(mi), int(se or 0), tzinfo=IST)
+    except ValueError:
+        return None
+
+
+def hm(t):
+    return t.strftime("%H:%M") if t else "—"
+
+
+def dm(iso):
+    return ("%s-%s" % (iso[8:10], iso[5:7])) if iso and re.match(r"^\d{4}-\d{2}-\d{2}", iso) else "—"
+
+
+def mins(a, b):
+    return int((a - b).total_seconds() // 60)
+
+
+def dur_hi(m):
+    m = abs(int(m))
+    return ("%d घं %d मि" % (m // 60, m % 60)) if m >= 60 else ("%d मि" % m)
+
+
+def dur_en(m):
+    m = abs(int(m))
+    return ("%d h %d m" % (m // 60, m % 60)) if m >= 60 else ("%d m" % m)
+
+
+# ------------------------------------------------------------------------------------------------- numbers
+def norm_num(v):
+    s = ("%s" % (v,)).strip() if v is not None else ""
+    if re.fullmatch(r"\d+\.0+", s):
+        s = s.split(".")[0]
+    s = s.lstrip("0")
+    return s if s.isdigit() else ("" if not s else s)
+
+
+def as_int(v):
+    try:
+        return int(norm_num(v))
+    except (TypeError, ValueError):
+        return None
+
+
+def money(v):
+    try:
+        x = float(str(v if v not in (None, "") else 0).replace(",", "").replace("₹", "").strip())
+    except (TypeError, ValueError):
+        raise ValueError("रकम सही नहीं")
+    if x < 0 or x > 500000:
+        raise ValueError("रकम सही नहीं")
+    return round(x, 2)
+
+
+def inr(x):
+    try:
+        v = int(round(float(x or 0)))
+    except (TypeError, ValueError):
+        return "—"
+    s = str(abs(v))
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        parts = []
+        while len(head) > 2:
+            parts.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            parts.insert(0, head)
+        s = ",".join(parts) + "," + tail
+    return ("₹-" if v < 0 else "₹") + s
+
+
+IPD_RE = re.compile(r"\bI\.?\s*P\.?\s*D\.?\s*(?:N[O0]\.?\s*)?[-:/#.=\s]{0,4}0*(\d{1,7})\b", re.I)    # = lab_reader
+RCPT_RE = re.compile(r"(?:^|[^A-Z])R\s*\.?\s*(?:N[O0]\.?\s*)?[-:/#.=\s]{0,4}0*(\d{1,7})\b", re.I)   # = lab_staff
+
+
+def receipt_of(oth):
+    s = ("%s" % (oth,)).strip() if oth is not None else ""
+    if not s:
+        return None
+    m = RCPT_RE.search(s)
+    if m:
+        return m.group(1)
+    if not IPD_RE.search(s):
+        m = re.match(r"^\s*0*(\d{2,7})\s*$", s)
+        if m:
+            return m.group(1)
+    return None
+
+
+def ipd_of(oth):
+    m = IPD_RE.search(("%s" % (oth,)) if oth is not None else "")
+    return m.group(1) if m else None
+
+
+def family_of(slip, books=None):
+    """(english, hindi, takers) for a slip number: a registered book first (lab_book), else the number's family."""
+    n = as_int(slip)
+    if n is None:
+        return None
+    for b in books or ():
+        if b["first_no"] <= n <= b["last_no"]:
+            for f in FAMILIES:
+                if f[2] == b["family"]:
+                    return (f[2], f[3], f[4])
+    for a, z, en, hi, tk in FAMILIES:
+        if a <= n <= z:
+            return (en, hi, tk)
+    return None
+
+
+def is_bulk(srl):
+    n = as_int(srl)
+    return n is not None and n >= BULK_FROM
+
+
+# ------------------------------------------------------------------------------------------------ database
+def con(path=None):
+    p = path or LAB_DB
+    if not os.path.isfile(p):
+        raise FileNotFoundError(p)
+    c = sqlite3.connect(p, timeout=20)
+    c.execute("PRAGMA busy_timeout=20000")
+    for s in SCHEMA:
+        c.execute(s)
+    c.commit()
+    return c
+
+
+def has(c, t):
+    return c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (t,)).fetchone() is not None
+
+
+def cols(c, t):
+    return [r[1] for r in c.execute("PRAGMA table_info(%s)" % t)] if has(c, t) else []
+
+
+def bkey(source, refno):
+    return "%s|%s" % (source, refno)
+
+
+def books(c):
+    return [dict(zip(("id", "first_no", "last_no", "family", "since"), r)) for r in c.execute(
+        "SELECT id, first_no, last_no, family, since FROM lab_book ORDER BY id DESC")]
+
+
+def setting_fin(key, default="", fin_path=None):
+    """A finance setting read-only (the cron's door to the switch); any fault -> default."""
+    p = fin_path or FIN_DB
+    try:
+        f = sqlite3.connect("file:%s?mode=ro" % p, uri=True, timeout=10)
+        try:
+            r = f.execute("SELECT value FROM setting WHERE key=?", (key,)).fetchone()
+            return r[0] if r and r[0] is not None else default
+        finally:
+            f.close()
+    except Exception:                                                      # noqa: BLE001
+        return default
+
+
+# ------------------------------------------------------------------------------------------------ Labmate read
+def day_bills(c, day, source=MACHINE):
+    """Labmate's bills of one day on one machine, the daily series only (not the bulk, not cancelled):
+    {lab_no: [bill dict, ...]} (a number twice = a list of two)."""
+    want = [x for x in ("req_no", "clinic_id") if x in cols(c, "bills")]
+    sel = "source, refno, bill_date, srlno, name, company, net, receipt, bal, oth_refno, ipd_no, type" + \
+          "".join(", " + x for x in want)
+    out = {}
+    for r in c.execute("SELECT %s FROM bills WHERE source=? AND bill_date LIKE ? AND cancelled=0 ORDER BY refno"
+                       % sel, (source, day + "%")):
+        b = dict(zip(sel.replace(" ", "").split(","), r))
+        if is_bulk(b["srlno"]):
+            continue
+        b["req"] = norm_num(b.get("req_no")) or None
+        b["key"] = bkey(b["source"], b["refno"])
+        k = norm_num(b["srlno"])
+        if k:
+            out.setdefault(k, []).append(b)
+    return out
+
+
+def bulk_count(c, day):
+    out = {}
+    for (src, srl) in c.execute("SELECT source, srlno FROM bills WHERE bill_date LIKE ? AND cancelled=0", (day + "%",)):
+        if is_bulk(srl):
+            out[src] = out.get(src, 0) + 1
+    return out
+
+
+def entry_info(c, source, refno):
+    """(Labmate entry time, login) from Labmate's own log (act A), else None."""
+    if not has(c, "lm_activity"):
+        return None, None
+    r = c.execute("SELECT at, login FROM lm_activity WHERE source=? AND refno=? AND act='A' ORDER BY at LIMIT 1",
+                  (source, refno)).fetchone()
+    return (parse_t(r[0]), r[1]) if r else (None, None)
+
+
+def print_info(c, source, refno):
+    """(first print, printed?, edits after the first print)."""
+    fp, pr = None, False
+    if has(c, "lm_report"):
+        r = c.execute("SELECT printed, first_print FROM lm_report WHERE source=? AND refno=?", (source, refno)).fetchone()
+        if r:
+            fp = parse_t(r[1])
+            pr = bool(fp) or str(r[0] or "").strip().upper() in ("Y", "YES", "1", "TRUE")
+    edits = 0
+    if fp and has(c, "lm_activity"):
+        for (at,) in c.execute("SELECT at FROM lm_activity WHERE source=? AND refno=? AND act='M'", (source, refno)):
+            t = parse_t(at)
+            if t and t > fp:
+                edits += 1
+    return fp, pr, edits
+
+
+_TM = {"sig": None, "names": {}, "days": {}, "members": {}}
+
+
+def _lc(d):
+    return {str(k).lower(): (str(v).strip() if v is not None else "") for k, v in d.items()}
+
+
+def test_master(c):
+    """Labmate code -> (name, report days) and package -> its member codes, cached while the masters do not change.
+    S1286: read from lm_master (lab_masters.py's copy of Labmate's TEST, subgroup, group and profile tables -- the
+    masters page's own reading, lab_masters_page.labmate); test_master's names (lab_discharge) fill a gap."""
+    sig = (c.execute("SELECT COUNT(*), SUM(LENGTH(row)) FROM lm_master").fetchone() if has(c, "lm_master") else None,
+           c.execute("SELECT COUNT(*), MAX(asof) FROM test_master").fetchone() if has(c, "test_master") else None)
+    if _TM["sig"] == sig:
+        return _TM["names"], _TM["days"]
+    names, days, members = {}, {}, {}
+    if has(c, "lm_master"):
+        for tbl, row in c.execute("SELECT tbl, row FROM lm_master ORDER BY tbl, i"):
+            try:
+                r = _lc(json.loads(row or "{}"))
+            except (ValueError, AttributeError):
+                continue
+            t = str(tbl).lower()
+            if t == "test":
+                code = r.get("group", "") + r.get("subgroup", "") + r.get("tgrpcod", "")
+                if re.match(r"^G\d\dS\d\dT\d\d$", code):
+                    names.setdefault(code, r.get("desc", ""))
+                    days.setdefault(code, r.get("reptday", ""))
+            elif t == "subgroup":
+                code = r.get("group", "") + r.get("tgrpcod", "")
+                names.setdefault(code, r.get("desc", ""))
+                days.setdefault(code, r.get("reptday", ""))
+            elif t == "group":
+                names.setdefault(r.get("gcode", ""), r.get("desc", ""))
+                days.setdefault(r.get("gcode", ""), r.get("reportday", ""))
+            elif t == "profile":
+                members[r.get("sub_code", "")] = [r.get("test%d" % i) for i in range(1, 31) if r.get("test%d" % i)]
+    if has(c, "test_master"):
+        try:
+            if HERE not in sys.path:
+                sys.path.insert(0, HERE)
+            import lab_discharge as _ld                                     # S1196's reader of Labmate's names
+            for k, v in _ld.test_names(c).items():
+                if not names.get(k):
+                    names[k] = v
+        except Exception:                                                  # noqa: BLE001
+            pass
+        for (row,) in c.execute("SELECT row FROM test_master"):
+            try:
+                r = _lc(json.loads(row or "{}"))
+            except (ValueError, AttributeError):
+                continue
+            k = r.get("tcode") or r.get("code")
+            if k and r.get("reptday") and not days.get(k):
+                days[k] = r.get("reptday")
+    fd = {}
+    for k, v in days.items():
+        try:
+            fd[k] = float(v)
+        except (TypeError, ValueError):
+            pass
+    names = {k: v for k, v in names.items() if k and v}
+    _TM.update(sig=sig, names=names, days=fd, members={k: v for k, v in members.items() if k})
+    return names, fd
+
+
+def norm_name(s):
+    s = (s or "").lower().replace("&", " and ")
+    s = re.sub(r"[^a-z0-9+]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def parse_hours(v):
+    """The masters page's typed time ('4 h', '2 days', '48', '30 min') -> hours, else None."""
+    s = ("%s" % (v,)).strip().lower() if v is not None else ""
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*(h|hr|hrs|hour|hours|घं|d|day|days|दिन|m|min|mins|minutes)?\b", s)
+    if not m:
+        return None
+    x, u = float(m.group(1)), (m.group(2) or "h")
+    if u in ("d", "day", "days", "दिन"):
+        return x * 24
+    if u in ("m", "min", "mins", "minutes"):
+        return x / 60.0
+    return x
+
+
+_TAT = {"sig": None, "agreed": {}, "srl": set()}
+
+
+def tat_rules(c):
+    """The masters page's agreed report times (lab_answer kind m_tat, newest first) and the tests sent out (SRL)."""
+    sig = None
+    try:
+        sig = (c.execute("SELECT MAX(id) FROM lab_answer WHERE kind='m_tat'").fetchone()[0] if has(c, "lab_answer")
+               else None, os.path.getmtime(MASTERS_SRC) if os.path.isfile(MASTERS_SRC) else None)
+    except Exception:                                                      # noqa: BLE001
+        sig = None
+    if sig is not None and _TAT["sig"] == sig:
+        return _TAT["agreed"], _TAT["srl"]
+    agreed, srl = {}, set()
+    try:
+        if has(c, "lab_answer"):
+            for (key, value, status) in c.execute("SELECT key, value, status FROM lab_answer WHERE kind='m_tat'"
+                                                  " AND field='time' ORDER BY id"):
+                if status == "undone":
+                    agreed.pop(key, None)
+                    continue
+                h = parse_hours(value)
+                if h:
+                    agreed[key] = h
+        if os.path.isfile(MASTERS_SRC):
+            with open(MASTERS_SRC, encoding="utf-8") as fh:
+                src = json.load(fh)
+            for x in (src.get("tat") or {}).get("rows") or []:
+                if "SRL" in ("%s" % (x.get("by") or "")).upper():
+                    srl.add(norm_name(x.get("name")))
+    except Exception:                                                      # noqa: BLE001
+        pass
+    _TAT.update(sig=sig, agreed=agreed, srl=srl)
+    return agreed, srl
+
+
+def hours_of(name, rept_days, agreed):
+    """One test's report time in hours: the masters page's agreed time, else the keys card, else Labmate's report
+    days, else 3 h."""
+    k = norm_name(name)
+    if k in agreed:
+        return agreed[k]
+    u = (name or "").upper().replace(".", "")                       # S1286: Labmate writes T.S.H., S.G.O.T
+    for rx, h in KEY_HOURS:
+        if re.search(rx, u):
+            return h
+    if rept_days and rept_days >= 1:
+        return rept_days * 24.0
+    return DEFAULT_HOURS
+
+
+def tests_of(c, source, refno):
+    """[(code, name, hours, sent_out)] of one bill, as BILLED: Labmate writes the package, its members and their group
+    / subgroup codes on the bill (bill_tests); a package's members and a code that only heads a longer one are left
+    off the line (S1286). A package's time: its own, else its longest member's."""
+    if not has(c, "bill_tests"):
+        return []
+    names, days = test_master(c)
+    members = _TM["members"]
+    agreed, srl = tat_rules(c)
+    codes = [r[0] for r in c.execute("SELECT code FROM bill_tests WHERE source=? AND refno=? ORDER BY code",
+                                     (source, refno)) if r[0]]
+    cs = set(codes)
+    inside = set()                                  # S1288: a member may be a subgroup (G01S05 = DLC): its children too
+    for x in codes:
+        if x.startswith("G00"):
+            inside |= set(members.get(x) or [])
+
+    def off(x):
+        if x.startswith("G99"):                                            # Labmate's comment lines
+            return True
+        if x in inside or any(x.startswith(p) for p in inside if p and re.match(r"^G\d\dS\d\d$", p)):
+            return True
+        if re.match(r"^G\d\d$", x) and any(y != x and y.startswith(x) for y in cs):   # a group header
+            return True
+        if re.match(r"^G\d\dS\d\dT\d\d$", x) and x[:6] in cs:                   # a part of a subgroup billed whole
+            return True
+        return False
+    shown = [x for x in codes if not off(x)]
+    codes = [x for x in codes if not x.startswith("G99")]
+    out = []
+    for code in shown or codes:
+        nm = names.get(code) or code
+        h = hours_of(nm, days.get(code), agreed)
+        if code.startswith("G00") and h == DEFAULT_HOURS and members.get(code):
+            h = max([hours_of(names.get(m) or m, days.get(m), agreed) for m in members[code]] + [h])
+        out.append((code, nm, h, norm_name(nm) in srl))
+    return out
+
+
+def due_at(received, hours, urgent):
+    """Received + the longest test's time; Urgent = half; received at/after 18:00 (not urgent) -> next morning 10:00
+    when that is later (the keys card)."""
+    if received is None:
+        return None
+    h = (hours or DEFAULT_HOURS) / (2.0 if urgent else 1.0)
+    d = received + dt.timedelta(hours=h)
+    if not urgent and received.hour >= LATE_FROM and h < 24:
+        nm = (received + dt.timedelta(days=1)).replace(hour=NEXT_MORNING, minute=0, second=0, microsecond=0)
+        d = max(d, nm)
+    return d
+
+
+# ------------------------------------------------------------------------------------------------ samples
+SAMPLE_COLS = ("id", "machine", "day", "series", "lab_no", "kind", "slip_no", "book", "ipd_no", "receipt_no", "cash",
+               "upi", "balance", "urgent", "tests_hint", "who", "at", "offline_at")
+
+
+def samples(c, day=None, since=None, live=True):
+    q = "SELECT %s FROM lab_sample WHERE 1=1" % ", ".join(SAMPLE_COLS)
+    a = []
+    if live:
+        q += " AND cancelled_at IS NULL"
+    if day:
+        q += " AND day=?"
+        a.append(day)
+    if since:
+        q += " AND day>=?"
+        a.append(since)
+    q += " ORDER BY day, CAST(lab_no AS INTEGER), id"
+    return [dict(zip(SAMPLE_COLS, r)) for r in c.execute(q, a)]
+
+
+def sample(c, sid):
+    r = c.execute("SELECT %s FROM lab_sample WHERE id=?" % ", ".join(SAMPLE_COLS), (sid,)).fetchone()
+    return dict(zip(SAMPLE_COLS, r)) if r else None
+
+
+def last_lab_no(c, day, machine=MACHINE):
+    """The highest Lab No. of the day, reception's or Labmate's (the suggestion is this + 1)."""
+    hi = 0
+    for (x,) in c.execute("SELECT lab_no FROM lab_sample WHERE machine=? AND day=? AND cancelled_at IS NULL",
+                          (machine, day)):
+        hi = max(hi, as_int(x) or 0)
+    for k in day_bills(c, day, machine):
+        hi = max(hi, as_int(k) or 0)
+    return hi
+
+
+def ipd_seen(c, ipd):
+    """Where an IPD number was seen before: [(day, kind)] from reception and Labmate."""
+    out = []
+    for (d, k) in c.execute("SELECT day, kind FROM lab_sample WHERE ipd_no=? AND cancelled_at IS NULL ORDER BY day",
+                            (ipd,)):
+        out.append((d, k))
+    if "ipd_no" in cols(c, "bills"):
+        for (d,) in c.execute("SELECT DISTINCT substr(bill_date,1,10) FROM bills WHERE ipd_no=? AND cancelled=0"
+                              " ORDER BY 1", (ipd,)):
+            out.append((d, "labmate"))
+    return out
+
+
+def ipd_last(c, before_day=None):
+    """The highest DTH IPD number known (reception + Labmate's last 30 days)."""
+    hi = 0
+    d0 = (dt.date.fromisoformat(before_day or today()) - dt.timedelta(days=30)).isoformat()
+    for (x,) in c.execute("SELECT ipd_no FROM lab_sample WHERE ipd_no IS NOT NULL AND cancelled_at IS NULL AND day>=?",
+                          (d0,)):
+        hi = max(hi, as_int(x) or 0)
+    if "ipd_no" in cols(c, "bills"):
+        for (x,) in c.execute("SELECT ipd_no FROM bills WHERE ipd_no IS NOT NULL AND cancelled=0 AND bill_date>=?",
+                              (d0,)):
+            n = as_int(x) or 0
+            if n < 100000:
+                hi = max(hi, n)
+    return hi
+
+
+def ipd_warning(c, ipd):
+    """One amber line for reception (Save again allowed): an IPD number never seen and far from the last one."""
+    n = as_int(ipd)
+    if n is None or ipd_seen(c, str(n)):
+        return None
+    last = ipd_last(c)
+    if last and (n > last + 5 or n < last - 50):
+        return "IPD %d लिखा, पिछला %d — नंबर चेक करें · Save दोबारा हो सकता है" % (n, last)
+    return None
+
+
+def add_event(c, kind, who, sample_id=None, bk=None, value=None, detail=None, at=None):
+    c.execute("INSERT INTO lab_event (sample_id, bkey, kind, who, at, value, detail) VALUES (?,?,?,?,?,?,?)",
+              (sample_id, bk, kind, who, at or stamp(), value, detail))
+
+
+def save_sample(c, who, day, kind, lab_no, slip=None, ipd=None, receipt=None, cash=None, upi=None, balance=None,
+                urgent=False, tests_hint=None, confirm=False, machine=MACHINE, offline_at=None):
+    """Reception's minimal entry. Returns (id, warning) -- a warning without confirm saves nothing."""
+    if kind not in KINDS:
+        raise ValueError("कौन सा सैंपल?")
+    lab = norm_num(lab_no)
+    if not re.fullmatch(r"\d{1,4}", lab or "") or lab == "0" or int(lab) >= BULK_FROM:
+        raise ValueError("Lab No. सही नहीं")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day or ""):
+        raise ValueError("तारीख सही नहीं")
+    t = today()
+    y = (dt.date.fromisoformat(t) - dt.timedelta(days=1)).isoformat()
+    if day not in (t, y):
+        raise ValueError("सिर्फ़ आज या कल की एंट्री")
+    slip = norm_num(slip) or None
+    ipd = norm_num(ipd) or None
+    receipt = norm_num(receipt) or None
+    if kind == "lab":
+        if not slip or not re.fullmatch(r"\d{3,6}", slip):
+            raise ValueError("स्लिप नं. लिखें")
+        ipd = receipt = None
+    elif kind == "dth_opd":
+        if not slip or not re.fullmatch(r"\d{3,6}", slip):
+            raise ValueError("स्लिप नं. लिखें")
+        if receipt and not re.fullmatch(r"\d{1,7}", receipt):
+            raise ValueError("रसीद नं. सही नहीं")
+        ipd = None
+    else:
+        if not ipd or not re.fullmatch(r"\d{1,7}", ipd):
+            raise ValueError("IPD नं. लिखें")
+        slip = receipt = None
+    if kind == "lab":
+        cash, upi, balance = money(cash), money(upi), money(balance)
+    else:
+        cash = upi = balance = None                     # DTH has no money fields anywhere (his ruling)
+    if c.execute("SELECT 1 FROM lab_sample WHERE machine=? AND day=? AND series='d' AND lab_no=? AND cancelled_at IS NULL",
+                 (machine, day, lab)).fetchone():
+        raise ValueError("Lab No. %s पहले से है" % lab)
+    if slip:
+        d60 = (dt.date.fromisoformat(day) - dt.timedelta(days=60)).isoformat()
+        r = c.execute("SELECT day, lab_no FROM lab_sample WHERE slip_no=? AND cancelled_at IS NULL AND day>=?",
+                      (slip, d60)).fetchone()
+        if r:
+            raise ValueError("स्लिप %s पहले से Lab No. %s (%s) पर है" % (slip, r[1], dm(r[0])))
+    if slip and kind == "dth_opd" and (family_of(slip, books(c)) or ("",))[0] != "DTH OPD":
+        raise ValueError("DTH OPD की स्लिप 7700–7799 होती है")
+    warn = ipd_warning(c, ipd) if ipd else None
+    if warn and not confirm:
+        return None, warn
+    fam = family_of(slip, books(c)) if slip else None
+    c.execute("INSERT INTO lab_sample (machine, day, series, lab_no, kind, slip_no, book, ipd_no, receipt_no, cash,"
+              " upi, balance, urgent, tests_hint, who, at, offline_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+              (machine, day, "d", lab, kind, slip, fam[0] if fam else None, ipd, receipt, cash, upi, balance,
+               1 if urgent else 0, (tests_hint or None), who, stamp(), offline_at))
+    sid = c.execute("SELECT last_insert_rowid()").fetchone()[0]
+    add_event(c, "received", who, sid, detail=json.dumps({"warn": warn} if warn else {}, ensure_ascii=False))
+    c.commit()
+    refresh(c, day)
+    return sid, warn
+
+
+def correct_sample(c, sid, who, slip=None, ipd=None, receipt=None, owner=False):
+    """'सही करें' -- reception corrects its OWN entry's number (logged with the old value)."""
+    s = sample(c, sid)
+    if not s:
+        raise ValueError("एंट्री नहीं मिली")
+    if not owner and s["day"] < (dt.date.fromisoformat(today()) - dt.timedelta(days=1)).isoformat():
+        raise ValueError("पुरानी एंट्री — डॉक्टर साहब से कहिए")
+    ch = {}
+    if slip is not None and s["kind"] in ("lab", "dth_opd"):
+        v = norm_num(slip)
+        if not re.fullmatch(r"\d{3,6}", v or ""):
+            raise ValueError("स्लिप नं. सही नहीं")
+        ch["slip_no"] = v
+        fam = family_of(v, books(c))
+        ch["book"] = fam[0] if fam else None
+    if ipd is not None and s["kind"] in DTH_INDOOR:
+        v = norm_num(ipd)
+        if not re.fullmatch(r"\d{1,7}", v or ""):
+            raise ValueError("IPD नं. सही नहीं")
+        ch["ipd_no"] = v
+    if receipt is not None and s["kind"] == "dth_opd":
+        v = norm_num(receipt) or None
+        ch["receipt_no"] = v
+    if not ch:
+        raise ValueError("क्या बदलना है?")
+    old = {k: s.get(k) for k in ch}
+    c.execute("UPDATE lab_sample SET %s WHERE id=?" % ", ".join("%s=?" % k for k in ch), list(ch.values()) + [sid])
+    add_event(c, "corrected", who, sid, value=json.dumps(ch, ensure_ascii=False),
+              detail=json.dumps(old, ensure_ascii=False))
+    c.commit()
+    refresh(c, s["day"])
+
+
+def cancel_sample(c, sid, who, owner=False):
+    s = sample(c, sid)
+    if not s:
+        raise ValueError("एंट्री नहीं मिली")
+    if not owner:
+        if s["who"] != who:
+            raise ValueError("ये एंट्री किसी और की है")
+        t = parse_t(s["at"])
+        if t and now() - t > dt.timedelta(hours=24):
+            raise ValueError("24 घंटे बीत गए — डॉक्टर साहब से कहिए")
+    c.execute("UPDATE lab_sample SET cancelled_at=?, cancelled_by=? WHERE id=? AND cancelled_at IS NULL",
+              (stamp(), who, sid))
+    add_event(c, "cancelled", who, sid)
+    c.execute("DELETE FROM lab_match WHERE sample_id=?", (sid,))
+    c.commit()
+
+
+# ------------------------------------------------------------------------------------------------ the matcher
+def judge(c, s, bills):
+    """One reception entry against Labmate -> (state, color, finding in English, words for staff, bill or None).
+    state: waiting . matched . provisional . differs . wrong_entry; color: green / amber / red / grey."""
+    bl = bills.get(norm_num(s["lab_no"])) or []
+    if not bl:
+        return ("waiting", "grey", "Labmate entry pending", "Labmate में अभी नहीं", None)
+    b = bl[0]
+    two = " · Lab No. %s twice in Labmate" % s["lab_no"] if len(bl) > 1 else ""
+    req = b.get("req")
+    if s["kind"] in DTH_INDOOR:
+        lip = norm_num(b.get("ipd_no")) or ipd_of(b.get("oth_refno"))
+        if req:
+            return ("wrong_entry", "red", "Req. No %s on a DTH indoor bill — wrong entry%s" % (req, two),
+                    "Labmate में Req. No लिखा है", b)
+        if not lip:
+            return ("provisional", "amber", "IPD no. missing in Labmate — IPD %s settles it provisionally%s"
+                    % (s["ipd_no"], two), "Labmate में IPD नहीं — यहाँ से जुड़ गया", b)
+        if lip != s["ipd_no"]:
+            return ("differs", "amber", "IPD %s in Labmate, %s at reception%s" % (lip, s["ipd_no"], two),
+                    "Labmate में IPD %s · यहाँ %s" % (lip, s["ipd_no"]), b)
+        last = ipd_last(c, s["day"])
+        seen = [d for d, _k in ipd_seen(c, s["ipd_no"]) if d < s["day"]]
+        extra = (" · seen %s" % ", ".join(sorted(set(dm(d) for d in seen))[-3:])) if seen else ""
+        return ("matched", "green", "IPD matches%s%s" % (extra, two), "Labmate में मिला ✓", b) if last else \
+            ("matched", "green", "IPD matches%s" % two, "Labmate में मिला ✓", b)
+    # lab counter / centres / DTH OPD: the slip in Req. No
+    if not req:
+        st = ("provisional", "amber", "Provisional — reception's slip %s accepted, to confirm%s" % (s["slip_no"], two),
+              "Labmate में स्लिप नहीं — यहाँ से जुड़ गया", b)
+    elif req != s["slip_no"]:
+        return ("differs", "amber", "Slip in Labmate (%s) differs from reception's (%s)%s" % (req, s["slip_no"], two),
+                "Labmate में स्लिप %s · यहाँ %s" % (req, s["slip_no"]), b)
+    else:
+        st = ("matched", "green", "Slip matches%s" % two, "Labmate में मिला ✓", b)
+    if s["kind"] == "dth_opd":
+        lr = receipt_of(b.get("oth_refno"))
+        if not lr:
+            if st[0] == "matched":
+                st = ("provisional", "amber", "Receipt no. missing in Labmate — slip %s settles it provisionally%s"
+                      % (s["slip_no"], two), st[3], b)
+        elif s.get("receipt_no") and lr != s["receipt_no"]:
+            return ("differs", "amber", "Receipt R-%s in Labmate, R-%s at reception%s" % (lr, s["receipt_no"], two),
+                    "Labmate में रसीद %s · यहाँ %s" % (lr, s["receipt_no"]), b)
+        elif st[0] == "matched" and not s.get("receipt_no"):
+            st = ("matched", "green", "Slip matches · receipt R-%s in Labmate%s" % (lr, two), st[3], b)
+    if s["kind"] == "lab" and st[0] == "matched":
+        pay = [x for x in (("cash", s.get("cash")), ("UPI", s.get("upi"))) if x[1]]
+        if pay:
+            st = (st[0], st[1], st[2] + " · " + " + ".join("%s %s" % (n, inr(v)) for n, v in pay), st[3], b)
+    return st
+
+
+def refresh(c, day):
+    """Match every live sample of one day; the state kept in lab_match, a change logged as an event."""
+    bills = day_bills(c, day)
+    out = {}
+    for s in samples(c, day=day):
+        st, col, fin, _hi, b = judge(c, s, bills)
+        bk = b["key"] if b else None
+        old = c.execute("SELECT state, bkey, finding FROM lab_match WHERE sample_id=?", (s["id"],)).fetchone()
+        if not old or old[0] != st or old[1] != bk or old[2] != fin:
+            c.execute("INSERT OR REPLACE INTO lab_match (sample_id, bkey, state, color, finding, at) VALUES"
+                      " (?,?,?,?,?,?)", (s["id"], bk, st, col, fin, stamp()))
+            if not old or old[0] != st or old[1] != bk:
+                add_event(c, "match", "server", s["id"], bk, value=st, detail=fin)
+        out[s["id"]] = (st, col, fin, b)
+    c.commit()
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the journey of one item
+def events_for(c, sid=None, bk=None):
+    q, a = [], []
+    if sid:
+        q.append("sample_id=?")
+        a.append(sid)
+    if bk:
+        q.append("bkey=?")
+        a.append(bk)
+    if not q:
+        return []
+    return [dict(zip(("id", "sample_id", "bkey", "kind", "who", "at", "value", "detail"), r)) for r in c.execute(
+        "SELECT id, sample_id, bkey, kind, who, at, value, detail FROM lab_event WHERE %s ORDER BY at, id"
+        % " OR ".join(q), a)]
+
+
+def last_of(evs, *kinds):
+    x = [e for e in evs if e["kind"] in kinds]
+    return x[-1] if x else None
+
+
+def items(c, day, matched=None):
+    """Every sample of the day on the journey: reception's entries (matched or not) + Labmate's daily-series bills of
+    the lab PC that no entry claims. Each a dict with its whole state -- the one source for every page."""
+    bills = day_bills(c, day)
+    matched = matched if matched is not None else refresh(c, day)
+    out, taken = [], set()
+    for s in samples(c, day=day):
+        st, col, fin, b = matched.get(s["id"]) or ("waiting", "grey", "Labmate entry pending", None)
+        if b:
+            taken.add(b["key"])
+        out.append(_item(c, s, b, st, col, fin))
+    for k, bl in bills.items():
+        for b in bl:
+            if b["key"] not in taken:
+                out.append(_item(c, None, b, "no_entry", "amber", "Not entered at reception", ))
+    out.sort(key=lambda x: (as_int(x["lab_no"]) or 0, x["sid"] or 0))
+    return out
+
+
+def _origin(c, s, b):
+    if s:
+        if s["kind"] != "lab":
+            return KIND_EN[s["kind"]]
+        f = family_of(s["slip_no"], books(c))
+        return f[0] if f else "Lab"
+    if b:
+        f = family_of(b.get("req"), books(c)) if b.get("req") else None
+        if f:
+            return f[0]
+        co = ("%s" % (b.get("company") or "")).upper()
+        if "AYUSH" in co:
+            return "Ayushman"
+        if "TPA" in co or "CASHLESS" in co:
+            return "TPA"
+        if "DTH" in co:
+            return "DTH"
+        return "Lab"
+    return "Lab"
+
+
+def _item(c, s, b, state, color, finding):
+    bk = b["key"] if b else None
+    evs = events_for(c, s["id"] if s else None, bk)
+    ent_t, ent_login = entry_info(c, b["source"], b["refno"]) if b else (None, None)
+    fp, printed, edits = print_info(c, b["source"], b["refno"]) if b else (None, False, 0)
+    tests = tests_of(c, b["source"], b["refno"]) if b else []
+    rt = [x for x in ((parse_t(s["at"]) if s else None), ent_t) if x is not None]
+    received = min(rt) if rt else (parse_t((b or {}).get("bill_date")) if b else None)   # whichever came first
+    urgent = bool(s["urgent"]) if s else False
+    hours = max([t[2] for t in tests] or [DEFAULT_HOURS])
+    due = due_at(received, hours, urgent)
+    ok = last_of(evs, "lab_ok", "lab_notok")
+    lab_ok = ok is not None and ok["kind"] == "lab_ok"
+    handed = last_of(evs, "lab_handed")
+    rec = last_of(evs, "rec_received")
+    over = last_of(evs, "handed_over")
+    srl_sent = last_of(evs, "srl_sent")
+    signed = last_of(evs, "signed", "sign_back")
+    n = now()
+    late = mins(n, due) if (due and not printed and not over) else None
+    d = {"sid": s["id"] if s else None, "bkey": bk, "day": (s or {}).get("day") or ((b or {}).get("bill_date") or "")[:10],
+         "lab_no": (s or {}).get("lab_no") or norm_num((b or {}).get("srlno")), "sample": s, "bill": b,
+         "name": (b or {}).get("name") or "", "kind": s["kind"] if s else None, "origin": _origin(c, s, b),
+         "state": state, "color": color, "finding": finding, "events": evs, "entry_at": ent_t, "entry_login": ent_login,
+         "first_print": fp, "printed": printed, "edits_after_print": edits, "tests": tests, "hours": hours,
+         "received": received, "urgent": urgent, "due": due, "late_min": late if (late is not None and late > 0) else None,
+         "soon": (late is not None and -ALERT_LAB_AMBER <= late <= 0), "ok_ev": ok, "lab_ok": lab_ok,
+         "handed": handed, "rec": rec, "over": over, "srl_sent": srl_sent, "signed": signed,
+         "sent_out": any(t[3] for t in tests),                  # S1291 (F-2150): the masters' SRL flag only
+         "balance": (s or {}).get("balance") or 0}
+    d["status"] = status_of(d)
+    return d
+
+
+def status_of(d):
+    """The report's status on every reception row: (code, hindi words, extra)."""
+    if d["over"]:
+        v = json.loads(d["over"]["value"] or "{}")
+        return ("given", "दी ✓", "%s %s" % (v.get("to") or "", (v.get("time") or d["over"]["at"][11:16])))
+    if d["rec"] or d["handed"]:
+        return ("at_rec", "रिपोर्ट आ गई", "")
+    if d["printed"]:
+        return ("printed", "छपी · चेक बाकी" if not d["lab_ok"] else "छपी · चेक ✓", "")
+    if d["late_min"]:
+        return ("late", "लैब में", "देर %s" % dur_hi(d["late_min"]))
+    return ("lab", "लैब में", "")
+
+
+def timeline(d):
+    """The per-sample timeline (mock-up v6, 'One sample's timeline') -> [(time, what)] in English."""
+    out = []
+    s = d["sample"]
+    if s:
+        pay = ("no money (DTH)" if s["kind"] != "lab" else " · ".join(
+            "%s %s" % (n, inr(v)) for n, v in (("cash", s["cash"]), ("UPI", s["upi"]), ("balance", s["balance"])) if v)
+               or "no money entered")
+        num = ("slip %s" % s["slip_no"]) if s["slip_no"] else ("IPD %s" % s["ipd_no"])
+        out.append((parse_t(s["at"]), "Received · %s · %s%s · %s%s" % (
+            s["who"] or "", num, (" · R-%s" % s["receipt_no"]) if s.get("receipt_no") else "",
+            "Urgent · " if s["urgent"] else "", pay)))
+    if d["bill"]:
+        out.append((d["entry_at"], "Labmate entry · login %s · %s" % (d["entry_login"] or "?", d["finding"])))
+    if d["first_print"]:
+        out.append((d["first_print"], "Printed · %s" % ("%d edit(s) after print" % d["edits_after_print"]
+                                                          if d["edits_after_print"] else "no edit after print")))
+    for e in d["events"]:
+        t = parse_t(e["at"])
+        k = e["kind"]
+        if k == "corrected":
+            out.append((t, "Corrected at reception · %s · %s" % (e["who"], e["value"])))
+        elif k in ("lab_ok", "lab_notok"):
+            out.append((t, "Lab checked %s · %s" % ("OK" if k == "lab_ok" else "Not OK", e["who"])))
+        elif k == "lab_handed":
+            out.append((t, "Lab handed · %s%s" % (e["who"], " · PS used" if e["value"] == "ps" else "")))
+        elif k == "rec_received":
+            out.append((t, "Reception received · %s" % e["who"]))
+        elif k == "srl_sent":
+            out.append((t, "Sent out (SRL) · %s" % e["who"]))
+        elif k == "handed_over":
+            v = json.loads(e["value"] or "{}")
+            out.append((t, "Handed over · to %s · %s%s" % (v.get("to") or "?", e["who"],
+                                                          (" · balance %s" % v.get("bal")) if v.get("bal") else "")))
+        elif k in ("signed", "sign_back"):
+            out.append((t, "Dr Bhawna · %s" % ("signed" if k == "signed" else "sent back")))
+        elif k == "cancelled":
+            out.append((t, "Entry cancelled · %s" % e["who"]))
+    out = [x for x in out if x[0] is not None] + [x for x in out if x[0] is None]
+    out.sort(key=lambda x: x[0] or dt.datetime.max.replace(tzinfo=IST))
+    if not d["over"]:
+        out.append((None, "Handed over · waiting"))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ taps
+def lab_tap(c, who, kind, sid=None, bk=None, value=None):
+    """The lab's taps: lab_ok . lab_notok . lab_handed (value 'ps' when a pre-signed sheet was used) . srl_sent;
+    reception's rec_received; Dr Bhawna's signed / sign_back."""
+    if kind not in ("lab_ok", "lab_notok", "lab_handed", "srl_sent", "rec_received", "signed", "sign_back"):
+        raise ValueError("unknown tap")
+    if not sid and not bk:
+        raise ValueError("सैंपल नहीं मिला")
+    if sid and not sample(c, sid):
+        raise ValueError("सैंपल नहीं मिला")
+    add_event(c, kind, who, sid, bk, value=value)
+    if kind == "lab_handed" and value == "ps":
+        c.execute("INSERT INTO lab_ps (place, kind, qty, sample_id, bkey, who, at) VALUES ('lab','used',1,?,?,?,?)",
+                  (sid, bk, who, stamp()))
+    c.commit()
+
+
+def hand_over(c, who, sid, to, time_hm=None, bal_how=None, bk=None, staff_for_balance=None):
+    """Reception hands the report over, to whom by name; a centre's balance goes onto that staff's account; a lab
+    counter balance asks cash / UPI / not taken (not taken -> the owner's list)."""
+    to = (to or "").strip()
+    if not to:
+        raise ValueError("किसे दी?")
+    s = sample(c, sid) if sid else None
+    bal = (s or {}).get("balance") or 0
+    v = {"to": to}
+    if time_hm:
+        if not re.fullmatch(r"\d{1,2}:\d{2}", time_hm):
+            raise ValueError("समय सही नहीं")
+        v["time"] = time_hm
+    if s and bal and s["kind"] == "lab":
+        fam = (family_of(s["slip_no"], books(c)) or ("Lab counter",))[0]
+        if fam == "Lab counter" or to == "मरीज़":
+            if bal_how not in ("cash", "upi", "not_taken"):
+                raise ValueError("Balance: cash / UPI / नहीं लिया?")
+            v["bal"] = bal_how
+        else:
+            v["bal"] = "staff"
+            c.execute("INSERT INTO staff_balance (staff, sample_id, amount, kind, who, at, note) VALUES"
+                      " (?,?,?,'owed',?,?,?)", (to, sid, bal, who, stamp(), fam))
+    if not last_of(events_for(c, sid, bk), "rec_received", "lab_handed"):
+        add_event(c, "rec_received", who, sid, bk)
+    add_event(c, "handed_over", who, sid, bk, value=json.dumps(v, ensure_ascii=False))
+    c.commit()
+    return v
+
+
+def staff_paid(c, who, staff, amount):
+    a = money(amount)
+    if a <= 0:
+        raise ValueError("रकम लिखें")
+    if a > balances(c).get(staff, 0) + 0.001:
+        raise ValueError("इतना बाकी नहीं है")
+    c.execute("INSERT INTO staff_balance (staff, amount, kind, who, at) VALUES (?,?, 'paid', ?, ?)",
+              (staff, a, who, stamp()))
+    c.commit()
+
+
+def balances(c):
+    out = {}
+    for (st, k, a) in c.execute("SELECT staff, kind, SUM(amount) FROM staff_balance GROUP BY staff, kind"):
+        out[st] = out.get(st, 0) + (a or 0) * (1 if k == "owed" else -1)
+    return {k: round(v, 2) for k, v in out.items()}
+
+
+# ------------------------------------------------------------------------------------------------ the PS sheets
+def ps_state(c, place):
+    d0 = today()
+    m0 = d0[:7]
+    q = c.execute
+    issued = q("SELECT COALESCE(SUM(qty),0) FROM lab_ps WHERE place=? AND kind='issue'", (place,)).fetchone()[0]
+    used = q("SELECT COALESCE(SUM(qty),0) FROM lab_ps WHERE place=? AND kind='used'", (place,)).fetchone()[0]
+    spoilt = q("SELECT COALESCE(SUM(p.qty),0) FROM lab_ps p WHERE p.place=? AND p.kind='spoilt' AND NOT EXISTS (SELECT 1"
+               " FROM lab_ps r WHERE r.ref_id=p.id AND r.kind='reject')", (place,)).fetchone()[0]
+    last = q("SELECT at, qty FROM lab_ps WHERE place=? AND kind='issue' ORDER BY id DESC LIMIT 1", (place,)).fetchone()
+    today_used = q("SELECT COALESCE(SUM(qty),0) FROM lab_ps WHERE place=? AND kind='used' AND at LIKE ?",
+                   (place, d0 + "%")).fetchone()[0]
+    month = {k: q("SELECT COALESCE(SUM(qty),0) FROM lab_ps WHERE place=? AND kind=? AND at LIKE ?",
+                  (place, k, m0 + "%")).fetchone()[0] for k in ("used", "spoilt", "issue")}
+    hand = issued - used - spoilt
+    return {"place": place, "in_hand": hand, "used_today": today_used, "last_issue": last, "month": month,
+            "issue_due": hand <= PS_ISSUE_AT}
+
+
+def ps_spoilt_open(c):
+    return [dict(zip(("id", "place", "who", "at", "note"), r)) for r in c.execute(
+        "SELECT p.id, p.place, p.who, p.at, p.note FROM lab_ps p WHERE p.kind='spoilt' AND NOT EXISTS (SELECT 1 FROM"
+        " lab_ps r WHERE r.ref_id=p.id AND r.kind IN ('approve','reject')) ORDER BY p.id")]
+
+
+def ps_do(c, who, act, place=None, qty=None, note=None, ref_id=None):
+    if act == "issue":
+        if place not in PS_PLACES:
+            raise ValueError("place")
+        n = int(qty or 0)
+        if not 1 <= n <= 500:
+            raise ValueError("How many sheets?")
+        c.execute("INSERT INTO lab_ps (place, kind, qty, who, at, note) VALUES (?, 'issue', ?, ?, ?, ?)",
+                  (place, n, who, stamp(), note))
+    elif act == "spoilt":
+        if place not in PS_PLACES:
+            raise ValueError("place")
+        c.execute("INSERT INTO lab_ps (place, kind, qty, who, at, note) VALUES (?, 'spoilt', 1, ?, ?, ?)",
+                  (place, who, stamp(), (note or "")[:80]))
+    elif act in ("approve", "reject"):
+        r = c.execute("SELECT place FROM lab_ps WHERE id=? AND kind='spoilt'", (ref_id,)).fetchone()
+        if not r:
+            raise ValueError("not found")
+        if c.execute("SELECT 1 FROM lab_ps WHERE ref_id=? AND kind IN ('approve','reject')", (ref_id,)).fetchone():
+            raise ValueError("already decided")
+        c.execute("INSERT INTO lab_ps (place, kind, qty, who, at, ref_id) VALUES (?,?,0,?,?,?)",
+                  (r[0], act, who, stamp(), ref_id))
+    else:
+        raise ValueError("unknown")
+    c.commit()
+
+
+def ps_used_today(c, day=None):
+    return [dict(zip(("at", "place", "sample_id", "bkey", "who"), r)) for r in c.execute(
+        "SELECT at, place, sample_id, bkey, who FROM lab_ps WHERE kind='used' AND at LIKE ? ORDER BY at DESC",
+        ((day or today()) + "%",))]
+
+
+# ------------------------------------------------------------------------------------------------ alerts
+def raise_alerts(c, its):
+    """Due + 30 min -> Dr Bhawna + reception; due + 1 h -> the owner; a slip / IPD that differs -> Dr Bhawna (and the
+    owner's check); a Req. No on a DTH indoor bill -> the owner (red). One row per key, never twice."""
+    n = 0
+    for d in its:
+        key = "s%s" % d["sid"] if d["sid"] else "b%s" % d["bkey"]
+        who = "Lab No. %s · %s · %s" % (d["lab_no"], d["name"] or "—", d["origin"])
+        tl = ", ".join(t[1] for t in d["tests"][:4]) if d["tests"] else ""
+        if d["late_min"] and d["late_min"] >= ALERT_TELL:
+            for to in ("bhawna", "reception"):
+                n += _alert(c, "%s|late|%s" % (key, to), d, "amber", to, "OVERDUE %s%s — due %s, not printed" % (
+                    who, (" · " + tl) if tl else "", hm(d["due"])))
+        if d["late_min"] and d["late_min"] >= ALERT_OWNER:
+            n += _alert(c, "%s|late1h|owner" % key, d, "red", "owner", "An hour over: %s — due %s, not printed" % (
+                who, hm(d["due"])))
+        if d["state"] == "differs":
+            n += _alert(c, "%s|differs|%s" % (key, d["finding"]), d, "amber", "bhawna", "%s — %s" % (who, d["finding"]))
+        if d["state"] == "wrong_entry":
+            n += _alert(c, "%s|wrong|owner" % key, d, "red", "owner", "%s — %s" % (who, d["finding"]))
+        if d["urgent"] and d["sid"] and not d["printed"]:
+            n += _alert(c, "%s|urgent|bhawna" % key, d, "info", "bhawna", "URGENT %s%s" % (who, (" · " + tl) if tl else ""))
+    c.commit()
+    return n
+
+
+def _alert(c, akey, d, level, to, text):
+    cur = c.execute("INSERT OR IGNORE INTO lab_alert (akey, sample_id, bkey, level, to_whom, text, at) VALUES"
+                    " (?,?,?,?,?,?,?)", (akey, d["sid"], d["bkey"], level, to, text, stamp()))
+    return cur.rowcount or 0
+
+
+def alerts(c, to, open_only=True, day=None):
+    q = "SELECT id, akey, sample_id, bkey, level, to_whom, text, at, seen_at, seen_by FROM lab_alert WHERE to_whom=?"
+    a = [to]
+    if open_only:
+        q += " AND seen_at IS NULL"
+    if day:
+        q += " AND at LIKE ?"
+        a.append(day + "%")
+    return [dict(zip(("id", "akey", "sample_id", "bkey", "level", "to_whom", "text", "at", "seen_at", "seen_by"), r))
+            for r in c.execute(q + " ORDER BY id DESC LIMIT 100", a)]
+
+
+def alert_seen(c, aid, who):
+    c.execute("UPDATE lab_alert SET seen_at=?, seen_by=? WHERE id=? AND seen_at IS NULL", (stamp(), who, aid))
+    c.commit()
+
+
+# ------------------------------------------------------------------------------------------------ the owner's check
+def day_check(c, day):
+    """His check page for one day: the tiles and the rows (red / amber / green), lab PC daily series only; the
+    Ayushman sugar bulk never on it (counted in a tile)."""
+    its = items(c, day)
+    bills = day_bills(c, day)
+    bulk = bulk_count(c, day)
+    rows = []
+    for d in its:
+        b, s = d["bill"], d["sample"]
+        color = d["color"]
+        fin = d["finding"]
+        if d["state"] == "no_entry":
+            color, fin = "amber", "In Labmate, not entered at reception"
+        if s and s["kind"] == "lab" and b and "NKP" in ("%s" % (b.get("company") or "")).upper() and \
+                not ((s["cash"] or 0) + (s["upi"] or 0) + (s["balance"] or 0)):
+            color, fin = "amber", fin + " · 1 NKP bill received without a payment"
+        if d["over"]:
+            v = json.loads(d["over"]["value"] or "{}")
+            if v.get("bal") == "not_taken":
+                color, fin = "red" if color == "red" else "amber", fin + " · balance report handed out, not taken"
+        if d["late_min"] and d["late_min"] >= ALERT_OWNER:
+            color, fin = "red", fin + " · not printed, %s over due" % dur_en(d["late_min"])
+        if d["edits_after_print"]:
+            fin += " · %d edit(s) after print" % d["edits_after_print"]
+        rows.append({"lab_no": d["lab_no"], "machine": "lab PC", "name": d["name"], "kind": d["origin"],
+                     "req": (b or {}).get("req") or "", "ref": (b or {}).get("oth_refno") or "",
+                     "rec": _rec_words(s), "finding": fin, "color": color, "item": d})
+    seq = []
+    nums = sorted(as_int(k) for k in bills if as_int(k))
+    for k, bl in bills.items():
+        if len(bl) > 1:
+            seq.append("Lab No. %s twice on the lab PC" % k)
+    if nums:
+        gaps = [x for x in range(1, nums[-1]) if x not in set(nums)]
+        if gaps:
+            seq.append("Gap in the Lab No. series: %s" % ", ".join(str(x) for x in gaps[:12]))
+    rank = {"red": 0, "amber": 1, "grey": 2, "green": 3}
+    rows.sort(key=lambda r: (rank.get(r["color"], 2), -(as_int(r["lab_no"]) or 0)))
+    tiles = {"patients": len(bills), "bulk": bulk, "entered": len([d for d in its if d["sid"]]),
+             "matched": len([d for d in its if d["state"] == "matched"]),
+             "look": len([r for r in rows if r["color"] in ("red", "amber")])}
+    return tiles, rows, seq
+
+
+def _rec_words(s):
+    if not s:
+        return "—"
+    num = ("Slip %s" % s["slip_no"]) if s["slip_no"] else ("IPD %s" % s["ipd_no"])
+    return "%s · %s" % (num, (s["at"] or "")[11:16])
+
+
+# ------------------------------------------------------------------------------------------------ the cron
+def tick(lab_path=None, fin_path=None):
+    """Match today's and yesterday's samples, raise the alerts. Nothing while the journey is off."""
+    if os.path.exists(OFF_FILE):
+        return "OFF (JOURNEY_OFF)"
+    if str(setting_fin("lab.journey.on", "0", fin_path)).strip() != "1":
+        return "OFF (lab.journey.on is not 1)"
+    c = con(lab_path)
+    try:
+        t = today()
+        y = (dt.date.fromisoformat(t) - dt.timedelta(days=1)).isoformat()
+        since = str(setting_fin("lab.journey.since", t, fin_path) or t)
+        n = 0
+        k = 0
+        for d in (y, t):
+            if d < since:
+                continue
+            its = items(c, d)
+            k += len(its)
+            n += raise_alerts(c, [x for x in its if x["sid"] or d >= since])
+        return "TICK %s items %d new alerts %d" % (stamp(), k, n)
+    finally:
+        c.close()
+
+
+def main(argv):
+    if len(argv) > 1 and argv[1] == "tick":
+        print(tick())
+        return 0
+    if len(argv) > 1 and argv[1] == "schema":
+        c = con()
+        print("SCHEMA %s" % " ".join("%s:%d" % (t, int(has(c, t))) for t in OWN_TABLES))
+        c.close()
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    sys.exit(main(sys.argv))

@@ -1,0 +1,12 @@
+3cfbf76cf12a87331c96f450293ca394  KIT_ID.txt
+cdb6f4f1b249de7d9c098717957230d4  README.md
+9c3f014f189aa5b1c3dc253835f56918  TO_PINS.md5
+2b58dd32660e7cd30b99f9bc189c16b6  control_s1291.py
+b75e6346222e384fd07c1ecfbaa250d5  install_S1291_LAB_SRL_SECTION.sh
+7746b93bd766f30c104c22dc28b2c0a2  live_s1291.py
+e2a6db0ffa349579833046bb5a1b2f9f  undo_s1291.sh
+e0d0660bc0c0ae9327adb342dffddd9b  walk_s1291.py
+03738b3439125b0d7c1033be71fe8c75  to/lab_journey.py
+39f83a8971c11bfec8210dda01dcf28f  to/lab_journey_web.py
+e3876b98943672251fdc88860db5d77c  was/lab_journey.py
+8500bd7047907a53ff2789ce711318de  was/lab_journey_web.py
