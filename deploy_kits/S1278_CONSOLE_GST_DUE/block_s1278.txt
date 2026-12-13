@@ -1,0 +1,70 @@
+# ---- S1278 (kit S1278_CONSOLE_GST_DUE . the parent S690 . 13-Dec-2026 . his 'gst first' 18:57 IST; K3 of the console build) ------------------
+#  GST JOINS 'DUE SOON' as a fifth source: Sanjeevni's CMP-08 (each quarter, due the 18th) and GSTR-4 (each year, due 30 June), exactly as the
+#  packs page's own GST box reads them (packs._s1103_view on the copy -- its states, its 'Done', its Hemant line; packs.py is not changed).
+#  Shown: a line not marked done that is overdue (red), due from the 7th of its month or open (amber), or not yet open but due within
+#  45 days (amber, with the box's own Hemant line). Each opens the GST box on the packs page. When Hemant's number is not set there, the line says so.
+#  The top bar's chip now counts GST: 'Sources: 5 of 6' (NK's lab lines still to come). Fail-soft: GST unread = one amber line,
+#  the Scan App's lines still shown; never an exception.
+S1278_DAYS = 45
+S1277_LATER = ("NK lab lines",)
+S1277_SRC = dict(S1277_SRC, gst="GST")
+S1277_KIND = dict(S1277_KIND, gst="GST")
+S1277_PAGE = (("/finance/packs", "GST"),) + tuple(S1277_PAGE)
+
+
+def s1278_gst(con, today):
+    """(source dict, items) in the due door's own shape, from packs' own GST view."""
+    import packs as PK                                               # noqa: PLC0415
+    PK._s1103_ensure(con)                                            # on the reading's copy: the GST box's own tables, as its page does
+    rows = PK._s1103_view(con, today)
+    try:
+        hemant = bool(re.sub(r"\D", "", PK._setting(con, "gst.hemant_wa") or ""))
+    except Exception:                                                # noqa: BLE001
+        hemant = True
+    items = []
+    for r in rows:
+        if r.get("state") in ("done", "done_prov") or r.get("status") in ("done", "prov", "sms"):
+            continue
+        d = (dt.date.fromisoformat(r["due"]) - dt.date.fromisoformat(today)).days
+        st = r.get("status")
+        if st == "notdue" and d > S1278_DAYS:
+            continue
+        note = str(r.get("hemant_words") or "")
+        if not hemant:
+            note = "Hemant's number is not set on the packs page -- he is not being reminded"
+        items.append(dict(source="gst", ref=r.get("key"), kind="gst", what=str(r.get("title") or ""), group="Sanjeevni", due=r["due"], days=d,
+                          state="red" if (st == "over" or d < 0) else "amber", who=["manoj"], staff=False, since="",
+                          url="/finance/packs#d_gst", note=note))
+    return dict(key="gst", ok=True, n=len(items), note="", error=""), items
+
+
+def sec_due(con, cx):                                    # noqa: F811 -- S1278: the Scan App's four sources + GST
+    try:
+        try:
+            out = s1277_door()
+            if not out.get("ok"):
+                raise RuntimeError(str(out.get("error") or "the door answered not ok"))
+        except Exception as e:                                       # noqa: BLE001 -- the Scan App down: GST still shown, said
+            print("S1278 due door: %r" % (e,), file=sys.stderr)
+            out = dict(ok=True, sources=[dict(key=k, ok=False, n=0, note="", error="%s: %s" % (type(e).__name__, str(e)[:160]))
+                                         for k in ("licences", "renewals", "rm", "staff_jobs")], items=[])
+        try:
+            src, items = s1278_gst(con, cx["today"])
+        except Exception as e:                                       # noqa: BLE001
+            src, items = dict(key="gst", ok=False, n=0, note="", error="%s: %s" % (type(e).__name__, str(e)[:160])), []
+        rank = {"red": 0, "amber": 1, "todo": 2}
+        allx = sorted(list(out.get("items") or []) + items, key=lambda x: (rank.get(x.get("state"), 3), x.get("due") or "9999-99-99", str(x.get("what") or "")))
+        r = s1277_section(dict(out, sources=list(out.get("sources") or []) + [src], items=allx), cx)
+        return dict(r, name="Due soon — renewals, licences, tax, machines")
+    except Exception as e:                                           # noqa: BLE001 -- never raises: build() has no name for this key
+        try:
+            cx["s1277_sources"] = (0, 5, ["the due list"])
+        except Exception:                                            # noqa: BLE001
+            pass
+        print("S1278 due: %r" % (e,), file=sys.stderr)
+        return dict(ok=False, name="Due soon — renewals, licences, tax, machines", chip="not read", cls="n", word="", open=True,
+                    lines=[unread("The due list", e)])
+
+
+ORDER = tuple((k, sec_due if k == "due" else f) for k, f in ORDER)
+# ---- S1278 end ---------------------------------------------------------------------------------------------------------------------------
