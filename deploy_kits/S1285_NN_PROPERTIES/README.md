@@ -14,9 +14,9 @@ Tables `lic_prop`, `lic_prop_rcpt` (made at the restart). No number of any kind 
 
 **Undo** — `bash /root/deploy/repo/deploy_kits/S1285_NN_PROPERTIES/undo_s1285.sh` (licences.py back; the tables and receipts stay, unread).
 
-**Proof** — the reader tested on his two real receipts' text (every field right, in scratch only); walk 19/19 twice on made-up
+**Proof** — the reader tested on his two real receipts' text (every field right, in scratch only); walk 21/21 (+ earlier years unpaid shown as overdue, and they hold the licence back) twice on made-up
 receipts (incl. a late receipt kept when the licence cannot move on, a property removed, a file from elsewhere refused, the receipt
-number and date read beside their labels); control 18 red; 8 of 9 mutants red (the duplicate check is also held by the database's
+number and date read beside their labels); control 20 red; 9 of 10 mutants red (the duplicate check is also held by the database's
 unique index); the earlier kits' walks (S1229, S1246, S1265, S1270, S1273, S1279) the same; live shape on a copy of the live
 database; rehearsal on a made-up root. Cold review NOT SAFE (one MUST: a late receipt was refused with the renew) -> fixed, with the
 SHOULDs applied (sqlite errors caught, unique year index, state file after renew, refused uploads dropped, files only from this

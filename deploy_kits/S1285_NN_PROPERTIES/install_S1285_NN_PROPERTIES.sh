@@ -19,8 +19,8 @@ ADB="${ADB:-$ROOT/assetapp/assets.db}"; FDB="${FDB:-$ROOT/finance/finance.db}"
 FILES=("assetapp/licences.py 7e368524")
 NEWF=()
 READS=("assetapp/scanapp_home.py 5351b445" "assetapp/asset_register.py de3707e7" "assetapp/sorting_desk.py fda55ebe" "assetapp/renewals_one.py a5bc512f" "assetapp/licence_wa.py 161e0c23")
-WALK_N="${WALK_N:-19}"
-CTL_N="${CTL_N:-18}"
+WALK_N="${WALK_N:-21}"
+CTL_N="${CTL_N:-20}"
 LIVE_ANY="${LIVE_ANY:-}"                                              # the rehearsal only: its made-up database has no owner login
 # the earlier kits' walks: each must say the SAME on the box's files today and on the new files (name . walk)
 OTHERS=("S1229 S1229_LICENCES_ONE_LIST/walk_s1229_app.py" "S1246 S1246_GOTO_YOURS_ONLY/walk_s1246_app.py" "S1265 S1265_LICENCES_UPLOAD_BOX/walk_s1265_app.py" "S1270 S1270_DUE_DOOR/walk_s1270.py" "S1273 S1273_LICENCE_PAPER_SETS/walk_s1273_app.py" "S1279 S1279_LICENCE_REMINDERS/walk_s1279_app.py")

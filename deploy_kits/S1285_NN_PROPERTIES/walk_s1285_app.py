@@ -197,15 +197,30 @@ save(O, NN, fields(up(O, NN).get_data(as_text=True)))
 TEXT["t"] = receipt_text(PA, RC, "2099-2100", "1000.00", "60.00", "940.00", "01/06/2099")
 RN.TODAY = "2099-06-01"
 save(O, NN, fields(up(O, NN).get_data(as_text=True)))
+PE = mk(21, "N")
+TEXT["t"] = receipt_text(PE, mk(22, "")[:15], "2096-2097", "50.00", "5.50", "44.50", "13/06/2096")
+save(O, NN, fields(up(O, NN).get_data(as_text=True)))
+sx, hx = page(O, "/licences/%d" % NN)
+ck("A1 a property whose last receipt is 2096–97: 2097–98 and 2098–99 shown as not paid, overdue; the box counts it",
+   lambda: "2097–98 not paid — overdue since 30-06-2097" in hx and "2098–99 not paid — overdue since 30-06-2098" in hx
+   and "1 with an earlier year unpaid" in hx, lambda: re.findall(r"[0-9–]+ not paid[^<]*", hx))
 ck("S4 two properties; the first paid for 2099–2100, the second not: the licence stays (one still due)",
-   lambda: n("SELECT COUNT(*) FROM lic_prop") == 2 and n("SELECT closed FROM renewal_item WHERE id=?", (NN,)) == 0)
+   lambda: n("SELECT COUNT(*) FROM lic_prop") == 3 and n("SELECT closed FROM renewal_item WHERE id=?", (NN,)) == 0)
+for per, k in (("2099-2100", 23),):
+    TEXT["t"] = receipt_text(PE, mk(k, "")[:15], per, "50.00", "3.00", "47.00", "02/06/2099")
+    save(O, NN, fields(up(O, NN).get_data(as_text=True)))
 TEXT["t"] = receipt_text(PB, RD, "2099-2100", "500.00", "30.00", "470.00", "02/06/2099")
-w5 = save(O, NN, fields(up(O, NN).get_data(as_text=True)))
+w5a = save(O, NN, fields(up(O, NN).get_data(as_text=True)))
+ck("A2 every property paid the year due, but one still owes earlier years: the licence does NOT move on",
+   lambda: n("SELECT closed FROM renewal_item WHERE id=?", (NN,)) == 0 and n("SELECT COUNT(*) FROM lic_prop_rcpt WHERE period='2099-2100'") == 3)
+for per, k in (("2097-2098", 24), ("2098-2099", 25)):
+    TEXT["t"] = receipt_text(PE, mk(k, "")[:15], per, "50.00", "3.00", "47.00", "02/06/2099")
+    w5 = save(O, NN, fields(up(O, NN).get_data(as_text=True)))
 new = n("SELECT replaced_by FROM renewal_item WHERE id=?", (NN,))
 s5, h5 = page(O, "/licences/%d" % (new or 0))
 ck("S5 the last property paid: the licence moves to 30-06-2100 by itself; the properties and their receipts go with it; 2100–01 not paid yet",
-   lambda: new and n("SELECT expires_on='2100-06-30' FROM renewal_item WHERE id=?", (new,)) == 1 and n("SELECT COUNT(*) FROM lic_prop WHERE item_id=?", (new,)) == 2
-   and s5 == 200 and h5.count("2100–01 not paid yet") == 2 and "2099–2100 · tax" in h5 and w5.headers.get("Location", "").endswith("/licences/%d#s1285" % new),
+   lambda: new and n("SELECT expires_on='2100-06-30' FROM renewal_item WHERE id=?", (new,)) == 1 and n("SELECT COUNT(*) FROM lic_prop WHERE item_id=?", (new,)) == 3
+   and s5 == 200 and h5.count("2100–01 not paid yet") == 3 and "2099–2100 · tax" in h5 and w5.headers.get("Location", "").endswith("/licences/%d#s1285" % new),
    lambda: (new, n("SELECT expires_on FROM renewal_item WHERE id=?", (new,)), n("SELECT COUNT(*) FROM lic_prop WHERE item_id=?", (new,)), s5, h5.count("2100–01 not paid yet"), "2099–2100 · tax" in h5, w5.headers.get("Location")))
 RN.TODAY = None
 ck("M1 Shavez cannot read or save a receipt (403)", lambda: up(M, new or NN).status_code == 403 and save(M, new or NN, f1).status_code == 403)

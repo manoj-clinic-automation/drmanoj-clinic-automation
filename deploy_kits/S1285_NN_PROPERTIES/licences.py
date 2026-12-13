@@ -1930,12 +1930,13 @@ S1285_DDL = ("""CREATE TABLE IF NOT EXISTS lic_prop(
              "CREATE UNIQUE INDEX IF NOT EXISTS lic_prop_no ON lic_prop(prop_no) WHERE voided_at IS NULL",
              "CREATE UNIQUE INDEX IF NOT EXISTS lic_prop_rcpt_no ON lic_prop_rcpt(receipt_no) WHERE voided_at IS NULL AND receipt_no<>''",
              "CREATE UNIQUE INDEX IF NOT EXISTS lic_prop_rcpt_year ON lic_prop_rcpt(prop_id, period) WHERE voided_at IS NULL")
-S1285_BOX = """<div class=box id=s1285><b>Your properties</b> <span class=m>· {{props|length}} · this year due: {{due_word}} {% if overdue %}<b style="color:#b35900">— overdue since {{due_by}}</b>{% else %}(by {{due_by}}){% endif %}</span>
+S1285_BOX = """<div class=box id=s1285><b>Your properties</b> <span class=m>· {{props|length}}{% if owed_n %} · <b style="color:#c62828">{{owed_n}} with an earlier year unpaid</b>{% endif %} · this year due: {{due_word}} {% if overdue %}<b style="color:#b35900">— overdue since {{due_by}}</b>{% else %}(by {{due_by}}){% endif %}</span>
 <div class=row style="margin:8px 0"><a class="btn small" href="{{portal[0]}}" target=_blank rel=noopener>{{portal[1]}}</a>
 <a class=m href="{{portal2[0]}}" target=_blank rel=noopener style="align-self:center">{{portal2[1]}}</a></div>
 <div class=m style="margin:0 0 8px">On the portal, search by the property number (below).</div>
 {% for p in props %}<div style="border-top:1px solid #ddd;padding:8px 0"><b>{{p.prop_no}}</b> <span class=m>· {{p.ward}}{% if p.address %} · {{p.address}}{% endif %}</span>
 {% if owner %}<form method=post action="{{url_for('s1285_remove', pid=p.id)}}" style="display:inline" onsubmit="return confirm('Remove this property (sold or not yours)? Its receipts stay in the history.')"><button class="m" style="background:none;border:0;color:#b35900;cursor:pointer">Remove</button></form>{% endif %}
+{% for w, since in p.owed %}<div style="margin:4px 0;color:#c62828"><b>{{w}} not paid — overdue since {{since}}</b></div>{% endfor %}
 <div style="margin:4px 0">{% if p.due_paid %}<span style="color:#1a7f37">✓ {{due_word}} paid on {{p.due_paid}}</span>{% else %}<span style="color:#b35900">{{due_word}} not paid yet</span>{% endif %}</div>
 {% for c in p.rcpts %}<div class=m>{{c.period_word}} · tax ₹{{c.demand_s}} · rebate ₹{{c.rebate_s}} · paid ₹{{c.paid_s}} on {{c.paid_on_s}}{% if c.mode %} ({{c.mode}}){% endif %}{% if c.file %} · <a href="{{url_for('s1285_file', rid=c.id)}}" target=_blank>View receipt</a>{% endif %}</div>{% endfor %}
 </div>{% endfor %}
@@ -2126,12 +2127,22 @@ def keep_receipt(db, item_id, d, file="", who=""):
     return pid, cur.lastrowid
 
 
+def arrears(db, prop_id, r):
+    """The years before the one due that this property has not paid, counted from its latest receipt: ['2026-2027', ...]."""
+    have = {x[0] for x in db.execute("SELECT period FROM lic_prop_rcpt WHERE prop_id=? AND voided_at IS NULL", (prop_id,))}
+    if not have:
+        return []
+    y_due = int(due_period(r)[:4])
+    first = min(int(x[:4]) for x in have)
+    return ["%d-%d" % (y, y + 1) for y in range(first + 1, y_due) if "%d-%d" % (y, y + 1) not in have]
+
+
 def all_paid(db, r):
-    """True when there is at least one property and every one has its receipt for the year due."""
+    """True when there is at least one property and every one has its receipt for the year due and none from earlier years missing."""
     ps = props_of(db, r["id"])
     per = due_period(r)
     return bool(ps) and all(db.execute("SELECT 1 FROM lic_prop_rcpt WHERE prop_id=? AND period=? AND voided_at IS NULL",
-                                       (p["id"], per)).fetchone() for p in ps)
+                                       (p["id"], per)).fetchone() and not arrears(db, p["id"], r) for p in ps)
 
 
 def s1285_box(db, item_id, read=None):
@@ -2143,6 +2154,7 @@ def s1285_box(db, item_id, read=None):
     for p in props:
         p["rcpts"] = []
         p["due_paid"] = ""
+        p["owed"] = [(year_word(a), dmy("%s-06-30" % a[:4])) for a in arrears(db, p["id"], r)]
         for c in rcpts_of(db, p["id"]):
             c.update(period_word=year_word(c["period"]),
                      demand_s=_money(c["demand"]), rebate_s=_money(c["rebate"]), paid_s=_money(c["paid"]), paid_on_s=dmy(c["paid_on"]))
@@ -2151,7 +2163,8 @@ def s1285_box(db, item_id, read=None):
                 p["due_paid"] = dmy(c["paid_on"])
     return render_template_string(S1285_BOX, r=r, props=props, owner=_role() == "owner" and not r["closed"], read=read,
                                   fields=NN_FIELDS, portal=NN_PORTAL, portal2=NN_PORTAL2, due_word=year_word(per),
-                                  due_by=dmy(r["expires_on"]), overdue=r["expires_on"] < RN.today().isoformat())
+                                  due_by=dmy(r["expires_on"]), overdue=r["expires_on"] < RN.today().isoformat(),
+                                  owed_n=sum(1 for p in props if p["owed"]))
 
 
 def s1285_item_view(**kw):
