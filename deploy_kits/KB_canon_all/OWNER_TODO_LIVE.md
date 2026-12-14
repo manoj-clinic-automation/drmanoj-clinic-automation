@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S697 close** (the parent, Opus 5.5, full EOS), 14-Dec-2026, day — the parent's sections refreshed here (Dr Bhawna's own home, the tax paid guard, the audit alarms, the website picture live); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S702 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, midday — the NK Pathology sections refreshed here (Dr Bhawna's lab tile live; the lab staff homes FINAL; the balance ledger next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S697 close** (the parent, Opus 5.5, full EOS), 14-Dec-2026, day — the parent's sections refreshed here (Dr Bhawna's own home, the tax paid guard, the audit alarms, the website picture live); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S687 close** (the Sanjeevni chat), 14-Dec-2026, noon — the Sanjeevni sections refreshed here (Amir's pages fast, sales settled, Dr Bhawna's Kal ka hisaab, one cash card; session 703 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S701 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, morning — the NK Pathology sections refreshed here (the lab journey live with the Lab tile; the 2-minute update; the DTH laptop apart; Dr Bhawna's feed); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S699 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, after midnight — the NK Pathology sections refreshed here (the packages screen live; the MKA sets from Labmate; "बुक करें"; the SRL marks); the other projects' sections as their closes left them.
@@ -464,20 +465,27 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S701 close (14-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S702 close (14-Dec, midday)
 
 1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **The DTH laptop:** switch it on once (by 16-Dec morning) — it takes its new version and starts sending by itself.
-3. **The lab staff homes:** your FINAL on the mock-up after the next session refines it (Sukhveer, Ranjit's home, his Dr Bhatia and DTH pages).
+2. **The DTH laptop:** switch it on once (by 16-Dec morning) — it takes its new version and starts sending by itself; Sukhveer's DTH off time sample needs it.
+3. **The balance ledger:** your FINAL on the mock-up the next session draws (who sees what, where).
 4. **Packages and MKA sets, when convenient:** one tap ✓ each — `https://followup.dr-manoj.in/finance/lab/masters?tab=packages`.
 5. **Your rates page:** the rates only one source carries — `https://followup.dr-manoj.in/finance/lab/masters?tab=rates&show=left`.
 6. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC, and your word for the agent job.
 7. **Labmate:** their reply on the 13 log codes · the authority-checklist screenshot · the engineer's list (A-1 + ₹2,870 → ₹3,200).
 8. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S701 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S702 close
 
-Session 702: F-2162 (Dr Bhawna's lab feed to the parent's shape; one Portal bar) → the lab staff homes mock-up (his ask) → the DTH laptop's first copy into its own database → the first real 2-minute updates → kits 10 · 11.
+Session 705: the balance ledger mock-up (your 13:01 ask) → the staff homes' lab data and Sukhveer's DTH off time sample (your FINAL 12:49) → the DTH laptop's first copy → the first real 2-minute updates → kits 10 · 11.
+
+## ✅ DONE AT THE S702 CLOSE — 14-Dec-2026 (the NK Pathology project)
+
+- **Dr Bhawna's lab tile is live** on her portal home (13:30): today's counts, pending and urgent with the promised time and step, critical values to call.
+- **Last night's samples and long tests** (culture, FNAC, Pap smear, biopsy) stay on her list until reported, with their due date or "variable · day n".
+- **False "Critical" alerts removed** (13:40); a low platelet count is now flagged.
+- **Sukhveer's and Ranjit's lab screens — FINAL** (12:49): the DTH off time sample, the Dr Bhatia and DTH entry boxes, "Kal raat se baaki"; the addresses sent to the parent for their homes.
 
 ## ✅ DONE AT THE S701 CLOSE — 14-Dec-2026 (the NK Pathology project)
 

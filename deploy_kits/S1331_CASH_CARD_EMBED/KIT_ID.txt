@@ -1,0 +1,5 @@
+S1331_CASH_CARD_EMBED
+session S704 (the parent), 14-Dec-2026, 14:3x IST
+his 13:52 IST: "yes and add sanjivni new card also" (Sanjeevni S687 ask sanjeevni_S687_parent_cash_card; his mock-up v2 OK there 11:55)
+board _numbers v4172 -> v4173 (kits S1331, S1332)
+/root/finance/bhawna_home.py 0cc1643c -> TO . /root/finance/owner_console.html b4ce267f -> TO; backups .bak_S1331_*; undo: --undo
