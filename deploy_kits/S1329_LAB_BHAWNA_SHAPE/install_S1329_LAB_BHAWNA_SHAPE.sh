@@ -8,6 +8,8 @@
 #  walks on the new file.
 #  One line (keeps running if the window closes; its output also in /root/deploy/S1329_install.log):
 #    cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s1329kit && \cp -rp /root/deploy/repo/deploy_kits/S1329_LAB_BHAWNA_SHAPE /tmp/s1329kit && : > /root/deploy/S1329_install.log && (setsid nohup bash /tmp/s1329kit/install_S1329_LAB_BHAWNA_SHAPE.sh >> /root/deploy/S1329_install.log 2>&1 &) ; sleep 2 ; tail -f /root/deploy/S1329_install.log
+#  RE-PLACED 13:3x: the first run stopped at [4/6] and put everything back -- its closed-door check called without the
+#  finance cron header (302 from the login, not the 403 it wants). The header is back, as S1322 had it.
 # =============================================================================
 set -u
 KIT="S1329_LAB_BHAWNA_SHAPE"
@@ -21,7 +23,7 @@ m5() { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
 to_of() { awk -v f="$1" '$2==f{print $1}' "$KDIR/TO_PINS.md5"; }
 say() { echo "$@"; }
 hz() { if [ -n "${HEALTH_CMD:-}" ]; then $HEALTH_CMD; else curl -s -o /dev/null -m 8 -w '%{http_code}' "http://127.0.0.1:8106/finance/healthz"; fi; }
-door() { if [ -n "${DOOR_CMD:-}" ]; then $DOOR_CMD "$1"; else curl -s -o /dev/null -m 20 -w '%{http_code}' "http://127.0.0.1:8106$1"; fi; }
+door() { if [ -n "${DOOR_CMD:-}" ]; then $DOOR_CMD "$1"; else curl -s -o /dev/null -m 20 -w '%{http_code}' -H "X-Finance-Cron: $TOK" "http://127.0.0.1:8106$1"; fi; }
 flog() { if [ -n "${LOG_CMD:-}" ]; then $LOG_CMD; else journalctl -u "$SVC" --since "@$T0" --no-pager 2>/dev/null; fi; }
 wait200() { local h=000; for _t in $(seq 1 20); do sleep "${NAP:-3}"; h=$(hz); [ "$h" = 200 ] && break; done; echo "$h"; }
 release_lock() { [ "$TOOK_LOCK" = 1 ] || return 0; rm -f "${LOCK:?}/owner"; rmdir "$LOCK" 2>/dev/null; TOOK_LOCK=0; }
@@ -48,6 +50,8 @@ else say "!! [1/6] another build holds the lock $LOCK (owner: $(cat "$LOCK/owner
 [ "$(m5 "$KDIR/was/lab_bhawna.py")" = "$(m5 "$FIN/lab_bhawna.py")" ] || stop "!! [2/6] the kit's was/lab_bhawna.py is not the live file - nothing installed"
 for p in "lab_door.py $D_PIN" "lab_collect.py $C_PIN" "lab_journey.py $J_PIN" "lab_journey_web.py $W_PIN" "lab_masters_page.py $M_PIN"; do set -- $p
   [ "$(m5 "$FIN/$1" | cut -c1-8)" = "$2" ] || stop "!! [2/6] $FIN/$1 is not at $2 - STOP, nothing installed. Tell Claude."; done
+TOK=$("$SYSTEMCTL" show -p Environment "$SVC" 2>/dev/null | tr ' ' '\n' | sed -n 's/^FINANCE_CRON_TOKEN=//p')
+[ -n "$TOK" ] || [ -n "${DOOR_CMD:-}" ] || stop "!! [2/6] the finance service's cron token could not be read - nothing installed. Tell Claude."
 f0=$(hz); [ "$f0" = 200 ] || stop "!! [2/6] finance answers $f0 before the install - nothing installed"
 mkdir -p "$SCR/live" && \cp -p "$KDIR"/to/*.py "$SCR/live/" || stop "!! [2/6] could not lay out the walk folder"
 for f in to/lab_bhawna.py walk_s1329.py walk_s1311.py walk_s1304.py walk_s1291.py walk_s1293.py walk_s1295.py walk_s1297.py walk_s1301.py walk_s1302.py walk_s1303.py; do
