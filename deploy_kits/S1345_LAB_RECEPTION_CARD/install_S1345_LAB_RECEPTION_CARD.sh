@@ -6,8 +6,8 @@
 #                                                              counts; the module list v4: reception card, centre entry, DTH entry,
 #                                                              morning list, home bookings). Needs S1343 first.
 #   finance settings (never a login taken away): lab.balance.readers + shivani, alisha . lab.staff.logins + STAFF_ADD.txt's logins
-#  [3/6] walk_s1345 18/18 (the old file red) + every earlier lab walk on the new file. Run after 10:05 IST (two earlier walks
-#  check a night sample turning late at the lab's 10:00 morning time).
+#  [3/6] walk_s1345 18/18 (the old file red) + every earlier lab walk on the new file (walk_s1329 / walk_s1330: S1345 editions,
+#  W2 right at any hour -- the night sample is late only after the lab's 10:00 morning time). STAFF_ADD.txt empty: his word 05:06.
 #  One line (keeps running if the window closes; its output also in /root/deploy/S1345_install.log):
 #    cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s1345kit && \cp -rp /root/deploy/repo/deploy_kits/S1345_LAB_RECEPTION_CARD /tmp/s1345kit && : > /root/deploy/S1345_install.log && (setsid nohup bash /tmp/s1345kit/install_S1345_LAB_RECEPTION_CARD.sh >> /root/deploy/S1345_install.log 2>&1 &) ; sleep 2 ; tail -f /root/deploy/S1345_install.log
 # =============================================================================
@@ -47,9 +47,6 @@ md5sum -c SUMS.md5 >/dev/null 2>&1 || { say "!! [1/6] SUMS.md5 gate failed - kit
 for f in $FILES; do [ "$(m5 "$KDIR/to/$f")" = "$(to_of finance/$f)" ] || { say "!! [1/6] the kit's $f is not at its TO pin - nothing installed"; exit 1; }; done
 n_to=0; for f in $FILES; do [ "$(m5 "$FIN/$f")" = "$(to_of finance/$f)" ] && n_to=$((n_to+1)); done
 if [ "$n_to" = 1 ]; then say "$KIT: ALREADY INSTALLED."; exit 0; fi
-HM=$(TZ=Asia/Kolkata date +%H%M)
-if [ "${EARLY_OK:-0}" != 1 ] && [ "$((10#$HM))" -lt 1005 ]; then
-  say "$KIT: it is $(TZ=Asia/Kolkata date '+%H:%M IST') -- run this line again after 10:05 IST (two earlier walks check a night sample turning late at the lab's 10:00 morning time). Nothing installed."; exit 0; fi
 STAFF_ADD=$(tr -d ' \r\n' < "$KDIR/STAFF_ADD.txt" 2>/dev/null); [ -n "$STAFF_ADD" ] || STAFF_ADD="-"
 mkdir -p "$SCR" && chmod 700 "$SCR" || { say "!! cannot make $SCR - nothing installed"; exit 1; }
 if [ "${DRY:-0}" = 1 ]; then say "[1/6] DRY RUN: kit gates green; no lock"

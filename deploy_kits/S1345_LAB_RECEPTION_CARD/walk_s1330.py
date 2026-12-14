@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""walk_s1330.py -- S1330_LAB_CRIT_UNITS (NK Pathology, session 702, 14-Dec-2026): S1329's walk + W8 the critical units: Dr Bhawna's home feed, through the
+"""(S1345 edition, 15-Dec-2026: W2's night sample is late only after the lab's 10:00 morning time -- before 10:01 IST its real lateness must be 0, after it more than 0; the check was green only after 10:00.)
+walk_s1330.py -- S1330_LAB_CRIT_UNITS (NK Pathology, session 702, 14-Dec-2026): S1329's walk + W8 the critical units: Dr Bhawna's home feed, through the
 real Flask mount (lab_door.init) on a MADE-UP lab.db and finance.db (S1304's harness). B1 who may . B2 the JSON . B3
 Called . B4 the report check page . B5 Ask to correct -> the lab page -> Corrected . B6 the Portal home bar (hers only)
 . B7 Labmate's tables untouched. No server file, no real data.
@@ -291,7 +292,7 @@ def w2():
     j0 = gj(HOME)[1]
     setv("lab.carry.days", None)
     ok = (len(night) == 1 and night[0]["carried"] is True and
-          night[0]["due"] == "yday 21:40" and night[0]["late_min"] == 0 and night[0]["late_min_real"] > 0 and
+          night[0]["due"] == "yday 21:40" and night[0]["late_min"] == 0 and (night[0]["late_min_real"] > 0 if J.now() >= J.now().replace(hour=10, minute=1, second=0, microsecond=0) else night[0]["late_min_real"] == 0) and
           [r["name"] for r in j["pending_all"]].index("MADE UP NIGHT") < [r["name"] for r in j["pending_all"]].index("OLD ONE") and "MADE UP NIGHT PRINTED" not in names and "MADE UP FIVE DAYS" not in names and
           "MADE UP FIVE DAYS" in [r["name"] for r in long_all(j7)] and j0["counts"]["carried"] == 0 and
           e0 == e1)

@@ -1,9 +1,9 @@
 e4a1303edbc12052e64fa7561ca2c4dc  ./KIT_ID.txt
-c57de6154ff2135234273dbf7e97bdc2  ./README.md
+f33ca594981140599fba3e115244597b  ./README.md
 d41d8cd98f00b204e9800998ecf8427e  ./STAFF_ADD.txt
 5dca6367c544bc9783b26343f0b06d6f  ./TO_PINS.md5
 993b43e15002ea0b5b6d068ec2f988e6  ./agent/lab_agent.py
-c4a35f61ec87c7ca1172fa037db34e43  ./install_S1345_LAB_RECEPTION_CARD.sh
+76a45dd11eae77181ff67878a04df994  ./install_S1345_LAB_RECEPTION_CARD.sh
 4737dac173e8c11680bd49130f0e3164  ./settings_s1345.py
 77575517cdd0a9b07d58866dd7540f7b  ./to/lab_journey_web.py
 21f79f3001fcec4047d43c7e0dc336ca  ./undo_s1345.sh
@@ -18,8 +18,8 @@ ca999805c9bc810ba13ae8ae63b3d27a  ./walk_s1301.py
 82a06a5b99779ad61677797def702782  ./walk_s1311.py
 07b8474c4de7193f49866071ce7de244  ./walk_s1312.py
 fd100842286a30cb2b8193cee6bd8ebc  ./walk_s1317.py
-8a8ad2078ef111385ff473ccd98a8da5  ./walk_s1329.py
-55f3d7c686bacd34ae62ca2d4d8c083e  ./walk_s1330.py
+7c96a00f7f4e4892b0eb8e40b8b003d2  ./walk_s1329.py
+cb2772227075d1b46810d8e819fc40ab  ./walk_s1330.py
 d050218963e4dfbf2558fa601dfd242e  ./walk_s1334.py
 45f6f17f0be5eada77b21a8530aacbea  ./walk_s1336.py
 fe321485fdc7c05c3c4be54f3796b11d  ./walk_s1338.py
