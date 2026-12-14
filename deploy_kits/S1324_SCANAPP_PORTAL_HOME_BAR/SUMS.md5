@@ -1,0 +1,12 @@
+29a7460277a3d818aaa79c522aae782f  KIT_ID.txt
+f1a8e5657d023ed920675caa2de4eed1  TO_PINS.md5
+4312310c26505c439bef62f5d72b8605  README.md
+19850025d239f57a996dae53d9d50f28  live_s1324.py
+c9c4426379df2f4307fb78ff3f7d47bb  make_s1324.py
+3f48e3d4ae0a7d576891148b6fd30bac  mutate_s1324.py
+5a79b4d3a6dd2c228f14b4300da0c2d0  portal_bar.py
+609b488ff157abcb69841ea031182c57  scanapp_home.py
+b348a3250bdf1f93e50db53413bb8ed2  walk_s1324_app.py
+c10a6564c726c66f8dd1b52bff34d245  install_S1324_SCANAPP_PORTAL_HOME_BAR.sh
+7d003da0d1cc09fc426fa35f35a97fda  rehearse_s1324.sh
+0ea15cc137e1cf28df60ca1abb61981e  undo_s1324.sh
