@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S705 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, evening — the NK Pathology sections refreshed here (the balance ledger and the old-balances page live; the staff feed live; his 16:59 asks next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S707 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, night — the NK Pathology sections refreshed here (Payment received everywhere, Dr Bhawna's approvals, the day statement live; her alerts and Saran Hospital next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S705 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, evening — the NK Pathology sections refreshed here (the balance ledger and the old-balances page live; the staff feed live; his 16:59 asks next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S704 close** (the parent, Opus 5.5, full EOS), 14-Dec-2026, afternoon — the parent's sections refreshed here (the lab staff homes, the cash card, the Advances page live; Shavez's home FINAL); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S702 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, midday — the NK Pathology sections refreshed here (Dr Bhawna's lab tile live; the lab staff homes FINAL; the balance ledger next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S697 close** (the parent, Opus 5.5, full EOS), 14-Dec-2026, day — the parent's sections refreshed here (Dr Bhawna's own home, the tax paid guard, the audit alarms, the website picture live); the other projects' sections as their closes left them.
@@ -467,20 +468,27 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S705 close (14-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S707 close (14-Dec, night)
 
 1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **The DTH laptop:** switch it on once (by 16-Dec morning) — it updates itself and starts sending; Sukhveer's DTH off time sample needs it.
-3. **Tell Shavez:** clear the old balances by 21-Dec — `https://followup.dr-manoj.in/finance/lab/backlog`.
-4. **Coming for your FINAL (next session):** part payment with Dr Bhawna's approval; Saran Hospital (Dr Khanduja) as a centre with a monthly statement.
+2. **Tell Shavez:** clear the old balances by 21-Dec — `https://followup.dr-manoj.in/finance/lab/backlog` (Payment received now on each bill).
+3. **Tell reception:** at closing press "Day statement — print A4" on the Balance tab; the print goes to Dr Bhawna.
+4. **Coming for your FINAL (session 708):** Dr Bhawna's alerts (OK / Change / Retest, phone); Saran Hospital (Dr Khanduja) as a centre with a month statement.
 5. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC.
 6. **Packages and MKA sets / your rates page, when convenient:** `https://followup.dr-manoj.in/finance/lab/masters?tab=packages`.
 7. **Labmate:** their reply on the 13 log codes · the authority-checklist screenshot · the engineer's list.
 8. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S705 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S707 close
 
-Session 707: the backlog page fast (F-2179) → part payment (D1428a) → Saran Hospital as a centre + statement (F-2181, mock-up first) → Dr Bhawna's OK / Change / Retest and the phone alerts → NK_MODULES agreed with the parent (D1428c) → the DTH laptop → kits 10 · 11.
+Session 708: Dr Bhawna's alerts + OK / Change / Retest + phone push (mock-up first) → Saran Hospital centre + month statement (F-2181, mock-up first) → the old-balances page's cold first load → the DTH laptop's feed confirmed → kits 10 · 11.
+
+## ✅ DONE AT THE S707 CLOSE — 14-Dec-2026 (the NK Pathology project)
+
+- **NK consolidated** — one map of everything the lab has; the parent has NK's module list and has started Shivani's home.
+- **The old-balances page is fast and in English** (taps in place; ~1 s a load), with Payment received on every open bill.
+- **Payment received everywhere** — cash + UPI, the date it was paid, who paid; part payments wait for Dr Bhawna's one-tap approval.
+- **The day statement** — A4 black and white at closing, previous balances received at the bottom; the sugar list on screen.
 
 ## ✅ DONE AT THE S705 CLOSE — 14-Dec-2026 (the NK Pathology project)
 
