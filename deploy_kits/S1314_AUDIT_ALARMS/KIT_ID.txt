@@ -1,0 +1,5 @@
+S1314_AUDIT_ALARMS
+session S697 (the parent), 14-Dec-2026, 07:4x IST
+the owner, 07:3x IST: "Yes, build now" -- the weekly audit's three alarms (AUDIT_RUN_2026-12-14_slice1: AF-47, AF-19, AF-16)
+board _numbers v4112 -> v4113 (kit S1314)
+/root/finance/freshness_legs.json 330f943d -> 1af9d5a5 (+2 legs) . /root/wa/clinic_health_report.py 648608c8 -> 4500a538 (+ BACKUP COPIES line) . /root/wa/wa_inbox/inbox.db + view msgs_inbound; backups .bak_S1314_<from8>; undo: bash install_S1314_AUDIT_ALARMS.sh --undo
