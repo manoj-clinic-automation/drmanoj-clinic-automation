@@ -1,0 +1,11 @@
+# S1341_LAB_FAST_MODULES — NK Pathology, session 707, 14-Dec-2026
+
+F-2179 (his 16:59: every tap on the old-balances page took long) + the module list (D1428c; his 17:28 / 18:19: consolidate, then build, then tell the parent NK's modules so the two projects talk without message rounds).
+
+| file | from | to |
+|---|---|---|
+| `/root/finance/lab_journey_web.py` | ca44beff (S1338) | 9323f660 — `/finance/lab/backlog`: each tap answers IN PLACE (the row's decision + 'बदलें' the same day, the count and the bar move; 'नहीं दी' / 'दी थी' swaps its cell) — no reload; the page's HTML otherwise byte-equal (walk F2). `GET /finance/lab/api/modules` — NK's module list: id · what · door · page · who · for_you · state live/coming · version 1. |
+| `/root/finance/lab_journey.py` | e4e74ac2 (S1336) | 316a5c42 — `backlog()` reads the 7 days before the cut from a per-day list kept in memory until that day changes (its bills, Labmate's prints, its samples, matches, events) or 10 minutes pass. Measured before, from his login 18:2x: 7.2 s / 3.9 s a load. |
+| `/root/finance/lab_door.py` | 703205fd (S1322) | bc784a18 — dead pieces out (S1312's `_apply_now` / `_w_finish`, the original heartbeat body with S1317's swap folded into it, `read_beat` + `health_row` never wired). Behaviour unchanged: walk_s1312 8/8 and walk_s1317 7/7 on the new file; drift reset by S707's whole read. |
+
+Walk `walk_s1341` 9/9 (the old files 2/9): F1 page ids + script · F2 the page equals the old one · F3 7 days built once then from memory · F4 a 'kept' tap rebuilds only its day and shows · F5 a late Labmate print shows · F6 who sees which module · F7 every door the list names answers · F8 lab_door's dead pieces gone, every page module mounted · F9 Labmate's tables untouched. Earlier walks green on the new files: S1338 · S1336 · S1334 · S1330 · S1329 · S1311 · S1304 · S1291 · S1293 · S1295 · S1297 · S1301 · S1302 · S1303 · S1312 · S1317 (walk_s1308 is 4/6 on the old files too — it needs its cron helper, not in this kit; left out as S1338 did). The in-place script was also run in his browser on the real page's rows with a fake save (nothing written): count 15 → 16 / 29, bar moves, a change does not count twice, kept ↔ given swaps.
