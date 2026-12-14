@@ -4,6 +4,7 @@
 #   /root/finance/lab_journey_web.py  ca44beff -> TO   (the old-balances page answers each tap in place; GET /finance/lab/api/modules)
 #   /root/finance/lab_journey.py      e4e74ac2 -> TO   (the 7 days before the cut kept in memory until that day changes)
 #   /root/finance/lab_door.py         703205fd -> TO   (dead pieces out -- behaviour unchanged; the S1312/S1317 walks prove the door)
+#  S1341 re-placed 18:4x: the walk folder also takes /root/labdata/lab_reader.py (walk_s1312/s1317 need it), as S1322's did.
 #  [3/6] walk_s1341 9/9 (the old files red) + every earlier lab walk on the new files.
 #  One line (keeps running if the window closes; its output also in /root/deploy/S1341_install.log):
 #    cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s1341kit && \cp -rp /root/deploy/repo/deploy_kits/S1341_LAB_FAST_MODULES /tmp/s1341kit && : > /root/deploy/S1341_install.log && (setsid nohup bash /tmp/s1341kit/install_S1341_LAB_FAST_MODULES.sh >> /root/deploy/S1341_install.log 2>&1 &) ; sleep 2 ; tail -f /root/deploy/S1341_install.log
@@ -11,11 +12,11 @@
 set -u
 KIT="S1341_LAB_FAST_MODULES"
 KDIR="$(cd "$(dirname "$0")" && pwd)"
-FIN="${FIN:-/root/finance}"; FPY="${FPY:-/usr/bin/python3}"
+FIN="${FIN:-/root/finance}"; LAB="${LAB:-/root/labdata}"; FPY="${FPY:-/usr/bin/python3}"
 LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; SYSTEMCTL="${SYSTEMCTL:-systemctl}"; SVC="${SVC:-clinic-finance}"
 FILES="lab_door.py lab_journey.py lab_journey_web.py"
 FROM_lab_door="703205fd"; FROM_lab_journey="e4e74ac2"; FROM_lab_journey_web="ca44beff"
-B_PIN="b0d604b6"; C_PIN="7e360819"; M_PIN="c56a5a6e"
+B_PIN="b0d604b6"; C_PIN="7e360819"; M_PIN="c56a5a6e"; R_PIN="f62a924a"
 WALK_MIN="${WALK_MIN:-9}"
 STAMP="$(date +%Y%m%d_%H%M%S)"; SCR="${TMPW:-/tmp}/s1341_inst_$STAMP"; TOOK_LOCK=0; PLACING=0; T0=$(date +%s)
 m5() { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
@@ -53,14 +54,15 @@ for f in $FILES; do
   [ "$(m5 "$KDIR/was/$f")" = "$(m5 "$FIN/$f")" ] || stop "!! [2/6] the kit's was/$f is not the live file - nothing installed"; done
 for p in "lab_bhawna.py $B_PIN" "lab_collect.py $C_PIN" "lab_masters_page.py $M_PIN"; do set -- $p
   [ "$(m5 "$FIN/$1" | cut -c1-8)" = "$2" ] || stop "!! [2/6] $FIN/$1 is not at $2 - STOP, nothing installed. Tell Claude."; done
+[ "$(m5 "$LAB/lab_reader.py" | cut -c1-8)" = "$R_PIN" ] || stop "!! [2/6] $LAB/lab_reader.py is not at $R_PIN (S1317) - STOP, nothing installed. Tell Claude."
 TOK=$("$SYSTEMCTL" show -p Environment "$SVC" 2>/dev/null | tr ' ' '\n' | sed -n 's/^FINANCE_CRON_TOKEN=//p')
 [ -n "$TOK" ] || [ -n "${DOOR_CMD:-}" ] || stop "!! [2/6] the finance service's cron token could not be read - nothing installed. Tell Claude."
 f0=$(hz); [ "$f0" = 200 ] || stop "!! [2/6] finance answers $f0 before the install - nothing installed"
-mkdir -p "$SCR/live" && \cp -p "$FIN"/lab_*.py "$SCR/live/" && \cp -p "$KDIR"/to/*.py "$SCR/live/" || stop "!! [2/6] could not lay out the walk folder"
+mkdir -p "$SCR/live" && \cp -p "$FIN"/lab_*.py "$SCR/live/" && \cp -p "$LAB/lab_reader.py" "$SCR/live/" && \cp -p "$KDIR"/to/*.py "$SCR/live/" || stop "!! [2/6] could not lay out the walk folder"
 EARLIER="walk_s1338 walk_s1336 walk_s1334 walk_s1330 walk_s1329 walk_s1311 walk_s1304 walk_s1291 walk_s1293 walk_s1295 walk_s1297 walk_s1301 walk_s1302 walk_s1303 walk_s1312 walk_s1317"
 for f in to/lab_door.py to/lab_journey.py to/lab_journey_web.py agent/lab_agent.py walk_s1341.py $(for w in $EARLIER; do echo $w.py; done); do
   PYTHONPYCACHEPREFIX="$SCR/pyc" "$FPY" -W ignore -m py_compile "$KDIR/$f" || stop "!! [2/6] $f does not compile - nothing installed"; done
-say "[2/6] lab_door $FROM_lab_door . lab_journey $FROM_lab_journey . lab_journey_web $FROM_lab_journey_web; lab_bhawna $B_PIN . lab_collect $C_PIN . lab_masters_page $M_PIN; finance $f0; the kit compiles"
+say "[2/6] lab_door $FROM_lab_door . lab_journey $FROM_lab_journey . lab_journey_web $FROM_lab_journey_web; lab_bhawna $B_PIN . lab_collect $C_PIN . lab_masters_page $M_PIN . lab_reader $R_PIN (/root/labdata); finance $f0; the kit compiles"
 W1=$(walk walk_s1341 "$KDIR/to" "$FIN"); R1=$(echo "$W1" | tail -1)
 case "$R1" in "WALK "*) a=${R1#WALK }; [ "${a%/*}" = "${a#*/}" ] && [ "${a%/*}" -ge "$WALK_MIN" ] || { echo "$W1" | grep -E "^RED" | head -8 | cut -c1-260; stop "!! [3/6] the walk: $R1 - nothing installed"; };;
   *) echo "$W1" | tail -4 | cut -c1-220; stop "!! [3/6] the walk did not finish: $R1 - nothing installed";; esac

@@ -2,7 +2,7 @@ ae481a443a22dcbe2e965068b2829413  KIT_ID.txt
 740779efebcfa3c6fa5f52d40b6a3a53  README.md
 1211b637fadb8076423dd3cdaa85ce79  TO_PINS.md5
 993b43e15002ea0b5b6d068ec2f988e6  agent/lab_agent.py
-8391df6449a61148a50a748b182419c8  install_S1341_LAB_FAST_MODULES.sh
+75d8acdbc235467f3bd1e70f79b6350c  install_S1341_LAB_FAST_MODULES.sh
 bc784a18e38d13b0696232a53732ce8f  to/lab_door.py
 316a5c42af8a9b1a0a7e3735efe615fc  to/lab_journey.py
 9323f6600c334d0d3e4c8c5d9c59a862  to/lab_journey_web.py
