@@ -1,0 +1,12 @@
+# START HERE — SESSION 701 — written at the S699 close (the NK Pathology chat), 14-Dec-2026
+
+**Project: NK PATHOLOGY (the lab's chat).** Open in a fresh chat in this project, linked to manojz. Model: his choice (Opus for a build).
+
+1. **The open:** `deploy_kits/KB_canon_all/OPEN_ROUTINE_v1_1.md` — connections; **session 701 is RESERVED for the NK Pathology chat** (take it on `board/_numbers` by a pinned write as the first act). First line of every reply: **NK PATHOLOGY chat · S701**. Never run `git` in the device shell (read `.git` refs as files).
+2. **Pins to confirm in the 15-Dec bundle** (the bundle carries `lab_masters_page.py`; it does not carry `lab_journey*.py` — read those from the newest kit's `to/`): `lab_masters_page.py` c56a5a6e (S1301) · `lab_journey_web.py` b1cb7646 (S1302) · `lab_journey.py` b927a5bf (S1303) · `lab_door.py` e4bd4209 · `lab_staff.py` 3d70754b · `lab_reception.py` 843257c6 · `lab_discharge.py` 7b1c5a63; `lab_reader.py` e3a5c74d BLIND. The newest bytes: `deploy_kits/S1301_LAB_MKA_FROM_LABMATE/to/`, `S1302_LAB_ESTIMATE_BOOK/to/`, `S1303_LAB_TAT_SOURCES/to/`.
+3. **Read first:** the Runbook **§2N**, the Book **v5** §1, `S691_NK_JOURNEY_BUILD_PLAN_v1.md` §2 (kits 7–11).
+4. **The work:** his word. On the list (Runbook §2N): kits 7 · 9 · 8 (home collection — `lab_booking` rows with slot 'home' are its first input; the centre staff; the DTH lab staff), then 10 · 11; alongside the DTH server door, the 2-minute push, the inquiry log. The packages and MKA sets to verify are HIS, on the page — do not tap them.
+5. **Every kit:** offline → `py_compile` → walk on a made-up root in the live shape (bills with Labmate's group headers, subgroups and members — F-2157) with a control that goes red → the earlier walks green on the new files (S1291, S1293, S1295, the S1302 copy of S1297, S1301, S1302, S1303) → rehearsal → his publish + one server line → **read the page from his login** (whoami first). A walk that calls a tool beyond Python has a no-tool road (F-2160); a made-up phone number is built at run time (the number gate). Kit numbers from `board/_numbers` before each scratch folder.
+6. **Rules:** install 1's switch stays OFF until his word; the Lab tile grants are the parent's; no patient-bearing file through the cloud workspace; Labmate never written; staff screens Hindi with English field names, his and Dr Bhawna's pages English; ask him only what he can see.
+
+*Written at the S699 close, 14-Dec-2026 ~02:3x IST.*

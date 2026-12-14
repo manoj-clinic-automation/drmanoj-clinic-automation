@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S696 close** (the Scan App chat), 14-Dec-2026, night — the Scan App sections refreshed here (all three Nagar Nigam properties paid; the e-NagarSewa receipt); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S699 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, after midnight — the NK Pathology sections refreshed here (the packages screen live; the MKA sets from Labmate; "बुक करें"; the SRL marks); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S696 close** (the Scan App chat), 14-Dec-2026, night — the Scan App sections refreshed here (all three Nagar Nigam properties paid; the e-NagarSewa receipt); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S698 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, after midnight — the NK Pathology sections refreshed here (the Estimate screen live; the 113 one-source rates to verify; any discount; session 699 builds the packages screen on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S694 close** (the NK Pathology chat, Opus 5.5, full EOS), 13-Dec-2026, night — the NK Pathology sections refreshed here (the SRL section fixed, the rates page live, the outsource list met to Labmate; session 698 builds the Estimate on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S695 close** (the parent, Opus 5.5, full EOS), 13-Dec-2026, night — the parent's sections refreshed here (the e-Pay Tax link on the income tax page live); the other projects' sections as their closes left them.
@@ -460,21 +461,27 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S698 close (14-Dec, after midnight)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S699 close (14-Dec, after midnight)
 
 1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Your rates page, when convenient:** print "the list to verify" (113 rates only Labmate has), check it against your rate list, then tap or type each — or the one-tap button once all are right; plus the 6 rows left and "Keep this" for LFT, KFT, WIDAL and GBP — `https://followup.dr-manoj.in/finance/lab/masters?tab=rates&show=left`.
-3. **The MKA sets:** filled from your 2024 camp sheet (RAM 1,300 · A 1 1,700 · PP3 4,400 · A1 plus 3,200 · VBHP 4,550) — change any on the Packages tab.
-4. **Session 699 (Opus):** say "start" in a fresh NK chat — it builds the packages screen.
-5. **Install 1:** say **"live"** when you want staff on the new lab pages (Samples · Reports · Estimate · the lab list · the desk).
-6. **When kits 7–9 come:** who at DTH and the collection centres gets a login; the collectors' names.
-7. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC, and your word for the agent job.
-8. **Labmate:** their reply on the 13 log codes · a screenshot of Labmate's authority checklist, when convenient.
-9. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
+2. **Packages and MKA sets, when convenient:** one tap ✓ each if right (40 packages; 12 sets — the five from the 2024 camp sheet and eight from Labmate), or open to change — `https://followup.dr-manoj.in/finance/lab/masters?tab=packages`.
+3. **Your rates page:** the rates only one source carries (print "the list to verify", then tap / type / the one-tap button) and "Keep this" for LFT, KFT, WIDAL and GBP — `https://followup.dr-manoj.in/finance/lab/masters?tab=rates&show=left`.
+4. **Install 1:** say **"live"** when you want staff on the new lab pages (Samples with आने वाले · Reports · Estimate with बुक करें · the lab list · the desk).
+5. **When kits 7–9 come:** who at DTH and the collection centres gets a login; the collectors' names.
+6. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC, and your word for the agent job.
+7. **Labmate:** their reply on the 13 log codes · a screenshot of Labmate's authority checklist · the engineer's list (Outputs tab) when he next comes.
+8. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S698 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S699 close
 
-Session 699: the packages / MKA screen (each NK package ✓ / change; Labmate's 12 MKA profiles beside the five sets; add a package or a set) → kit 6b (बुक करें → Samples pre-filled, आने वाले) → kits 7 · 9 · 8 → 10 · 11 → alongside: F-2158 (one line), the DTH server door, the 2-minute push + monitor, the parent's and the Scan App's door asks, phone alerts for Dr Bhawna.
+Session 701: confirm the three pins in the 15-Dec bundle → his word → kits 7 · 9 · 8 (home collection first — the booking's home rows) → 10 · 11 → alongside: the DTH server door, the 2-minute push + monitor, the inquiry log, the parent's and the Scan App's door asks, phone alerts for Dr Bhawna.
+
+## ✅ DONE AT THE S699 CLOSE — 14-Dec-2026 (the NK Pathology project)
+
+- **The packages screen** (01:3x): every package with group, price in force and the website's; ✓ Correct / Master right / Website right; change; add a package.
+- **MKA sets from Labmate** (01:58): A1 plus ₹3,200 beside Labmate's A-1 +; BHP and VBHP apart; PP1, PP2 and six more from Labmate to verify; add a set.
+- **"बुक करें"** (02:13): the Estimate opens the Samples card filled; later days under "आने वाले".
+- **SRL report times** (02:20): the outsource list's SRL tests marked (44).
 
 ## ✅ DONE AT THE S698 CLOSE — 14-Dec-2026 (the NK Pathology project)
 
