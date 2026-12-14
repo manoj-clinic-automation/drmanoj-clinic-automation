@@ -1,0 +1,5 @@
+S1326_BHAWNA_NO_CKBAR
+session S697 (the parent), 14-Dec-2026, 10:1x IST
+his 'yes' 10:07 IST: the red 'Check karein: 118' bar on Dr Bhawna's pages should not be there
+board _numbers v4142 -> v4143 (kit S1326)
+/root/finance/bhawna_home.py beba7fce -> TO; backup .bak_S1326_beba7fce; undo: bash install_S1326_BHAWNA_NO_CKBAR.sh --undo
