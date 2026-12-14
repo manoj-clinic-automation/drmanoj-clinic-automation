@@ -1,0 +1,12 @@
+1dcedad439df538f946ccf77ef1995ce  install_S1328_CASH_CARD.sh
+10f65f9aa6ee6483d38074f623be9968  undo_s1328.sh
+485fd1ad8ac955ea488238ff2a473eee  walk_s1328.py
+f946013db71156bf71441733f99c6463  mutate_s1328.py
+448652f919c5788aad473d44e84d2c3b  KIT_ID.txt
+323832bf398d8bc75f7fbf386b06a0ba  TO_PINS.md5
+6ef85f7bc617c4ced5b8ab7e16865e9c  FROM_PINS.md5
+cfceaf8af66c88c3723af7c7c9f1138e  README.md
+f6a51dc1be45b263d1982afbe7f9ee61  to/darpan_kal.py
+51d431152799d3a5303d42ce3e5975ba  to/darpan_kal.html
+3d90ca1d0ce821485be04f0246b6dcf0  to/darpan_cash_card.js
+7b6fd0f4e407c267ceb61df865a8e1c1  to/darpan_cash_card.html

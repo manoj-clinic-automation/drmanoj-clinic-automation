@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanjeevni cash</title>
+<!-- S1328_CASH_CARD: the card alone, for his console and Dr Bhawna's home to embed (same origin). -->
+<style>body{margin:0;padding:0 4px;background:transparent;font:15px/1.45 system-ui,sans-serif}</style></head>
+<body><div id="card"></div>
+<script src="/finance/darpan/kal/cash_card.js"></script>
+<script>
+(function(){var box=document.getElementById("card");
+ function tell(){try{if(window.parent&&window.parent!==window)window.parent.postMessage({kind:"s1328_height",h:document.body.scrollHeight},location.origin);}catch(e){}}
+ function go(){S1328.mount(box,{onSaved:function(){go();}}).then(tell);}
+ try{new ResizeObserver(tell).observe(document.body);}catch(e){}
+ go();})();
+</script></body></html>
