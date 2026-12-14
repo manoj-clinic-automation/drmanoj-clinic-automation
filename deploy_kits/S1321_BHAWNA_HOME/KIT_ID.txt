@@ -1,0 +1,5 @@
+S1321_BHAWNA_HOME
+session S697 (the parent), 14-Dec-2026, 09:4x IST
+his FINAL 09:28 IST on mock-up M2RCeCApPEmLUaUe96GUxZ rev 6 (Dr Bhawna's portal home), PROCEED 09:34
+board _numbers v4129 -> v4130 (kit S1321)
+NEW /root/finance/bhawna_home.py; finance_app.py 21bfc135 -> TO; portal.py cde93b06 -> TO; backups .bak_S1321_*; undo: bash install_S1321_BHAWNA_HOME.sh --undo
