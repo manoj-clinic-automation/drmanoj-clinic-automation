@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S702 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, midday — the NK Pathology sections refreshed here (Dr Bhawna's lab tile live; the lab staff homes FINAL; the balance ledger next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S704 close** (the parent, Opus 5.5, full EOS), 14-Dec-2026, afternoon — the parent's sections refreshed here (the lab staff homes, the cash card, the Advances page live; Shavez's home FINAL); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S702 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, midday — the NK Pathology sections refreshed here (Dr Bhawna's lab tile live; the lab staff homes FINAL; the balance ledger next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S697 close** (the parent, Opus 5.5, full EOS), 14-Dec-2026, day — the parent's sections refreshed here (Dr Bhawna's own home, the tax paid guard, the audit alarms, the website picture live); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S687 close** (the Sanjeevni chat), 14-Dec-2026, noon — the Sanjeevni sections refreshed here (Amir's pages fast, sales settled, Dr Bhawna's Kal ka hisaab, one cash card; session 703 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S701 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, morning — the NK Pathology sections refreshed here (the lab journey live with the Lab tile; the 2-minute update; the DTH laptop apart; Dr Bhawna's feed); the other projects' sections as their closes left them.
@@ -1072,7 +1073,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S697 close (14-Dec, day)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S704 close (14-Dec, afternoon)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1092,7 +1093,7 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a94 · THE LAB STAFF HOMES — YOUR FINAL ON THE NK CHAT'S MOCK-UP.** Sukhveer and Ranjit first (then Surender and Sandeep, then Alisha and Shivani). The NK Pathology chat is refining what they enter and where, on the same canvas; after your FINAL the parent builds their home screens.
+**1a95 · ALISHA'S AND SHIVANI'S SCREENS — YOUR REVIEW AFTER SHAVEZ IS BUILT.** Their mock-ups (phone, with today's tiles beside them) are on the same canvas; the same review as Shavez's, then your FINAL, then the parent builds.
 
 ```
 https://claude.ai/artifact/M2RCeCApPEmLUaUe96GUxZ
@@ -1407,6 +1408,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S704 CLOSE — 14-Dec-2026 (the parent, Opus 5.5)
+
+- **Sanjeevni's cash card** on Dr Bhawna's home and on your console (your "yes" 13:52).
+- **Sukhveer's and Ranjit's homes** live (attendance, lab buttons; the lab lists come when NK Pathology finishes its part). Item 1a94 done.
+- **The Advances page** — one person at a time, Loan A / Loan B, the next salary's cut in one line (your FINAL 15:03); Darpan's Rs 20,000 of 14-Dec from January.
+- **Shavez's home** — your FINAL 16:40 on the laptop and mobile screens; built in session 706.
 
 ## ✅ DONE AT THE S697 CLOSE — 14-Dec-2026 (the parent, Opus 5.5)
 
