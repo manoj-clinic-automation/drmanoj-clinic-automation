@@ -1,0 +1,5 @@
+S1337_ADVANCES_SKIP_WORDS
+session S704 (the parent), 14-Dec-2026, 15:2x IST
+his "do it now" 15:15: the Advances page reads "Skipped: April (old book)" for a skip from before this ledger
+board _numbers v4185 -> v4186 (kit S1337)
+/root/ledger_advances.py fa74af9d -> TO; backup .bak_S1337_fa74af9d; undo: --undo
