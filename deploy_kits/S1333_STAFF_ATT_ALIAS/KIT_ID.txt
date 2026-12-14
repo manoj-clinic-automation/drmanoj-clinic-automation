@@ -1,0 +1,5 @@
+S1333_STAFF_ATT_ALIAS
+session S704 (the parent), 14-Dec-2026, 14:3x IST
+found at S1332 read-back: the attendance machine spells Ranjit as Ranjeet, so his Meri attendance read not matched
+board _numbers v4176 -> v4177 (kit S1333)
+/root/finance/staff_home.py 882b5dc1 -> TO; backup .bak_S1333_882b5dc1; undo: --undo
