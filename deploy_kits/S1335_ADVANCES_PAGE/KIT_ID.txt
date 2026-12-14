@@ -1,0 +1,5 @@
+S1335_ADVANCES_PAGE
+session S704 (the parent), 14-Dec-2026, 15:1x IST
+his FINAL 15:03 IST on mock-up 7wQcypNMGtY7ri5oDXY4Cm (Staff Ledger, Advances page)
+board _numbers v4182 -> v4183 (kit S1335)
+NEW /root/ledger_advances.py . /root/staff_ledger.py 864e99aa -> TO; backup .bak_S1335_864e99aa; undo: --undo; off: /root/staff_ledger/_off_S1335
