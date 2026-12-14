@@ -1,0 +1,5 @@
+S1307_WEBSITE_WA_BRAND_IMG
+session S697 (the parent), 14-Dec-2026, 06:3x IST
+the owner, 06:07 IST: "the website one, do it" -- the website's WhatsApp chat widget shows its brand picture from drmanojagarwal.in (not renewed, D422); one must-use plugin file shows the same picture from drmanojagarwal.com
+board _numbers v4100 -> v4101 (kit S1307)
+places /home/drmanojagarwal.com/public_html/wp-content/mu-plugins/s1307-wa-brand-img.php (owner as wp-content, 644); undo: bash install_S1307_WEBSITE_WA_BRAND_IMG.sh --undo
