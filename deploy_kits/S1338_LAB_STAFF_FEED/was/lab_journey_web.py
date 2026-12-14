@@ -1,0 +1,2139 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""lab_journey_web.py -- the pages of install 1 of the NK lab journey (NK Pathology, session 692, 13-Dec-2026).
+NK PATHOLOGY'S FILE. Three kits, one install (A-D265), drawn from the owner's mock-up v6 (46e4jNkwzZgwp2d2vVcKPW):
+
+  S1282_LAB_JOURNEY_RECEPTION  /finance/lab/r            Samples: Lab / Centre | DTH (OPD . IPD paid . Ayushman . TPA),
+                                                          Lab No. suggested, the slip's origin on screen, cash + UPI +
+                                                          balance, Urgent with an indicative time; every row the report's
+                                                          status; "सही करें"
+                               /finance/lab/r/reports    Reports: hand-over by name, balance rules, staff accounts
+                               /finance/lab/r/books      Slip books: first number -> the app names the book; find a slip
+  S1283_LAB_JOURNEY_LAB        /finance/lab/pending      the lab's list by due time; छपी नहीं / छपी ✓; OK / Not OK;
+                                                          the report tab: "रिसेप्शन को दी" (+ PS)
+  S1284_LAB_JOURNEY_DESK       /finance/lab/desk         Dr Bhawna's desk & alerts, the timeline, sign (optional)
+                               /finance/lab/desk/ps      the pre-signed sheets: in hand, Issue at 20, spoilt to approve
+                               /finance/lab/check        the owner's check (replaces /finance/lab/slips)
+                               POST /finance/lab/j/api   every tap (JSON only)
+
+THE SWITCH: the finance setting lab.journey.on. While it is not 1 only the owner opens these pages (a preview) and the
+old pages stand exactly as before. While it is 1: /finance/lab/aaya -> /finance/lab/r, /finance/lab/slips ->
+/finance/lab/check, and the Lab tile's /finance/lab/subah sends a reception login to /finance/lab/r and Dr Bhawna to
+the desk, and shows the lab staff the tab bar (सुबह की लिस्ट · पेंडिंग · रिपोर्ट · डिस्चार्ज).
+Logins: reception = lab.reception.logins (default shivani,alisha,shavez); the lab = lab.staff.logins while lab.staff.on
+= 1 (lab_staff.is_staff); the desk = lab.desk.logins (default lab.masters.logins, else bhawna); the owner always.
+Staff screens Hindi with English field names; patient names as Labmate has them (English); the owner's and Dr
+Bhawna's pages English. All data through lab_journey.py; Labmate never written.
+"""
+import datetime as dt
+import json
+import os
+import sys
+
+from flask import Response, jsonify, request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import lab_journey as J                                                    # noqa: E402
+import lab_staff as LS                                                     # noqa: E402
+
+KIT = "S1282_S1283_S1284_LAB_JOURNEY_PAGES"   # + S1334 the balance ledger pages + S1336 the backlog page (at the end)
+R = "/finance/lab/r"
+LAB = "/finance/lab/pending"
+DESK = "/finance/lab/desk"
+CHECK = "/finance/lab/check"
+API = "/finance/lab/j/api"
+URGENT_CHIPS = (("CBC", 2), ("LFT", 3), ("KFT", 3), ("Lipid", 3), ("HbA1c", 3), ("TSH", 4), ("Culture", 48))
+
+
+# ------------------------------------------------------------------------------------------------- mounting
+def attach(bp, fin_db_getter):
+    """Called by lab_door.py at import time, after lab_staff / lab_reception have put their routes on bp."""
+    if LS._fin_db is None:
+        LS._fin_db = fin_db_getter
+    bp.add_url_rule(R, "s1282_samples", samples_page)
+    bp.add_url_rule(R + "/reports", "s1282_reports", reports_page)
+    bp.add_url_rule(R + "/books", "s1282_books", books_page)
+    bp.add_url_rule(LAB, "s1283_pending", lab_page)
+    bp.add_url_rule(DESK, "s1284_desk", desk_page)
+    bp.add_url_rule(DESK + "/ps", "s1284_ps", ps_page)
+    bp.add_url_rule(CHECK, "s1284_check", check_page)
+    bp.add_url_rule(API, "s1282_api", api, methods=["POST"])
+    bp.record(_wrap_old)
+    return bp
+
+
+def _wrap_old(state):
+    """While lab.journey.on = 1: the old reception and check pages lead to the new ones; the morning list gains the tab
+    bar. While it is not 1 they are exactly as before."""
+    vf = state.app.view_functions
+    for ep, fn in list(vf.items()):
+        tail = ep.rsplit(".", 1)[-1]
+        if tail == "s1208_aaya":
+            vf[ep] = _redirect_when_on(fn, R)
+        elif tail == "s1208_slips":
+            vf[ep] = _redirect_when_on(fn, CHECK)
+        elif tail == "s1198_subah":
+            vf[ep] = _subah_when_on(fn)
+
+
+def _redirect_when_on(fn, to):
+    def w(*a, **k):
+        if on():
+            return Response("", 302, {"Location": to})
+        return fn(*a, **k)
+    w.__name__ = getattr(fn, "__name__", "w")
+    return w
+
+
+OLD_AAYA_BTN = ("<section><a class='big dark' href='/finance/lab/aaya'>सैंपल आया — स्लिप नं. + लैब नं. ›</a>"
+                "</section>")
+
+
+def _subah_when_on(fn):
+    def w(*a, **k):
+        if not on() or request.args.get("batch"):
+            return fn(*a, **k)
+        u = LS.user()
+        if not LS.is_owner(u) and not LS.is_staff(u):
+            if u in rec_logins():
+                return Response("", 302, {"Location": R})
+            if u in desk_logins():
+                return Response("", 302, {"Location": DESK})
+        r = fn(*a, **k)
+        try:
+            if r.status_code == 200 and LS.is_staff(u):
+                h = r.get_data(as_text=True).replace(OLD_AAYA_BTN, "", 1)
+                h = h.replace("<div class='bd'>", lab_tabs("subah") + "<div class='bd'>", 1)
+                h = h.replace("</style>", CSS + "</style>", 1)
+                r.set_data(h)
+        except Exception:                                                  # noqa: BLE001
+            pass
+        return r
+    w.__name__ = getattr(fn, "__name__", "w")
+    return w
+
+
+# ---------------------------------------------------------------------------------------------------- who may
+def on():
+    return str(LS.setting("lab.journey.on", "0")).strip() == "1"
+
+
+def _set(key, default):
+    v = LS.setting(key, "") or default
+    return set(w.strip().lower() for w in (v or "").split(",") if w.strip())
+
+
+def rec_logins():
+    return _set("lab.reception.logins", "shivani,alisha,shavez")
+
+
+def desk_logins():
+    return _set("lab.desk.logins", LS.setting("lab.masters.logins", "") or "bhawna")
+
+
+def may_rec(u):
+    return LS.is_owner(u) or (on() and bool(u) and u in rec_logins())
+
+
+def may_lab(u):
+    return LS.is_owner(u) or (on() and LS.is_staff(u))
+
+
+def may_desk(u):
+    return LS.is_owner(u) or (on() and bool(u) and u in desk_logins())
+
+
+def display(u):
+    return (u or "").capitalize()
+
+
+# ------------------------------------------------------------------------------------------------------ shell
+CSS = (".tabs{display:flex;gap:4px;padding:8px 10px 0;background:#f4f6f8}.tabs a,.tabs span{flex:1;text-align:center;"
+       "padding:9px 4px;border-radius:9px 9px 0 0;background:#e3e8ec;text-decoration:none;color:#1b2430;font-weight:600;"
+       "font-size:14px}.tabs a.on{background:#0B5F5F;color:#fff}.tabs span.off{color:#9aa5ae;background:#eef1f3}"
+       ".seg{display:flex;gap:6px}.seg a{flex:1;text-align:center;padding:9px;border-radius:9px;border:2px solid #0B5F5F;"
+       "color:#0B5F5F;text-decoration:none;font-weight:700}.seg a.on{background:#0B5F5F;color:#fff}"
+       ".tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tiles a{text-align:center;padding:10px 2px;"
+       "border-radius:9px;border:1px solid #c9d2da;background:#fff;text-decoration:none;color:#1b2430;font-weight:600;"
+       "font-size:14px}.tiles a.on{border:2px solid #0B5F5F;background:#e8f3f3;color:#0B5F5F}"
+       ".lbl{font-size:13px;color:#56636f;font-weight:600}.hint{font-size:12px;color:#56636f}"
+       ".org{font-size:13px;color:#0B5F5F;font-weight:600;min-height:18px}.org.bad{color:#a12626}"
+       ".chip{border-radius:10px;padding:2px 8px;font-size:13px;font-weight:700;display:inline-block;white-space:nowrap}"
+       ".c-lab{background:#f1ece4;color:#7a5a2e}.c-late{background:#fdeeee;color:#a12626}.c-printed{background:#fff4dc;"
+       "color:#8a5a00}.c-at_rec{background:#e6eefb;color:#1d4f91}.c-given{background:#e3f2ec;color:#1f6b45}"
+       ".red{background:#d64545;color:#fff}.grn{background:#2e8b57;color:#fff}.amb{background:#fff4dc;color:#8a5a00}"
+       ".urg{background:#d64545;color:#fff;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700}"
+       ".edge{border-left:5px solid #d64545}.edge2{border-left:5px solid #b7791f}.okedge{border-left:5px solid #2e8b57}"
+       ".warn{background:#fff4dc;border:1px solid #e7c98a;color:#8a5a00;border-radius:8px;padding:8px;font-size:14px}"
+       ".x{height:34px;border:1px solid #c9d2da;background:#fff;border-radius:8px;padding:0 10px;font-size:13px;"
+       "cursor:pointer}.sm2{font-size:12px}.right{margin-left:auto;text-align:right}.late{color:#a12626;font-weight:700}"
+       ".pay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.pay input{width:100%}"
+       ".names{display:flex;flex-wrap:wrap;gap:6px}.names button{min-width:80px}")
+JS = r"""
+function jpost(body,el,cb){if(el){el.disabled=true;}
+ fetch('%API%',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
+  if(j.ok){if(cb){cb(j)}else if(j.go){location.href=j.go}else{location.reload()}}
+  else if(j.warn){var w=document.getElementById('warn');if(w){w.style.display='block';w.textContent=j.warn;}
+   window._confirm=1;if(el){el.disabled=false;el.textContent='Save दोबारा';}}
+  else{var e=document.getElementById('err');if(e){e.style.display='block';e.textContent=j.error||'नहीं हुआ';}
+   else{alert(j.error||'नहीं हुआ');}if(el){el.disabled=false;}}})
+ .catch(function(){alert('नेट नहीं है — फिर से कीजिए');if(el){el.disabled=false;}});}
+function v(id){var e=document.getElementById(id);return e?e.value.trim():''}
+function show(id,on){var e=document.getElementById(id);if(e){e.style.display=on?'block':'none';}}
+"""
+
+
+def shell(title, body, code=200, lang="hi"):
+    r = LS.shell(title, body, code, lang)
+    r.set_data(r.get_data(as_text=True).replace("</style>", CSS + "</style>", 1)
+               .replace("</script>", JS.replace("%API%", API) + "</script>", 1))
+    return r
+
+
+def closed(title):
+    return shell("NK Pathology", LS.header(title) + "<div class='bd'><div class='err'>ये पेज अभी आपके लिए चालू नहीं है।"
+                 "</div></div>", 403)
+
+
+def broken(title, ex):
+    return shell("NK Pathology", LS.header(title) + "<div class='bd'><div class='err'>लैब का डेटा अभी नहीं मिला (%s)"
+                 "</div></div>" % LS.esc(type(ex).__name__), 503)
+
+
+def preview_note(u):
+    if on() or not LS.is_owner(u):
+        return ""
+    return ("<div class='warn'>Preview — the journey is OFF (finance setting lab.journey.on). Staff still see the old "
+            "pages; only you see this one.</div>")
+
+
+def esc(x):
+    return LS.esc(x)
+
+
+def _days():
+    t = J.today()
+    return t, (dt.date.fromisoformat(t) - dt.timedelta(days=1)).isoformat()
+
+
+# ================================================================================================ S1282 reception
+def rec_tabs(active, n_rep=None):
+    a = [("samples", R, "Samples"), ("reports", R + "/reports", "Reports%s" % ((" %d" % n_rep) if n_rep else "")),
+         ("books", R + "/books", "Slip books")]
+    return ("<div class='tabs'>%s<span class='off' title='next step'>Estimate</span></div>"
+            % "".join("<a class='%s' href='%s'>%s</a>" % ("on" if k == active else "", h, w) for k, h, w in a))
+
+
+def rec_head(u, sub_day=None):
+    d = J.now()
+    return LS.header("Reception — Lab", "%s · %s" % (J.dm(sub_day or d.date().isoformat()), esc(display(u))))
+
+
+def _origin_line(d):
+    s = d["sample"]
+    if not s:
+        return "%s" % esc(d["origin"])
+    if s["kind"] in J.DTH_INDOOR:
+        return "%s" % J.KIND_EN[s["kind"]]
+    return esc(d["origin"])
+
+
+def _row_rec(d):
+    s, st = d["sample"], d["status"]
+    num = ("Slip %s" % s["slip_no"]) if s and s["slip_no"] else (("IPD %s" % s["ipd_no"]) if s and s["ipd_no"] else
+                                                                 "Labmate · रिसेप्शन पर नहीं")
+    if s and s.get("receipt_no"):
+        num += " · R-%s" % s["receipt_no"]
+    pay = ""
+    if s and s["kind"] == "lab":
+        bits = [("%s %s" % (J.inr(s[k]), n)) for k, n in (("cash", "Cash"), ("upi", "UPI"), ("balance", "Balance"))
+                if s[k]]
+        pay = (" · " + " + ".join(bits)) if bits else ""
+    when = (s["at"] or "")[11:16] if s else J.hm(d["entry_at"])
+    chip = "<span class='chip c-%s'>%s</span>" % (st[0], esc(st[1]))
+    extra = ("<div class='sm2 %s'>%s</div>" % ("late" if st[0] == "late" else "mu", esc(st[2]))) if st[2] else ""
+    fix = ""
+    if d["state"] == "differs" and s:
+        fid = "fx%d" % s["id"]
+        field = "ipd" if s["kind"] in J.DTH_INDOOR else "slip"
+        fix = ("<div class='warn sm2'>%s</div><div class='row'><button class='x' onclick=\"show('%s',1)\">सही करें"
+               "</button><span id='%s' style='display:none;flex:1'><span class='row'><input class='in' id='%si' "
+               "inputmode='numeric' placeholder='%s'><button class='bt' onclick=\"jpost({a:'correct',id:%d,%s:v('%si')},"
+               "this)\">Save</button></span></span></div>" % (
+                   esc(d["finding"]), fid, fid, fid, "IPD no." if field == "ipd" else "Slip no.", s["id"], field, fid))
+    cancel = ""
+    if s and d["status"][0] in ("lab", "late") and d["state"] in ("waiting",):
+        cancel = ("<button class='x' onclick=\"if(this.dataset.s!=='1'){this.dataset.s='1';this.textContent='पक्का "
+                  "हटाएँ?';return;}jpost({a:'cancel',id:%d},this)\">हटाएँ</button>" % s["id"])
+    urg = " <span class='urg'>URGENT</span>" if d["urgent"] else ""
+    edge = " edge" if st[0] == "late" else (" edge2" if d["state"] in ("differs", "wrong_entry") else "")
+    return ("<div class='cd%s'><div class='row'><div class='f1'><div class='ln'><b>%s · %s</b> <span class='mu'>· %s"
+            "</span>%s</div><div class='sm2 mu'>%s%s · %s</div></div><div class='right'>%s%s</div></div>%s%s</div>"
+            % (edge, esc(d["lab_no"]), esc(d["name"] or "—"), _origin_line(d), urg, esc(num), esc(pay), esc(when),
+               chip, extra, fix, ("<div class='row'>%s</div>" % cancel) if cancel else ""))
+
+
+def _rec_list(c, day, dth_only=False):
+    its = [d for d in J.items(c, day) if d["sid"] or d["state"] == "no_entry"]
+    if dth_only:
+        its = [d for d in its if d["sample"] and d["sample"]["kind"] != "lab"]
+    its.sort(key=lambda d: -(J.as_int(d["lab_no"]) or 0))
+    return its
+
+
+def samples_page():
+    u = LS.user()
+    if not may_rec(u):
+        return closed("Reception — Lab")
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return broken("Reception — Lab", ex)
+    try:
+        t, y = _days()
+        day = y if request.args.get("din") == "kal" else t
+        k = "dth" if request.args.get("k") == "dth" else "lab"
+        sub = request.args.get("t") if request.args.get("t") in ("opd", "ipd", "ayushman", "tpa") else "opd"
+        last = J.last_lab_no(c, day)
+        n_rep = len(_to_give(c))
+        seg = ("<div class='seg'><a class='%s' href='%s%s'>Lab / Centre</a><a class='%s' href='%s?k=dth%s'>DTH</a></div>"
+               % ("on" if k == "lab" else "", R, "?din=kal" if day == y else "", "on" if k == "dth" else "", R,
+                  "&din=kal" if day == y else ""))
+        labno = ("<div><div class='lbl'>Lab No. <span class='hint'>पिछला %d · बदल सकते हैं</span></div><input class='in' "
+                 "id='lab' inputmode='numeric' value='%d' style='width:100%%'></div>" % (last, last + 1))
+        urg = ("<label class='row' style='font-size:15px'><input type='checkbox' id='urg' style='width:22px;height:22px' "
+               "onchange=\"show('ut',this.checked)\"> <b>Urgent</b></label><div id='ut' style='display:none'><div "
+               "class='names'>%s</div><div class='org' id='uo'></div></div>"
+               % "".join("<button class='bt2' data-h='%s' onclick=\"this.classList.toggle('on');urgT()\">%s</button>"
+                         % (h, n) for n, h in URGENT_CHIPS))
+        if k == "lab":
+            form = ("%s<div><div class='lbl'>Booking slip no.</div><input class='in' id='slip' inputmode='numeric' "
+                    "style='width:100%%' oninput='org()'><div class='org' id='og'></div></div><div class='pay'><div>"
+                    "<div class='lbl'>Cash ₹</div><input class='in' id='cash' inputmode='numeric' oninput='tot()'></div>"
+                    "<div><div class='lbl'>UPI ₹</div><input class='in' id='upi' inputmode='numeric' oninput='tot()'>"
+                    "</div><div><div class='lbl'>Balance ₹</div><input class='in' id='bal' inputmode='numeric' "
+                    "oninput='tot()'></div></div><div class='org' id='tt'></div>%s" % (labno, urg))
+            body = "{a:'save',kind:'lab',day:'%s',lab:v('lab'),slip:v('slip'),cash:v('cash'),upi:v('upi'),balance:v('bal')" % day
+        else:
+            tiles = "".join("<a class='%s' href='%s?k=dth&t=%s%s'>%s</a>" % (
+                "on" if sub == x else "", R, x, "&din=kal" if day == y else "", w) for x, w in (
+                ("opd", "OPD"), ("ipd", "IPD paid"), ("ayushman", "Ayushman"), ("tpa", "TPA")))
+            if sub == "opd":
+                form = ("<div class='tiles'>%s</div>%s<div><div class='lbl'>Booking slip no. <span class='hint'>DTH OPD "
+                        "(7700–7799)</span></div><input class='in' id='slip' inputmode='numeric' style='width:100%%' "
+                        "oninput='org()'><div class='org' id='og'></div></div><div><div class='lbl'>Receipt no. (R-)"
+                        "</div><input class='in' id='rc' inputmode='numeric' style='width:100%%'></div>%s"
+                        % (tiles, labno, urg))
+                body = "{a:'save',kind:'dth_opd',day:'%s',lab:v('lab'),slip:v('slip'),receipt:v('rc')" % day
+            else:
+                form = ("<div class='tiles'>%s</div>%s<div><div class='lbl'>IPD no.</div><input class='in' id='ipd' "
+                        "inputmode='numeric' style='width:100%%'></div><div><div class='lbl'>Booking slip no. <span "
+                        "class='hint'>सिर्फ़ OPD में</span></div><input class='in' disabled style='width:100%%;"
+                        "background:#eef1f3'></div>%s" % (tiles, labno, urg))
+                body = "{a:'save',kind:'dth_%s',day:'%s',lab:v('lab'),ipd:v('ipd')" % (sub, day)
+        body += (",urgent:(document.getElementById('urg')||{}).checked?1:0,tests:urgN(),confirm:window._confirm||0}")
+        books_js = json.dumps([[a, z, en] for a, z, en, _hi, _t in J.FAMILIES] +
+                              [[b["first_no"], b["last_no"], b["family"]] for b in J.books(c)], ensure_ascii=False)
+        script = ("<script>var BK=%s;function org(){var n=parseInt(v('slip'),10),o=document.getElementById('og');"
+                  "if(!o)return;if(!n){o.textContent='';return;}var f=null;for(var i=BK.length-1;i>=0;i--){if(n>=BK[i][0]"
+                  "&&n<=BK[i][1]){f=BK[i];break;}}o.className='org'+(f?'':' bad');o.textContent=f?('स्लिप '+n+' → '+f[2]+"
+                  "' ('+f[0]+'–'+f[1]+') सही ✓'):'ये नंबर किसी स्लिप बुक में नहीं';}function tot(){var s=0;['cash','upi',"
+                  "'bal'].forEach(function(i){s+=parseFloat(v(i)||0)||0});var t=document.getElementById('tt');if(t)"
+                  "{t.textContent=s?('= ₹'+s.toLocaleString('en-IN')):'';}}function urgN(){var o=[];var b=document."
+                  "querySelectorAll('#ut .on');for(var i=0;i<b.length;i++){o.push(b[i].textContent)}return o.join(', ')}"
+                  "function urgT(){var h=0;var b=document.querySelectorAll('#ut .on');for(var i=0;i<b.length;i++){h="
+                  "Math.max(h,parseFloat(b[i].getAttribute('data-h')))}var o=document.getElementById('uo');if(!h){"
+                  "o.textContent='';return;}var m=Math.round(h*60/2);var d=new Date(Date.now()+m*60000);var hh=('0'+"
+                  "d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);o.textContent='~'+(m>=60?(Math.floor(m/60)"
+                  "+' घं '+(m%%60?m%%60+' मि':'')):(m+' मि'))+' → '+hh+' बताएँ (+30 मि रखें)';}</script>"
+                  % books_js)
+        card = ("<section><div class='cd'>%s%s<div class='warn' id='warn' style='display:none'></div><div class='err' "
+                "id='err' style='display:none'></div><button class='big dark' onclick=\"jpost(%s,this)\">Save</button>"
+                "</div></section>" % (seg, form, body))
+        its = _rec_list(c, day, dth_only=(k == "dth"))
+        ttl = ("DTH %s · %d सैंपल — रिपोर्ट कहाँ है" if k == "dth" else "%s · %d — रिपोर्ट कहाँ है") % (
+            "आज" if day == t else "कल", len(its))
+        rows = "".join(_row_rec(d) for d in its) or "<div class='cd'>अभी कोई एंट्री नहीं।</div>"
+        other = ("<div class='msg'><a href='%s%s'>%s ›</a></div>" % (
+            R, "" if day == y else "?din=kal", "आज की एंट्री" if day == y else "कल की एंट्री"))
+        return shell("Reception — NK Pathology", rec_head(u, day) + rec_tabs("samples", n_rep) +
+                     "<div class='bd'>%s%s<section><h2>%s</h2>%s</section>%s</div>%s" % (
+                         preview_note(u), card, ttl, rows, other, script))
+    finally:
+        c.close()
+
+
+def _to_give(c):
+    """Reports to hand over: printed (or handed by the lab), not yet given -- today, yesterday and older (since the
+    journey began, 7 days at most)."""
+    t = J.today()
+    since = max(LS.setting("lab.journey.since", "") or t, (dt.date.fromisoformat(t) - dt.timedelta(days=7)).isoformat())
+    out = []
+    d = dt.date.fromisoformat(since)
+    while d.isoformat() <= t:
+        for x in J.items(c, d.isoformat()):
+            if (x["printed"] or x["handed"] or x["rec"]) and not x["over"] and (x["sid"] or x["state"] == "no_entry"):
+                out.append(x)
+        d += dt.timedelta(days=1)
+    return out
+
+
+def _takers(d):
+    s = d["sample"]
+    if s and s["kind"] != "lab":
+        return J.DTH_TAKERS
+    f = J.family_of(s["slip_no"]) if s and s["slip_no"] else J.family_of((d["bill"] or {}).get("req"))
+    return (f[2] if f else ()) or ("मरीज़",)
+
+
+def _give_card(d, i):
+    s = d["sample"]
+    tk = _takers(d)
+    bal = (s or {}).get("balance") or 0
+    fam = (J.family_of(s["slip_no"]) or ("Lab counter",))[0] if s and s["slip_no"] else "Lab counter"
+    counter = s and s["kind"] == "lab" and (fam == "Lab counter")
+    g = "g%d" % i
+    names = "".join("<button class='bt2' data-g='%s' data-v='%s' onclick=\"pk(this,'%s')\">%s</button>" % (
+        g, esc(n), g, esc(n)) for n in tk)
+    others = [n for n in J.OTHER_STAFF if n not in tk] + (["मरीज़"] if "मरीज़" not in tk else [])
+    sel = ("<select class='x' id='%so' onchange=\"pko(this,'%s')\"><option value=''>और staff ▾</option>%s</select>"
+           % (g, g, "".join("<option>%s</option>" % esc(n) for n in others)))
+    bal_html, need_bal = "", False
+    if bal and s and s["kind"] == "lab":
+        if counter:
+            need_bal = True
+            bal_html = ("<div class='row'><span class='sm2'><b>Balance %s</b> —</span>%s</div>" % (J.inr(bal), "".join(
+                "<button class='bt2' data-g='%sb' data-v='%s' onclick=\"pk(this,'%sb')\">%s</button>" % (g, x, g, w)
+                for x, w in (("cash", "Cash"), ("upi", "UPI"), ("not_taken", "नहीं लिया")))))
+        else:
+            bal_html = ("<div class='sm2 amb' id='%sm' style='padding:4px;border-radius:6px'>Balance %s → <span "
+                        "id='%sn'>staff</span> के खाते में (%s) — जब तक वह रिसेप्शन पर जमा न करे।</div>"
+                        % (g, J.inr(bal), g, esc(fam)))
+    tl = ", ".join(x[1] for x in d["tests"][:5]) or "—"
+    hdr = "किसे दी?%s" % (" (Balance — नाम ज़रूरी)" if bal and not counter else "")
+    rec_btn = ""
+    if not d["rec"] and not d["handed"]:
+        rec_btn = ("<button class='x' onclick=\"jpost({a:'tap',k:'rec_received',sid:%s,bk:%s},this)\">रिपोर्ट मिली"
+                   "</button>" % (json.dumps(d["sid"]), json.dumps(d["bkey"])))
+    when = J.now().strftime("%H:%M")
+    return ("<div class='cd%s'><div class='ln'><b>%s · %s</b> <span class='mu'>· %s%s</span></div><div class='sm2 mu'>"
+            "%s%s</div><div class='lbl'>%s</div><div class='names'>%s%s</div>%s<div class='row'><span class='sm2'>समय"
+            "</span><input class='in' id='%st' value='%s' style='max-width:90px'><span class='hint'>(बदल सकते हैं)</span>"
+            "<button class='bt' style='margin-left:auto' onclick=\"give(this,'%s',%s,%s,%s)\">दी ✓</button></div>%s</div>"
+            % (" edge2" if bal else "", esc(d["lab_no"]), esc(d["name"] or "—"), esc(d["origin"]),
+               (" · " + J.dm(d["day"])) if d["day"] != J.today() else "", esc(tl),
+               (" · Balance %s" % J.inr(bal)) if bal else "", hdr, names, sel, bal_html, g, when, g,
+               json.dumps(d["sid"]), json.dumps(d["bkey"]), "1" if need_bal else "0",
+               ("<div class='row'>%s</div>" % rec_btn) if rec_btn else ""))
+
+
+def reports_page():
+    u = LS.user()
+    if not may_rec(u):
+        return closed("Reception — Lab")
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return broken("Reception — Lab", ex)
+    try:
+        t = J.today()
+        give = _to_give(c)
+        its = J.items(c, t)
+        in_lab = len([d for d in its if not d["printed"] and not d["over"] and not d["handed"]])
+        given = len([d for d in its if d["over"]])
+        old = [d for d in give if d["day"] < t]
+        new = [d for d in give if d["day"] >= t]
+        cnt = ("<div class='tiles' style='grid-template-columns:repeat(3,1fr)'><a>लैब में %d</a><a class='on'>देनी हैं %d"
+               "</a><a>आज दीं %d</a></div>" % (in_lab, len(give), given))
+        al = J.alerts(c, "reception", day=t)
+        alh = "".join("<div class='warn row'><span class='f1'>deri ho rahi — %s</span><button class='x' onclick=\"jpost("
+                      "{a:'seen',id:%d},this)\">देखा</button></div>" % (esc(a["text"]), a["id"]) for a in al)
+        parts = [preview_note(u), cnt, alh]
+        i = 0
+        if old:
+            parts.append("<section><h2 class='am'>पुरानी · %d</h2>%s</section>" % (len(old), "".join(
+                _give_card(d, i + k) for k, d in enumerate(old))))
+            i += len(old)
+        parts.append("<section><h2>आज · %d</h2>%s</section>" % (len(new), "".join(
+            _give_card(d, i + k) for k, d in enumerate(new)) or "<div class='cd'>अभी कोई रिपोर्ट देनी नहीं।</div>"))
+        bal = J.balances(c)
+        if bal:
+            parts.append("<section><h2 class='gr'>Staff के खाते में बाकी</h2>%s</section>" % "".join(
+                "<div class='cd row'><b>%s</b> <span>%s</span><span class='f1'></span><input class='in' id='p%d' "
+                "inputmode='numeric' placeholder='जमा ₹' style='max-width:110px'><button class='bt' onclick=\"jpost({"
+                "a:'staff_paid',staff:%s,amount:v('p%d')},this)\">जमा</button></div>" % (
+                    esc(n), J.inr(a), k, esc(json.dumps(n, ensure_ascii=False)), k)
+                for k, (n, a) in enumerate(sorted(bal.items())) if abs(a) > 0.001))
+        script = ("<script>function pk(el,g){var b=document.querySelectorAll('[data-g=\"'+g+'\"]');for(var i=0;i<b.length;"
+                  "i++){b[i].classList.remove('on')}el.classList.add('on');var s=document.getElementById(g+'o');if(s&&"
+                  "g.slice(-1)!=='b'){s.value=''}var n=document.getElementById(g+'n');if(n&&g.slice(-1)!=='b'){"
+                  "n.textContent=el.getAttribute('data-v')}}function pko(s,g){var b=document.querySelectorAll('[data-g=\"'"
+                  "+g+'\"]');for(var i=0;i<b.length;i++){b[i].classList.remove('on')}var n=document.getElementById(g+'n');"
+                  "if(n&&s.value){n.textContent=s.value}}function who(g){var e=document.querySelector('[data-g=\"'+g+'\"]."
+                  "on');if(e)return e.getAttribute('data-v');var s=document.getElementById(g+'o');return s?s.value:''}"
+                  "function give(el,g,sid,bk,nb){var to=who(g);if(!to){alert('किसे दी?');return;}var b=nb?who(g+'b'):'';"
+                  "if(nb&&!b){alert('Balance: Cash / UPI / नहीं लिया?');return;}jpost({a:'handover',sid:sid,bk:bk,to:to,"
+                  "time:v(g+'t'),bal:b},el)}</script>")
+        return shell("Reports — NK Pathology", rec_head(u) + rec_tabs("reports", len(give)) +
+                     "<div class='bd'>%s</div>%s" % ("".join(parts), script))
+    finally:
+        c.close()
+
+
+def book_stats(c):
+    """Per family: the current book (registered, else the family's numbers), used / cancelled / left, numbers below
+    the highest used that no entry carries."""
+    bs = J.books(c)
+    canc = set(r[0] for r in c.execute("SELECT slip_no FROM lab_slip_cancel"))
+    out = []
+    for a, z, en, hi, _tk in J.FAMILIES:
+        reg = [b for b in bs if b["family"] == en]
+        first, last, since = (reg[0]["first_no"], reg[0]["last_no"], reg[0]["since"]) if reg else (a, z, None)
+        used = set()
+        q = "SELECT slip_no FROM lab_sample WHERE cancelled_at IS NULL AND CAST(slip_no AS INTEGER) BETWEEN ? AND ?"
+        args = [first, last]
+        if since:
+            q += " AND day>=?"
+            args.append(since)
+        used |= set(J.norm_num(r[0]) for r in c.execute(q, args))
+        if "req_no" in J.cols(c, "bills"):
+            q2 = "SELECT req_no FROM bills WHERE cancelled=0 AND CAST(req_no AS INTEGER) BETWEEN ? AND ?"
+            a2 = [first, last]
+            if since:
+                q2 += " AND bill_date>=?"
+                a2.append(since)
+            used |= set(J.norm_num(r[0]) for r in c.execute(q2, a2))
+        used.discard("")
+        nums = sorted(int(x) for x in used if x.isdigit())
+        cn = [x for x in canc if x.isdigit() and first <= int(x) <= last]
+        gaps = [n for n in range(first, nums[-1]) if str(n) not in used and str(n) not in canc] if nums else []
+        out.append({"family": en, "first": first, "last": last, "since": since, "used": len(nums), "cancelled": len(cn),
+                    "left": max(0, last - first + 1 - len(nums) - len(cn)), "gaps": gaps, "admission": en in J.ADMISSION_BOOKS,
+                    "cancel_list": sorted(cn)})
+    return out
+
+
+def books_page():
+    u = LS.user()
+    if not may_rec(u):
+        return closed("Reception — Lab")
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return broken("Reception — Lab", ex)
+    try:
+        st = book_stats(c)
+        cards = []
+        for b in st:
+            if b["admission"]:
+                continue
+            cards.append("<div class='cd'><div class='ln'><b>%s · %d–%d</b> <span class='mu'>%s</span></div><div "
+                         "class='sm2'>लगीं %d · कैंसल %d · बाकी %d%s</div>%s</div>" % (
+                             esc(b["family"]), b["first"], b["last"], ("%s से" % J.dm(b["since"])) if b["since"] else "",
+                             b["used"], b["cancelled"], b["left"],
+                             (" · <b style='color:#a12626'>%d नंबर किसी एंट्री में नहीं</b>" % len(b["gaps"])) if b["gaps"]
+                             else "", ("<div class='sm2 mu'>%s</div>" % esc(" · ".join(str(x) for x in b["gaps"][:12])))
+                             if b["gaps"] else ""))
+        adm = " · ".join("%s %d–%d · लगीं %d" % (b["family"].split()[0], b["first"], b["last"], b["used"])
+                         for b in st if b["admission"])
+        q = J.norm_num(request.args.get("q") or "")
+        found = ""
+        if q:
+            r1 = c.execute("SELECT day, lab_no, kind FROM lab_sample WHERE slip_no=? AND cancelled_at IS NULL ORDER BY"
+                           " day DESC LIMIT 3", (q,)).fetchall()
+            r2 = c.execute("SELECT substr(bill_date,1,10), srlno FROM bills WHERE req_no=? AND cancelled=0 ORDER BY 1 DESC"
+                           " LIMIT 3", (q,)).fetchall() if "req_no" in J.cols(c, "bills") else []
+            r3 = c.execute("SELECT at FROM lab_slip_cancel WHERE slip_no=?", (q,)).fetchone()
+            lines = ["रिसेप्शन: %s · Lab No. %s" % (J.dm(d), n) for d, n, _k in r1] + \
+                    ["Labmate: %s · Lab No. %s" % (J.dm(d), n) for d, n in r2] + (["कैंसल %s" % J.dm(r3[0])] if r3 else [])
+            fam = J.family_of(q, J.books(c))
+            found = ("<div class='cd'><div class='ln'><b>स्लिप %s</b> <span class='mu'>· %s</span></div><div class='sm2'>"
+                     "%s</div>%s</div>" % (esc(q), esc(fam[0] if fam else "किसी बुक में नहीं"),
+                                           esc(" · ".join(lines) or "किसी एंट्री में नहीं"),
+                                           "" if (r1 or r2 or r3) else
+                                           "<div class='row'><button class='x' onclick=\"jpost({a:'slip_cancel',slip:'%s'},"
+                                           "this)\">कैंसल थी — लिख दें</button></div>" % esc(q)))
+        find = ("<form class='row' method='get' action='%s/books'><input class='in' name='q' inputmode='numeric' "
+                "placeholder='पर्ची ढूँढें' value='%s'><button class='bt' type='submit'>ढूँढें</button></form>%s"
+                % (R, esc(q), found))
+        new = ("<div class='cd'><div class='ln'><b>नई बुक आई?</b></div><div class='row'><input class='in' id='nb' "
+               "inputmode='numeric' placeholder='बुक का पहला नंबर'><button class='bt' onclick=\"jpost({a:'book_add',"
+               "first:v('nb')},this)\">Save</button></div><div class='sm2 mu'>किसकी बुक है, ऐप खुद बता देगा</div>"
+               "<div class='err' id='err' style='display:none'></div></div>")
+        return shell("Slip books — NK Pathology", rec_head(u) + rec_tabs("books") + "<div class='bd'>%s<section>%s"
+                     "</section><section>%s%s</section>%s</div>" % (
+                         preview_note(u), find, "".join(cards),
+                         ("<div class='cd sm2'><b>Admission books</b> डिस्चार्ज पर · %s</div>" % esc(adm)) if adm else "",
+                         new))
+    finally:
+        c.close()
+
+
+# ================================================================================================ S1283 the lab
+def lab_tabs(active, n_pend=None, n_rep=None):
+    a = [("subah", "/finance/lab/subah", "सुबह की लिस्ट"),
+         ("pending", LAB, "पेंडिंग%s" % ((" %d" % n_pend) if n_pend else "")),
+         ("rep", LAB + "?tab=rep", "रिपोर्ट%s" % ((" %d" % n_rep) if n_rep else "")),
+         ("dis", "/finance/lab/subah/discharge", "डिस्चार्ज")]
+    return "<div class='tabs'>%s</div>" % "".join("<a class='%s' href='%s'>%s</a>" % (
+        "on" if k == active else "", h, w) for k, h, w in a)
+
+
+def _lab_items(c):
+    t, y = _days()
+    since = LS.setting("lab.journey.since", "") or y
+    out = []
+    for d in (y, t):
+        if d < since and not LS.is_owner(LS.user()):
+            continue
+        out.extend(J.items(c, d))
+    return out
+
+
+def _tid(d):
+    return "sid:%s,bk:%s" % (json.dumps(d["sid"]), json.dumps(d["bkey"]))
+
+
+def _row_lab(d, rep=False):
+    s = d["sample"]
+    origin = d["origin"]
+    if s and s["kind"] in J.DTH_INDOOR:
+        origin = "%s · IPD %s" % (J.KIND_EN[s["kind"]], s["ipd_no"])
+    tl = ", ".join(x[1] for x in d["tests"][:5]) or "—"
+    aya = "आया %s%s" % ("कल " if d["day"] and d["day"] != J.today() else "", J.hm(d["received"]))   # S1286
+    if d["printed"]:
+        pr = "<span class='chip grn'>छपी ✓ %s</span>" % J.hm(d["first_print"])
+    else:
+        pr = "<span class='chip red'>छपी नहीं</span>"
+    right = ""
+    if d["due"]:
+        right = "<div class='sm2'>due %s</div>" % (J.hm(d["due"]) if d["due"].date() == J.now().date() else
+                                                   d["due"].strftime("%d-%m"))
+    if d["late_min"]:
+        right += "<div class='late sm2'>%s देर</div>" % J.dur_hi(d["late_min"])
+    btns = ""
+    if rep:
+        btns = ("<div class='row'><label class='row sm2'><input type='checkbox' id='ps%s' style='width:20px;height:20px'>"
+                " PS</label><button class='bt' style='margin-left:auto' onclick=\"jpost({a:'tap',k:'lab_handed',%s,"
+                "v:document.getElementById('ps%s').checked?'ps':''},this)\">रिसेप्शन को दी</button></div>"
+                % (_safe(d), _tid(d), _safe(d)))
+    elif (d["sent_out"] or d["hours"] >= 24) and not d["printed"] and not d["srl_sent"]:   # S1291: offered on a long test too
+        btns = ("<div class='row'><button class='bt2' onclick=\"jpost({a:'tap',k:'srl_sent',%s},this)\">SRL को भेजा"
+                "</button></div>" % _tid(d))
+    elif d["printed"]:
+        nk = d["ok_ev"]["kind"] if d["ok_ev"] else ""
+        btns = ("<div class='row'>%s<button class='bt no' style='margin-left:auto' onclick=\"jpost({a:'tap',k:'lab_notok',"
+                "%s},this)\">Not OK</button><button class='bt yes' onclick=\"jpost({a:'tap',k:'lab_ok',%s},this)\">OK"
+                "</button></div>" % ("<span class='chip c-late'>Not OK</span>" if nk == "lab_notok" else "", _tid(d),
+                                    _tid(d)))
+    if d["srl_sent"]:
+        aya += " · SRL को भेजा %s" % d["srl_sent"]["at"][11:16]
+    urg = " <span class='urg'>URGENT</span>" if d["urgent"] else ""
+    edge = " edge" if not d["printed"] else " okedge"
+    return ("<div class='cd%s'><div class='row'><div class='f1'><div class='ln'><b>%s · %s</b> <span class='mu'>· %s"
+            "</span>%s</div><div class='sm2'>%s · %s · %s</div></div><div class='right'>%s</div></div>%s</div>"
+            % (edge, esc(d["lab_no"]), esc(d["name"] or "—"), esc(origin), urg, esc(tl), esc(aya), pr, right, btns))
+
+
+def _safe(d):
+    return ("s%s" % d["sid"]) if d["sid"] else ("b%s" % abs(hash(d["bkey"])))
+
+
+def lab_page():
+    u = LS.user()
+    if not may_lab(u):
+        return closed("लैब")
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return broken("लैब", ex)
+    try:
+        its = _lab_items(c)
+        pend = [d for d in its if not d["lab_ok"] and not d["handed"] and not d["over"]]
+        rep = [d for d in its if d["lab_ok"] and not d["handed"] and not d["over"]]
+        ps = J.ps_state(c, "lab")
+        right = "<span class='pill'>PS %d</span>" % ps["in_hand"]
+        head = LS.header("लैब", "%s · %s" % (J.dm(J.today()), esc(display(u))), right=right)
+        if request.args.get("tab") == "rep":
+            body = "<section><h2>रिपोर्ट · %d</h2>%s</section>" % (len(rep), "".join(_row_lab(d, True) for d in rep)
+                                                                    or "<div class='cd'>अभी कुछ नहीं।</div>")
+            body += ("<section><div class='cd'><div class='row'><input class='in' id='psn' placeholder='PS खराब — क्यों?'>"
+                     "<button class='bt2' onclick=\"jpost({a:'ps',k:'spoilt',place:'lab',note:v('psn')},this)\">PS खराब"
+                     "</button></div></div></section>")
+            return shell("लैब — NK Pathology", head + lab_tabs("rep", len(pend), len(rep)) + "<div class='bd'>%s%s</div>"
+                         % (preview_note(u), body))
+        out = [d for d in pend if d["sent_out"] or d["srl_sent"]]          # S1291 (F-2150): the SRL flag or the tap only
+        rest = [d for d in pend if d not in out]
+        late = sorted([d for d in rest if d["late_min"]], key=lambda d: -d["late_min"])
+        soon = sorted([d for d in rest if not d["late_min"] and d["soon"]], key=lambda d: d["due"])
+        later = sorted([d for d in rest if not d["late_min"] and not d["soon"]],
+                       key=lambda d: (d["due"] or J.now()) - (dt.timedelta(hours=999) if d["printed"] else dt.timedelta()))
+        legend = ("<div class='sm2 mu'><span class='chip red'>छपी नहीं</span> = Labmate में रिपोर्ट अभी नहीं छपी · "
+                  "<span class='chip grn'>छपी ✓</span> = अब OK / Not OK</div>")
+        parts = [preview_note(u), legend]
+        for ttl, lst, cls in (("देर हो गई", late, "am"), ("30 मिनट में due", soon, "am"), ("आज बाद में", later, ""),
+                              ("बाहर भेजे (SRL)", out, "gr")):
+            if lst:
+                parts.append("<section><h2 class='%s'>%s · %d</h2>%s</section>" % (
+                    cls, ttl, len(lst), "".join(_row_lab(d) for d in lst)))
+        if not pend:
+            parts.append("<div class='cd'>अभी कुछ पेंडिंग नहीं।</div>")
+        return shell("लैब — NK Pathology", head + lab_tabs("pending", len(pend), len(rep)) + "<div class='bd'>%s</div>"
+                     % "".join(parts))
+    finally:
+        c.close()
+
+
+# ================================================================================================ S1284 the desk
+def desk_tabs(active):
+    return "<div class='tabs'>%s</div>" % "".join("<a class='%s' href='%s'>%s</a>" % (
+        "on" if k == active else "", h, w) for k, h, w in (("desk", DESK, "Desk & alerts"), ("ps", DESK + "/ps", "PS")))
+
+
+def _short(d):
+    bits = ["received %s%s" % ((J.dm(d["day"]) + " ") if d["day"] and d["day"] != J.today() else "", J.hm(d["received"]))]
+    bits.append(("Labmate %s" % J.hm(d["entry_at"])) if d["bill"] else "Labmate entry pending")
+    bits.append(("printed %s" % J.hm(d["first_print"])) if d["printed"] else "not printed")
+    if d["ok_ev"]:
+        bits.append("lab %s %s" % ("OK" if d["lab_ok"] else "Not OK", d["ok_ev"]["at"][11:16]))
+    if d["late_min"]:
+        bits.append("due %s · %s over" % (J.hm(d["due"]), J.dur_en(d["late_min"])))
+    return " · ".join(bits)
+
+
+def _timeline_html(d):
+    s = d["sample"]
+    head = "Lab No. %s · %s · %s · %s" % (d["lab_no"], d["name"] or "—", d["origin"],
+                                         ", ".join(x[1] for x in d["tests"][:6]) or "tests not in yet")
+    if s:
+        head += " · %s" % (("slip %s" % s["slip_no"]) if s["slip_no"] else ("IPD %s" % s["ipd_no"]))
+        if s.get("receipt_no"):
+            head += " · R-%s" % s["receipt_no"]
+    rows = "".join("<div class='tl'><span>%s</span><span style='flex:1;margin-left:8px'>%s</span></div>" % (
+        J.hm(t), esc(w)) for t, w in J.timeline(d))
+    return "<div class='sm2'><b>%s</b></div>%s" % (esc(head), rows)
+
+
+def desk_page():
+    u = LS.user()
+    if not may_desk(u):
+        return closed("Lab desk")
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return broken("Lab desk", ex)
+    try:
+        its = _lab_items(c)
+        now_in = [d for d in its if not d["over"] and (d["sid"] or d["bill"])]
+        now_in.sort(key=lambda d: (0 if d["late_min"] else 1, -(d["late_min"] or 0), -(J.as_int(d["lab_no"]) or 0)))
+        al = J.alerts(c, "bhawna")
+        alh = "".join("<div class='cd %s'><div class='row'><span class='f1'><b>%s</b> · %s</span><button class='x' "
+                      "onclick=\"jpost({a:'seen',id:%d},this)\">Seen</button></div></div>" % (
+                          "edge" if a["level"] in ("red", "amber") else "", esc(a["at"][11:16]), esc(a["text"]), a["id"])
+                      for a in al[:20])
+        lst = "".join("<details class='cd%s'><summary><b>%s · %s · %s</b>%s<div class='sm2 mu'>%s</div></summary>%s"
+                      "</details>" % (" edge" if d["late_min"] else "", esc(d["lab_no"]), esc(d["name"] or "—"),
+                                      esc(d["origin"]), " <span class='urg'>URGENT</span>" if d["urgent"] else "",
+                                      esc(_short(d)), _timeline_html(d)) for d in now_in)
+        sign = [d for d in its if d["lab_ok"] and not d["signed"] and not d["over"]]
+        sh = "".join("<div class='cd'><div class='ln'><b>%s · %s · %s</b></div><div class='sm2'>%s · lab OK %s %s</div>"
+                     "<div class='row'><button class='bt2' onclick=\"jpost({a:'tap',k:'sign_back',%s},this)\">Back"
+                     "</button><button class='bt' onclick=\"jpost({a:'tap',k:'signed',%s},this)\">Signed</button></div>"
+                     "</div>" % (esc(d["lab_no"]), esc(d["name"] or "—"), esc(d["origin"]),
+                                 esc(", ".join(x[1] for x in d["tests"][:4]) or "—"), d["ok_ev"]["at"][11:16],
+                                 esc(d["ok_ev"]["who"] or ""), _tid(d), _tid(d)) for d in sign)
+        diff = [d for d in its if d["state"] in ("differs", "wrong_entry")]
+        dh = "".join("<div class='cd edge2'><div class='sm2'><b>Lab No. %s</b> · %s</div></div>" % (
+            esc(d["lab_no"]), esc(d["finding"])) for d in diff)
+        body = ("%s%s<section><h2>In the lab now · %d <span class='sm2 mu'>(tap one for its timeline)</span></h2>%s"
+                "</section><section><h2 class='gr'>To sign at the desk · %d <span class='sm2 mu'>(optional)</span></h2>%s"
+                "</section><section><h2 class='am'>Differences · %d</h2>%s</section>" % (
+                    preview_note(u), ("<section><h2 class='am'>Alerts · %d</h2>%s</section>" % (len(al), alh)) if al
+                    else "", len(now_in), lst or "<div class='cd'>Nothing in the lab.</div>", len(sign),
+                    sh or "<div class='cd'>Nothing to sign.</div>", len(diff), dh or "<div class='cd'>None.</div>"))
+        return shell("Lab desk — NK Pathology", LS.header("Lab desk", "%s · %s" % (J.dm(J.today()), esc(display(u))))
+                     + desk_tabs("desk") + "<div class='bd'>%s</div>" % body, lang="en")
+    finally:
+        c.close()
+
+
+def ps_page():
+    u = LS.user()
+    if not may_desk(u):
+        return closed("Lab desk")
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return broken("Lab desk", ex)
+    try:
+        cards = []
+        for place, nm in (("lab", "Lab"), ("dth", "DTH lab")):
+            p = J.ps_state(c, place)
+            li = p["last_issue"]
+            issue = ""
+            if p["issue_due"]:
+                issue = ("<div class='row'><input class='in' id='q%s' inputmode='numeric' value='50' style='max-width:90px'>"
+                         "<button class='bt' onclick=\"jpost({a:'ps',k:'issue',place:'%s',qty:v('q%s')},this)\">Issue"
+                         "</button></div>" % (place, place, place))
+            cards.append("<div class='cd%s'><div class='ln'><b>%s · in hand %d</b></div><div class='sm2'>%d used today%s%s"
+                         "</div>%s</div>" % (" edge2" if p["issue_due"] else "", nm, p["in_hand"], p["used_today"],
+                                             (" · last issue %s (%d sheets)" % (J.dm(li[0]), li[1])) if li else
+                                             " · no issue yet", " · issue due — %d left" % p["in_hand"]
+                                             if p["issue_due"] else "", issue))
+        sp = J.ps_spoilt_open(c)
+        sph = "".join("<div class='cd'><div class='ln'><b>1 PS spoilt · %s</b></div><div class='sm2'>marked by %s %s · %s"
+                      "</div><div class='row'><button class='bt2' onclick=\"jpost({a:'ps',k:'reject',ref:%d},this)\">Not"
+                      "</button><button class='bt' onclick=\"jpost({a:'ps',k:'approve',ref:%d},this)\">Approve</button>"
+                      "</div></div>" % ("Lab" if x["place"] == "lab" else "DTH lab", esc(x["who"]), x["at"][11:16],
+                                        esc(x["note"] or "—"), x["id"], x["id"]) for x in sp)
+        used = J.ps_used_today(c)
+        uh = "".join("<div class='tl'><span>%s</span><span style='flex:1;margin-left:8px'>%s</span><span>%s · %s</span>"
+                     "</div>" % (x["at"][11:16], esc(_who_sample(c, x)), "Lab" if x["place"] == "lab" else "DTH lab",
+                                 esc(x["who"] or "")) for x in used)
+        m = {pl: J.ps_state(c, pl)["month"] for pl in ("lab", "dth")}
+        mh = ("Used %d · Lab %d · DTH %d · spoilt %d &nbsp; Issued %d" % (
+            m["lab"]["used"] + m["dth"]["used"], m["lab"]["used"], m["dth"]["used"],
+            m["lab"]["spoilt"] + m["dth"]["spoilt"], m["lab"]["issue"] + m["dth"]["issue"]))
+        body = ("%s<section>%s<div class='sm2 mu'>The Issue button appears when 20 sheets remain.</div></section>"
+                "<section><h2 class='am'>Spoilt — to approve · %d</h2>%s</section><section><h2>Every PS used · today</h2>"
+                "<div class='cd'>%s</div></section><section><h2 class='gr'>This month</h2><div class='cd sm2'>%s</div>"
+                "<div class='sm2 mu'>A count that does not match the paper left on hand is shown here, never to staff as "
+                "blame.</div></section>" % (preview_note(u), "".join(cards), len(sp),
+                                            sph or "<div class='cd'>None.</div>", uh or "None yet.", mh))
+        return shell("PS — NK Pathology", LS.header("Lab desk", esc(display(u))) + desk_tabs("ps") +
+                     "<div class='bd'>%s</div>" % body, lang="en")
+    finally:
+        c.close()
+
+
+def _who_sample(c, x):
+    if x["sample_id"]:
+        s = J.sample(c, x["sample_id"])
+        return "Lab No. %s" % s["lab_no"] if s else "—"
+    if x["bkey"]:
+        r = c.execute("SELECT srlno, name FROM bills WHERE source||'|'||refno=?", (x["bkey"],)).fetchone()
+        return "Lab No. %s · %s" % (r[0], r[1]) if r else "—"
+    return "—"
+
+
+# --------------------------------------------------------------------------------------- his check page (English)
+CHECK_CSS = ("body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#1b2430}.w{max-width:1100px;"
+             "margin:0 auto;padding:14px}h1{font-size:20px;color:#0B5F5F;margin:4px 0}table{border-collapse:collapse;"
+             "width:100%;background:#fff;font-size:14px}td,th{border:1px solid #e3e8ec;padding:5px 8px;text-align:left;"
+             "vertical-align:top}th{background:#e8f3f3}.red td{background:#fdeeee}.amber td{background:#fff4dc}"
+             ".green td{background:#eef8f2}.grey td{background:#f6f7f8}.mu{color:#56636f;font-size:13px}"
+             ".tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.tile{background:#fff;"
+             "border:1px solid #e3e8ec;border-radius:10px;padding:10px}.tile b{font-size:26px;display:block}"
+             ".k{display:inline-block;padding:1px 8px;border-radius:8px;font-size:12px;margin-right:6px}"
+             ".warn{background:#fff4dc;border:1px solid #e7c98a;border-radius:8px;padding:8px;margin:8px 0}"
+             "a{color:#0B5F5F}.nav a{margin-right:10px}")
+
+
+def check_page():
+    u = LS.user()
+    if not LS.is_owner(u):
+        return Response("Not for this login.", status=403, mimetype="text/plain")
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return Response("lab.db not readable (%s)" % type(ex).__name__, status=503, mimetype="text/plain")
+    try:
+        t = J.today()
+        day = request.args.get("d") or t
+        if not LS.ISO_RE.match(day) or day > t:
+            day = t
+        tiles, rows, seq = J.day_check(c, day)
+        bulk = tiles["bulk"]
+        bt = sum(bulk.values())
+        bw = " · ".join("%s %d" % ("DTH laptop" if k == "dthpc" else "lab PC" if k == "labpc" else k, v)
+                        for k, v in sorted(bulk.items()))
+        tl = "".join("<tr class='%s'><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td>"
+                     "<td>%s</td></tr>" % (r["color"], esc(r["lab_no"]), r["machine"], esc(r["name"] or "—"),
+                                           esc(r["kind"]), esc(r["req"] or "empty"), esc(r["ref"] or "—"), esc(r["rec"]),
+                                           esc(r["finding"])) for r in rows)
+        al = J.alerts(c, "owner", day=day)
+        alh = "".join("<li>%s · %s</li>" % (esc(a["at"][11:16]), esc(a["text"])) for a in al)
+        nav = " ".join("<a href='%s?d=%s'>%s</a>" % (CHECK, d, J.dm(d)) for d in (
+            (dt.date.fromisoformat(t) - dt.timedelta(days=i)).isoformat() for i in range(0, 8)))
+        warn = "" if on() else ("<div class='warn'>Preview — the journey is OFF (finance setting lab.journey.on). "
+                                "Reception still uses the old page; the old <a href='/finance/lab/slips'>Slips page</a> "
+                                "stands until you switch.</div>")
+        html = ("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-"
+                "width,initial-scale=1'><title>Your check — NK Pathology</title><style>%s</style></head><body><div "
+                "class='w'><h1>Your check — today's slips vs Labmate · %s</h1>%s<div class='nav mu'>%s</div><div class='mu'>"
+                "<span class='k' style='background:#fdeeee'>wrong entry</span><span class='k' style='background:#fff4dc'>"
+                "to look at</span><span class='k' style='background:#eef8f2'>matched</span> read %s</div>"
+                "<div class='tiles'><div class='tile'><b>%d</b>patients today (lab PC)</div><div class='tile'><b>%d</b>"
+                "Ayushman sugar tests today, typed straight into Labmate (%s) — not on this list</div><div class='tile'>"
+                "<b>%d</b>entered at reception · %d matched to Labmate</div><div class='tile'><b>%d</b>for you to look at"
+                "</div></div>%s<table><tr><th>Lab No.</th><th>Machine</th><th>Name</th><th>Kind</th><th>Req. No "
+                "(Labmate)</th><th>Ref. No</th><th>Reception entry</th><th>Finding</th></tr>%s</table>%s<p class='mu'>Not "
+                "on this list, by rule: the Ayushman sugar tests typed straight into Labmate (%d, both machines) · DTH "
+                "indoor cases with no slip · DTH balances · a camp.</p></div></body></html>" % (
+                    CHECK_CSS, J.dm(day), warn, nav, J.now().strftime("%H:%M"), tiles["patients"], bt, esc(bw or "none"),
+                    tiles["entered"], tiles["matched"], tiles["look"],
+                    ("<div class='warn'><b>On your list</b><ul>%s</ul></div>" % alh) if alh else "",
+                    tl or "<tr><td colspan=8>No patients yet.</td></tr>",
+                    ("<p class='mu'>%s</p>" % esc(" · ".join(seq))) if seq else "", bt))
+        return Response(html, mimetype="text/html", headers={"Cache-Control": "no-store"})
+    finally:
+        c.close()
+
+
+# ============================================================================================================ api
+def _bad(msg, code=400):
+    return jsonify({"ok": False, "error": msg}), code
+
+
+def api():
+    u = LS.user()
+    if not (may_rec(u) or may_lab(u) or may_desk(u)):
+        return _bad("चालू नहीं", 403)
+    j = request.get_json(silent=True)
+    if not isinstance(j, dict):
+        return _bad("JSON only", 415)
+    a = str(j.get("a") or "")
+    owner = LS.is_owner(u)
+    try:
+        c = J.con()
+    except Exception:                                                      # noqa: BLE001
+        return _bad("लैब का डेटा अभी नहीं मिला", 503)
+    try:
+        if a in ("save", "correct", "cancel", "handover", "staff_paid", "book_add", "slip_cancel") and not may_rec(u):
+            return _bad("ये आपके लिए नहीं", 403)
+        if a == "save":
+            sid, warn = J.save_sample(c, u, str(j.get("day") or ""), str(j.get("kind") or ""), j.get("lab"),
+                                      slip=j.get("slip"), ipd=j.get("ipd"), receipt=j.get("receipt"), cash=j.get("cash"),
+                                      upi=j.get("upi"), balance=j.get("balance"), urgent=bool(j.get("urgent")),
+                                      tests_hint=str(j.get("tests") or "")[:120], confirm=bool(j.get("confirm")))
+            if sid is None:
+                return jsonify({"ok": False, "warn": warn})
+            return jsonify({"ok": True, "id": sid, "warn": warn})
+        if a == "correct":
+            J.correct_sample(c, int(j.get("id")), u, slip=j.get("slip"), ipd=j.get("ipd"), receipt=j.get("receipt"),
+                             owner=owner)
+            return jsonify({"ok": True})
+        if a == "cancel":
+            J.cancel_sample(c, int(j.get("id")), u, owner=owner)
+            return jsonify({"ok": True})
+        if a == "tap":
+            k = str(j.get("k") or "")
+            allowed = {"lab_ok": may_lab, "lab_notok": may_lab, "lab_handed": may_lab, "srl_sent": may_lab,
+                       "rec_received": may_rec, "signed": may_desk, "sign_back": may_desk}
+            if k not in allowed or not allowed[k](u):
+                return _bad("ये आपके लिए नहीं", 403)
+            sid = j.get("sid")
+            J.lab_tap(c, u, k, int(sid) if sid else None, (str(j.get("bk")) if j.get("bk") else None),
+                      value=("ps" if j.get("v") == "ps" else None))
+            return jsonify({"ok": True})
+        if a == "handover":
+            sid = j.get("sid")
+            J.hand_over(c, u, int(sid) if sid else None, str(j.get("to") or "")[:40], time_hm=(j.get("time") or None),
+                        bal_how=(j.get("bal") or None), bk=(str(j.get("bk")) if j.get("bk") else None))
+            return jsonify({"ok": True})
+        if a == "staff_paid":
+            J.staff_paid(c, u, str(j.get("staff") or "")[:40], j.get("amount"))
+            return jsonify({"ok": True})
+        if a == "book_add":
+            n = J.as_int(j.get("first"))
+            fam = J.family_of(n) if n else None
+            if not fam or fam[0] in J.ADMISSION_BOOKS:
+                return _bad("ये नंबर किसी स्लिप बुक में नहीं")
+            c.execute("INSERT INTO lab_book (first_no, last_no, family, since, who, at) VALUES (?,?,?,?,?,?)",
+                      (n, n + 99, fam[0], J.today(), u, J.stamp()))
+            c.commit()
+            return jsonify({"ok": True, "said": "%s · %d–%d" % (fam[0], n, n + 99)})
+        if a == "slip_cancel":
+            s = J.norm_num(j.get("slip"))
+            if not s or not s.isdigit():
+                return _bad("स्लिप नं. सही नहीं")
+            c.execute("INSERT OR IGNORE INTO lab_slip_cancel (slip_no, who, at, note) VALUES (?,?,?,?)",
+                      (s, u, J.stamp(), str(j.get("note") or "")[:80]))
+            c.commit()
+            return jsonify({"ok": True})
+        if a == "ps":
+            k = str(j.get("k") or "")
+            if k == "spoilt" and not may_lab(u):
+                return _bad("ये आपके लिए नहीं", 403)
+            if k in ("issue", "approve", "reject") and not may_desk(u):
+                return _bad("Not for this login", 403)
+            J.ps_do(c, u, k, place=j.get("place"), qty=j.get("qty"), note=j.get("note"),
+                    ref_id=(int(j.get("ref")) if j.get("ref") else None))
+            return jsonify({"ok": True})
+        if a == "seen":
+            aid = int(j.get("id"))
+            r = c.execute("SELECT to_whom FROM lab_alert WHERE id=?", (aid,)).fetchone()
+            if not r:
+                return _bad("not found")
+            if not (owner or (r[0] == "reception" and may_rec(u)) or (r[0] == "bhawna" and may_desk(u))):
+                return _bad("Not for this login", 403)
+            J.alert_seen(c, aid, u)
+            return jsonify({"ok": True})
+        return _bad("unknown act")
+    except (ValueError, TypeError) as ex:
+        return _bad(str(ex) or "नहीं हुआ")
+    finally:
+        c.close()
+
+
+# =====================================================================================================================
+# S1297_LAB_ESTIMATE (kit 6 part a, NK Pathology, session 698, 14-Dec-2026) -- the Estimate tab on /finance/lab/r,
+# + S1298 (same session): "often together" leaves out a report's sub-lines (a code under another code on the bill);
+# short names keep "ESR (WGN)" whole. + S1299 (his 00:39): the discount also as any typed % or a rupee amount off
+# (never more than the tests and MKA sets carry; never on an NK package); the sub-line rule ignores Labmate's unpriced
+# group header.
+# drawn from his mock-up V6_Estimate and his rulings of 13-Dec (20:13 the order: his MKA sets, then "often together",
+# a search, then the packages; 20:17 the accordion, Fasting 10-12 h, the report time, WHEN now . tomorrow 7-9 . a date
+# . home collection; 20:23 a discount only on single tests and the MKA sets, never on an NK package).
+#   GET /finance/lab/r/estimate   reception (same logins as Samples) and the owner; prices from
+#                                  lab_masters_page.estimate_rates() (decided rows . agreed rows . one-source rows
+#                                  labelled . the MKA sets with a rate . the NK packages); report time from
+#                                  lab_journey.hours_of (the masters page's agreed times, the keys card, Labmate's days);
+#                                  "often together" = the commonest 2-4 item sets on the last 90 days' bills.
+#   Print A5 (HP) prints the estimate alone. Nothing is saved: the page writes nothing (booking is part b).
+# Everything above is unchanged; rec_tabs and attach are re-bound so the tab is a link and the route is mounted.
+# =====================================================================================================================
+import re as _re                                                          # noqa: E402
+
+KIT_S1297 = "S1297_LAB_ESTIMATE"
+EST = R + "/estimate"
+DISCOUNTS = (0, 10, 20, 30)
+OFTEN_DAYS = 90
+FAST_RX = _re.compile(r"FASTING|\bLIPID|\bBSF\b|\bFBS\b|BLOOD SUGAR F|GLUCOSE.{0,12}F(?:ASTING)?\b|INSULIN.{0,12}F|HOMA")
+PKG_GROUPS = (("Full body", ("MAIN WELLNESS",), ()), ("Fever", ("FEVER PANELS",), ()),
+              ("Diabetic", ("DIABETIC CARE PANELS",), ("DIABET",)), ("Thyroid", ("THYROID PANELS",), ("THYROID",)))
+OTHER_GROUP = "और पैकेज"
+_OFTEN = {"sig": None, "out": []}
+
+_rec_tabs_s1282 = rec_tabs
+
+
+def rec_tabs(active, n_rep=None):
+    a = [("samples", R, "Samples"), ("reports", R + "/reports", "Reports%s" % ((" %d" % n_rep) if n_rep else "")),
+         ("books", R + "/books", "Slip books"), ("estimate", EST, "Estimate")]
+    return "<div class='tabs'>%s</div>" % "".join("<a class='%s' href='%s'>%s</a>" % ("on" if k == active else "", h, w)
+                                                    for k, h, w in a)
+
+
+_attach_s1282 = attach
+
+
+def attach(bp, fin_db_getter):
+    _attach_s1282(bp, fin_db_getter)
+    bp.add_url_rule(EST, "s1297_estimate", estimate_page)
+    return bp
+
+
+def _mp():
+    import lab_masters_page as MP                                          # beside this file (lab_door mounts it too)
+    return MP
+
+
+def _is_code(s):
+    return bool(_re.match(r"^G\d\d(S\d\d(T\d\d)?)?$", (s or "").strip()))
+
+
+def often_together(c, codes_ok, days=OFTEN_DAYS, top=6):
+    """[(codes tuple, bills)] -- the commonest sets of 2-4 priced items billed together in the last `days` days
+    (cancelled bills and the Ayushman sugar bulk left out; a profile's members are not counted beside it)."""
+    if not (J.has(c, "bill_tests") and J.has(c, "bills")):
+        return []
+    since = (dt.date.fromisoformat(J.today()) - dt.timedelta(days=days)).isoformat()
+    sig = (since, c.execute("SELECT COUNT(*), MAX(rowid) FROM bill_tests").fetchone(), len(codes_ok))
+    if _OFTEN["sig"] == sig:
+        return _OFTEN["out"]
+    J.test_master(c)
+    members = J._TM["members"]
+    per = {}
+    for src, ref, srl, code in c.execute(
+            "SELECT bt.source, bt.refno, b.srlno, bt.code FROM bill_tests bt JOIN bills b ON b.source = bt.source AND "
+            "b.refno = bt.refno WHERE b.bill_date >= ? AND b.cancelled = 0", (since,)):
+        if J.is_bulk(srl):
+            continue
+        per.setdefault((src, ref), set()).add(code)
+    cnt = {}
+    for codes in per.values():
+        inside = set()
+        for x in codes:
+            if x.startswith("G00"):
+                inside |= set(members.get(x) or [])
+        keep = sorted(x for x in codes if x in codes_ok and x not in inside and
+                      not any(x.startswith(p) for p in inside if _re.match(r"^G\d\dS\d\d$", p or "")) and
+                      not any(y != x and x.startswith(y) and (y in codes_ok or len(y) == 6) for y in codes))
+        # S1298/S1299: a report's sub-line is not an item -- a code under a PRICED code on the bill, or under a subgroup
+        # billed whole; Labmate's unpriced group header (G01) on every bill does not count
+        if 2 <= len(keep) <= 4:
+            k = tuple(keep)
+            cnt[k] = cnt.get(k, 0) + 1
+    out = sorted(((k, n) for k, n in cnt.items() if n >= 2), key=lambda x: (-x[1], len(x[0]), x[0]))[:top]
+    _OFTEN.update(sig=sig, out=out)
+    return out
+
+
+def est_model(c):
+    """The Estimate screen's data: items [{i, n, r, k, f, h, s, t, mrp, g, why}] and the often-together sets."""
+    MP = _mp()
+    est = MP.estimate_rates(c)
+    names, days = J.test_master(c)
+    members = J._TM["members"]
+    agreed, srl = J.tat_rules(c)
+    by_name = {}
+    for code, nm in names.items():
+        by_name.setdefault(J.norm_name(nm), code)
+    webf = {}
+    for w in ((MP.sources().get("website") or {}).get("rows") or []):
+        webf[MP.norm(w.get("key") or w.get("name"))] = str(w.get("fasting") or "").strip().lower() in ("yes", "y", "1")
+
+    def nm_of(t):
+        return names.get(t.strip(), t) if _is_code(t) else t
+
+    def fast(n):
+        v = webf.get(MP.norm(n))
+        return v if v is not None else bool(FAST_RX.search((n or "").upper()))
+
+    def hrs(n):
+        code = by_name.get(J.norm_name(n))
+        h = J.hours_of(n, days.get(code) if code else None, agreed)
+        if code and code.startswith("G00") and h == J.DEFAULT_HOURS and members.get(code):
+            h = max([J.hours_of(names.get(m) or m, days.get(m), agreed) for m in members[code]] + [h])
+        return h
+
+    items = []
+    for e in est:
+        k = e["kind"]
+        rate = MP.num(e.get("rate"))
+        if not rate:
+            continue
+        it = {"i": len(items), "n": e["name"], "r": rate, "k": k, "c": e["code"], "why": e.get("how") or ""}
+        if k in ("test", "profile"):
+            lmn = names.get(e["code"]) or e["name"]
+            it["h"] = hrs(lmn)
+            if e["code"].startswith("G00") and members.get(e["code"]) and it["h"] == J.DEFAULT_HOURS:
+                it["h"] = max([J.hours_of(names.get(m) or m, days.get(m), agreed) for m in members[e["code"]]] + [it["h"]])
+            it["f"] = bool(e.get("fasting")) or fast(lmn) or fast(e["name"])
+            it["s"] = J.norm_name(lmn) in srl
+            it["t"] = []
+        else:
+            ts = [nm_of(str(t)) for t in (e.get("tests") or []) if str(t).strip()]
+            it["t"] = ts
+            it["h"] = max([hrs(t) for t in ts] or [J.DEFAULT_HOURS])
+            it["f"] = any(fast(t) for t in ts) or bool(FAST_RX.search(e["name"].upper()))
+            it["s"] = any(J.norm_name(t) in srl for t in ts)
+            if k == "package":
+                it["mrp"] = MP.num(e.get("mrp")) or 0
+                it["tt"] = e.get("tests_text") or ""
+                sec, cat = (e.get("section") or "").upper(), (e.get("category") or "").upper()
+                g = OTHER_GROUP
+                for gn, secs, cats in PKG_GROUPS:
+                    if sec in secs or any(x in cat for x in cats):
+                        g = gn
+                        break
+                it["g"] = g
+        items.append(it)
+    by_code = dict((x["c"], x["i"]) for x in items if x["k"] in ("test", "profile"))
+    often = [([by_code[x] for x in combo], n) for combo, n in often_together(c, set(by_code))]
+    return items, often
+
+
+EST_CSS = (".est .names button{min-width:0}.est .bt2.off{opacity:.45}.hit{display:flex;gap:8px;align-items:center;"
+           "padding:8px 4px;border-bottom:1px solid #eef1f3;cursor:pointer}.hit:hover{background:#f4f8f8}"
+           ".line{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #eef1f3}"
+           ".tag{font-size:11px;border-radius:6px;padding:1px 6px;background:#e8f3f3;color:#0B5F5F;font-weight:700}"
+           ".tag.p{background:#efe8f7;color:#5b3d8a}.pk{border:1px solid #c9d2da;border-radius:10px;padding:8px;margin:6px 0;"
+           "background:#fff}.strike{text-decoration:line-through;color:#8a9098}.save{color:#1f6b45;font-weight:700}"
+           "details.grp>summary{font-weight:700;padding:8px 0;cursor:pointer}.tot{font-size:20px;font-weight:800}"
+           "#slip{display:none}@page{size:A5;margin:8mm}@media print{body *{visibility:hidden!important}"
+           "#slip,#slip *{visibility:visible!important}#slip{display:block!important;position:absolute;left:0;top:0;"
+           "width:100%;font-family:system-ui,sans-serif;color:#000}#slip table{width:100%;border-collapse:collapse}"
+           "#slip td{padding:3px 0;border-bottom:1px solid #ccc;font-size:13px}#slip .r{text-align:right}}")
+
+EST_JS = r"""
+var CART=[],DISC=0,DAMT=0,WHEN='now';
+function inr(x){return '₹'+Math.round(x).toLocaleString('en-IN')}
+function hrs(h){if(h>=24){var d=Math.round(h/24);return '~'+d+' दिन';}return '~'+Math.max(1,Math.round(h))+' घं';}
+function add(i){if(CART.indexOf(i)<0){CART.push(i);}draw();}
+function addMany(a){a.forEach(function(i){if(CART.indexOf(i)<0)CART.push(i)});draw();}
+function rm(i){CART=CART.filter(function(x){return x!==i});draw();}
+function dOff(){var b=document.querySelectorAll('#dsc button');for(var k=0;k<b.length;k++){b[k].classList.remove('on')}}
+function disc(p,el){DISC=p;DAMT=0;dOff();if(el){el.classList.add('on')}var a=document.getElementById('dp'),b=document.getElementById('da');
+ if(a){a.value=''}if(b){b.value=''}draw();}
+function discP(){var x=parseFloat(v('dp'));dOff();DAMT=0;var b=document.getElementById('da');if(b){b.value=''}
+ DISC=(x>0&&x<=100)?x:0;draw();}
+function discA(){var x=parseFloat(v('da'));dOff();DISC=0;var a=document.getElementById('dp');if(a){a.value=''}
+ DAMT=(x>0)?x:0;draw();}
+function dLabel(){return DAMT?('₹'+Math.round(DAMT).toLocaleString('en-IN')):(DISC+'%');}
+function when(w,el){WHEN=w;var b=document.querySelectorAll('#wh button');for(var k=0;k<b.length;k++){b[k].classList.remove('on')}
+ if(el){el.classList.add('on')}show('wd',w==='date');show('wa',w==='home');draw();}
+function find(){var q=v('q').toLowerCase().split(/\s+/).filter(Boolean),o=document.getElementById('hits'),h='';
+ if(!q.length){o.innerHTML='';return;}var n=0;for(var k=0;k<IT.length&&n<12;k++){var x=IT[k],s=(x.n+' '+x.c).toLowerCase();
+  if(q.every(function(w){return s.indexOf(w)>=0})){n++;h+="<div class='hit' onclick='add("+x.i+")'><span class='f1'>"+esc(x.n)+
+  (x.k==='package'?" <span class='tag p'>पैकेज</span>":(x.k==='mka'?" <span class='tag'>MKA</span>":""))+
+  (x.s?" <span class='hint'>SRL</span>":"")+"</span><b>"+inr(x.r)+"</b></div>";}}
+ o.innerHTML=h||"<div class='hint'>नहीं मिला — नाम का कोई हिस्सा लिखें</div>";}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function calc(){var sub=0,dsb=0,f=false,h=0,hn='',srl=false;CART.forEach(function(i){var x=IT[i];sub+=x.r;
+ if(x.k!=='package'){dsb+=x.r;}if(x.f){f=true;}if(x.h>h){h=x.h;hn=x.n;}if(x.s){srl=true;}});
+ var d=DAMT?Math.min(Math.round(DAMT),dsb):Math.round(dsb*DISC/100);return {sub:sub,d:d,amt:sub-d,f:f,h:h,hn:hn,srl:srl};}
+function tmrw(){var d=new Date(Date.now()+86400000);return ('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2);}
+function whenText(){if(WHEN==='now'){var d=new Date();return 'अभी · '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+ if(WHEN==='tom'){return 'कल सुबह · '+tmrw()+' · 7–9 बजे';}
+ if(WHEN==='date'){var t=v('wdt');return 'तारीख़ · '+(t?t.split('-').reverse().join('-'):'—');}
+ return 'Home collection · '+(v('wad')||'Address —')+(v('wtm')?(' · '+v('wtm')):'');}
+function draw(){var o=document.getElementById('cart'),c=calc();
+ if(!CART.length){o.innerHTML="<div class='hint'>ऊपर से सेट, टेस्ट या पैकेज चुनें।</div>";show('after',0);return;}
+ show('after',1);var h='';CART.forEach(function(i){var x=IT[i];h+="<div class='line'><span class='f1'>"+esc(x.n)+
+  (x.k==='package'?" <span class='tag p'>NK पैकेज · no discount</span>":(x.k==='mka'?" <span class='tag'>MKA सेट</span>":""))+
+  (x.t&&x.t.length&&x.k!=='package'?"<div class='hint'>"+esc(x.t.join(' · '))+"</div>":"")+"</span><b>"+inr(x.r)+
+  "</b><button class='x' onclick='rm("+i+")'>✕</button></div>";});
+ h+="<div class='line'><span class='f1'>Total</span><b>"+inr(c.sub)+"</b></div>";
+ if(c.d){h+="<div class='line'><span class='f1'>Discount "+dLabel()+" <span class='hint'>(सिर्फ़ टेस्ट और MKA सेट पर)</span></span><b>−"+inr(c.d)+"</b></div>";}
+ h+="<div class='line'><span class='f1'><b>Amount</b></span><span class='tot'>"+inr(c.amt)+"</span></div>";o.innerHTML=h;
+ document.getElementById('fx').innerHTML=c.f?"<b>Fasting ज़रूरी</b> — 10–12 घं खाली पेट":"Fasting ज़रूरी नहीं";
+ document.getElementById('rp').innerHTML="<b>रिपोर्ट</b> "+hrs(c.h)+" में"+(c.hn?" <span class='hint'>(सबसे लंबा: "+esc(c.hn)+")</span>":"")+
+  (c.srl?" <span class='hint'>· SRL टेस्ट शामिल</span>":"");
+ var nw=document.getElementById('nw'),d=new Date();if(WHEN==='now'&&c.f){nw.style.display='block';nw.textContent='अभी '+
+  ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' — fasting वाले टेस्ट 10–12 घं खाली पेट; कल सुबह 7–9 बेहतर';}
+ else{nw.style.display='none';}
+ var t=document.getElementById('wt1');if(t){t.textContent='कल सुबह · '+tmrw()+' · 7–9';}}
+function slip(){var c=calc(),d=new Date(),r='';CART.forEach(function(i){var x=IT[i];r+="<tr><td>"+esc(x.n)+(x.t&&x.t.length?
+ "<div style='font-size:11px;color:#444'>"+esc((x.tt||x.t.join(' · ')))+"</div>":"")+"</td><td class='r'>"+inr(x.r)+"</td></tr>";});
+ r+="<tr><td>Total</td><td class='r'>"+inr(c.sub)+"</td></tr>"+(c.d?"<tr><td>Discount "+dLabel()+"</td><td class='r'>−"+inr(c.d)+
+ "</td></tr>":"")+"<tr><td><b>Amount</b></td><td class='r'><b>"+inr(c.amt)+"</b></td></tr>";
+ document.getElementById('slip').innerHTML="<div style='font-size:18px;font-weight:800'>NK Pathology</div><div>Estimate · अनुमान · "+
+  ('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear()+"</div><table>"+r+"</table><p>"+
+  (c.f?"Fasting: 10–12 घंटे खाली पेट आएँ":"Fasting ज़रूरी नहीं")+"<br>Report: "+hrs(c.h)+" में<br>Sample: "+esc(whenText())+
+  "</p><div style='font-size:11px'>यह अनुमान है — बिल लैब में बनेगा।</div>";window.print();}
+"""
+
+
+def _pkg_card(x):
+    save = ""
+    if x.get("mrp") and x["mrp"] > x["r"]:
+        save = ("<span class='strike'>%s</span> <b>%s</b> <span class='save'>%d%% बचत</span>"
+                % (J.inr(x["mrp"]), J.inr(x["r"]), int(round((x["mrp"] - x["r"]) * 100.0 / x["mrp"]))))
+    else:
+        save = "<b>%s</b>" % J.inr(x["r"])
+    tl = x.get("tt") or " · ".join(x.get("t") or [])
+    hr = x["h"]
+    rep = ("~%d दिन" % int(round(hr / 24.0))) if hr >= 24 else ("~%d घं" % max(1, int(round(hr))))
+    return ("<div class='pk'><div class='row'><b class='f1'>%s</b><span>%s</span></div><div class='hint'>%s</div>"
+            "<div class='sm2'>%s · रिपोर्ट %s%s</div><div class='row'><span class='hint f1'>NK पैकेज — रेट पहले से कम, कोई और "
+            "discount नहीं</span><button class='bt' onclick='add(%d)'>जोड़ें</button></div></div>" % (
+                esc(x["n"]), save, esc(tl), "<b>Fasting ज़रूरी</b> (10–12 घं)" if x["f"] else "Fasting नहीं", rep,
+                " · SRL" if x["s"] else "", x["i"]))
+
+
+def estimate_page():
+    u = LS.user()
+    if not may_rec(u):
+        return closed("Reception — Lab")
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return broken("Reception — Lab", ex)
+    try:
+        try:
+            items, often = est_model(c)
+        except Exception as ex:                                            # noqa: BLE001
+            return broken("Reception — Lab", ex)
+        mka = [x for x in items if x["k"] == "mka"]
+        mka_btn = []
+        MP = _mp()
+        priced = set(x["n"] for x in mka)
+        for nm in MP.MKA_SETS:
+            x = next((y for y in mka if y["n"] == nm), None)
+            if x:
+                mka_btn.append("<button class='bt2' onclick='add(%d)'>%s · %s</button>" % (x["i"], esc(nm), J.inr(x["r"])))
+            elif nm not in priced:
+                mka_btn.append("<button class='bt2 off' disabled title='rates page'>%s · रेट बाकी</button>" % esc(nm))
+        oft = "".join("<button class='bt2' onclick='addMany(%s)'>%s · %s</button>" % (
+            json.dumps(ids), esc(" + ".join(_short_name(items[i]["n"]) for i in ids)), J.inr(sum(items[i]["r"] for i in ids)))
+            for ids, _n in often)
+        groups = []
+        for gn in [g[0] for g in PKG_GROUPS] + [OTHER_GROUP]:
+            ps = [x for x in items if x["k"] == "package" and x.get("g") == gn]
+            if ps:
+                groups.append("<details class='grp'%s><summary>%s · %d</summary>%s</details>" % (
+                    " open" if gn == "Full body" else "", esc(gn), len(ps), "".join(_pkg_card(x) for x in ps)))
+        npk = sum(1 for x in items if x["k"] == "package")
+        top = ("<section><div class='cd est'><div class='lbl'>MKA सेट <span class='hint'>(discount लगता है)</span></div>"
+               "<div class='names'>%s</div>%s<div class='lbl'>टेस्ट ढूँढें</div><input class='in' id='q' oninput='find()' "
+               "placeholder='CBC, Vit D, TSH …' style='width:100%%' autocomplete='off'><div id='hits'></div></div></section>" % (
+                   "".join(mka_btn), ("<div class='lbl'>अक्सर साथ <span class='hint'>(पिछले %d दिन)</span></div><div "
+                                      "class='names'>%s</div>" % (OFTEN_DAYS, oft)) if oft else ""))
+        pk = ("<section><details class='cd'><summary><b>पैकेज ▾</b> <span class='hint'>%d · NK पैकेज — रेट पहले से कम, "
+              "कोई और discount नहीं</span></summary>%s</details></section>" % (npk, "".join(groups) or
+                                                                             "<div class='hint'>अभी कोई पैकेज नहीं</div>"))
+        disc = "".join("<button class='bt2%s' onclick='disc(%d,this)'>%s</button>" % (
+            " on" if p == 0 else "", p, "No discount" if p == 0 else "%d%%" % p) for p in DISCOUNTS) + (
+            "<input class='in' id='dp' inputmode='decimal' placeholder='%' style='max-width:70px' oninput='discP()'>"
+            "<input class='in' id='da' inputmode='numeric' placeholder='₹ off' style='max-width:90px' oninput='discA()'>")
+        whens = ("<button class='bt2 on' onclick=\"when('now',this)\">अभी</button><button class='bt2' onclick=\"when('tom',"
+                 "this)\"><span id='wt1'>कल सुबह · 7–9</span></button><button class='bt2' onclick=\"when('date',this)\">"
+                 "तारीख़ चुनें</button><button class='bt2' onclick=\"when('home',this)\">Home collection</button>")
+        cart = ("<section><div class='cd'><h2 style='margin:0 0 4px'>Estimate</h2><div id='cart'></div><div id='after' "
+                "style='display:none'><div class='lbl'>Discount</div><div class='names' id='dsc'>%s</div><div class='sm2' "
+                "id='fx'></div><div class='sm2' id='rp'></div><div class='lbl'>सैंपल कब?</div><div class='names' id='wh'>%s"
+                "</div><div id='wd' style='display:none'><input class='in' type='date' id='wdt' onchange='draw()'></div>"
+                "<div id='wa' style='display:none'><input class='in' id='wad' placeholder='Address' style='width:100%%'>"
+                "<input class='in' id='wtm' placeholder='Time' style='max-width:140px'></div><div class='warn' id='nw' "
+                "style='display:none'></div><div class='row'><button class='bt' onclick='slip()'>Print A5 (HP)</button>"
+                "<button class='bt2 off' disabled title='next step'>बुक करें → (जल्द)</button></div></div></div></section>"
+                % (disc, whens))
+        data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
+        script = "<script>var IT=%s;%s;draw();</script>" % (data, EST_JS)
+        r = shell("Estimate — NK Pathology", rec_head(u) + rec_tabs("estimate", len(_to_give(c))) +
+                  "<div class='bd'>%s%s%s%s</div><div id='slip'></div>%s" % (preview_note(u), top, pk, cart, script))
+        r.set_data(r.get_data(as_text=True).replace("</style>", EST_CSS + "</style>", 1))
+        return r
+    finally:
+        c.close()
+
+
+def _short_name(n):
+    s = (n or "").strip()
+    m = _re.search(r"\(([A-Za-z0-9 ]{2,8})\)\s*$", s)
+    if m and len(s[:m.start()].strip()) > 12:                            # S1298: "ESR (WGN)" stays whole
+        return m.group(1).strip()
+    return s if len(s) <= 24 else s[:22] + "…"
+
+
+# =====================================================================================================================
+# S1302_LAB_ESTIMATE_BOOK (kit 6 part b, NK Pathology, session 699, 14-Dec-2026) -- "बुक करें" on the Estimate, from his
+# mock-up V6_Estimate and the S691 plan (kit 6: "बुक करें" -> the Samples card pre-filled; a future booking shows as
+# "आने वाले"). ONE APPENDED BLOCK; everything above is unchanged; estimate_page, samples_page and api are re-bound (attach
+# reads them when lab_door calls it, after this import).
+#   * Estimate: "बुक करें →" with Name and Mobile (both needed for a later day; nothing needed for "अभी"). The server
+#     prices the basket again from the same rate table (never the page's figures; a changed rate refuses with "पेज फिर से
+#     खोलें") and keeps it in lab.db's new table lab_booking (items, total, discount, amount, fasting, when, who).
+#       - अभी -> straight to Samples with the card pre-filled: the tests and the amount shown, the amount in Cash ₹, the
+#         next Lab No. as always; reception types the slip and Saves -- the booking is then "arrived" with its sample.
+#       - कल सुबह / a date / Home collection -> kept for that day (a date and, for home, the address are needed).
+#   * Samples: "आने वाले" -- today's open bookings (and any open from the last 7 days), each with its tests, amount,
+#     fasting and when; one tap "आ गए → Lab No." opens the card pre-filled; "रद्द" (two taps) cancels. Later days fold.
+# Writes only lab_booking rows (and, at Save, the sample exactly as before). Labmate is never written.
+# =====================================================================================================================
+import math as _math                                                      # noqa: E402
+import re                                                                 # noqa: E402
+
+KIT6B = "S1302_LAB_ESTIMATE_BOOK"
+BOOK_SCHEMA = ("CREATE TABLE IF NOT EXISTS lab_booking (id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT NOT NULL, slot TEXT"
+               " NOT NULL, name TEXT, mobile TEXT, address TEXT, time_text TEXT, items TEXT NOT NULL, total REAL, discount"
+               " REAL, disc_text TEXT, amount REAL NOT NULL, fasting INTEGER NOT NULL DEFAULT 0, who TEXT, at TEXT, state"
+               " TEXT NOT NULL DEFAULT 'open', sample_id INTEGER, done_by TEXT, done_at TEXT)")
+BK_COLS = ("id", "day", "slot", "name", "mobile", "address", "time_text", "items", "total", "discount", "disc_text", "amount",
+           "fasting", "who", "at", "state", "sample_id", "done_by", "done_at")
+BOOK_AHEAD = 60
+BOOK_LOOKBACK = 7
+SLOT_WORD = {"now": "अभी", "tom": "कल सुबह · 7–9", "date": "तारीख़", "home": "Home collection"}
+
+
+def _rnd(x):
+    return int(_math.floor(float(x) + 0.5))
+
+
+def _bk_has(c):
+    return bool(c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='lab_booking'").fetchone())
+
+
+def _bk_rows(c, where, args=()):
+    if not _bk_has(c):
+        return []
+    out = []
+    for r in c.execute("SELECT %s FROM lab_booking WHERE %s ORDER BY day, id" % (", ".join(BK_COLS), where), args):
+        d = dict(zip(BK_COLS, r))
+        try:
+            d["its"] = json.loads(d["items"] or "[]")
+        except ValueError:
+            d["its"] = []
+        out.append(d)
+    return out
+
+
+def _bk_one(c, bid):
+    r = _bk_rows(c, "id=?", (bid,)) if bid else []
+    return r[0] if r else None
+
+
+def bk_price(c, codes, dp=0, da=0):
+    """The basket priced on the server from the Estimate's own rate table: (items, total, discount, amount, text, fasting).
+    The discount as the page does it: only on tests and MKA sets, never more than they carry, never on an NK package."""
+    items, _often = est_model(c)
+    by = dict((x["c"], x) for x in items)
+    sel = []
+    for k in codes or []:
+        x = by.get(str(k))
+        if x is None:
+            raise ValueError("रेट लिस्ट बदल गई — Estimate फिर से खोलें")
+        if x not in sel:
+            sel.append(x)
+    if not sel:
+        raise ValueError("पहले टेस्ट, सेट या पैकेज चुनें")
+    sub = sum(x["r"] for x in sel)
+    dsb = sum(x["r"] for x in sel if x["k"] != "package")
+    try:
+        dp, da = float(dp or 0), float(da or 0)
+    except (TypeError, ValueError):
+        raise ValueError("Discount सही नहीं")
+    if da > 0:
+        d, txt = min(_rnd(da), dsb), "₹%d" % _rnd(da)
+    elif 0 < dp <= 100:
+        d, txt = _rnd(dsb * dp / 100.0), ("%g%%" % dp)
+    else:
+        d, txt = 0, ""
+    keep = [{"c": x["c"], "n": x["n"], "r": x["r"], "k": x["k"]} for x in sel]
+    return keep, sub, d, sub - d, txt, any(x.get("f") for x in sel)
+
+
+def _bk_day(slot, date_s):
+    t = dt.date.fromisoformat(J.today())
+    if slot == "now":
+        return t.isoformat()
+    if slot == "tom":
+        return (t + dt.timedelta(days=1)).isoformat()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_s or ""):
+        raise ValueError("तारीख़ चुनें")
+    d = dt.date.fromisoformat(date_s)
+    if d < t or d > t + dt.timedelta(days=BOOK_AHEAD):
+        raise ValueError("तारीख़ आज से %d दिन के अंदर" % BOOK_AHEAD)
+    return d.isoformat()
+
+
+def book(c, who, j):
+    """Store one booking from the Estimate -> (id, day). Raises ValueError with the staff's words."""
+    slot = str(j.get("slot") or "")
+    if slot not in SLOT_WORD:
+        raise ValueError("सैंपल कब?")
+    keep, sub, d, amt, txt, fast = bk_price(c, j.get("items") or [], j.get("dp"), j.get("da"))
+    if j.get("amt") is not None and str(j.get("amt")).strip() != "":
+        try:
+            if abs(float(j.get("amt")) - amt) > 0.5:
+                raise ValueError("रेट बदल गया — Estimate फिर से खोलें")
+        except (TypeError, ValueError) as ex:
+            raise ValueError(str(ex) if "रेट" in str(ex) else "रेट बदल गया — Estimate फिर से खोलें")
+    day = _bk_day(slot, str(j.get("date") or ""))
+    name = re.sub(r"\s+", " ", str(j.get("name") or "")).strip()[:60]
+    mob = re.sub(r"\D", "", str(j.get("mob") or ""))[-10:]
+    if j.get("mob") and not re.fullmatch(r"[6-9]\d{9}", mob):
+        raise ValueError("Mobile 10 अंक")
+    if slot != "now" and len(name) < 2:
+        raise ValueError("नाम लिखें")
+    addr = re.sub(r"\s+", " ", str(j.get("addr") or "")).strip()[:160]
+    tm = re.sub(r"\s+", " ", str(j.get("time") or "")).strip()[:40]
+    if slot == "home" and len(addr) < 4:
+        raise ValueError("Address लिखें")
+    c.execute(BOOK_SCHEMA)
+    c.execute("INSERT INTO lab_booking (day, slot, name, mobile, address, time_text, items, total, discount, disc_text, amount,"
+              " fasting, who, at, state) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'open')",
+              (day, slot, name or None, mob or None, (addr or None) if slot == "home" else None, tm or None,
+               json.dumps(keep, ensure_ascii=False), sub, d, txt or None, amt, 1 if fast else 0, who, J.stamp()))
+    bid = c.execute("SELECT last_insert_rowid()").fetchone()[0]
+    c.commit()
+    return bid, day
+
+
+def _bk_when(b):
+    w = SLOT_WORD.get(b["slot"], b["slot"])
+    if b["slot"] in ("date", "home"):
+        w = "%s · %s" % (w, J.dm(b["day"]))
+    if b["slot"] == "home" and b.get("address"):
+        w += " · " + b["address"]
+    if b.get("time_text"):
+        w += " · " + b["time_text"]
+    return w
+
+
+def _bk_tests(b):
+    return " · ".join(_short_name(x.get("n")) for x in b["its"])
+
+
+BK_CSS = (".bk{border-left:4px solid #0F6E78}.bk .ln{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}"
+          ".bk .f1{flex:1}.bk .amt{font-weight:800;font-size:17px}.chipf{display:inline-block;font-size:12px;padding:1px 7px;"
+          "border-radius:9px;background:#FDEBD8;color:#7A4510}.pre{background:#EAF4F5;border:1px solid #9FC6CC;border-radius:8px;"
+          "padding:10px 12px;margin-bottom:10px}.bkx.arm{background:#B3261E;color:#fff;border-color:#B3261E}")
+
+
+def _bk_card(b, today_s):
+    late = b["day"] < today_s
+    mob = ("<a href='tel:%s'>%s</a>" % (esc(b["mobile"]), esc(b["mobile"]))) if b.get("mobile") else ""
+    return ("<div class='cd bk'><div class='ln'><b class='f1'>%s%s</b><span class='amt'>%s</span></div><div class='sm2'>%s"
+            "</div><div class='sm2 mu'>%s%s%s</div><div class='row' style='margin-top:6px'><a class='bt' href='%s?bk=%d'>"
+            "आ गए → Lab No.</a><button class='bt2 bkx' onclick=\"bkx(this,%d)\">रद्द</button></div></div>" % (
+                esc(b.get("name") or "—"), (" <span class='chipf'>%s से</span>" % esc(J.dm(b["day"]))) if late else "",
+                J.inr(b["amount"]), esc(_bk_tests(b)), esc(_bk_when(b)),
+                (" · " + mob) if mob else "", " · <span class='chipf'>Fasting</span>" if b["fasting"] else "", R, b["id"],
+                b["id"]))
+
+
+def _bk_section(c):
+    t = J.today()
+    since = (dt.date.fromisoformat(t) - dt.timedelta(days=BOOK_LOOKBACK)).isoformat()
+    now = _bk_rows(c, "state='open' AND day>=? AND day<=?", (since, t))
+    later = _bk_rows(c, "state='open' AND day>?", (t,))
+    if not now and not later:
+        return ""
+    lat = ""
+    if later:
+        lat = ("<details class='cd'><summary><b>आगे की बुकिंग · %d</b></summary>%s</details>" % (
+            len(later), "".join("<div class='sm2' style='padding:4px 0;border-bottom:1px solid #eee'><b>%s</b> · %s · %s · %s"
+                                "</div>" % (esc(J.dm(b["day"])), esc(b.get("name") or "—"), esc(_bk_tests(b)),
+                                            J.inr(b["amount"])) for b in later)))
+    return ("<section><h2>आने वाले · %d</h2>%s%s</section>" % (len(now), "".join(_bk_card(b, t) for b in now) or
+                                                              "<div class='cd'>आज कोई नहीं।</div>", lat))
+
+
+BK_JS = r"""
+function bkx(el,id){if(el.getAttribute('data-arm')){jpost({a:'book_cancel',id:id},el);return}
+ el.setAttribute('data-arm','1');el.classList.add('arm');el.textContent='हाँ, रद्द करें'}
+"""
+
+EST_BK_JS = r"""
+function when(w,el){WHEN=w;var b=document.querySelectorAll('#wh button');for(var k=0;k<b.length;k++){b[k].classList.remove('on')}
+ if(el){el.classList.add('on')}show('wd',w==='date'||w==='home');show('wa',w==='home');draw();}
+function book(el){if(!CART.length){return}var c=calc();var e=document.getElementById('err');if(e){e.style.display='none'}
+ jpost({a:'book',items:CART.map(function(i){return IT[i].c}),dp:DISC,da:DAMT,slot:WHEN,date:v('wdt'),addr:v('wad'),
+  time:v('wtm'),name:v('bkn'),mob:v('bkm'),amt:c.amt},el,function(j){if(j.go){location.href=j.go;return}
+  var o=document.getElementById('bkok');o.style.display='block';o.textContent=j.said||'बुक हो गया';CART=[];draw();
+  if(el){el.disabled=false}})}
+"""
+
+_estimate_page_s1297 = estimate_page
+
+
+def estimate_page():
+    r = _estimate_page_s1297()
+    if getattr(r, "status_code", 200) != 200 or not hasattr(r, "get_data"):
+        return r
+    h = r.get_data(as_text=True)
+    old_btn = "<button class='bt2 off' disabled title='next step'>बुक करें → (जल्द)</button>"
+    if old_btn not in h:
+        return r
+    h = h.replace(old_btn, "<button class='bt' onclick='book(this)'>बुक करें →</button>", 1)
+    h = h.replace("<div class='warn' id='nw' ",
+                  "<div class='lbl'>Name · Mobile <span class='hint'>(बाद के दिन के लिए ज़रूरी · अभी के लिए नहीं)</span></div>"
+                  "<div class='row'><input class='in' id='bkn' placeholder='Name' maxlength='60' style='flex:1;min-width:150px'>"
+                  "<input class='in' id='bkm' inputmode='numeric' placeholder='Mobile' maxlength='10' style='max-width:150px'>"
+                  "</div><div class='err' id='err' style='display:none'></div><div class='msg' id='bkok' style='display:none'>"
+                  "</div><div class='warn' id='nw' ", 1)
+    h = (h.replace("</body>", "<script>%s</script></body>" % EST_BK_JS, 1) if "</body>" in h else
+         h + "<script>%s</script>" % EST_BK_JS)
+    r.set_data(h)
+    return r
+
+
+_samples_page_s1282 = samples_page
+
+
+def samples_page():
+    r = _samples_page_s1282()
+    u = LS.user()
+    if getattr(r, "status_code", 200) != 200 or not hasattr(r, "get_data") or not may_rec(u):
+        return r
+    try:
+        c = J.con()
+    except Exception:                                                      # noqa: BLE001
+        return r
+    try:
+        sec = _bk_section(c)
+        b = _bk_one(c, J.as_int(request.args.get("bk"))) if request.args.get("bk") else None
+    finally:
+        c.close()
+    h = r.get_data(as_text=True)
+    if b is not None and b["state"] == "open" and "{a:'save',kind:'lab'," in h:
+        pre = ("<div class='pre'><div class='lbl'>Estimate से · %s</div><div><b>%s</b></div><div class='sm2'>%s</div>"
+               "<div class='sm2'>Total %s%s · <b>Amount %s</b>%s</div><div class='sm2 mu'>Amount Cash ₹ में भरा है — UPI हो "
+               "तो बदलें। Slip no. लिखकर Save करें।</div></div>" % (
+                   esc(_bk_when(b)), esc(b.get("name") or ""), esc(_bk_tests(b)), J.inr(b["total"]),
+                   (" · Discount %s −%s" % (esc(b["disc_text"] or ""), J.inr(b["discount"]))) if b["discount"] else "",
+                   J.inr(b["amount"]), " · <b>Fasting</b>" if b["fasting"] else ""))
+        h = h.replace("<section><div class='cd'>", "<section><div class='cd'>" + pre, 1)
+        h = h.replace("{a:'save',kind:'lab',", "{a:'save',bk:%d,kind:'lab'," % b["id"], 1)
+        h = h.replace("id='cash' inputmode='numeric'", "id='cash' inputmode='numeric' value='%d'" % _rnd(b["amount"]), 1)
+    elif b is not None and b["state"] != "open":
+        h = h.replace("<section><div class='cd'>", "<section><div class='cd'><div class='warn'>ये बुकिंग %s है।</div>" % (
+            "आ चुकी" if b["state"] == "arrived" else "रद्द"), 1)
+    if sec:
+        i = h.find("<section><h2>")
+        if i >= 0:
+            h = h[:i] + sec + h[i:]
+    h = h.replace("</style>", BK_CSS + "</style>", 1)
+    h = (h.replace("</body>", "<script>%s</script></body>" % BK_JS, 1) if "</body>" in h else
+         h + "<script>%s</script>" % BK_JS)
+    r.set_data(h)
+    return r
+
+
+_api_s1282 = api
+
+
+def api():
+    j = request.get_json(silent=True)
+    a = str(j.get("a") or "") if isinstance(j, dict) else ""
+    if not (a in ("book", "book_cancel") or (a == "save" and j.get("bk"))):
+        return _api_s1282()
+    u = LS.user()
+    if not may_rec(u):
+        return _bad("ये आपके लिए नहीं", 403)
+    try:
+        c = J.con()
+    except Exception:                                                      # noqa: BLE001
+        return _bad("लैब का डेटा अभी नहीं मिला", 503)
+    try:
+        if a == "book":
+            bid, day = book(c, u, j)
+            if j.get("slot") == "now":
+                return jsonify({"ok": True, "id": bid, "go": "%s?bk=%d" % (R, bid)})
+            return jsonify({"ok": True, "id": bid, "said": "बुक हो गया · %s · Samples में 'आने वाले' में दिखेगा" % J.dm(day)})
+        b = _bk_one(c, J.as_int(j.get("bk") if a == "save" else j.get("id")))
+        if b is None or b["state"] != "open":
+            return _bad("ये बुकिंग खुली नहीं है")
+        if a == "book_cancel":
+            c.execute("UPDATE lab_booking SET state='cancelled', done_by=?, done_at=? WHERE id=? AND state='open'",
+                      (u, J.stamp(), b["id"]))
+            c.commit()
+            return jsonify({"ok": True})
+    except (ValueError, TypeError) as ex:
+        return _bad(str(ex) or "नहीं हुआ")
+    finally:
+        c.close()
+    resp = _api_s1282()                                                    # a == "save" with a booking: the save as ever
+    rr = resp[0] if isinstance(resp, tuple) else resp
+    d = rr.get_json(silent=True) if hasattr(rr, "get_json") else None
+    if d and d.get("ok") and d.get("id"):
+        c = J.con()
+        try:
+            c.execute("UPDATE lab_booking SET state='arrived', sample_id=?, done_by=?, done_at=? WHERE id=? AND state='open'",
+                      (int(d["id"]), u, J.stamp(), b["id"]))
+            c.commit()
+        finally:
+            c.close()
+    return resp
+
+
+# =====================================================================================================================
+# S1334_LAB_BALANCE_LEDGER (NK Pathology, session 705, 14-Dec-2026) -- his FINAL 14:23 (canvas M2RCeCApPEmLUaUe96GUxZ v3):
+#   GET  /finance/lab/balances          the one list (English): him and Dr Bhawna (the desk logins); 'Let go' with a
+#                                        reason for both of them only.
+#   GET  /finance/lab/r/balance         reception's 'बाकी पैसा' tab (Hindi): 'बैलेंस लें' per patient (cash / UPI);
+#                                        staff money ticked patient by patient.
+#   GET  /finance/lab/api/balance_line  JSON for his console and her tile: total, count, over 7 days, taken-not-in-Labmate.
+#   Reports tab: a report whose bill still owes shows the balance on its card -- 'बैलेंस लें', or 'बैलेंस पर रिपोर्ट
+#   देनी है' -> Dr Bhawna / Dr Manoj (the one who said so; that doctor is told). The server refuses the hand-over to the
+#   patient otherwise (lab_journey.hand_over).
+# Everything above is unchanged; rec_tabs, _give_card, api and attach are re-bound.
+# =====================================================================================================================
+KIT_S1334 = "S1334_LAB_BALANCE_LEDGER"
+BAL_PAGE = "/finance/lab/balances"
+BAL_REC = R + "/balance"
+BAL_LINE = "/finance/lab/api/balance_line"
+BAL_CSS = (".bsum{display:flex;justify-content:space-between;align-items:baseline}.bbig{font-size:24px;font-weight:800}"
+           ".bpill{border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700;white-space:nowrap}"
+           ".bold{background:#d64545;color:#fff}.bmid{background:#fff4dc;color:#8a5a00;border:1px solid #b7791f}"
+           ".bnew{background:#fff;color:#56636f;border:1px solid #56636f}.bnote{font-size:12px;color:#a12626;font-weight:600}"
+           "details.bx summary{cursor:pointer;font-size:13px;font-weight:700;color:#0B5F5F;padding:4px 0}"
+           ".bbal{background:#fdeeee;border:2px solid #d64545;border-radius:10px;padding:8px;margin:6px 0}"
+           ".bbal .names button{min-width:110px}")
+
+
+def may_bal_page(u):
+    return LS.is_owner(u) or (on() and bool(u) and u in desk_logins())
+
+
+_rec_tabs_s1297 = rec_tabs
+
+
+def rec_tabs(active, n_rep=None):
+    h = _rec_tabs_s1297(active, n_rep)
+    tab = "<a class='%s' href='%s'>बाकी पैसा</a>" % ("on" if active == "balance" else "", BAL_REC)
+    i = h.rfind("</div>")
+    return h[:i] + tab + h[i:] if i >= 0 else h
+
+
+def _age_pill(r):
+    if r["age"] > 7:
+        return "<span class='bpill bold'>%d दिन</span>" % r["age"]
+    if r["age"] > 0:
+        return "<span class='bpill bmid'>%d दिन</span>" % r["age"]
+    return "<span class='bpill bnew'>आज</span>"
+
+
+def _bal_block(r, g):
+    """The balance part of a report card (reception, Hindi)."""
+    bk = json.dumps(r["bkey"])
+    names = "".join("<button class='bt2' onclick=\"jpost({a:'bal_release',bk:%s,doc:'%s'},this)\">%s</button>" % (
+        esc(bk), k, esc(w)) for k, w in J.BAL_DOCS)
+    centre = ("<div class='sm2 mu'>%s की रिपोर्ट staff को दे सकते हैं — बैलेंस उनके खाते में रहेगा।</div>" % esc(r["centre"])
+              if r["centre"] else "")
+    return ("<div class='bbal'><div class='ln'><b>%s बाकी</b> <span class='sm2 mu'>(Labmate)</span></div>"
+            "<div class='sm2'>पैसा लेकर ही रिपोर्ट मरीज़ को दें। बिना पैसे के — सिर्फ़ Dr Bhawna या Dr Manoj के कहने पर।</div>"
+            "<div class='pay' style='grid-template-columns:1fr 1fr auto;margin-top:6px'><input class='in' id='%sbc' "
+            "inputmode='numeric' value='%d' placeholder='Cash ₹'><input class='in' id='%sbu' inputmode='numeric' "
+            "placeholder='UPI ₹'><button class='bt' onclick=\"jpost({a:'bal_take',bk:%s,cash:v('%sbc'),upi:v('%sbu')},this)\">"
+            "बैलेंस लें</button></div><details class='bx'><summary>बैलेंस पर रिपोर्ट देनी है</summary><div class='lbl'>"
+            "किसके कहने पर? — नाम पर टैप करें</div><div class='names'>%s</div></details>%s</div>" % (
+                J.inr(r["due"]), g, int(round(r["due"])), g, esc(bk), g, g, names, centre))
+
+
+_give_card_s1282 = _give_card
+
+
+def _give_card(d, i):
+    r = None
+    if d.get("bkey"):
+        try:
+            c = J.con()
+            try:
+                r = J.bal_of(c, d["bkey"])
+            finally:
+                c.close()
+        except Exception:                                                  # noqa: BLE001
+            r = None
+    if not r or r["state"] != "open" or r["due"] <= J.BAL_MIN:
+        return _give_card_s1282(d, i)
+    if r["release"]:
+        x = r["release"]
+        h = _give_card_s1282(d, i)
+        note = ("<div class='bnote'>%s बाकी — बैलेंस पर दे सकते हैं: %s के कहने पर (%s %s)</div>" % (
+            J.inr(r["due"]), esc(dict(J.BAL_DOCS).get(x["doc"], x["doc"])), esc(display(x["who"])), esc((x["at"] or "")[11:16])))
+        k = h.find("<div class='lbl'>")
+        return h[:k] + note + h[k:] if k >= 0 else h
+    d2 = dict(d)
+    if d2.get("sample"):
+        d2["sample"] = dict(d2["sample"], balance=0)           # the balance block below replaces the old one
+    h = _give_card_s1282(d2, i)
+    k = h.find("<div class='row'><span class='sm2'>समय")
+    blk = _bal_block(r, "g%d" % i)
+    return h[:k] + blk + h[k:] if k >= 0 else h + blk
+
+
+def _en_row(r, owner_or_desk):
+    st = ""
+    if r["release"]:
+        x = r["release"]
+        st = ("<div class='bnote'>Report given on balance — %s's word (%s, %s %s)</div>" % (
+            esc(dict(J.BAL_DOCS).get(x["doc"], x["doc"])), esc(display(x["who"])), J.dm((x["at"] or "")[:10]),
+            esc((x["at"] or "")[11:16])))
+    elif r["given"] and r["given"]["to"] == "मरीज़":
+        st = "<div class='bnote'>Report given, balance not taken (%s, %s)</div>" % (
+            esc(display(r["given"]["who"])), J.dm((r["given"]["at"] or "")[:10]))
+    elif not r["given"]:
+        st = "<div class='sm2 mu'>Report not yet handed over</div>"
+    pill = ("<span class='bpill %s'>%s</span>" % ("bold" if r["age"] > 7 else ("bmid" if r["age"] else "bnew"),
+                                                   ("%d days" % r["age"]) if r["age"] else "today"))
+    lg = ""
+    if owner_or_desk:
+        lg = ("<details class='bx'><summary>Let go…</summary><div class='row'><input class='in' id='lg%s' "
+              "placeholder='Reason' style='flex:1'><button class='x' onclick=\"jpost({a:'bal_letgo',bk:%s,"
+              "reason:v('lg%s')},this)\">Let go %s</button></div></details>" % (
+                  esc(r["bkey"].replace("|", "_")), esc(json.dumps(r["bkey"])), esc(r["bkey"].replace("|", "_")),
+                  J.inr(r["due"])))
+    return ("<div class='cd'><div class='row'><b class='f1'>%s <span class='mu'>#%s</span></b><b class='late'>%s</b>"
+            "</div><div class='row sm2'><span class='f1'>%s · %s%s</span>%s</div>%s%s</div>" % (
+                esc(r["name"] or "—"), esc(r["lab_no"]), J.inr(r["due"]), J.dm(r["day"]),
+                esc(r["centre"] or "Lab counter"), (" · taken %s" % J.inr(r["taken"])) if r["taken"] else "", pill, st, lg))
+
+
+def balances_page():
+    u = LS.user()
+    if not may_bal_page(u):
+        return closed("Lab balances")
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return broken("Lab balances", ex)
+    try:
+        L = J.ledger(c)
+        parts = [preview_note(u)]
+        parts.append("<section><div class='cd'><div class='bsum'><span class='mu'>Due now</span><span class='bbig'>%s</span>"
+                     "</div><div class='row sm2'><span><b>%d</b> patients</span><span><b class='late'>%d</b> over 7 days"
+                     "</span><span><b>%d</b> taken, not in Labmate</span></div><div class='sm2 mu'>1 NKP bills of the "
+                     "last %d days, from Labmate's own balance. DTH work is never here.</div></div></section>" % (
+                         J.inr(L["total"]), L["n"], L["old_n"], len(L["taken"]), L["days"]))
+        pt = L["patient"]
+        parts.append("<section><h2 class='am'>With the patient · %d · %s</h2>%s</section>" % (
+            len(pt), J.inr(sum(r["due"] for r in pt)), "".join(_en_row(r, True) for r in pt) or
+            "<div class='cd'>Nothing.</div>"))
+        by = {}
+        for r in L["staff"]:
+            by.setdefault(r["holder"], []).append(r)
+        if by:
+            parts.append("<section><h2>On staff · %d · %s</h2>%s</section>" % (
+                len(L["staff"]), J.inr(sum(r["due"] for r in L["staff"])), "".join(
+                    "<div class='cd'><div class='row'><b class='f1'>%s</b><b>%s</b></div></div>%s" % (
+                        esc(h), J.inr(sum(r["due"] for r in rs)), "".join(_en_row(r, True) for r in rs))
+                    for h, rs in sorted(by.items()))))
+        if L["taken"]:
+            parts.append("<section><h2 class='am'>Taken at reception · not yet in Labmate · %d</h2>%s<div class='hint'>"
+                         "Closes by itself when the lab adds the receipt in Labmate. Still open the next day: red.</div>"
+                         "</section>" % (len(L["taken"]), "".join(
+                             "<div class='cd%s'><div class='row sm2'><b class='f1'>%s #%s</b><span>%s</span></div>"
+                             "<div class='sm2 mu'>%s</div></div>" % (
+                                 " edge" if r["taken_late"] else "", esc(r["name"] or "—"), esc(r["lab_no"]),
+                                 J.inr(r["taken"]), esc(" · ".join("%s %s%s · %s %s" % (
+                                     "cash" if x["cash"] else "UPI", J.inr(x["cash"] or x["upi"]),
+                                     (" from %s" % x["staff"]) if x["staff"] else "", display(x["who"]),
+                                     (x["at"] or "")[11:16]) for x in r["taken_rows"])))
+                             for r in L["taken"])))
+        if L["closed"]:
+            parts.append("<section><div class='cd row'><b class='f1'>Closed this week · %d</b><span class='sm2 mu'>"
+                         "Labmate receipt %d · let go %d</span></div></section>" % (
+                             len(L["closed"]), len([r for r in L["closed"] if r["state"] == "closed"]),
+                             len([r for r in L["closed"] if r["state"] == "letgo"])))
+        r = shell("Lab balances — NK Pathology", LS.header("Lab balances", "%s · %s" % (
+            J.now().strftime("%d-%m %H:%M"), esc(display(u)))) + "<div class='bd'>%s</div>" % "".join(parts), lang="en")
+        r.set_data(r.get_data(as_text=True).replace("</style>", BAL_CSS + "</style>", 1))
+        return r
+    finally:
+        c.close()
+
+
+def _rec_row(r, k):
+    g = "rb%d" % k
+    return ("<div class='cd' data-q='%s'><div class='row'><b class='f1'>%s <span class='mu'>#%s</span></b>"
+            "<b class='late'>%s</b></div><div class='row sm2'><span class='f1'>%s · %s</span>%s</div>"
+            "<details class='bx'><summary>बैलेंस लें</summary><div class='pay' style='grid-template-columns:1fr 1fr'>"
+            "<input class='in' id='%sc' inputmode='numeric' value='%d' placeholder='Cash ₹'><input class='in' id='%su' "
+            "inputmode='numeric' placeholder='UPI ₹'></div><button class='bt' style='width:100%%;margin-top:6px' "
+            "onclick=\"jpost({a:'bal_take',bk:%s,cash:v('%sc'),upi:v('%su')},this)\">बैलेंस लिया — Save</button>"
+            "<div class='hint'>लैब Labmate में receipt डाले — तभी यह लाइन बंद होगी।</div></details></div>" % (
+                esc(("%s %s" % (r["name"], r["lab_no"])).lower()), esc(r["name"] or "—"), esc(r["lab_no"]),
+                J.inr(r["due"]), J.dm(r["day"]), esc(r["centre"] or "Lab counter"), _age_pill(r), g,
+                int(round(r["due"])), g, esc(json.dumps(r["bkey"])), g, g))
+
+
+def rec_balance_page():
+    u = LS.user()
+    if not may_rec(u):
+        return closed("Reception — Lab")
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return broken("Reception — Lab", ex)
+    try:
+        L = J.ledger(c)
+        parts = [preview_note(u), "<div class='lbl'>नाम या Lab No.</div><input class='in' id='bq' "
+                 "oninput='bfilter()' placeholder='जैसे Rekha / 4' style='width:100%'>"]
+        pt = L["patient"]
+        parts.append("<section><h2 class='am'>मरीज़ से लेना है · %d · %s</h2>%s</section>" % (
+            len(pt), J.inr(sum(r["due"] for r in pt)), "".join(_rec_row(r, k) for k, r in enumerate(pt)) or
+            "<div class='cd'>अभी कुछ नहीं।</div>"))
+        by = {}
+        for r in L["staff"]:
+            by.setdefault(r["holder"], []).append(r)
+        for n, (h, rs) in enumerate(sorted(by.items())):
+            boxes = "".join(
+                "<label class='row' style='min-height:36px'><input type='checkbox' class='sb%d' value='%s' "
+                "data-a='%d' checked style='width:20px;height:20px'> <span class='f1'>%s #%s · %s</span><b>%s</b>"
+                "</label>" % (n, esc(r["bkey"]), int(round(r["due"])), esc(r["name"] or "—"), esc(r["lab_no"]),
+                              J.dm(r["day"]), J.inr(r["due"])) for r in rs)
+            parts.append("<section><h2>%s के पास · %s</h2><div class='cd'>%s<button class='bt' style='width:100%%;"
+                         "margin-top:6px' onclick=\"stake(this,%d,%s)\">%s से जमा — Save</button><div class='hint'>"
+                         "जिन मरीज़ों का पैसा दिया, उन पर टिक रखें।</div></div></section>" % (
+                             esc(h), J.inr(sum(r["due"] for r in rs)), boxes, n,
+                             esc(json.dumps(h, ensure_ascii=False)), esc(h)))
+        if L["taken"]:
+            parts.append("<section><h2 class='gr'>लिया · Labmate में receipt बाकी · %d</h2>%s</section>" % (
+                len(L["taken"]), "".join("<div class='cd sm2%s'><b>%s</b> #%s · %s</div>" % (
+                    " edge" if r["taken_late"] else "", esc(r["name"] or "—"), esc(r["lab_no"]), J.inr(r["taken"]))
+                    for r in L["taken"])))
+        script = ("<script>function bfilter(){var q=v('bq').toLowerCase();var e=document.querySelectorAll('[data-q]');"
+                  "for(var i=0;i<e.length;i++){e[i].style.display=(!q||e[i].getAttribute('data-q').indexOf(q)>=0)?'':"
+                  "'none'}}function stake(el,n,who){var b=document.querySelectorAll('.sb'+n);var bks=[];for(var i=0;"
+                  "i<b.length;i++){if(b[i].checked){bks.push(b[i].value)}}if(!bks.length){alert('किसका पैसा?');return;}"
+                  "jpost({a:'bal_take_many',staff:who,bks:bks},el)}</script>")
+        r = shell("बाकी पैसा — NK Pathology", rec_head(u) + rec_tabs("balance") + "<div class='bd'>%s</div>%s" % (
+            "".join(parts), script))
+        r.set_data(r.get_data(as_text=True).replace("</style>", BAL_CSS + "</style>", 1))
+        return r
+    finally:
+        c.close()
+
+
+def balance_line():
+    u = LS.user()
+    if not may_bal_page(u):
+        return jsonify({"ok": False, "status": "REFUSED"}), 403
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return jsonify({"ok": False, "status": "ERROR", "message": type(ex).__name__}), 503
+    try:
+        r = jsonify(J.bal_line(c))
+        r.headers["Cache-Control"] = "no-store"
+        return r
+    finally:
+        c.close()
+
+
+_api_s1302 = api
+
+
+def api():
+    j = request.get_json(silent=True)
+    a = str(j.get("a") or "") if isinstance(j, dict) else ""
+    if a not in ("bal_take", "bal_take_many", "bal_release", "bal_letgo"):
+        return _api_s1302()
+    u = LS.user()
+    if a == "bal_letgo":
+        if not may_bal_page(u):
+            return _bad("Only Dr Bhawna or Dr Manoj", 403)
+    elif not may_rec(u):
+        return _bad("ये आपके लिए नहीं", 403)
+    try:
+        c = J.con()
+    except Exception:                                                      # noqa: BLE001
+        return _bad("लैब का डेटा अभी नहीं मिला", 503)
+    try:
+        if a == "bal_take":
+            J.bal_take(c, u, str(j.get("bk") or ""), cash=j.get("cash"), upi=j.get("upi"))
+            return jsonify({"ok": True})
+        if a == "bal_take_many":
+            staff = str(j.get("staff") or "")[:40]
+            bks = [str(x) for x in (j.get("bks") or []) if x][:50]
+            if not staff or not bks:
+                return _bad("किसका पैसा?")
+            n = 0
+            for bk in bks:
+                r = J.bal_of(c, bk)
+                if r and r["state"] == "open" and r["due"] > J.BAL_MIN:
+                    J.bal_take(c, u, bk, cash=r["due"], staff=staff)
+                    n += 1
+            return jsonify({"ok": True, "n": n})
+        if a == "bal_release":
+            J.bal_release(c, u, str(j.get("bk") or ""), str(j.get("doc") or ""))
+            return jsonify({"ok": True})
+        J.bal_letgo(c, u, str(j.get("bk") or ""), str(j.get("reason") or ""))
+        return jsonify({"ok": True})
+    except (ValueError, TypeError) as ex:
+        return _bad(str(ex) or "नहीं हुआ")
+    finally:
+        c.close()
+
+
+_attach_s1297 = attach
+
+
+def attach(bp, fin_db_getter):
+    _attach_s1297(bp, fin_db_getter)
+    bp.add_url_rule(BAL_PAGE, "s1334_balances", balances_page)
+    bp.add_url_rule(BAL_REC, "s1334_rec_balance", rec_balance_page)
+    bp.add_url_rule(BAL_LINE, "s1334_balance_line", balance_line)
+    return bp
+
+
+# =====================================================================================================================
+# S1336_LAB_BALANCE_BACKLOG (NK Pathology, session 705, 14-Dec-2026) -- his 14:50 + 15:14:
+#   GET /finance/lab/backlog   'पुराना बाकी' -- one page for the PC (a table) that also works on a phone: the old
+#                              balances, one decision each (पैसा मिल चुका . बाकी है [+ who holds it] . नहीं लेना), and the
+#                              printed reports of the last 7 days before the cut, all counted as given -- 'नहीं दी' on
+#                              one still with us. Logins: lab.backlog.logins + the desk + the owner; open until
+#                              lab.backlog.until (default 21-Dec), the owner always.
+#   The balances page shows a staff 'not to take' with its Let go ready; reception's बाकी पैसा links the page.
+# Everything above is unchanged; api, attach, _en_row and rec_balance_page are re-bound.
+# =====================================================================================================================
+KIT_S1336 = "S1336_LAB_BALANCE_BACKLOG"
+BACKLOG = "/finance/lab/backlog"
+BK_CSS = (".wrap{max-width:1180px}table.bk{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;"
+          "overflow:hidden}table.bk th{background:#e8f3f3;color:#0B5F5F;text-align:left;font-size:13px;padding:8px}"
+          "table.bk td{padding:8px;border-top:1px solid #e3e8ec;font-size:14px;vertical-align:middle}"
+          "table.bk tr.done td{background:#f7faf8}.acts{display:flex;flex-wrap:wrap;gap:6px}.acts button{min-height:40px}"
+          ".g{background:#2e8b57;color:#fff;border:0;border-radius:8px;padding:0 12px;font-weight:700}"
+          ".r{background:#fff;color:#a12626;border:1px solid #a12626;border-radius:8px;padding:0 12px;font-weight:700}"
+          ".n{background:#fff;color:#3b4642;border:1px solid #56636f;border-radius:8px;padding:0 12px;font-weight:700}"
+          ".bar{height:10px;background:#e3e8ec;border-radius:5px}.bar i{display:block;height:10px;background:#0B5F5F;"
+          "border-radius:5px}@media(max-width:760px){table.bk thead{display:none}table.bk tr{display:block;"
+          "border-top:1px solid #e3e8ec;padding:6px}table.bk td{display:block;border:0;padding:3px 6px}}")
+
+
+def may_backlog(u):
+    if LS.is_owner(u):
+        return True
+    return on() and bool(u) and (u in desk_logins() or u in _set("lab.backlog.logins", "")) and J.backlog_open()
+
+
+def _holders(r):
+    names = ["मरीज़"]
+    for a, z, en, hi, tk in J.FAMILIES:
+        if en == r["centre"]:
+            names += [n for n in tk if n not in names]
+    names += [n for n in J.OTHER_STAFF if n not in names]
+    return names
+
+
+def _bk_word(r):
+    b = r.get("bk")
+    if r.get("letgo"):
+        return "<b>Let go ✓</b>"
+    if not b:
+        return ""
+    if b["kind"] == "bk_paid":
+        return "<b style='color:#2e8b57'>पैसा मिल चुका ✓</b>"
+    if b["kind"] == "bk_owed":
+        return "<b class='late'>बाकी · %s</b>" % esc(b["staff"] or "मरीज़")
+    return "<b style='color:#56636f'>नहीं लेना → डॉक्टर</b>"
+
+
+def _bk_acts(r, k):
+    bk = esc(json.dumps(r["bkey"]))
+    sel = ""
+    if r["centre"]:
+        sel = "<select class='x' id='hb%d'>%s</select>" % (k, "".join("<option>%s</option>" % esc(n) for n in _holders(r)))
+    owed = ("{a:'bk',k:'bk_owed',bk:%s,staff:%s}" % (bk, ("v('hb%d')" % k) if r["centre"] else "''"))
+    return ("<div class='acts'><button class='g' onclick=\"jpost({a:'bk',k:'bk_paid',bk:%s},this)\">पैसा मिल चुका है</button>"
+            "%s<button class='r' onclick=\"jpost(%s,this)\">अभी बाकी है</button><button class='n' onclick=\"jpost({a:'bk',"
+            "k:'bk_waive',bk:%s},this)\">नहीं लेना</button></div>" % (bk, sel, owed, bk))
+
+
+def backlog_page():
+    u = LS.user()
+    if not may_backlog(u):
+        return closed("पुराना बाकी")
+    try:
+        c = J.con()
+    except Exception as ex:                                                # noqa: BLE001
+        return broken("पुराना बाकी", ex)
+    try:
+        B = J.backlog(c)
+        t = J.today()
+        pct = int(round(100.0 * B["done"] / B["total"])) if B["total"] else 100
+        parts = [preview_note(u)]
+        parts.append("<section><div class='cd'><div class='row'><b class='f1'>%s से पहले के बिल — बाकी पैसा</b>"
+                     "<b style='font-size:20px'>%d / %d</b></div><div class='bar'><i style='width:%d%%'></i></div>"
+                     "<div class='sm2 mu'>हर बिल पर एक टैप। गलत टैप उसी दिन बदल सकते हैं। ये पेज %s तक खुला है।</div>"
+                     "</div></section>" % (J.dm(B["cut"]), B["done"], B["total"], pct, J.dm(B["until"])))
+        rows = []
+        for k, r in enumerate(B["undecided"] + B["decided"]):
+            done = bool(r.get("bk") or r.get("letgo") or r["state"] != "open")
+            same_day = r.get("bk") and (r["bk"]["at"] or "")[:10] == t and not r.get("letgo")
+            act = _bk_word(r) + ((" <details class='bx' style='display:inline-block'><summary>बदलें</summary>%s</details>"
+                                  % _bk_acts(r, k)) if same_day else "") if done else _bk_acts(r, k)
+            rows.append("<tr class='%s'><td>%s</td><td>#%s</td><td><b>%s</b></td><td>%s</td><td><b class='late'>%s</b></td>"
+                        "<td>%s</td></tr>" % ("done" if done else "", J.dm(r["day"]), esc(r["lab_no"]), esc(r["name"] or "—"),
+                                              esc(r["centre"] or "Lab counter"), J.inr(r["due"]), act))
+        parts.append("<section><table class='bk'><thead><tr><th>तारीख</th><th>Lab No.</th><th>नाम</th><th>कहाँ से</th>"
+                     "<th>बाकी</th><th></th></tr></thead><tbody>%s</tbody></table></section>" % (
+                         "".join(rows) or "<tr><td colspan='6'>कोई पुराना बाकी नहीं।</td></tr>"))
+        rr = []
+        for x in B["reports"]:
+            sid, bk = json.dumps(x["sid"]), json.dumps(x["bkey"])
+            if x.get("kept"):
+                st = ("<b class='late'>हमारे पास</b> <button class='n' onclick=\"jpost({a:'kept',undo:1,sid:%s,bk:%s},this)\">"
+                      "दी थी</button>" % (esc(sid), esc(bk)))
+            elif x.get("backlog_given"):
+                st = ("<span style='color:#2e8b57'>दी ✓ (मानी गई)</span> <button class='r' onclick=\"jpost({a:'kept',"
+                      "sid:%s,bk:%s},this)\">नहीं दी — हमारे पास है</button>" % (esc(sid), esc(bk)))
+            else:
+                st = "<span class='mu'>%s</span>" % esc(x["status"][1])
+            rr.append("<tr class='%s'><td>%s</td><td>#%s</td><td><b>%s</b></td><td>%s</td><td>%s</td></tr>" % (
+                "" if x.get("kept") else "done", J.dm(x["day"]), esc(x["lab_no"]), esc(x["name"] or "—"),
+                esc(x["origin"]), st))
+        parts.append("<section><h2>रिपोर्ट — %s तक की सब 'दी' मानी गईं · %d · हमारे पास %d</h2><div class='sm2 mu'>जो रिपोर्ट "
+                     "अभी लैब में है उस पर 'नहीं दी' टैप करें — वो रिसेप्शन की Reports लिस्ट में आ जाएगी।%s</div>"
+                     "<table class='bk'><thead><tr><th>तारीख</th><th>Lab No.</th><th>नाम</th><th>कहाँ से</th><th></th></tr>"
+                     "</thead><tbody>%s</tbody></table></section>" % (
+                         J.dm((dt.date.fromisoformat(B["cut"]) - dt.timedelta(days=1)).isoformat()), len(B["reports"]),
+                         B["kept"], (" छपी नहीं: %d (वो 'दी' नहीं मानी गईं)" % B["unprinted"]) if B["unprinted"] else "",
+                         "".join(rr) or "<tr><td colspan='5'>कुछ नहीं।</td></tr>"))
+        r = shell("पुराना बाकी — NK Pathology", LS.header("पुराना बाकी (Backlog)", "%s · %s" % (
+            J.dm(t), esc(display(u)))) + "<div class='bd'>%s</div>" % "".join(parts))
+        r.set_data(r.get_data(as_text=True).replace("</style>", BAL_CSS + BK_CSS + "</style>", 1))
+        return r
+    finally:
+        c.close()
+
+
+_en_row_s1334 = _en_row
+
+
+def _en_row(r, owner_or_desk):
+    h = _en_row_s1334(r, owner_or_desk)
+    if r.get("given") and r["given"].get("backlog"):
+        h = h.replace("Report given, balance not taken (Backlog, %s)" % J.dm((r["given"]["at"] or "")[:10]),
+                      "Report counted as given (before %s)" % J.dm(J.backlog_cut()), 1)
+    w = r.get("waive")
+    if w:
+        note = ("<div class='bnote'>Staff says: not to take (%s, %s) — confirm with Let go</div>" % (
+            esc(display(w["who"])), esc((w["at"] or "")[:16])))
+        h = h.replace("placeholder='Reason'", "placeholder='Reason' value='Old balance — not to take'", 1)
+        k = h.find("<details class='bx'>")
+        h = h[:k] + note + h[k:] if k >= 0 else h + note
+    if r.get("bk") and r["bk"]["kind"] == "bk_owed":
+        h = h.replace("<div class='sm2 mu'>Report not yet handed over</div>", "", 1)
+    return h
+
+
+_rec_balance_page_s1334 = rec_balance_page
+
+
+def rec_balance_page():
+    r = _rec_balance_page_s1334()
+    u = LS.user()
+    if getattr(r, "status_code", 200) != 200 or not may_backlog(u):
+        return r
+    h = r.get_data(as_text=True)
+    link = ("<a class='bt' style='display:block;text-align:center;margin-bottom:8px' href='%s'>पुराना बाकी — एक बार का काम "
+            "→</a>" % BACKLOG)
+    k = h.find("<div class='bd'>")
+    if k >= 0:
+        k += len("<div class='bd'>")
+        r.set_data(h[:k] + link + h[k:])
+    return r
+
+
+_balances_page_s1334 = balances_page
+
+
+def balances_page():
+    r = _balances_page_s1334()
+    u = LS.user()
+    if getattr(r, "status_code", 200) != 200 or not may_backlog(u):
+        return r
+    h = r.get_data(as_text=True)
+    link = "<div class='cd row'><span class='f1'>Old balances (before %s) — the one-time clearing page</span><a class='bt' " \
+           "href='%s'>Open →</a></div>" % (J.dm(J.backlog_cut()), BACKLOG)
+    k = h.find("<div class='bd'>")
+    if k >= 0:
+        k += len("<div class='bd'>")
+        r.set_data(h[:k] + link + h[k:])
+    return r
+
+
+_api_s1334 = api
+
+
+def api():
+    j = request.get_json(silent=True)
+    a = str(j.get("a") or "") if isinstance(j, dict) else ""
+    if a not in ("bk", "kept"):
+        return _api_s1334()
+    u = LS.user()
+    if not may_backlog(u):
+        return _bad("ये आपके लिए नहीं", 403)
+    try:
+        c = J.con()
+    except Exception:                                                      # noqa: BLE001
+        return _bad("लैब का डेटा अभी नहीं मिला", 503)
+    try:
+        if a == "bk":
+            J.bk_mark(c, u, str(j.get("bk") or ""), str(j.get("k") or ""), staff=str(j.get("staff") or ""))
+            return jsonify({"ok": True})
+        sid = j.get("sid")
+        J.report_kept(c, u, int(sid) if sid else None, (str(j.get("bk")) if j.get("bk") else None),
+                      undo=bool(j.get("undo")))
+        return jsonify({"ok": True})
+    except (ValueError, TypeError) as ex:
+        return _bad(str(ex) or "नहीं हुआ")
+    finally:
+        c.close()
+
+
+_attach_s1334 = attach
+
+
+def attach(bp, fin_db_getter):
+    _attach_s1334(bp, fin_db_getter)
+    bp.add_url_rule(BACKLOG, "s1336_backlog", backlog_page)
+    return bp
