@@ -1,0 +1,9 @@
+1ba09e7df7725945fd093728a1d9258a  KIT_ID.txt
+117cf169d699b46b7d98681f4d2c2ea7  README.md
+67ce5e320d7c6e211beb5d15e6c66483  dthpc/lab_agent.py
+d302ed4e854b66365533fe0fa335191c  dthpc/lab_delta.py
+92743b308419a0992db6d3b05617d244  j_dth_undo_S1318.py
+e0fbabc616bb10961feed6bb6c5ec4e3  make_agent_s1318.py
+34fec6588c17f3ad105ce353e2c3ddfc  make_job_s1318.py
+8a9f102ee3c2b9685b31655f566fcc60  walk_s1318.py
+62b884b54bc463d5752d85917b8e6a02  was/lab_agent.py

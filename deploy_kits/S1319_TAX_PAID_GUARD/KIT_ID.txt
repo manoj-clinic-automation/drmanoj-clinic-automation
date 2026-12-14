@@ -1,0 +1,5 @@
+S1319_TAX_PAID_GUARD
+session S697 (the parent), 14-Dec-2026, 08:2x IST
+his report 07:59 IST: a double click in the HUF's card marked 15-Mar paid as well as 15-Dec; no 'saved' seen -- data fixed from his login 08:0x (huf:2026:4 undone)
+board _numbers v4120 -> v4121 (kit S1319)
+/root/finance/income_tax.py d6618c64 -> 7e26b62e; backup .bak_S1319_d6618c64; undo: bash install_S1319_TAX_PAID_GUARD.sh --undo
