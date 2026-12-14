@@ -92,12 +92,25 @@ if [ "$UNDO" = 1 ]; then
 fi
 
 echo "[3/6] the PHP check"
-PHP=""
-for p in "${S1307_PHP:-}" "$(command -v php 2>/dev/null)" $(ls -d /usr/local/lsws/lsphp*/bin/php 2>/dev/null | sort -V -r); do
-  [ -n "$p" ] && [ -x "$p" ] && { PHP="$p"; break; }
+# The website's own PHP (CyberPanel lsphp, newest first) is asked first, then any other. A PHP that crashes or will not
+# start is skipped (14-Dec 06:30: /usr/bin/php crashed on the box); a PHP that runs and finds a fault in the file STOPS.
+PHP=""; TRIED=""
+for p in "${S1307_PHP:-}" $(ls -d /usr/local/lsws/lsphp*/bin/php 2>/dev/null | sort -V -r) "$(command -v php 2>/dev/null)"; do
+  [ -n "$p" ] && [ -x "$p" ] || continue
+  case " $TRIED " in *" $p "*) continue;; esac
+  TRIED="$TRIED $p"
+  out="$("$p" -l "$SRC" 2>&1)"; rc=$?
+  if [ "$rc" != 0 ] && ! printf '%s' "$out" | grep -q -i -E "parse error|syntax error|fatal error"; then
+    out="$("$p" -n -l "$SRC" 2>&1)"; rc=$?          # the same PHP without its extensions (a crash is usually one of them)
+    [ "$rc" = 0 ] && { PHP="$p -n"; break; }
+  fi
+  if [ "$rc" = 0 ]; then PHP="$p"; break; fi
+  if printf '%s' "$out" | grep -q -i -E "parse error|syntax error|fatal error"; then
+    stop "the plugin file does not pass PHP's own check ($p): $(printf '%s' "$out" | tr '\n' ' ' | cut -c1-160) -- nothing was changed"
+  fi
+  echo "      ($p could not run the check, exit $rc -- trying the next PHP)"
 done
-[ -n "$PHP" ] || stop "no PHP program found to check the file -- nothing was changed"
-"$PHP" -l "$SRC" >/dev/null 2>&1 || stop "the plugin file does not pass PHP's own check ($PHP) -- nothing was changed"
+[ -n "$PHP" ] || stop "no PHP on the box could run the check (tried:${TRIED:- none}) -- nothing was changed"
 echo "      ok ($PHP)"
 
 echo "[4/6] place the file"

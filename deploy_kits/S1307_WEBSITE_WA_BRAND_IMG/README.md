@@ -20,8 +20,9 @@ now, and whenever the widget draws it later. Nothing else changes: no database r
 
 `DRY=1` before `bash` changes nothing. `--undo` at the end removes the file (only if it is this kit's) and clears the cache.
 
-**Steps:** [1/6] SUMS, the build lock · [2/6] the site and its file owner · [3/6] the box's own PHP checks the file (`php -l`; CyberPanel's
-`/usr/local/lsws/lsphp*/bin/php` if no `php`) — no PHP, no change · [4/6] the file placed (owner as `wp-content`, 644; the folder made if
+**Steps:** [1/6] SUMS, the build lock · [2/6] the site and its file owner · [3/6] the box's own PHP checks the file (`php -l`): the website's
+own CyberPanel `lsphp` (newest first), then `php`; a PHP that crashes is retried without its extensions (`-n`), then skipped
+(14-Dec 06:30 the first run stopped here: `/usr/bin/php` crashed — nothing was changed); a PHP that finds a fault STOPS; none able to run, no change · [4/6] the file placed (owner as `wp-content`, 644; the folder made if
 missing); the same file already there = ALREADY INSTALLED; a different file there = stop · [5/6] `wp litespeed-purge all` (as the site's own user; as root only if that fails) · [6/6] the home
 page (redirects followed) must answer 200 with the new line, twice-tried; **if not, the file this run placed is taken out again by
 itself** and it stops (a file that was already there before the run is left in place and the screen says so). With `DRY=1` nothing is
