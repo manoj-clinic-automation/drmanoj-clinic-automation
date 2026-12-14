@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S701 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, morning — the NK Pathology sections refreshed here (the lab journey live with the Lab tile; the 2-minute update; the DTH laptop apart; Dr Bhawna's feed); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S697 close** (the parent, Opus 5.5, full EOS), 14-Dec-2026, day — the parent's sections refreshed here (Dr Bhawna's own home, the tax paid guard, the audit alarms, the website picture live); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S687 close** (the Sanjeevni chat), 14-Dec-2026, noon — the Sanjeevni sections refreshed here (Amir's pages fast, sales settled, Dr Bhawna's Kal ka hisaab, one cash card; session 703 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S701 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, morning — the NK Pathology sections refreshed here (the lab journey live with the Lab tile; the 2-minute update; the DTH laptop apart; Dr Bhawna's feed); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S699 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, after midnight — the NK Pathology sections refreshed here (the packages screen live; the MKA sets from Labmate; "बुक करें"; the SRL marks); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S696 close** (the Scan App chat), 14-Dec-2026, night — the Scan App sections refreshed here (all three Nagar Nigam properties paid; the e-NagarSewa receipt); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S698 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, after midnight — the NK Pathology sections refreshed here (the Estimate screen live; the 113 one-source rates to verify; any discount; session 699 builds the packages screen on Opus); the other projects' sections as their closes left them.
@@ -1062,7 +1064,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S695 close (13-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S697 close (14-Dec, day)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1082,16 +1084,16 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a93 · 15-DEC ADVANCE TAX — PRESS MARK PAID WHEN YOU PAY.** On your income tax page, one card each for you, the HUF and Dr Bhawna; pay with "Pay" (your login) or the new "e-Pay Tax" (without login). November is already marked received (your word 22:06). Type the CA's figures there only if you want a daily reminder until you pay.
+**1a94 · THE LAB STAFF HOMES — YOUR FINAL ON THE NK CHAT'S MOCK-UP.** Sukhveer and Ranjit first (then Surender and Sandeep, then Alisha and Shivani). The NK Pathology chat is refining what they enter and where, on the same canvas; after your FINAL the parent builds their home screens.
+
+```
+https://claude.ai/artifact/M2RCeCApPEmLUaUe96GUxZ
+```
+
+**1a93 · 15-DEC ADVANCE TAX — PRESS MARK PAID WHEN YOU PAY.** On your income tax page, one card each for you, the HUF and Dr Bhawna; pay with "Pay" (your login) or "e-Pay Tax" (without login). Save as paid now shows Saving… then Saved ✓; a wrong mark undoes with two taps. Type the CA's figures there only if you want a daily reminder until you pay.
 
 ```
 https://followup.dr-manoj.in/finance/packs/tax
-```
-
-**1a91 · VIKRANT'S AND SHADAB'S WHATSAPP NUMBERS — TYPE THEM ONCE.** In the card "WhatsApp from the reception phone" on the packs page. Both accountants are already there. Typed by the 5th, the bank request still goes that month.
-
-```
-https://followup.dr-manoj.in/finance/packs
 ```
 
 **1a90 · `D:\dr-manoj-git\_to_delete_S693\` — DELETE WHEN YOU LIKE.** An old copy of the income tax kit and the old .gitignore; the note inside says why it is safe.
@@ -1397,6 +1399,14 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S697 CLOSE — 14-Dec-2026 (the parent, Opus 5.5)
+
+- **Dr Bhawna's own home** — her portal opens on the lab, attendance, petty book, Scan a paper and Sanjeevni cash; the Portal home bar on her pages; no Check karein bar for her (your FINAL 09:28, your "yes" 10:07).
+- **Income tax page** — Save as paid once, Saving/Saved, a second press for an instalment not yet due, two-tap undo; the HUF's 15-Mar mark undone.
+- **Two new alarms** (online booking, patients' WhatsApp) and the backup file counts in the health mail.
+- **The website's WhatsApp picture** from drmanojagarwal.com.
+- **The System Board** in plain states; Vikrant's and Shadab's WhatsApp numbers are in (item 1a91 done).
 
 ## ✅ DONE AT THE S695 CLOSE — 13-Dec-2026 (the parent, Opus 5.5)
 
@@ -2520,26 +2530,35 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S685 close (13-Dec, 14:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S687 close (14-Dec, 12:2x)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START`. It runs the 14-Dec checks, then the carried items.
+1. **Next session:** open a new chat in this project on **Opus** and type `START`. It runs the 15-Dec checks, then the carried items.
 2. **Publish the records** when convenient. Double-click this on manojz; nothing follows it:
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Amir:** tell him three things. Each step's own work is now on top. Every new bill reaches him by WhatsApp, phone notification and app. On AnyDesk days he punches "AnyDesk se kaam". Also: Darpan's sales posted to the 10-tablet KT ROS DT are to be settled with STOCK ISSUE / RECEIVE vouchers.
-4. **Darpan:** pause the counter while Amir works remotely, and correct the patient ID on the 26-Nov Marg bill.
-5. **Ram Singh / Marg support:** Marg's November bill-wise statement leaves out four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531). After his fix, export November once more. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
-6. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
-7. **System orders stay on hold.** You will be asked only for the restart.
-8. **The packs page (D713):** the 25 card shops; the card and ICICI passwords.
+3. **Tell Dr Bhawna:** Kal ka hisaab now opens on her own list. She types the cash she counted, presses Save, then Confirm, and sees Saved.
+4. **Look when convenient:** the 17 "unsure" counter sales from the settle (Sanjeevni approvals).
+5. **Amir:** tell him three things. Each step's own work is now on top. Every new bill reaches him by WhatsApp, phone notification and app. On AnyDesk days he punches "AnyDesk se kaam". Also: Darpan's sales posted to the 10-tablet KT ROS DT are to be settled with STOCK ISSUE / RECEIVE vouchers.
+6. **Darpan:** pause the counter while Amir works remotely, and correct the patient ID on the 26-Nov Marg bill.
+7. **Ram Singh / Marg support:** Marg's November bill-wise statement leaves out four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531). After his fix, export November once more. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
+8. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
+9. **System orders stay on hold.** You will be asked only for the restart.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S685 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S687 close
 
-1. The 14-Dec checks: night 6; Amir's per-bill messages went once each; no false "not in Marg"; KT ROS DT and KT ROS DT 15T both arrive and are joined as one medicine (only 15T ordered); the first renewal message on the reception phone; the ten pins.
-2. Night 7, then kit 6 (16-Dec at the earliest, on your word); kit 9; the clean rewrite (step 5) with the purchase reports panel.
-3. The bill-desk phantom order (F-2118); Marg online purchase; Shavez on the medical alert.
-4. Step 5 list: catch a pack change at purchase entry (ONKET DT), and correct BRUTAFLAM's batch spelling.
+1. The 15-Dec checks: night 7; the six new pins; the first saves on the cash card; the settle on new sales; Amir's page speed; and from 13-Dec, Amir's per-bill messages, KT ROS DT / 15T and the first renewal message.
+2. When the clinic chat has put the cash card on your console and her home: check both from your login.
+3. Kit 6 (16-Dec at the earliest, on your word); kit 9; the clean rewrite (step 5) with the purchase reports panel.
+4. The bill-desk phantom order (F-2118); Marg online purchase; Shavez on the medical alert; the step-5 list (ONKET DT, BRUTAFLAM).
+
+## ✅ DONE AT THE S687 CLOSE — 14-Dec-2026 (the Sanjeevni project)
+
+- Amir's pages load in under a second (they took 6 – 11 s).
+- 214 unnamed pharmacy sales settled by your rules; new ones settle as they arrive.
+- Sanjeevni "Needs you" says when a section could not be read.
+- Dr Bhawna's Kal ka hisaab: the Portal home bar, opens on her own list, her count is the record.
+- One Sanjeevni cash card for you and Dr Bhawna (Save, Confirm, Saved; Not received; Remind Darpan).
 
 ## ✅ DONE AT THE S685 CLOSE — 13-Dec-2026 (the Sanjeevni project)
 
