@@ -1,0 +1,5 @@
+S1358_OWN_ENTRY_MONEY_PAIR
+session S712 (the parent), 15-Dec-2026, 09:xx IST
+his words 07:36 - 08:10 15-Dec (D1441: his own entries need no approval; D1442: the money match pairs and catches mislabels; the alert times)
+board _numbers v4276 -> v4277 (kit S1358)
+/root/finance/slip_adjust.py 407569f0 . clinic_money.py 4f8fa1e0 . bhawna_home.py 9b62152b (S1354) -> TO; cron # S1358_MONEY_SYNC; undo: --undo
