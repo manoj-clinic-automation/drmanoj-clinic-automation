@@ -1,0 +1,58 @@
+# ================================================================ S1397_HOME_OUT_AND_BACK (the parent, S717, 15-Dec-2026; his 20:49: once you
+# go to the old tiles there is no way to return to the new page). A login that has a new home (S1321 . S1332 . S1353) and opens its old tiles
+# (/portal?tiles=1) gets one line fixed at the top of them: back to the new home. Not for any other login; not while that home is switched off.
+# Display only; a fault: the page exactly as it was.
+def _s1397_has_home(u):
+    for users, off in ((S1321_USERS, S1321_OFF), (S1332_USERS, S1332_OFF), (S1353_USERS, S1353_OFF)):
+        if u in users:
+            return not os.path.exists(off)
+    return False
+
+
+S1397_BAR = ('<div id="s1397back" style="position:sticky;top:0;z-index:60;background:#0E6E5C;padding:6px 12px;min-height:56px;box-sizing:border-box;'
+             'display:flex;align-items:center;font-family:system-ui,-apple-system,sans-serif"><a href="/portal" style="display:inline-flex;'
+             'align-items:center;gap:8px;background:#fff;color:#0E6E5C;font-size:16px;font-weight:800;border-radius:10px;padding:0 18px;'
+             'min-height:44px;box-sizing:border-box;text-decoration:none">&#8592; %s</a></div><style>.topbar{top:56px!important}</style>')
+_s1397_home_was = app.view_functions.get("home")
+
+
+def _s1397_home():
+    out = _s1397_home_was()
+    try:
+        if request.args.get("tiles") == "1" and _sso_ready():
+            u = str((_sso_user(request) or {}).get("user") or "").strip().lower()
+            if _s1397_has_home(u):
+                resp = make_response(out)
+                html = resp.get_data(as_text=True) if resp.status_code == 200 and resp.mimetype == "text/html" else ""
+                i = html.lower().find("<body")
+                j = html.find(">", i) if i >= 0 else -1
+                if j >= 0 and "s1397back" not in html:
+                    resp.set_data(html[:j + 1] + S1397_BAR % ("My home" if u in S1321_USERS else "Naya home") + html[j + 1:])
+                return resp
+    except Exception:                                    # noqa: BLE001 -- the old tiles as before
+        pass
+    return out
+
+
+if _s1397_home_was is not None:
+    app.view_functions["home"] = _s1397_home
+
+
+# S1397, his 20:53 (messages/nkpath_S709_activity_links): HIS OWN TILE 'Labmate activity' -- always there, a section of its own, drawn flat as
+# 'Patients by month' is -- NK Pathology's page of Labmate's changes (its own link goes on to the table). The doctor's role carries it: no change
+# to tile_grants.json; Dr Bhawna's tile is on her new home (bhawna_home.py; her old tiles keep their own short list). The page asks its own question.
+S1397_GROUP = "NK Pathology"
+S1397_TILE = {"icon": "\U0001F9EA", "name": "Labmate activity", "desc": "Discounts \u00b7 bills changed \u00b7 to check",
+              "live": True, "url": "/finance/lab/activity", "roles": ["doctor"], "group": S1397_GROUP}
+try:
+    if not any(t.get("name") == S1397_TILE["name"] for t in TILES):
+        if S1397_GROUP not in GROUP_ORDER:
+            GROUP_ORDER.insert(GROUP_ORDER.index("Patients by month") + 1, S1397_GROUP)
+        GROUP_META[S1397_GROUP] = ("\U0001F9EA", "Labmate\u2019s changes")
+        _TILE_GROUP[S1397_TILE["name"]] = S1397_GROUP
+        TILES.append(dict(S1397_TILE))
+except Exception as _ex_s1397:                           # noqa: BLE001 -- the home as before, and said
+    import sys as _s1397_sys                             # noqa: PLC0415
+    _s1397_sys.stderr.write("portal S1397: the Labmate activity tile was not added: %s\n" % _ex_s1397)
+
+
