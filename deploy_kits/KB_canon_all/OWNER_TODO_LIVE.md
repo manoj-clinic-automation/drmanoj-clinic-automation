@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S700 close** (the Scan App chat), 15-Dec-2026, morning — the Scan App sections refreshed here (the Portal home bar; 'What went out'; Yuvika); the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S710 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, morning — the parent's sections refreshed here (Shavez's home live; Dr Bhawna's alerts; the physio days received); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S700 close** (the Scan App chat), 15-Dec-2026, morning — the Scan App sections refreshed here (the Portal home bar; 'What went out'; Yuvika); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S706 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, morning — the parent's sections refreshed here (Shivani's home provisionally final; Waiting on staff mended); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S708 close** (the NK Pathology chat, Opus 5.5, full EOS), 15-Dec-2026, early morning — the NK Pathology sections refreshed here (Dr Bhawna's alerts, Saran Hospital, the reception card live; Saran's start month and the rates decision next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S707 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, night — the NK Pathology sections refreshed here (Payment received everywhere, Dr Bhawna's approvals, the day statement live; her alerts and Saran Hospital next); the other projects' sections as their closes left them.
@@ -1104,7 +1105,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S706 close (15-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S710 close (15-Dec, morning)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1123,6 +1124,12 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 **1a86 · BIKE PUC — ADD ITS DATE WHEN YOU HAVE THE PAPER.** The other vehicle papers are done (your word 13-Dec).
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
+
+**1a98 · DR BHAWNA'S PASSWORD — YOURS ON MANAGE USERS.** Find her login (bhawna) and set the new password; I never type passwords.
+
+```
+https://followup.dr-manoj.in/portal/users
+```
 
 **1a97 · SHIVANI'S HOME — CONFIRM IT WITH HER TODAY.** Provisionally final (v7) beside her screen of today; tell me what she changes, then I build it. Alisha's comes next (her duty 11 am to closing).
 
@@ -1441,6 +1448,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S710 CLOSE — 15-Dec-2026 (the parent, Opus 5.5)
+
+- **Shavez's home** — live: his lists side by side, his missed patients with Call back, today's slips, the NK row, the count boxes; the '← Portal' bar and 'Upar' on his pages. See it as he does: /finance/mine?as=shavez.
+- **Dr Bhawna's alerts** on her lab card; **Sukhveer's off-time rows** open their page.
+- **Physiotherapy** — the 28 days since 15-Oct marked received in your name.
+- **Your console list** — scan settle sent to Sanjeevni, the R&M line to the Scan App; your own discounts, the money flags and the records backlog are the next session's build.
 
 ## ✅ DONE AT THE S706 CLOSE — 15-Dec-2026 (the parent, Opus 5.5)
 
