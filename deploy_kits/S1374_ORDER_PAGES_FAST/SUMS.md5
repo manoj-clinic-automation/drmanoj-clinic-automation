@@ -1,0 +1,13 @@
+64470037be533ce414d4b691f33b87f5  FROM_PINS.md5
+c6c6bd71c2004dac619d77e41738cf62  KIT_ID.txt
+a2dd226c46a4b3c88194c9ffa377e203  README.md
+5ccbdfe0adfd9332a882e17e77b4a249  TO_PINS.md5
+99ab08bc054c1d4164bb1abe6ef9c6c4  install_S1374_ORDER_PAGES_FAST.sh
+f98a7897750ee0032faef8390f4a12b1  undo_s1374.sh
+87e1ddb34e47d6245d2251f7453355f7  mutate_s1374.py
+ac00213bfdf0742c5e1057c6ef3fece3  walk_s1374.py
+f5698ccf307310aa8bfc11af58989840  to/darpan_book.py
+16724d2450a9b38f34e8c03c71b02ec9  to/porders.py
+e7af0223a1456c7f20e5c887f08cf615  to/record_judges.py
+d9853b4061fd588d3f8c44f3f02e0d2a  to/stock_figure.py
+d5c4364a4d49185e7fa9c30c4fd9a0d7  to/stock_watch.py
