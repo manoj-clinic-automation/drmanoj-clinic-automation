@@ -1,0 +1,11 @@
+b1527e8a2751bba9b9c55f5dd28a0eaa  KIT_ID.txt
+49531e1601036ec5d980fb77150abdf4  README.md
+8011b0306caa61b41768e3bc9d12a77d  block_s1365_xray_film.py
+488d710fab8f36eabdd31560b776b2f4  install_S1365_XRAY_AUTO_ORDER.sh
+cfbe617fff024a4aacee22310d52f156  make_s1365.py
+473fe703ab4abf02f8379104d7ab153f  rehearse_s1365.sh
+8086c8d96769e440b61a46e18a0d56be  step_s1365.py
+4981c4ef4d7a160ca0c5dc2b39cf506f  undo_s1365.sh
+4c59202fc2c0cfdf2f5631693fc113a0  walk_s1365.py
+79d202b15498ddd6c8355799d46c710f  xray_film.py
+c45b88b25ec8623f5bde0d7da0293636  xray_order.py
