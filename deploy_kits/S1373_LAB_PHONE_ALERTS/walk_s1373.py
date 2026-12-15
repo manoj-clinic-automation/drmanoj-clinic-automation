@@ -44,7 +44,7 @@ try:
     with flask.Flask("h").test_request_context("/"):
         g = [sh.page(u).get_data(as_text=True) for u in ("sukhveer", "ranjit")]
     ok("P8 Sukhveer's and Ranjit's own homes carry it once, after their own script", all(x.count('src="/portal/push/lab.js"') == 1 and x.index("})();</script>") < x.index("push/lab.js") for x in g))
-        ap = sh.VERSION
+    ap = sh.VERSION
     ok("P9 a home left open renews itself when the version moves (the page and its answer name the same one)", "function fresh(v)" in g[0] and "v==='%s'" % ap in g[0] and "fresh(d&&d.version)" in g[0] and 'version=VERSION' in open(os.path.join(D, "staff_home.py"), encoding="utf-8").read())
     if OUT:
         open(os.path.join(OUT, "lab.js"), "w").write(js); open(os.path.join(OUT, "home.html"), "w").write(g[0])
