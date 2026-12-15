@@ -1,0 +1,5 @@
+S1359_WA_PHOTOS_CLOSED
+session S712 (the parent), 15-Dec-2026, 09:5x IST
+his words 09:51 15-Dec: "Close all whatsapp photos" (and his 13-Nov ruling: the WhatsApp reports are not pursued)
+board _numbers v4279 -> v4280 (kit S1359)
+/root/finance/records.py 12893b8d -> afeeef83 (the live bytes + one appended block); undo: --undo (file and data)

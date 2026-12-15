@@ -1,0 +1,33 @@
+
+
+# ================================================================ S1359 (S712, 15-Dec-2026; his "Close all whatsapp photos" 09:51 IST, after his
+# 13-Nov ruling that the WhatsApp reports are not pursued -- S1028 took them off the staff's lists, the doctors' kept them). The photos and
+# PDFs patients send on WhatsApp are not Check karein items any more, for anybody: not on the list, not in his console's
+# "Patient records" count. They are still received, still saved to Drive, still in his WhatsApp inbox. The ones that stood waiting
+# (115 on the 15-Dec copy) were closed by the kit's one audited step, under their own tag. Nothing is deleted. Back as before:
+# touch /root/finance/_off/S1359_OFF.
+S1359_OFF = os.environ.get("S1359_OFF", "/root/finance/_off/S1359_OFF")
+S1359_TAG = "manoj · S1359 close all"
+_s1359_wa_items_before = wa_items
+
+
+def wa_items(con):                                       # noqa: F811 -- S1359: not a list for anybody
+    if os.path.exists(S1359_OFF):
+        return _s1359_wa_items_before(con)
+    return []
+
+
+def s1359_close(con):
+    """The kit's step: every WhatsApp photo / PDF still waiting is closed under the tag. -> their row numbers (no message id: it can
+    hold a phone number)."""
+    wa_ensure(con)
+    ids = [int(r["rid"]) for r in _rows(con, "SELECT rowid AS rid FROM record_wa WHERE state='saved' ORDER BY rowid")]
+    con.execute("UPDATE record_wa SET state='not_report', answered_by=?, answered_at=? WHERE state='saved'", (S1359_TAG, _stamp()))
+    return ids
+
+
+def s1359_reopen(con):
+    """The undo of that step."""
+    wa_ensure(con)
+    return con.execute("UPDATE record_wa SET state='saved', answered_by='', answered_at='' WHERE state='not_report' AND answered_by=?",
+                       (S1359_TAG,)).rowcount
