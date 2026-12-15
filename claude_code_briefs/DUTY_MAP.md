@@ -237,7 +237,7 @@ Home: every doctor tile. His own recurring duties, so the map is whole:
 | Mark physiotherapy money received `[manoj.physio_received]` | `clinic_physio_day.received_at` empty, money > 0 | Physiotherapy → /finance/physio | JSON |
 | Confirm money given to Bhati / OK his loan `[manoj.petty_confirm]` | `petty_entry` receive / loan_out not confirmed | Petty book → /finance/petty | JSON |
 | Finalise last month's purchases `[manoj.purchase_month_final]` | `purchase_month` of last month not 'final' | Marg Purchases → /finance/purchase/page/hub | JSON |
-| Settle a scan amount reception could not `[manoj.scan_amount]` | `purchase_scan_state.amount_state='owner'` | Purchase orders | Needs-you, porders (S440) |
+| Settle a scan amount reception could not `[manoj.scan_amount]` | `purchase_scan_state.amount_state='owner'`, the bill without a verdict and the paper still more than Rs 1 from Marg (S714) | Bill check | his console's Needs you |
 | Export Marg's SALT WISE ITEM LIST, weekly `[manoj.salt_list]` (S488) | the newest VERIFIED `mi_file` of type SALT_WISE_ITEM_LIST (as-on = date_from, else the day it arrived) older than `owner.salt_list_days` (8) | **no door** — the work is done in Marg; no page of ours does it (the hub's Marg card names it inside its sentence) | JSON: "Your salt list from Marg is overdue -- due since dd-mm" |
 | Export Marg's CATEGORY WISE ITEM LIST and the item list, monthly `[manoj.item_lists]` (S488) | each of CATEGORY_WISE_ITEM_LIST and ITEM_MASTER whose newest VERIFIED `mi_file` is older than `owner.item_lists_days` (35), or never came | **no door** — as above | JSON: "Your monthly Marg lists are overdue: N of 2 (category list / item list) -- due since dd-mm" |
 | Approve the medicine buying rules | porders `_rules_ok` | Purchase orders | Needs-you, porders: "Buying rules for medicines await your approval" |
@@ -310,3 +310,5 @@ Two rules, written into CLAUDE.md by S444 for every later kit:
 `since` in the JSON may carry a time (`2026-09-27T12:59:13`); compare on its first 10 characters.
 
 **15-Dec-2026 · kit S1361_SHAVEZ_LIST_TRIM (the parent S712):** `[shavez.month_reports]` asks for the Stock valuation only — the Stock expiry was retired (24-Oct, D822), so the duty could never clear. No duty added or moved. `DUTY_MAP.json` is v34.
+
+**15-Dec-2026 · S714 (the Sanjeevni chat):** `[manoj.scan_amount]` counted every bill once marked 'owner', so a settled one stayed on his console for good (Kedar, 13-Oct: paper and Marg both Rs 5,360, verdict CORRECT). It now counts a bill only while it has no verdict and the paper differs from Marg, and opens the purchase check. No duty added or moved. `DUTY_MAP.json` is v35.
