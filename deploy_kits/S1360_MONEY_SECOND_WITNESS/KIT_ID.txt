@@ -1,0 +1,5 @@
+S1360_MONEY_SECOND_WITNESS
+session S712 (the parent), 15-Dec-2026, 10:5x IST
+his words 10:46 15-Dec: the same date's pharmacy filing is a better check (its UPI from the bank, its sale uploaded, its cash from Darpan)
+board _numbers v4283 -> v4284 (kit S1360)
+/root/finance/clinic_money.py bf7c94e9 (S1358) -> TO; undo: --undo
