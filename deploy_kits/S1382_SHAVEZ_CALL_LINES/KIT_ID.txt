@@ -1,0 +1,5 @@
+S1382_SHAVEZ_CALL_LINES
+session S716 (the parent), 15-Dec-2026 IST
+his words 18:28 (today's calls, the earlier days' calls and WhatsApps folded) and 18:30 (the Call Console's exact formatting)
+board _numbers v4353 -> v4354 (kit S1382)
+/root/portal/calls_staff.py 9e2ae641 (S959) -> TO . /root/finance/shavez_home.py 03abf32f (S1367) -> TO; undo: --undo
