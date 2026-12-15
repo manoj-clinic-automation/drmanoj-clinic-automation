@@ -1,0 +1,79 @@
+# ================================================================ S1353 (the parent, S710, 15-Dec-2026; his FINAL 16:40 IST 14-Dec on mock-up
+# M2RCeCApPEmLUaUe96GUxZ, boards ShavezLaptop v7 / ShavezMobile / ShavezInner*, D1423; his 'Yes, build now' 15-Dec): SHAVEZ'S HOME --
+# the login shavez opening /portal goes to his own home, /finance/mine (served by shavez_home.py through staff_home.py; its 'Saare
+# tiles' link is /portal?tiles=1, this home as before). On the portal's own pages he opens (/portal/...) a sticky '<- Portal' bar and
+# an 'Upar' button, as on his finance pages. Every other login, ?tiles=1, no SSO, or the off file /root/finance/_off/S1353: as before.
+S1353_USERS = ("shavez",)
+S1353_HOME = "/finance/mine"
+S1353_OFF = "/root/finance/_off/S1353"
+S1353_NOBAR = ("/portal", "/portal/", "/portal/login", "/portal/logout")
+_s1353_home_was = app.view_functions.get("home")
+
+
+def _s1353_who():
+    try:
+        who = _sso_user(request) if _sso_ready() else None
+        return str((who or {}).get("user") or "").strip().lower()
+    except Exception:                                    # noqa: BLE001
+        return ""
+
+
+def _s1353_home():
+    try:
+        if request.args.get("tiles") != "1" and not os.path.exists(S1353_OFF) and _s1353_who() in S1353_USERS:
+            return redirect(S1353_HOME)
+    except Exception:                                    # noqa: BLE001 -- the home as before
+        pass
+    return _s1353_home_was()
+
+
+if _s1353_home_was is not None:
+    app.view_functions["home"] = _s1353_home
+
+
+def _s1353_esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;").replace("'", "&#39;"))
+
+
+def _s1353_bar(html):
+    m = re.search(r"<title[^>]*>(.*?)</title>", html or "", re.I | re.S)
+    t = re.sub(r"\s+", " ", m.group(1)).strip()[:60].replace("&amp;", "&") if m else ""
+    return ('<div id="s1353bar" style="position:sticky;top:0;left:0;right:0;z-index:9990;display:flex;align-items:center;gap:12px;'
+            'background:#161C1A;color:#fff;padding:8px 14px;min-height:56px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif">'
+            '<a href="/portal" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#161C1A;font-weight:800;'
+            'font-size:16px;border-radius:8px;padding:9px 14px;min-height:42px;box-sizing:border-box;text-decoration:none">&#8592; Portal</a>'
+            '<span style="font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0">'
+            + _s1353_esc(t) + '</span><span style="font-size:12px;color:#C9D1CD">Shavez</span></div>'
+            '<a id="s1353up" href="#" aria-label="Upar" style="position:fixed;right:20px;bottom:20px;z-index:9991;width:52px;height:52px;'
+            'border-radius:999px;background:#1D5B8C;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;'
+            'font:800 18px/1 Inter,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);text-decoration:none">&#8593;'
+            '<span style="font-size:10px;font-weight:600">Upar</span></a>'
+            '<script>(function(){var u=document.getElementById("s1353up");if(!u)return;'
+            'function s(){u.style.display=(window.pageYOffset||document.documentElement.scrollTop||0)>300?"flex":"none";}'
+            'u.addEventListener("click",function(e){e.preventDefault();window.scrollTo(0,0);});'
+            'window.addEventListener("scroll",s,{passive:true});s();})();</script>')
+
+
+@app.after_request
+def _s1353_bar_hook(resp):
+    """Display only: the bar on the portal's own HTML pages for his login. Anything odd: the page exactly as it was."""
+    try:
+        p = request.path or ""
+        if request.method != "GET" or resp.status_code != 200 or not p.startswith("/portal/") or p in S1353_NOBAR:
+            return resp
+        if resp.mimetype != "text/html" or resp.direct_passthrough or resp.is_streamed or os.path.exists(S1353_OFF):
+            return resp
+        if _s1353_who() not in S1353_USERS:
+            return resp
+        html = resp.get_data(as_text=True)
+        if "s1353bar" in html:
+            return resp
+        low = html.lower()
+        i = low.find("<body")
+        j = html.find(">", i) if i >= 0 else -1
+        if j < 0:
+            return resp
+        resp.set_data(html[:j + 1] + _s1353_bar(html) + html[j + 1:])
+    except Exception:                                    # noqa: BLE001
+        pass
+    return resp

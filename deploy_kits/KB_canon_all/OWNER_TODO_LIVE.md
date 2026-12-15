@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S706 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, morning — the parent's sections refreshed here (Shivani's home provisionally final; Waiting on staff mended); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S700 close** (the Scan App chat), 15-Dec-2026, morning — the Scan App sections refreshed here (the Portal home bar; 'What went out'; Yuvika); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S706 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, morning — the parent's sections refreshed here (Shivani's home provisionally final; Waiting on staff mended); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S708 close** (the NK Pathology chat, Opus 5.5, full EOS), 15-Dec-2026, early morning — the NK Pathology sections refreshed here (Dr Bhawna's alerts, Saran Hospital, the reception card live; Saran's start month and the rates decision next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S707 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, night — the NK Pathology sections refreshed here (Payment received everywhere, Dr Bhawna's approvals, the day statement live; her alerts and Saran Hospital next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S705 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, evening — the NK Pathology sections refreshed here (the balance ledger and the old-balances page live; the staff feed live; his 16:59 asks next); the other projects' sections as their closes left them.
@@ -634,9 +635,9 @@ Session 709: Saran's start month as a setting (F-2181) → the rates list for yo
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S696 close (14-Dec, 02:0x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S700 close (15-Dec, 06:4x)
 
-*Detail: `S696_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_700.md` (his reports on the licences and Nagar Nigam pages; the messages mock-up; Yuvika's challan).*
+*Detail: `S700_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_711.md` (the 16-Dec pins; Shivani's bar seen on her login; anything you report).*
 
 **00 · One folder to delete when convenient** (a stray copy of a kit I could not delete):
 
@@ -756,12 +757,19 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 **11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S696 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S700 close
 
-- **700 (reserved)** — anything you report on the licences or Nagar Nigam pages.
-- Then the reception-phone messages mock-up when you say final; licence alerts on your morning list (the parent's answer); Yuvika's challan.
+- **711 (reserved)** — the 16-Dec bundle's pins; Shivani's Portal home bar seen on her login.
+- Then anything you report; licence alerts on your morning list (the parent's answer).
 - Before the next licences kit: `licences.py` read whole and consolidated (nine blocks since its whole read).
 - F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S700 CLOSE — 14/15-Dec-2026 (the Scan App project)
+
+- **The green Portal home bar on every Scan App page** — Dr Bhawna first (S1324), then the nine staff logins by one setting (S1347); never on your pages.
+- **'What went out' on your Switches card** — the reception phone's 30 days of scan-app messages (S1325).
+- **The paper-reader alert opens its page** (S1347).
+- **Yuvika's challan:** nothing to match yet (no order kept; her only December challan came first).
 
 ## ✅ DONE AT THE S696 CLOSE — 14-Dec-2026 (the Scan App project)
 
