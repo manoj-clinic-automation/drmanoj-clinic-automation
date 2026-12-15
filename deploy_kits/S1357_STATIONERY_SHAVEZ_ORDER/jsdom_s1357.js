@@ -1,0 +1,32 @@
+// jsdom_s1357.js <issue.html> <order.html> -- kit S1357: the issue screen's and the order page's scripts in a DOM (made-up rows).
+const fs = require('fs'); const { JSDOM } = require('jsdom');
+let n = 0, bad = 0; function ck(name, ok) { n++; if (!ok) bad++; console.log((ok ? 'GREEN ' : 'RED   ') + name); }
+const w = new JSDOM(fs.readFileSync(process.argv[2], 'utf8'), { runScripts: 'dangerously', url: 'https://x.test/scanapp/stationery/diya' }), d = w.window.document;
+const row = nm => Array.from(d.querySelectorAll('tr.it')).find(r => r.getAttribute('data-name') === nm);
+const IS = d.getElementById('s1357is'), OS = d.getElementById('s1357os');
+ck('J1 both Save buttons grey at the start', IS.disabled && OS.disabled);
+const reg = row('WALK A4 paper');
+reg.querySelector('.sp.i button.p').click(); reg.querySelector('.sp.i button.p').click(); reg.querySelector('.sp.i button.p').click();
+ck('J2 Issue + three times stops at the stock (data-max)', reg.querySelector('.sp.i input').value === String(Number(reg.querySelector('.sp.i input').getAttribute('data-max'))));
+ck('J3 an issue without a place: Save still grey, asks who', IS.disabled && /Pehle chuno/.test(IS.textContent));
+const lab = Array.from(d.querySelectorAll('input[name=place]')).find(x => x.value === 'lab'); lab.checked = true; lab.dispatchEvent(new w.window.Event('change', { bubbles: true }));
+ck('J4 place chosen: Issue save karo — 1 item, Lab', !IS.disabled && /Issue save karo — 1 item, Lab/.test(IS.textContent));
+const fd = new w.window.FormData(d.getElementById('s1357iss'));
+ck('J5 the issue form carries q<id> and the place (form= attributes)', fd.get('q' + reg.getAttribute('data-id')) === reg.querySelector('.sp.i input').value && fd.get('place') === 'lab');
+const opd = row('OPD slip');
+ck('J6 a numbered row has no Issue stepper', !opd.querySelector('.sp.i') && !!opd.querySelector('.sp.o'));
+opd.querySelector('.sp.o button.p').click(); row('WALK Expense copy').querySelector('.sp.o button.p').click(); row('WALK Expense copy').querySelector('.sp.o button.p').click();
+ck('J7 Order + on two rows: Order banao — 2 item', !OS.disabled && /Order banao — 2 item/.test(OS.textContent));
+const fo = new w.window.FormData(d.getElementById('s1357ord'));
+ck('J8 the order form carries o<id> = 1 and 2', fo.get('o' + opd.getAttribute('data-id')) === '1' && fo.get('o' + row('WALK Expense copy').getAttribute('data-id')) === '2');
+ck('J9 the order list shows both lines', /OPD slip — 1/.test(d.getElementById('s1357ol').textContent) && /Expense copy — 2/.test(d.getElementById('s1357ol').textContent));
+const q = d.getElementById('s1357q'); q.value = 'opd'; q.dispatchEvent(new w.window.Event('input', { bubbles: true }));
+ck('J10 the search shows only OPD', Array.from(d.querySelectorAll('tr.it')).filter(r => r.style.display !== 'none').map(r => r.getAttribute('data-name')).join() === 'OPD slip');
+const ev = new w.window.Event('submit', { cancelable: true }); d.getElementById('s1357ord').dispatchEvent(ev);
+ck('J11 Order banao submits once; a second tap is stopped', !ev.defaultPrevented && (() => { const e2 = new w.window.Event('submit', { cancelable: true }); d.getElementById('s1357ord').dispatchEvent(e2); return e2.defaultPrevented; })());
+const v = new JSDOM(fs.readFileSync(process.argv[3], 'utf8'), { runScripts: 'dangerously', url: 'https://x.test/scanapp/stationery/order/1' }), vd = v.window.document;
+let posted = []; v.window.fetch = (u, o) => { posted.push(String(u)); return Promise.resolve({ json: () => Promise.resolve({ ok: true, id: 1 }), status: 200 }); };
+v.window.navigator.clipboard = { writeText: () => Promise.resolve() };
+vd.getElementById('s1357copy').click();
+ck('J12 order page: Copy marks the order (POST mark) and says copied', posted.some(u => /order\/mark/.test(u)) && /Copy ho gaya/.test(vd.getElementById('s1357said').textContent));
+console.log('JSDOM ' + (n - bad) + '/' + n);
