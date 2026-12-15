@@ -1,0 +1,5 @@
+S1354_LAB_HOME_TAPS
+session S710 (the parent), 15-Dec-2026, 07:xx IST
+his 'Go' 07:03 15-Dec (the batch after S1353): NK S1348's alerts on Dr Bhawna's home, Sukhveer's off-time row taps, F-2180
+board _numbers v4261 -> v4262 (kits S1354, S1355)
+/root/finance/bhawna_home.py 280ec631 (S1332) -> TO . /root/finance/staff_home.py 02842843 (S1353) -> TO; undo: --undo

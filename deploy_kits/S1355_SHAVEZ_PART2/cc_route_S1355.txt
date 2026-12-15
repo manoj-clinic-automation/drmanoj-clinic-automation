@@ -1,0 +1,28 @@
+        @app.route("/portal/console/api/mynetmissed", endpoint="s1355_netmissed")
+        @staff_gate
+        def _s1355_mynetmissed():
+            """S1355: the signed-in person's net missed patients today (his home's Call Console rows); the owner's ?as=<login>
+            preview reads that person's. Icons come as the console's own svg."""
+            login = _me()
+            if not login:
+                return jsonify({"ok": False, "error": "not_signed_in"}), 401
+            key = login_key(login)
+            if key in OWNER_FIRST and request.args.get("as"):
+                key = login_key(request.args.get("as"))
+            if not key or key in OWNER_FIRST:
+                return jsonify(s1355_netmissed(None, None))
+            conn = _H["console_conn"]() if _H.get("console_conn") else None
+            if conn is None:
+                return jsonify({"ok": False, "error": "no_console"}), 503
+            try:
+                c, _h, _m, made = card_for(conn, key, "today", cached=True)
+            finally:
+                conn.close()
+            if not made:
+                return jsonify({"ok": False, "error": "cards"}), 503
+            d = s1355_netmissed(c, _dt.datetime.now())
+            d["legend"] = [[ICONS.get(k, ""), w] for k, w in S1355_LEGEND]
+            resp = jsonify(d)
+            resp.headers["Cache-Control"] = "no-store"
+            return resp
+

@@ -1,0 +1,35 @@
+def s1355_netmissed(c, now):
+    """S1355_SHAVEZ_PART2 (the parent, S710, 15-Dec-2026; his FINAL 16:40 14-Dec, D1423): a person's NET MISSED patients of the
+    card's window as the console's own Needs-you lines -- one line per number from the card's not_back (and those the owner
+    marked reviewed but never reached), newest wait first: who . unknown . the last three calls (icon key, time, the icon) .
+    'nobody has answered' / 'WhatsApp not answered' . 'waiting ...' . how many missed . the number for the call back. Pure."""
+    if not c:
+        return {"ok": True, "n": 0, "rows": [], "legend": S1355_LEGEND}
+    by = {}
+    pairs = list(c.get("not_back") or []) + [(p, it) for p, it, k in (c.get("reviewed") or []) if k == "not_back"]
+    for p, it in pairs:
+        key = p.get("phone") or it.get("ref")
+        r = by.setdefault(key, {"p": p, "n": 0})
+        r["n"] += 1
+    rows = []
+    for key, r in by.items():
+        p = r["p"]
+        since = p.get("since")
+        chain = [{"kind": it.get("kind") or "", "t_h": it.get("t_h") or "", "svg": ICONS.get(it.get("kind") or "", "")}
+                 for it in (p.get("calls") or [])[-3:]]
+        name = p.get("name") or ""
+        rows.append({"who": (name + (" · " + p["cid"] if p.get("cid") else "")) if name else (p.get("phone_h") or ""),
+                     "unknown": bool(p.get("unknown")), "chain": chain,
+                     "text": "WhatsApp not answered" if p.get("wa_wait") else "nobody has answered",
+                     "sub": ("waiting " + wait_words(wait_h(since, now))) if since else "",
+                     "n": r["n"], "phone": p.get("phone") or "", "_w": wait_h(since, now) if since else 0.0})
+    rows.sort(key=lambda x: -x["_w"])
+    for x in rows:
+        x.pop("_w", None)
+    return {"ok": True, "n": len(rows), "rows": rows, "legend": S1355_LEGEND}
+
+
+S1355_LEGEND = [["in_ok", "In"], ["in_miss", "Missed"], ["out_ok", "Out"], ["out_miss", "No answer"], ["wa_in", "WhatsApp aaya"],
+                ["wa_out", "WhatsApp jawab"]]
+
+

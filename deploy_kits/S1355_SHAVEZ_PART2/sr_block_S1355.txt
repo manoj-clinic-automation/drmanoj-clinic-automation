@@ -1,0 +1,55 @@
+# ================================================================ S1355_SHAVEZ_PART2 (the parent, S710, 15-Dec-2026; his FINAL 16:40 IST 14-Dec,
+# D1423: every page Shavez opens carries a fixed '<- Portal' bar and an 'Upar' button). On this app's HTML pages (Meri attendance,
+# the Staff Register ...) for the login shavez: the sticky bar (with the page's title) and 'Upar', as on his finance and portal pages.
+# Display only. The off file /root/finance/_off/S1353 (his switch) or anything odd: the page exactly as it was.
+S1355_USERS = ("shavez",)
+S1355_OFF = "/root/finance/_off/S1353"
+S1355_NOBAR = ("/register/login", "/register/logout")
+
+
+def _s1355_esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;").replace("'", "&#39;"))
+
+
+def _s1355_bar(html):
+    import re as _s1355_re
+    m = _s1355_re.search(r"<title[^>]*>(.*?)</title>", html or "", _s1355_re.I | _s1355_re.S)
+    t = _s1355_re.sub(r"\s+", " ", m.group(1)).strip()[:60].replace("&amp;", "&") if m else ""
+    return ('<div id="s1353bar" style="position:sticky;top:0;left:0;right:0;z-index:9990;display:flex;align-items:center;gap:12px;'
+            'background:#161C1A;color:#fff;padding:8px 14px;min-height:56px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif">'
+            '<a href="/portal" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#161C1A;font-weight:800;'
+            'font-size:16px;border-radius:8px;padding:9px 14px;min-height:42px;box-sizing:border-box;text-decoration:none">&#8592; Portal</a>'
+            '<span style="font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0">'
+            + _s1355_esc(t) + '</span><span style="font-size:12px;color:#C9D1CD">Shavez</span></div>'
+            '<a id="s1353up" href="#" aria-label="Upar" style="position:fixed;right:20px;bottom:20px;z-index:9991;width:52px;height:52px;'
+            'border-radius:999px;background:#1D5B8C;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;'
+            'font:800 18px/1 Inter,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);text-decoration:none">&#8593;'
+            '<span style="font-size:10px;font-weight:600">Upar</span></a>'
+            '<script>(function(){var u=document.getElementById("s1353up");if(!u)return;'
+            'function s(){u.style.display=(window.pageYOffset||document.documentElement.scrollTop||0)>300?"flex":"none";}'
+            'u.addEventListener("click",function(e){e.preventDefault();window.scrollTo(0,0);});'
+            'window.addEventListener("scroll",s,{passive:true});s();})();</script>')
+
+
+@app.after_request
+def _s1355_bar_hook(resp):
+    try:
+        if request.method != "GET" or resp.status_code != 200 or (request.path or "") in S1355_NOBAR:
+            return resp
+        if resp.mimetype != "text/html" or resp.direct_passthrough or resp.is_streamed or os.path.exists(S1355_OFF):
+            return resp
+        u = current_user(request) or {}
+        if str(u.get("user") or "").strip().lower() not in S1355_USERS:
+            return resp
+        html = resp.get_data(as_text=True)
+        if "s1353bar" in html:
+            return resp
+        low = html.lower()
+        i = low.find("<body")
+        j = html.find(">", i) if i >= 0 else -1
+        if j < 0:
+            return resp
+        resp.set_data(html[:j + 1] + _s1355_bar(html) + html[j + 1:])
+    except Exception:                                    # noqa: BLE001
+        pass
+    return resp
