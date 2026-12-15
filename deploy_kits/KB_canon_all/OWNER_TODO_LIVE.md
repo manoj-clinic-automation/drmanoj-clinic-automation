@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S707 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, night — the NK Pathology sections refreshed here (Payment received everywhere, Dr Bhawna's approvals, the day statement live; her alerts and Saran Hospital next); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S706 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, morning — the parent's sections refreshed here (Shivani's home provisionally final; Waiting on staff mended); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S708 close** (the NK Pathology chat, Opus 5.5, full EOS), 15-Dec-2026, early morning — the NK Pathology sections refreshed here (Dr Bhawna's alerts, Saran Hospital, the reception card live; Saran's start month and the rates decision next); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S707 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, night — the NK Pathology sections refreshed here (Payment received everywhere, Dr Bhawna's approvals, the day statement live; her alerts and Saran Hospital next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S705 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, evening — the NK Pathology sections refreshed here (the balance ledger and the old-balances page live; the staff feed live; his 16:59 asks next); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S704 close** (the parent, Opus 5.5, full EOS), 14-Dec-2026, afternoon — the parent's sections refreshed here (the lab staff homes, the cash card, the Advances page live; Shavez's home FINAL); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S702 close** (the NK Pathology chat, Opus 5.5, full EOS), 14-Dec-2026, midday — the NK Pathology sections refreshed here (Dr Bhawna's lab tile live; the lab staff homes FINAL; the balance ledger next); the other projects' sections as their closes left them.
@@ -468,20 +470,26 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S707 close (14-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S708 close (15-Dec, early morning)
 
 1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Tell Shavez:** clear the old balances by 21-Dec — `https://followup.dr-manoj.in/finance/lab/backlog` (Payment received now on each bill).
-3. **Tell reception:** at closing press "Day statement — print A4" on the Balance tab; the print goes to Dr Bhawna.
-4. **Coming for your FINAL (session 708):** Dr Bhawna's alerts (OK / Change / Retest, phone); Saran Hospital (Dr Khanduja) as a centre with a month statement.
-5. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC.
-6. **Packages and MKA sets / your rates page, when convenient:** `https://followup.dr-manoj.in/finance/lab/masters?tab=packages`.
-7. **Labmate:** their reply on the 13 log codes · the authority-checklist screenshot · the engineer's list.
-8. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
+2. **Today (15-Dec):** where Saran Hospital's account starts — from December 2026, from November 2026, or all of 2026 (Rs 12,900 of older balances shows as carried). No Saran statement printed until then.
+3. **Next session (709):** your decision on the **rates where different rates exist** — one small canvas, one row per difference.
+4. **Then:** the **Labmate support team** — corrections in Labmate of rates, packages and tests; the **full forms of the log codes** (a ready-to-send list will be made for you).
+5. **Tell Shavez:** clear the old balances by 21-Dec — `https://followup.dr-manoj.in/finance/lab/backlog`.
+6. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC.
+7. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S707 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S708 close
 
-Session 708: Dr Bhawna's alerts + OK / Change / Retest + phone push (mock-up first) → Saran Hospital centre + month statement (F-2181, mock-up first) → the old-balances page's cold first load → the DTH laptop's feed confirmed → kits 10 · 11.
+Session 709: Saran's start month as a setting (F-2181) → the rates list for your decision → the Labmate support list (rates, packages, tests; log-code full forms) → the DTH laptop's feed confirmed → Dr Bhawna's report texts → kits 10 · 11.
+
+## ✅ DONE AT THE S708 CLOSE — 15-Dec-2026 (the NK Pathology project)
+
+- **Dr Bhawna's alerts** — her list, OK / Change / Retest on off-time results, Sukhveer sees her answer, phone alerts to the exact page.
+- **Saran Hospital** — its own centre, monthly A4 statement, cash received.
+- **The reception card** for the staff homes; Shivani and Alisha read the lab balance.
+- **Old balances** fast from the first load; 'Back' in English on Dr Bhawna's pages.
 
 ## ✅ DONE AT THE S707 CLOSE — 14-Dec-2026 (the NK Pathology project)
 
@@ -1088,7 +1096,7 @@ D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S704 close (14-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S706 close (15-Dec, morning)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1108,11 +1116,13 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a95 · ALISHA'S AND SHIVANI'S SCREENS — YOUR REVIEW AFTER SHAVEZ IS BUILT.** Their mock-ups (phone, with today's tiles beside them) are on the same canvas; the same review as Shavez's, then your FINAL, then the parent builds.
+**1a97 · SHIVANI'S HOME — CONFIRM IT WITH HER TODAY.** Provisionally final (v7) beside her screen of today; tell me what she changes, then I build it. Alisha's comes next (her duty 11 am to closing).
 
 ```
 https://claude.ai/artifact/M2RCeCApPEmLUaUe96GUxZ
 ```
+
+**1a96 · SARAN HOSPITAL'S START MONTH — YOUR WORD.** Fresh from December, from November, or all of 2026 carried — tell the NK chat or me; until then Saran is on no home.
 
 **1a93 · 15-DEC ADVANCE TAX — PRESS MARK PAID WHEN YOU PAY.** On your income tax page, one card each for you, the HUF and Dr Bhawna; pay with "Pay" (your login) or "e-Pay Tax" (without login). Save as paid now shows Saving… then Saved ✓; a wrong mark undoes with two taps. Type the CA's figures there only if you want a daily reminder until you pay.
 
@@ -1423,6 +1433,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S706 CLOSE — 15-Dec-2026 (the parent, Opus 5.5)
+
+- **Shivani's home** — provisionally final (v7), read from her own login: missed calls, unseen WhatsApp and checks on top; her order work as send, scan and late calls; month-start printing; the lab and doctor-centre entries on the laptop. Item 1a95 replaced by 1a97.
+- **Waiting on staff** — lines no longer squeezed (S1346); Reception shows its people, 'open' before anyone punches, the Bhati line plain (S1352).
+- **The other projects' pieces** for the staff homes all built and read live (NK, Sanjeevni, the Scan App); every page with its way back, every notice to its page — the standing rule.
 
 ## ✅ DONE AT THE S704 CLOSE — 14-Dec-2026 (the parent, Opus 5.5)
 
