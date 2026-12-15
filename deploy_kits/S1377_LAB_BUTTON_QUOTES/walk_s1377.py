@@ -185,7 +185,8 @@ def bad_ones(codes):
 def page(u, p):
     WHO["user"] = u
     r = cl.get(p)
-    return r.status_code, r.get_data(as_text=True), r.mimetype
+    m = r.mimetype
+    return r.status_code, (r.get_data(as_text=True) if m == "text/html" else ""), m    # a picture or file: not read
 
 
 def B1():
