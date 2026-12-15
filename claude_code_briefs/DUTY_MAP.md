@@ -49,6 +49,8 @@ file; a duty's id from that file is shown in brackets, e.g. `[amir.count_voucher
 
 **07-Dec-2026 · kit S1162_SCAN_DUTY_FROM_SCREEN (Sanjeevni, S644 — map v30 → v31):** `[reception.bill_scan]`'s MARG-BILL half and its `since` read the row `reception.bill_scan_bills` of `order_flow_due` — her screen's own list (`porders_s454.scan_lines`, read-only, every 5 minutes), so the owner-confirmed suppliers' bills (S749, `purchase.owner_confirm_suppliers`) and the screen's other rules count exactly as she sees them. While the row is absent the old SQL counts, word for word.
 
+**15-Dec-2026 · Sanjeevni S703, with kit S1349_ORDER_RECEPTION_CARD (map v31 → v32; the parent's S706 ask 3):** the `duty` TEXT of `[amir.batch_fix]` and `[darpan.sell_first]` reworded in plain English for his console's Waiting on staff (no S/D numbers, no setting names). No `due_sql`, id, person, door or owner_line changed.
+
 **How to read a row.**
 *Due when* = the table and the condition that say the work is waiting. *Door* = the tile on that person's own portal home, and
 the page it opens, where the waiting work is shown. *Owner's line* = what reaches the owner if it is missed:
