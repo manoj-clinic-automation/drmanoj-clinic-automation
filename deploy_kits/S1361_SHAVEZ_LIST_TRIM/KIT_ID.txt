@@ -1,0 +1,5 @@
+S1361_SHAVEZ_LIST_TRIM
+session S712 (the parent), 15-Dec-2026, 11:2x IST
+his words 11:12 15-Dec: "Suggestions are ok"; October X-rays no longer needed; the Nov sale report already done; trim what is not required
+board _numbers v4286 -> v4287 (kit S1361)
+/root/finance: aaj_seed.py . aaj_duties.json . morning_entry.py . month_read.py . owner_console.py; DUTY_MAP.json v34; undo: --undo
