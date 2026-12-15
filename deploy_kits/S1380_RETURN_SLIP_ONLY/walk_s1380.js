@@ -1,0 +1,23 @@
+// S1380 walk of the page itself (offline, jsdom). node walk_s1380.js <returns_desk.html>
+const {JSDOM}=require('jsdom'),fs=require('fs');const t=fs.readFileSync(process.argv[2],'utf8').replace('__DESK_USER__','"darpan"');
+const asked=[],posted=[];let printed=0,errs=[];const R=[];const ok=(n,b,d)=>{R.push(!!b);console.log((b?'OK   ':'RED  ')+n+(d?' '+d:''))};
+const it={item_key:'DEMO TAB',item_name:'DEMO TAB',bought_units:10,pack_n:10,unit_p:500,unit_net_p:450,bills:[{bill_no:'A000001',date:'2026-12-01',units:10}]};
+const A=(u,o)=>{asked.push(u);if(o&&o.method==='POST')posted.push([u,JSON.parse(o.body)]);let j={ok:true};
+ if(u.includes('/search'))j={ok:true,patients:[{id:7,name:'DEMO',clinic_id:'X1'}]};if(u.includes('/items'))j={ok:true,items:[it]};if(u.endsWith('/slips'))j={ok:true,slips:[]};
+ if(u.includes('/jaankari'))j={ok:true,lists:{disputes:[{ref:'1',bill:'A1',date:'2026-09-02',bill_name:'A',master_name:'B',clinic_id:'X'}],identity:[],spot:[]}};
+ if(u.endsWith('/slip'))j={ok:true,slip_no:'V-1',business_date:'2026-12-15',staff:'darpan',refund_p:900,lines:[{item_name:'DEMO TAB',accepted:1,amount_p:900,qty_text:'2',bills:'A000001'}]};
+ return Promise.resolve({json:()=>Promise.resolve(j)})};
+const d=new JSDOM(t,{url:'https://x.test/finance/returns/desk',runScripts:'dangerously',beforeParse(w){w.fetch=A;w.print=()=>{printed++};w.alert=()=>{};w.addEventListener('error',e=>errs.push(e.message))}});
+const w=d.window,$=i=>w.document.getElementById(i),Z=()=>new Promise(r=>setTimeout(r,40));
+(async()=>{await Z();
+ ok('no script error on opening',!errs.length,errs.join('|'));
+ ok('nothing asks for the questions list',!asked.some(u=>u.includes('jaankari')));
+ ok('no question is on the screen',!/मेल नहीं खा रहा|जानकारी चाहिए/.test(w.document.body.textContent.replace(t.match(/<script>[\s\S]*<\/script>/)[0],''))&&!$('jkCard'));
+ ok('his rule is the first card',/बिना छपी पर्ची के पैसा वापस नहीं/.test(w.document.querySelector('.wrap .card').textContent));
+ $('q').value='dem';$('q').dispatchEvent(new w.Event('input'));await Z();w.document.querySelector('#plist .item').click();await Z();
+ w.document.querySelector('#ilist .item').click();await Z();$('qb_DEMO_TAB').value='2';w.confQty();await Z();
+ ok('two tablets chosen, the money worked out',/₹9/.test($('barTxt').textContent),$('barTxt').textContent);
+ w.barGo();await Z();w.barGo();await Z();
+ ok('one slip is sent and printed',posted.length===1&&posted[0][1].lines[0].units===2&&printed===1&&/V-1/.test($('printArea').textContent));
+ ok('the page is ready for the next patient',!$('p1').classList.contains('hide')&&$('q').value==='');
+ ok('no script error at the end',!errs.length,errs.join('|'));console.log('WALK '+R.filter(x=>x).length+'/'+R.length)})();
