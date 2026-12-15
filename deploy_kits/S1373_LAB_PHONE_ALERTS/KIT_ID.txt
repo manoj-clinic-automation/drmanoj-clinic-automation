@@ -1,0 +1,5 @@
+S1373_LAB_PHONE_ALERTS
+session S715 (the parent), 15-Dec-2026 IST
+his word 16:56: phone alerts for all the lab staff, by default if possible
+board _numbers v4324 -> v4325 (kit S1373)
+/root/portal/portal_push.py 73c5c7d7 -> TO . /root/finance/staff_home.py fa3b8269 (S1369) -> TO; undo: --undo

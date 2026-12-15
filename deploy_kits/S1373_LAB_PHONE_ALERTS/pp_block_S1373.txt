@@ -1,0 +1,92 @@
+
+
+# ================================================================ S1373_LAB_PHONE_ALERTS (the parent, S715, 15-Dec-2026; the owner 16:56: "Sukhveer
+# and lab staff should have the phone alert switched on for them"). The card above is for logins that own a ringing phone, so the lab's staff
+# had no way to switch alerts on and NK's off-time alerts reached nobody. For the logins NK names (setting lab.staff.logins while lab.staff.on
+# = 1, read only): one bar on their home until the phone's alert is on. A phone asks its owner's "Allow" ONCE, and no server can press that;
+# after it the bar is gone and every opening of the home keeps the alert joined by itself.  Off: /root/portal/_off/S1373
+LAB_OFF = os.environ.get("S1373_OFF", "/root/portal/_off/S1373")
+LAB_FIN_DB = os.environ.get("S1373_FIN_DB", "/root/finance/finance.db")
+LAB_JS_URL = "/portal/push/lab.js"
+
+
+def lab_login(user):
+    u = str(user or "").strip().lower()
+    if not u or os.path.exists(LAB_OFF):
+        return False
+    try:
+        import sqlite3
+        c = sqlite3.connect("file:%s?mode=ro" % LAB_FIN_DB, uri=True, timeout=2)
+        try:
+            s = dict(c.execute("SELECT key, value FROM setting WHERE key IN ('lab.staff.on', 'lab.staff.logins')").fetchall())
+        finally:
+            c.close()
+        return str(s.get("lab.staff.on") or "").strip() == "1" and u in [x.strip().lower() for x in str(s.get("lab.staff.logins") or "").split(",")]
+    except Exception:                                    # noqa: BLE001 -- no bar, nothing else changes
+        return False
+
+
+LAB_JS = r"""/* S1373 */(function(){
+if(window._s1373)return;window._s1373=1;
+function diag(step,err){try{fetch('/portal/push/diag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({step:'lab-'+step,error:err||'',perm:(window.Notification?Notification.permission:'none'),standalone:!!(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)})}).catch(function(){});}catch(e){}}
+function b64(s){var p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+function lim(p,ms,l){return Promise.race([p,new Promise(function(_,n){setTimeout(function(){n(new Error(l));},ms);})]);}
+function active(r){return new Promise(function(ok){if(r.active){ok(r);return;}var w=r.installing||r.waiting;if(!w){ok(r);return;}w.addEventListener('statechange',function(){if(w.state==='activated'||w.state==='redundant')ok(r);});});}
+async function join(){
+ var k=await (await fetch('/portal/push/key',{cache:'no-store'})).json();if(!k.ok)throw new Error('nokey');
+ var reg=await lim(navigator.serviceWorker.register('/portal/sw.js',{scope:'/portal'}),15000,'sw-register-timeout');await lim(active(reg),20000,'sw-activate-timeout');
+ var sub=await reg.pushManager.getSubscription();
+ if(!sub)sub=await lim(reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)}),20000,'subscribe-timeout');
+ var r=await fetch('/portal/push/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});
+ if(!r.ok)throw new Error('save-'+r.status);return reg;}
+var box,txt,btn;
+function bar(t,b,red){var host=document.querySelector('main')||document.querySelector('.wrap')||document.body;
+ if(!box){box=document.createElement('div');box.id='s1373bar';box.style.cssText='border-radius:12px;padding:12px 14px;margin:0 0 10px;color:#fff;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;gap:10px';
+  txt=document.createElement('div');txt.style.cssText='font-size:15px;font-weight:700;line-height:1.45';btn=document.createElement('button');btn.type='button';
+  btn.style.cssText='border:0;border-radius:10px;background:#fff;color:#8E2A20;font-size:17px;font-weight:800;padding:12px;min-height:48px;width:100%';btn.onclick=tap;box.appendChild(txt);box.appendChild(btn);host.insertBefore(box,host.firstChild);}
+ box.style.background=red?'#B23A2E':'#0E6E5C';txt.textContent=t;btn.hidden=!b;btn.style.display=b?'':'none';btn.disabled=false;btn.textContent=b||'';}
+var BLOCKED='फ़ोन अलर्ट बंद है (blocked)। ऊपर address के पास ताले 🔒 के निशान → Permissions → Notifications → Allow करें, फिर यह पेज दोबारा खोलें।';
+async function tap(){btn.disabled=true;txt.textContent='फ़ोन पूछेगा — Allow दबाइए';diag('tap');
+ try{var p=await lim(Promise.resolve(Notification.requestPermission()),40000,'permission-timeout');
+  if(p!=='granted'){diag('perm-'+p);if(p==='denied')bar(BLOCKED,'',true);else bar('फ़ोन अलर्ट अभी बंद है — Allow दबाना ज़रूरी है','फ़ोन अलर्ट चालू करें',true);return;}
+  txt.textContent='जोड़ रहे हैं…';var reg=await join();diag('subscribed');
+  bar('फ़ोन अलर्ट चालू ✓ — अब लैब के ज़रूरी अलर्ट इसी फ़ोन पर आएँगे','',false);
+  try{await reg.showNotification('✅ NK लैब · फ़ोन अलर्ट चालू',{body:'ज़रूरी अलर्ट यहीं आएँगे',tag:'lab-on',icon:'/portal/pwa-icon-192.png',data:{url:'/portal'}});}catch(e){}
+  setTimeout(function(){if(box)box.remove();box=null;},6000);
+ }catch(e){diag('error',String(e&&e.message||e));bar('नहीं हो पाया — दोबारा दबाइए','फ़ोन अलर्ट चालू करें',true);}}
+(async function(){try{
+ var st=await (await fetch('/portal/push/status',{cache:'no-store'})).json();if(!st||!st.ok||!st.lab||st.agent||!st.ready)return;
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){diag('unsupported');bar('इस browser में फ़ोन अलर्ट नहीं आते — Clinic app को Chrome में खोलिए','',true);return;}
+ if(Notification.permission==='granted'){try{await join();diag('refreshed');}catch(e){diag('refresh-error',String(e&&e.message||e));if(!st.subs)bar('फ़ोन अलर्ट टूट गया है','फ़ोन अलर्ट चालू करें',true);}return;}
+ if(Notification.permission==='denied'){diag('denied');bar(BLOCKED,'',true);return;}
+ diag('asked');bar('फ़ोन अलर्ट बंद है — एक बार चालू कीजिए','फ़ोन अलर्ट चालू करें',true);
+}catch(e){}})();
+})();
+"""
+
+
+def install_lab(app, login_required, sso_user):
+    @app.route(LAB_JS_URL)
+    @login_required
+    def push_lab_js():
+        resp = make_response(LAB_JS)
+        resp.headers["Content-Type"] = "application/javascript; charset=utf-8"
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
+    @app.after_request
+    def push_lab_hook(resp):
+        """The tile home of a lab login (Sandeep, Surendra, Vikky) carries the same bar. Display only."""
+        try:
+            if request.method != "GET" or resp.status_code != 200 or (request.path or "").rstrip("/") != "/portal":
+                return resp
+            if resp.mimetype != "text/html" or resp.direct_passthrough or resp.is_streamed or not lab_login((sso_user(request) or {}).get("user")):
+                return resp
+            html = resp.get_data(as_text=True)
+            i = html.lower().rfind("</body>")
+            if i < 0 or LAB_JS_URL in html:
+                return resp
+            resp.set_data(html[:i] + '<script src="%s" defer></script>' % LAB_JS_URL + html[i:])
+        except Exception:                                # noqa: BLE001 -- the page exactly as it was
+            pass
+        return resp
