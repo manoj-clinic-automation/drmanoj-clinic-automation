@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S712 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S715 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S712 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S703 close** (the Sanjeevni chat), 15-Dec-2026, afternoon — the Sanjeevni sections refreshed here (night 7 by timing fixed, reception's order counts, the owner saves Dr Bhawna's day; Darpan's Kal ka hisaab next; session 714 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S711 close** (the Scan App chat), 15-Dec-2026, afternoon — the Scan App sections refreshed here (stationery orders; the procedure room; X-ray film orders); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S710 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, morning — the parent's sections refreshed here (Shavez's home live; Dr Bhawna's alerts; the physio days received); the other projects' sections as their closes left them.
@@ -1002,7 +1003,7 @@ Session 709: Saran's start month as a setting (F-2181) → the rates list for yo
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S712 close (15-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S715 close (15-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1022,7 +1023,11 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a102 · SUKHVEER'S LOGIN — SIGN HIM IN WHEN THE NEXT SESSION STARTS.** In the built-in browser, as you did for Shavez. I then open every page of his, the lab pages first.
+**1a103 · THE FIVE LAB PHONES — ONE TAP EACH.** Sukhveer, Ranjit, Sandeep, Surendra and Vikky: close the Clinic app, open it, tap the bar at the top, press Allow. After that the alert stays on by itself.
+
+**1a104 · THE NK CHAT — PASTE THE BLOCK ABOUT THE OK / NOT OK BUTTONS, IF NOT DONE YET.** The full note is on the System Board for it.
+
+**1a105 · RANJIT'S MORNING LIST — TELL HIM ONCE.** 48 items had gathered by 15-Dec because the list never opened for him: 38 Ayushman/TPA, 8 DTH receipt numbers, 2 company checks.
 
 **1a101 · ₹3,200 OF 5-DEC — ONE TAP, IF NOT DONE YET.** First button: 'Settled — lab bill 7, paid into the clinic UPI'. It clears the flag only; the money is the lab's and is still in the clinic account.
 
@@ -1030,9 +1035,7 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 https://followup.dr-manoj.in/finance/clinic/money
 ```
 
-**1a100 · STOCK COUNTING WITH SHAVEZ — PASTE THE BLOCK IN THE SANJEEVNI CHAT.** The full note is already on the System Board for it.
-
-**1a99 · SHIVANI'S HOME — HER ANSWER.** Send her the two-page sample (Shivani_home_namoona.pdf) and tell me what she says. I build it after Sukhveer's check. Alisha's comes next.
+**1a99 · SHIVANI'S HOME — HER ANSWER.** Send her the two-page sample (Shivani_home_namoona.pdf) and tell me what she says. I build it on her answer. Alisha's comes next.
 
 **1a96 · SARAN HOSPITAL'S START MONTH — YOUR WORD.** Fresh from December, from November, or all of 2026 carried — tell the NK chat or me; until then Saran is on no home.
 
@@ -1345,6 +1348,14 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S715 CLOSE — 15-Dec-2026 (the parent, Opus 5.5)
+
+- **Sukhveer's and Ranjit's homes** — checked from their own logins and repaired; their lab pages open.
+- **Phone alerts** — a bar on every lab staff home; one Allow per phone.
+- **Meri attendance** — opens for the lab staff, with a Home button.
+- **Darpan** — the cash line names its day; a Portal button on his three pages; the Daily Sale tile off.
+- **Done by you:** the packs page (25 card shops, the card and ICICI passwords); stock counting with Shavez is with Sanjeevni, on hold on your word.
 
 ## ✅ DONE AT THE S712 CLOSE — 15-Dec-2026 (the parent, Opus 5.5)
 
