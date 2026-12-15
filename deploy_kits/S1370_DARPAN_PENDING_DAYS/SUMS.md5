@@ -1,0 +1,11 @@
+8ef3c08bd2ea86773c82f48e91f2d9b9  FROM_PINS.md5
+6410ea6bb5d9dc0b144353834ace0e50  KIT_ID.txt
+7d07a80f060ace39c6dbe96da4b5c792  README.md
+9ea5e6af4a43e08502c2ca84dd5558e0  TO_PINS.md5
+346ed8b91bafa5a46040f41eb8a92b51  install_S1370_DARPAN_PENDING_DAYS.sh
+88f79f7f1a013f41bfd5ee69f1421675  mutate_s1370.py
+91f91486b2d210b5a13bbf45c8a8b7ab  to/darpan_kal.html
+3dc05d8b2ce6ef606eabeb0705fa55f8  to/darpan_kal.py
+d7607e3b6a34c720d72192e61a294e78  undo_s1370.sh
+ec7386a5c5dbe29223ad08b41edcf4d9  walk_s1370.js
+0672e2a8b9a797cf85c3f6cb6cda9d48  walk_s1370.py

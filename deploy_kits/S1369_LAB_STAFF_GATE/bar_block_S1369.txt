@@ -1,0 +1,67 @@
+# S1369 (the parent, S715, 15-Dec-2026; the owner 16:45: "give the darpan login the Home bar"; F-2204): the two Stock milaan pages are
+# sent as files, so the hook above never saw their text. For the logins that get a bar there the file is read, the bar put in, and the
+# browser told not to keep a copy (a kept copy would come back without the bar). Off for Darpan: /root/finance/_off/S1369_BAR
+FILE_PAGES = ("/finance/stockmatch", "/finance/stockmatch/count")
+DESK_PAGE = "/finance/returns/desk"
+BAR_ONLY = {"darpan": FILE_PAGES + (DESK_PAGE,)}
+OFF_BAR = os.environ.get("S1369_BAR_OFF", "/root/finance/_off/S1369_BAR")
+BAR_ONLY_ID = "s1369bar"
+BAR_ONLY_HTML = ('<div id="' + BAR_ONLY_ID + '" style="position:sticky;top:0;z-index:9990;display:flex;align-items:center;background:#161C1A;'
+                 'padding:8px 14px;min-height:56px;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif">'
+                 '<a href="' + PORTAL + '" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#161C1A;font-weight:800;'
+                 'font-size:16px;border-radius:8px;padding:9px 14px;min-height:42px;box-sizing:border-box;text-decoration:none">&#8592; Portal</a></div>')
+
+
+def _path():
+    return (request.path or "").rstrip("/")
+
+
+def _bar_css(bar_id, p):
+    """Never on paper; on the Vaapsi Desk its own sticky step line sits below the bar, not under it."""
+    return "<style>@media print{#%s{display:none!important}}%s</style>" % (
+        bar_id, ".steps{top:56px!important}" if p.rstrip("/") == DESK_PAGE else "")
+
+
+def _fresh_hook():
+    """A page that gets a bar is always sent whole: a 'not modified' answer would show the browser's old copy without it."""
+    try:
+        if request.method == "GET" and _path() in FILE_PAGES:
+            lg = _login()
+            if STAFF.get(lg, {}).get("own") or lg in BAR_ONLY:
+                request.environ.pop("HTTP_IF_NONE_MATCH", None)
+                request.environ.pop("HTTP_IF_MODIFIED_SINCE", None)
+    except Exception:                                    # noqa: BLE001
+        pass
+    return None
+
+
+def _readable(resp, p):
+    """True when the page's text can be read. A file page is turned into text here; anything else sent as a stream is left alone."""
+    if p.rstrip("/") in FILE_PAGES and resp.direct_passthrough:
+        resp.direct_passthrough = False
+        resp.set_data(resp.get_data())
+        resp.headers.pop("ETag", None)
+        resp.headers.pop("Last-Modified", None)
+        resp.headers["Cache-Control"] = "no-store"
+        return True
+    return not (resp.direct_passthrough or resp.is_streamed)
+
+
+def _bar_only(resp, lg):
+    try:
+        p = _path()
+        if request.method != "GET" or resp.status_code != 200 or p not in BAR_ONLY[lg] or resp.mimetype != "text/html" or os.path.exists(OFF_BAR):
+            return resp
+        if not _readable(resp, p):
+            return resp
+        html = resp.get_data(as_text=True)
+        i = html.lower().find("<body")
+        j = html.find(">", i) if i >= 0 else -1
+        if j < 0 or BAR_ONLY_ID in html:
+            return resp
+        resp.set_data(html[:j + 1] + BAR_ONLY_HTML + _bar_css(BAR_ONLY_ID, p) + html[j + 1:])
+    except Exception:                                    # noqa: BLE001 -- the page exactly as it was
+        pass
+    return resp
+
+

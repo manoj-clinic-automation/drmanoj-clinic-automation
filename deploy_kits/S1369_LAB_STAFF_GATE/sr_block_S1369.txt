@@ -1,0 +1,33 @@
+# ================================================================ S1369_LAB_STAFF_GATE (the parent, S715, 15-Dec-2026; read from Sukhveer's
+# own login: 'Meri attendance' opens here and had no way back, only Logout). The lab staff's big Home bar, as on their lab pages, on this
+# app's pages for the logins sukhveer and ranjit. Display only. The off file /root/finance/_off/S1332 (their home's switch) or anything
+# odd: the page exactly as it was.
+S1369_USERS = ("sukhveer", "ranjit")
+S1369_OFF = os.environ.get("S1332_OFF", "/root/finance/_off/S1332")
+S1369_NOBAR = ("/register/login", "/register/logout")
+S1369_BAR = ('<div id="s1332bar" style="position:sticky;top:0;z-index:9990;background:#0E6E5C;padding:8px 12px;display:flex;'
+             'align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2);font-family:system-ui,-apple-system,sans-serif">'
+             '<a href="/portal" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0E6E5C;font-size:17px;'
+             'font-weight:800;border-radius:10px;padding:10px 20px;min-height:48px;box-sizing:border-box;text-decoration:none">'
+             '&#8962; Home</a></div><style>@media print{#s1332bar{display:none!important}}</style>')
+
+
+@app.after_request
+def _s1369_bar_hook(resp):
+    try:
+        if request.method != "GET" or resp.status_code != 200 or (request.path or "") in S1369_NOBAR:
+            return resp
+        if resp.mimetype != "text/html" or resp.direct_passthrough or resp.is_streamed or os.path.exists(S1369_OFF):
+            return resp
+        u = current_user(request) or {}
+        if str(u.get("user") or "").strip().lower() not in S1369_USERS:
+            return resp
+        html = resp.get_data(as_text=True)
+        i = html.lower().find("<body")
+        j = html.find(">", i) if i >= 0 else -1
+        if j < 0 or "s1332bar" in html:
+            return resp
+        resp.set_data(html[:j + 1] + S1369_BAR + html[j + 1:])
+    except Exception:                                    # noqa: BLE001
+        pass
+    return resp
