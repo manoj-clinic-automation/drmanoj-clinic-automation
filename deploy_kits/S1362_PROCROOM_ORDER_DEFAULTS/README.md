@@ -1,0 +1,22 @@
+# S1362_PROCROOM_ORDER_DEFAULTS — kit S1362 · Scan App session 711 · 15-Dec-2026
+
+**What it is.** His words 10:0x–11:15 IST and his **FINAL 11:15** on mock-up v6 (canvas `GdvJuByneS8KAXPteykjVG`: Main · Order · Check · Consumption · Slip + the console note): the procedure room gets the stationery page's flow — Yuvika's challans are handwritten, so they are checked against the order; consumption per procedure is set by him once (pack size + what one procedure uses) and changed for a patient on the slip by him or Shavez; every page in simple English.
+
+**The change.** `/root/assetapp/procroom.py` 8ea29543 → TO: ONE appended block (`block_s1362.py`) and one data-step line in the `__main__` part (`--s1362-ensure`), rebuilt on the box from its own bytes (`make_s1362.py`). Data step: five new, empty tables — `proc_order`, `proc_order_line`, `proc_order_paper`, `proc_default`, `proc_pack`. Nothing else in the database changes.
+
+All of it behind **`procroom.new_on`** — left OFF; on his Switches card as *New procedure room pages*. Absent or OFF, every screen is exactly as before. While OFF he can already preview the stock page and set his defaults.
+
+1. **The stock page** `/scanapp/procroom/stock` (the owner always; Shavez while ON — his menu gets *Procedure room stock*; while ON `/scanapp/procroom` shows it to the owner, `?view=old` the old page): Item · Stock · Used a month · Lasts (days under a month) · Reorder below · Order (− n +). The order list (items running low already in it) → **Make the order**. *Received without a challan* (added to the stock; he sees it). The open orders. Links: items to fill, challans to check, defaults, the old page.
+2. **The order page** `/scanapp/procroom/order/<id>`: Item · Order · Came · Still to come; the message (no rates); steps — send it (the reception phone through Sanjeevni's door, kind `procroom`, or Copy / Print) · the challan came: check it · the order closes by itself when the checked challans bring everything (a close for a refusal).
+3. **The check** `/scanapp/procroom/check/<paper>?order=<id>`: the scanned challan's photo; its lines filled in from the order (what is still to come), each with where it goes; **Correct — Save** (the desk's own `save_lines`) → the order with *Order updated*.
+4. **Defaults per procedure** `/scanapp/procroom/defaults` (the owner): every procedure on his rate list (read only from `finance.db` `owner_service` / `owner_service_item`, as the slip's panel already reads it), its own items — the rate list's kit lines (size × rolls, a choice, a tick; *which product* where the rate list's name fits none, e.g. Stockinette) and items he adds; the pack size once per item (gloves: the box size he already keeps); *filled in* or *only when used*; *copy from another procedure*.
+5. **The slip's items panel** (the desk's tap, the next-morning screen, *Fill now*; while ON): simple English; a slip not yet saved starts from his default for its procedure; his added items are lines of their own; a use in ml / g / m is taken off the stock through the pack size. A procedure not set works exactly as before (the last saved amounts, the gloves rule). Once set, its gloves come from its own list.
+6. **His command console**: `GET /scanapp/procroom/api/console` (owner) — order made not sent · sent, waiting · SHORT · received in full today · challans to check · stock nil · below reorder · items still to fill · received without a challan — each with its page. The parent places the lines on his console.
+
+**Proof.** `walk_s1362_app.py` on the real app with made-up rows: kit 34/34; control (the live 8ea29543 file) 31 red — the 3 green are what must not change (the app loads, the old panel while OFF, a procedure not set saves as before). `jsdom_s1362.js` on the rendered pages: 14/14. Rehearsal on a made-up root: dry · red at [4/5] · red at [5/5] · install · again · undo · reinstall · drift.
+
+**Install (one line on the server):**
+```
+cd /root/deploy/repo && git pull --ff-only && rm -rf /tmp/s1362kit && \cp -rp /root/deploy/repo/deploy_kits/S1362_PROCROOM_ORDER_DEFAULTS /tmp/s1362kit && : > /root/deploy/S1362_install.log && (setsid nohup bash /tmp/s1362kit/install_S1362_PROCROOM_ORDER_DEFAULTS.sh > /root/deploy/S1362_install.log 2>&1 < /dev/null & tail -n +1 -f --pid=$! /root/deploy/S1362_install.log)
+```
+**Undo:** `bash /tmp/s1362kit/undo_s1362.sh` (the file back; the new tables stay, unread), or switch *New procedure room pages* OFF.
