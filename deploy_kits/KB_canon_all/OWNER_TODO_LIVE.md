@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S710 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, morning — the parent's sections refreshed here (Shavez's home live; Dr Bhawna's alerts; the physio days received); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S703 close** (the Sanjeevni chat), 15-Dec-2026, afternoon — the Sanjeevni sections refreshed here (night 7 by timing fixed, reception's order counts, the owner saves Dr Bhawna's day; Darpan's Kal ka hisaab next; session 714 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S711 close** (the Scan App chat), 15-Dec-2026, afternoon — the Scan App sections refreshed here (stationery orders; the procedure room; X-ray film orders); the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S710 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, morning — the parent's sections refreshed here (Shavez's home live; Dr Bhawna's alerts; the physio days received); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S700 close** (the Scan App chat), 15-Dec-2026, morning — the Scan App sections refreshed here (the Portal home bar; 'What went out'; Yuvika); the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S706 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, morning — the parent's sections refreshed here (Shivani's home provisionally final; Waiting on staff mended); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S708 close** (the NK Pathology chat, Opus 5.5, full EOS), 15-Dec-2026, early morning — the NK Pathology sections refreshed here (Dr Bhawna's alerts, Saran Hospital, the reception card live; Saran's start month and the rates decision next); the other projects' sections as their closes left them.
@@ -636,134 +638,28 @@ Session 709: Saran's start month as a setting (F-2181) → the rates list for yo
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT (papers & bills) — refreshed at the S700 close (15-Dec, 06:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S711 close (15-Dec, afternoon)
 
-*Detail: `S700_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_711.md` (the 16-Dec pins; Shivani's bar seen on her login; anything you report).*
+- **Set your defaults per procedure, once** — 0 of 32 set; one cast first, then 'Copy from another procedure'. `https://followup.dr-manoj.in/scanapp/procroom/defaults`
+- **The X-ray envelope kit (S1364) did not install** — its one line again (in the next chat); then say 'switch on' for automatic X-ray film orders.
+- **Awdhesh's number** on the X-ray Contacts list — your yes (the one ending 9278 in your contacts).
+- **Sukhveer: a fresh count of both X-ray envelope sizes** — the last count looks swapped (F-2195).
+- Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager · the packs page: the 25 card shops; the card and ICICI passwords (carried).
 
-**00 · One folder to delete when convenient** (a stray copy of a kit I could not delete):
+*Detail: `S711_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_713.md` (S1364 install; the stationery page — Issue on top, sections folded).*
 
-```
-D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S696\_to_delete
-```
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S711 close
 
-**00a · Scan the papers that exist only on paper:** the five signed 2025 CMO affidavits (owner and doctor for the clinic and NK; Parvesh's) and NK's fire extinguisher refill bill — add each on its line of the CMO set / the licence:
-
-```
-https://followup.dr-manoj.in/scanapp/licences
-```
-
-**00b · NK Pathology's CMO certificate** — get the printed end (30-04-2026) corrected at the CMO office; press **Done ✓** on its line when settled. The government portal now: `https://janhit.dgmhup.in/online`.
-
-**00c · The CMO portal password** sits in plain text in `CMO REGISTRATION.docx` (`D:\Downloads\Clinic-Admin\`, both CMO folders) — move it into your password manager (F-2143).
-
-**000 · The Lab (NK) monthly set — add its items when you want** (the set is there, empty; '+ Add item to the set'):
-
-```
-https://followup.dr-manoj.in/scanapp/stationery/sets
-```
-
-**00 · Sukhveer's jobs — when you want him to start, tap 'Sukhveer's jobs' on the Switches card** (installed switched off; his page, count screen, morning line and your Needs-you line all follow this one switch; nothing before that day shows late):
-
-```
-https://followup.dr-manoj.in/scanapp/desk/month#s551switches
-```
-
-**0 · Darpan's vehicles card — when you want it live, one tap 'Switch on for Darpan'** (installed switched off; until then nothing changes for Darpan):
-
-```
-https://followup.dr-manoj.in/finance/monthjobs/gaadiyan
-```
-
-**1 · The publish:** this close's papers (nothing follows it).
-
-```
-D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
-```
-
-**1d · Procedure room — 'order when below' for the other products** (your word: you set them): in 'Your product list and allowances'. Only the four fibrecast sizes have one today; 'Order from Yuvika' appears when a product falls under its level.
-
-```
-https://followup.dr-manoj.in/scanapp/procroom
-```
-
-**1e · Licences — the papers still to scan** (your list of 13-Dec: 12 shown 'missing' and 3 'still to add', GST and drug licence among them): open the licences page → Add.
-
-```
-https://followup.dr-manoj.in/scanapp/licences
-```
-
-**1f · Two slips of 12-11** (…1514 and …1517, A/K fibre slab R, Rs 4,500 each) look like one procedure entered twice — tell me if one should go.
-
-**1c · The repair & maintenance quick log for Shavez — when you want him to use it:** open 'Log a service' and press **Switch on**; his portal tile appears with it.
-
-```
-https://followup.dr-manoj.in/scanapp/rm/log
-```
-
-**1b · BL Computers — when convenient:** the warranty months on the 8 lines still blank (the chip on each line).
-
-```
-https://followup.dr-manoj.in/scanapp/statements/1
-```
-
-**1a · Stationery — yours when convenient:** put items into each section's set; set each item's *Order at* (the *Low at* box in the item list); enter each numbered item's print range (*+ A new print came*).
-
-```
-https://followup.dr-manoj.in/scanapp/stationery/sets
-```
-
-```
-https://followup.dr-manoj.in/scanapp/stationery
-```
-
-**2 · Each month's bill from Yuvika:** add her WhatsApp photo on the month page, press **Check and save this month's bill**, correct any misread line, press **Save the month bill**.
-
-```
-https://followup.dr-manoj.in/scanapp/procroom/month
-```
-
-**3 · Your repairs and reminders** — now at the top of each vehicle's and machine's page (S1213). The Vento's battery, when convenient, on the Batteries page.
-
-```
-https://followup.dr-manoj.in/scanapp/batteries
-```
-
-**4 · Your fuel & readings table** — at the top of your Vehicles page (above). Amber = a reading missing that day.
-
-**5 · Reception and Shavez** may now enter genset diesel and scooty / bike petrol (both switches ON — S1150). The petrol screen asks **Kab bhara? Aaj / Kal**.
-
-**6 · Log a diesel refill** whenever the genset is filled — tank % before and after, the slip by Choose file or *Save, then scan the slip*.
-
-```
-https://followup.dr-manoj.in/scanapp/rm/fuel
-```
-
-**7 · When you are ready — for Shavez:** turn on *Credit notes on the desk* and *Go to menu for Shavez* (both OFF for him now).
-
-```
-https://followup.dr-manoj.in/scanapp/desk/month#s551switches
-```
-
-**9 · B-0100** waits on your sorting desk to be placed (a clinic draft):
-
-```
-https://followup.dr-manoj.in/scanapp/desk
-```
-
-**10 · One folder to delete when convenient:** a leftover Python cache I could not delete.
-
-```
-D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S605\_to_delete
-```
-
-**11 · Carried:** October's statement to Variety (Stationery page) · B-0104's missing invoice BLC/26-27/2238 (24-Aug, Rs 12,800) — if the paper turns up, scan it · Y147 Yuvika's May slips · Y136 lab bills from April · Y120 missing battery bills · Y121 Fujifilm's AMC invoice · the X-ray film log's opening boxes · the new Surgiwear drape's name (Y146).
-
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S700 close
-
-- **711 (reserved)** — the 16-Dec bundle's pins; Shivani's Portal home bar seen on her login.
-- Then anything you report; licence alerts on your morning list (the parent's answer).
-- Before the next licences kit: `licences.py` read whole and consolidated (nine blocks since its whole read).
+- **713 (reserved)** — S1364 installed and read on the page; your switch for automatic X-ray film orders.
+- **The stationery page (your 15:58):** the Issue button on top of the page; 'This month's issues' and every section folded, opened by a tap — a mock-up first.
+- The 16-Dec bundle's pins (stationery · procroom · xray_order · xray_film; portal_bar · reader_watch).
 - F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S711 CLOSE — 15-Dec-2026 (the Scan App project)
+
+- **The new stationery page** (ON) and **Shavez's stationery orders** with their steps and the scanned-paper check (ON).
+- **The procedure room** (ON): stock with Order on every item, the order to Yuvika, her handwritten challan checked against it, defaults per procedure on every slip, simple English.
+- **Automatic X-ray film orders** — installed, OFF until the envelope kit is in.
 
 ## ✅ DONE AT THE S700 CLOSE — 14/15-Dec-2026 (the Scan App project)
 
@@ -2599,27 +2495,36 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S687 close (14-Dec, 12:2x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S703 close (15-Dec, 16:xx)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START`. It runs the 15-Dec checks, then the carried items.
+1. **Next session:** open a new chat in this project on **Opus** and type `START`. It fixes Darpan's Kal ka hisaab first, then runs the 16-Dec checks.
 2. **Publish the records** when convenient. Double-click this on manojz; nothing follows it:
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Tell Dr Bhawna:** Kal ka hisaab now opens on her own list. She types the cash she counted, presses Save, then Confirm, and sees Saved.
-4. **Look when convenient:** the 17 "unsure" counter sales from the settle (Sanjeevni approvals).
-5. **Amir:** tell him three things. Each step's own work is now on top. Every new bill reaches him by WhatsApp, phone notification and app. On AnyDesk days he punches "AnyDesk se kaam". Also: Darpan's sales posted to the 10-tablet KT ROS DT are to be settled with STOCK ISSUE / RECEIVE vouchers.
-6. **Darpan:** pause the counter while Amir works remotely, and correct the patient ID on the 26-Nov Marg bill.
-7. **Ram Singh / Marg support:** Marg's November bill-wise statement leaves out four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531). After his fix, export November once more. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
+3. **Darpan:** enter 10-Dec (₹4,644) and 12-Dec (₹15,329) in Kal ka hisaab. Once the next session's fix is in, they show on his own page.
+4. **Kit 6:** once night 7 (16-Dec) is clean, your word starts it (17-Dec at the earliest).
+5. **Look when convenient:** the 17 "unsure" counter sales from the settle (Sanjeevni approvals).
+6. **Amir:** as before — each step's own work on top; new bills reach him by WhatsApp, phone and app; "AnyDesk se kaam" on remote days; KT ROS DT sales settled with STOCK ISSUE / RECEIVE vouchers.
+7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531); after his fix, export November again. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
 8. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
 9. **System orders stay on hold.** You will be asked only for the restart.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S687 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S703 close
 
-1. The 15-Dec checks: night 7; the six new pins; the first saves on the cash card; the settle on new sales; Amir's page speed; and from 13-Dec, Amir's per-bill messages, KT ROS DT / 15T and the first renewal message.
-2. When the clinic chat has put the cash card on your console and her home: check both from your login.
-3. Kit 6 (16-Dec at the earliest, on your word); kit 9; the clean rewrite (step 5) with the purchase reports panel.
+1. Darpan's Kal ka hisaab: his own 10/12-Dec pending days on his page; the old statement tile out (F-2198).
+2. The 16-Dec checks: night 7 again; the new pins; the cash card; LINVIZ 600 6T.
+3. Kit 6 (on your word after a clean night 7); kit 9; the clean rewrite (step 5) with the purchase reports panel.
 4. The bill-desk phantom order (F-2118); Marg online purchase; Shavez on the medical alert; the step-5 list (ONKET DT, BRUTAFLAM).
+
+## ✅ DONE AT THE S703 CLOSE — 15-Dec-2026 (the Sanjeevni project)
+
+- Sanjeevni "Needs you" says when any part could not be read (the last four parts too).
+- The night check no longer catches an order line the book has just dropped (closed at 00:16).
+- Shivani's order card has its counts (to send by WhatsApp / call, bills to scan, late to call).
+- Your console's waiting lines for Amir and Darpan in plain English.
+- You can save Dr Bhawna's cash days on the console card, as on the Hub.
+- "Order ka maal nahi aaya, call karo" stays with reception (your word).
 
 ## ✅ DONE AT THE S687 CLOSE — 14-Dec-2026 (the Sanjeevni project)
 
