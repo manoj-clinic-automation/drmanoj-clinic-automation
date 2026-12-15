@@ -1,0 +1,34 @@
+# ---- S1389 (kit S1389_CONSOLE_LAB_LINE . the parent S716 . 15-Dec-2026 . his words 18:49 and 18:55) -------------------------------------------
+#  THE NK LAB JOINS 'DUE SOON' as the sixth and last source, from NK Pathology's own /root/finance/lab_due.py (S1387): read() -> at most ONE
+#  line, 'Labmate changes to check today -- N', when today's Labmate changes still wait for his or Dr Bhawna's OK; opening the lab's activity
+#  page, which goes back about three months. Earlier days are never counted here; Saran Hospital's bill is not here (his 18:55). A count
+#  only: an item naming anything else than its count is NK's to keep out. The top bar then says 'Sources: 6 of 6'. Fail-soft: the lab's list
+#  missing or faulty = one amber line, the other five still shown; never an exception.
+S1277_LATER = ()
+S1277_SRC = dict(S1277_SRC, lab="The lab's list")
+S1277_KIND = dict(S1277_KIND, lab="Lab")
+S1277_PAGE = (("/finance/lab/activity", "Lab activity"),) + tuple(S1277_PAGE)
+_s1277_section_before_s1389 = s1277_section
+
+
+def s1389_lab():
+    """(source dict, items) from NK's own door; a fault = the source ok False, no item."""
+    try:
+        import lab_due                                               # noqa: PLC0415 -- NK Pathology's file, beside this one
+        out = lab_due.read() or {}
+        src = next((s for s in (out.get("sources") or []) if isinstance(s, dict) and s.get("key") == "lab"), None)
+        if not out.get("ok") or src is None or not src.get("ok"):
+            raise RuntimeError(str((src or {}).get("error") or "the lab's door answered not ok"))
+        items = [dict(i, source="lab", kind="lab", staff=False) for i in (out.get("items") or []) if isinstance(i, dict) and i.get("what")]
+        return dict(key="lab", ok=True, n=len(items), note="", error=""), items
+    except Exception as e:                                           # noqa: BLE001
+        print("S1389 lab line: %r" % (e,), file=sys.stderr)
+        return dict(key="lab", ok=False, n=0, note="", error="%s: %s" % (type(e).__name__, str(e)[:160])), []
+
+
+def s1277_section(out, cx):                              # noqa: F811 -- S1389: + the lab, in the list's own order (red, amber, to do; then by date)
+    src, items = s1389_lab()
+    rank = {"red": 0, "amber": 1, "todo": 2}
+    allx = sorted(list(out.get("items") or []) + items, key=lambda x: (rank.get(x.get("state"), 3), x.get("due") or "9999-99-99"))
+    return _s1277_section_before_s1389(dict(out, sources=list(out.get("sources") or []) + [src], items=allx), cx)
+# ---- S1389 end ---------------------------------------------------------------------------------------------------------------------------
