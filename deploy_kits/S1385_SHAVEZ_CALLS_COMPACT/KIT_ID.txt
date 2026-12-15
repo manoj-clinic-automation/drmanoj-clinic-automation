@@ -1,0 +1,5 @@
+S1385_SHAVEZ_CALLS_COMPACT
+session S716 (the parent), 15-Dec-2026 IST
+his 18:47: compact for the phone, too much spread out; contents fine; WhatsApp collapsed in a single line, expandable there only
+board _numbers v4358 -> v4359 (kit S1385)
+/root/finance/shavez_home.py 2ce9956c (S1382) -> TO; undo: --undo
