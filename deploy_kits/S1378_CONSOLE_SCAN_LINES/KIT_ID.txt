@@ -1,0 +1,5 @@
+S1378_CONSOLE_SCAN_LINES
+session S716 (the parent), 15-Dec-2026 IST
+the Scan App's three console doors on his console (its messages of 15-Dec; his 'start' 17:51); NK's S1376 counts on the lab homes (NK S709, pasted 17:56)
+board _numbers v4344 -> v4345 (kit S1378)
+/root/finance/owner_console.html 8e498772 . /root/finance/staff_home.py 67129ffd . /root/portal/portal.py 554af405 -> TO; undo: --undo
