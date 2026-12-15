@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S716 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S714 close** (the Sanjeevni chat), 15-Dec-2026, night — the Sanjeevni sections refreshed here (Darpan's pending days, the order pages fast, the Vaapsi Desk the return slip only; the 16-Dec checks next; session 718 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S716 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S715 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S712 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S703 close** (the Sanjeevni chat), 15-Dec-2026, afternoon — the Sanjeevni sections refreshed here (night 7 by timing fixed, reception's order counts, the owner saves Dr Bhawna's day; Darpan's Kal ka hisaab next; session 714 on Opus); the other projects' sections as their closes left them.
@@ -2526,27 +2527,34 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S703 close (15-Dec, 16:xx)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S714 close (15-Dec, 20:5x)
 
-1. **Next session:** open a new chat in this project on **Opus** and type `START`. It fixes Darpan's Kal ka hisaab first, then runs the 16-Dec checks.
+1. **Next session:** open a new chat in this project on **Opus** and type `START`. It runs the 16-Dec checks first.
 2. **Publish the records** when convenient. Double-click this on manojz; nothing follows it:
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 ```
-3. **Darpan:** enter 10-Dec (₹4,644) and 12-Dec (₹15,329) in Kal ka hisaab. Once the next session's fix is in, they show on his own page.
-4. **Kit 6:** once night 7 (16-Dec) is clean, your word starts it (17-Dec at the earliest).
-5. **Look when convenient:** the 17 "unsure" counter sales from the settle (Sanjeevni approvals).
-6. **Amir:** as before — each step's own work on top; new bills reach him by WhatsApp, phone and app; "AnyDesk se kaam" on remote days; KT ROS DT sales settled with STOCK ISSUE / RECEIVE vouchers.
+3. **Tell the staff** (Darpan, Alisha, Shivani, Shavez): no refund without a printed slip from the Vaapsi Desk.
+4. **On your console:** 10 and 12-Dec to approve; 7 returns waiting for your OK (oldest 08-Oct); November purchases to finalise; 2 pharmacy alerts (since 08-Dec).
+5. **Kit 6:** once night 7 (16-Dec) is clean, your word starts it (17-Dec at the earliest).
+6. **Look when convenient:** the 17 "unsure" counter sales from the settle (Sanjeevni approvals).
 7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531); after his fix, export November again. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
 8. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
 9. **System orders stay on hold.** You will be asked only for the restart.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S703 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S714 close
 
-1. Darpan's Kal ka hisaab: his own 10/12-Dec pending days on his page; the old statement tile out (F-2198).
-2. The 16-Dec checks: night 7 again; the new pins; the cash card; LINVIZ 600 6T.
-3. Kit 6 (on your word after a clean night 7); kit 9; the clean rewrite (step 5) with the purchase reports panel.
-4. The bill-desk phantom order (F-2118); Marg online purchase; Shavez on the medical alert; the step-5 list (ONKET DT, BRUTAFLAM).
+1. The 16-Dec checks: night 7 again; today's eight files in the nightly backup.
+2. Kit 6 (on your word after a clean night 7); kit 9; the clean rewrite (step 5) with the purchase reports panel.
+3. The bill-desk phantom order (F-2118); Marg online purchase; Shavez on the medical alert; the step-5 list (ONKET DT, BRUTAFLAM).
+4. **On hold by your word:** Shavez in every stock count (after plan V2). **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S714 CLOSE — 15-Dec-2026 (the Sanjeevni project)
+
+- Darpan sees the days he has not entered on top of his own page.
+- The Purchase orders pages and the order tab open in about a second.
+- The false "Scan amounts to settle" line is off your console.
+- The Vaapsi Desk is the return slip only, with your rule on top.
 
 ## ✅ DONE AT THE S703 CLOSE — 15-Dec-2026 (the Sanjeevni project)
 
