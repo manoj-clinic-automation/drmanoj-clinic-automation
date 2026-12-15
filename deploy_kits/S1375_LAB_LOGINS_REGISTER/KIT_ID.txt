@@ -1,0 +1,5 @@
+S1375_LAB_LOGINS_REGISTER
+session S715 (the parent), 15-Dec-2026 IST
+read from Ranjit's own login 17:14, the owner's work order for S715 (every lab staff home proven from his own login)
+board _numbers v4331 -> v4332 (kit S1375)
+/root/finance/staff_home.py 14fa6f92 (S1373) -> TO . staff_register.db staff.username of the lab logins; undo: --undo
