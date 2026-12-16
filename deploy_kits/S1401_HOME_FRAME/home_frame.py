@@ -1,0 +1,199 @@
+"""home_frame.py -- S1401_HOME_FRAME (the parent, S722, 16-Dec-2026; clean-up step 2, plans section B). ONE table of who has a home of their own,
+and everything the homes share, written once: the way-back bar on the pages they open, the foot (old tiles, Help, Log out), the 'Upar' button.
+
+  HOMES        login -> the module beside finance_app.py that draws the home, its switch, its language, its Help page ('' = no Help button yet).
+               A home module offers page(login, preview) and api(login, today). A new home = one row here, one bar row below, one module.
+  BARS[app]    login -> the bar drawn on the pages that login opens in that app: its look, where, where not, what says 'a way back is there already'.
+  after(...)   the one after_request body; before(...) the one before_request body. They take the app's own `who` (a function that names the
+               login); this file never reads a cookie. Display only. Any fault: the page exactly as it was.
+A switch is a file: /root/finance/_off/<name> there = that home (and its bar) is off; the environment's <name>_OFF moves it (the walks).
+Loaded by the finance app through home_foot.frame(). Missing or faulty: no bar, the old foot, and the page is never broken.
+The five 'already there' tests differ, and stay as they were (S1321, S1332, S1353, S1369). Standard library only. No data, no patient field."""
+import os
+import re
+
+KIT = "S1401_HOME_FRAME"
+PORTAL = "/portal"
+OLD_HOME = "/portal?tiles=1"
+OUT = "/portal/logout"
+OWNER = "manoj"
+
+HOMES = {
+    "bhawna": dict(module="bhawna_home", off="S1321", lang="en", help=""),
+    "sukhveer": dict(module="staff_home", off="S1332", lang="hi", help=""),
+    "ranjit": dict(module="staff_home", off="S1332", lang="hi", help=""),
+    "shavez": dict(module="shavez_home", off="S1353", lang="hi", help=""),
+}
+
+_FILES = ("/finance/stockmatch", "/finance/stockmatch/count")      # sent as files: read into text first, never kept by the browser (F-2204)
+_DESK = "/finance/returns/desk"                                     # its own sticky step line sits below the bar
+_LAB = dict(look="green_home", id="s1332bar", off="S1332", under=("/finance/lab", "/finance/slips/pending", "/finance/aaj", "/finance/mine/"),
+            there=("s1321bar",), words=("portal home",))
+BARS = {"finance": {
+    "bhawna": dict(look="green_fixed", id="s1321bar", off="S1321", words=("portal home",), skip=("/finance/darpan/kal/card",),
+                   under=("/finance/physio", "/finance/petty", "/finance/darpan/kal", "/finance/lab", "/finance/mine/"),
+                   quiet="/finance/checks/api/bar"),                # S1326: reception's 'Check karein: N' bar is not hers
+    "sukhveer": _LAB,
+    "ranjit": _LAB,
+    "shavez": dict(look="dark_title", id="s1353bar", off="S1353", name="Shavez", under=("/finance/",), skip=("/finance/darpan/kal/card",),
+                   not_on=("/finance/mine", "/finance/mine/"), files=_FILES),
+    "darpan": dict(look="dark_plain", id="s1369bar", off="S1369_BAR", only=_FILES + (_DESK,), files=_FILES),
+}}
+
+
+# ------------------------------------------------------------------ who
+def off(name):
+    """Is this switch off? `name` is a home's or a bar's `off`."""
+    return os.path.exists(os.environ.get(name + "_OFF", "/root/finance/_off/" + name))
+
+
+def whose(login, as_=""):
+    """(login, preview) of the staff home to draw: the login's own, or the owner's ?as=<login>; (None, False) when it is neither.
+    Dr Bhawna's is drawn by bhawna_home itself (the owner opens it without ?as=)."""
+    lg, a = str(login or "").strip().lower(), str(as_ or "").strip().lower()
+    for who, preview in ((lg, False), (a if lg == OWNER else "", True)):
+        if who in HOMES and HOMES[who]["module"] != "bhawna_home":
+            return who, preview
+    return None, False
+
+
+# ------------------------------------------------------------------ the foot
+WORDS = {"hi": ("Saare tiles", "Log out", "Pakka? Log out karein", "Yeh sirf preview hai", "Madad"),
+         "en": ("All my tiles", "Log out", "Sure? Log out", "Preview only", "Help")}
+_B = ("display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font-family:inherit;"
+      "font-size:14px;font-weight:700;box-sizing:border-box;text-decoration:none;cursor:pointer;")
+_LINK = "background:#fff;border:1px solid #C9D2CC;color:#0E6E5C"
+
+
+def foot(lang="hi", preview=False, old=OLD_HOME, help_at=""):
+    """The last line of every home: the old tiles, Help (only where the home has a Help page) and Log out. Log out asks once on the same button (no
+    browser box: a wrong tap would ask for the password again); in the owner's preview it does nothing."""
+    t, o, sure, pv, hp = WORDS.get(lang, WORDS["en"])
+    js = ("(function(){var b=document.getElementById('s1397out'),k=0,h;if(!b)return;b.onclick=function(){"
+          + ("b.textContent='%s';clearTimeout(h);h=setTimeout(function(){b.textContent='%s';},2500);" % (pv, o) if preview else
+             "if(k){b.disabled=true;location.href='%s';return;}k=1;b.textContent='%s';b.style.background='#B23A2E';b.style.color='#fff';"
+             "h=setTimeout(function(){k=0;b.textContent='%s';b.style.background='#fff';b.style.color='#B23A2E';},5000);" % (OUT, sure, o))
+          + "};})();")
+    return ('<div class=foot id=s1397foot style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding-top:8px">'
+            '<a href="' + old + '" style="' + _B + _LINK + '">' + t + '</a>'
+            + ('<a id=s1401help href="' + esc(help_at) + '" style="' + _B + _LINK + '">' + hp + '</a>' if help_at else '') +
+            '<button type=button id=s1397out style="' + _B + 'background:#fff;border:1px solid #B23A2E;color:#B23A2E">' + o + '</button></div>'
+            '<script>' + js + '</script>')
+
+
+# ------------------------------------------------------------------ the bars: each look once
+_TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
+
+
+def esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;").replace("'", "&#39;"))
+
+
+def up_html():
+    """The round 'Upar' button, there once the page is scrolled."""
+    return ('<a id="s1353up" href="#" aria-label="Upar" style="position:fixed;right:20px;bottom:20px;z-index:9991;width:52px;height:52px;'
+            'border-radius:999px;background:#1D5B8C;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;'
+            'font:800 18px/1 Inter,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);text-decoration:none">&#8593;'
+            '<span style="font-size:10px;font-weight:600">Upar</span></a>'
+            '<script>(function(){var u=document.getElementById("s1353up");if(!u)return;'
+            'function s(){u.style.display=(window.pageYOffset||document.documentElement.scrollTop||0)>300?"flex":"none";}'
+            'u.addEventListener("click",function(e){e.preventDefault();window.scrollTo(0,0);});'
+            'window.addEventListener("scroll",s,{passive:true});s();})();</script>')
+
+
+# S1367: the purchase pages' own menu names two pages that are the owner's alone (403 / back to the home): off the screen, display only
+OWNER_LINKS_OFF = ('<script>(function(){function f(){var a=document.querySelectorAll(\'a[href^="/finance/purchase/page/check"],a[href="/finance/approvals"]\');'
+                   'for(var i=0;i<a.length;i++){var e=a[i],p=e.parentNode;if(!p)continue;if(p.tagName==="NAV")p.removeChild(e);'
+                   'else p.replaceChild(document.createTextNode(e.textContent),e);}}'
+                   'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();window.addEventListener("load",f);})();</script>')
+
+
+def _green(bar, label, size, pad, height, gap, below):
+    return ('<div id="' + bar["id"] + '" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#0E6E5C;'
+            'padding:8px 12px;display:flex;align-items:center;' + gap[0] + 'box-shadow:0 2px 6px rgba(0,0,0,.2);'
+            'font-family:system-ui,-apple-system,sans-serif"><a href="' + PORTAL + '" style="display:inline-flex;align-items:center;'
+            'gap:' + gap[1] + ';background:#fff;color:#0E6E5C;font-size:' + size + ';font-weight:800;border-radius:10px;padding:' + pad + ';'
+            'min-height:' + height + ';box-sizing:border-box;text-decoration:none">&#8962; ' + label + '</a></div>'
+            '<div style="height:' + below + '" aria-hidden="true"></div>')
+
+
+_BACK = ('<a href="' + PORTAL + '" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#161C1A;font-weight:800;'
+         'font-size:16px;border-radius:8px;padding:9px 14px;min-height:42px;box-sizing:border-box;text-decoration:none">&#8592; Portal</a>')
+
+
+def _paper(bar, path):
+    """Never on paper; on the Vaapsi Desk its own sticky step line sits below the bar, not under it."""
+    return "<style>@media print{#%s{display:none!important}}%s</style>" % (bar["id"], ".steps{top:56px!important}" if path.rstrip("/") == _DESK else "")
+
+
+def bar_html(bar, page="", path=""):
+    look = bar["look"]
+    if look == "green_fixed":
+        return _green(bar, "Portal home", "15px", "10px 14px", "44px", ("gap:10px;", "6px"), "62px")
+    if look == "green_home":
+        return _green(bar, "Home", "17px", "10px 20px", "48px", ("", "8px"), "66px")
+    if look == "dark_plain":
+        return ('<div id="' + bar["id"] + '" style="position:sticky;top:0;z-index:9990;display:flex;align-items:center;background:#161C1A;'
+                'padding:8px 14px;min-height:56px;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif">' + _BACK + '</div>' + _paper(bar, path))
+    m = _TITLE.search(page or "")                                   # dark_title: the page's own title beside the way back
+    t = (re.sub(r"\s+", " ", m.group(1)).strip()[:60] if m else "").replace("&amp;", "&")
+    return ('<div id="' + bar["id"] + '" style="position:sticky;top:0;left:0;right:0;z-index:9990;display:flex;align-items:center;gap:12px;'
+            'background:#161C1A;color:#fff;padding:8px 14px;min-height:56px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif">' + _BACK +
+            '<span style="font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0">'
+            + esc(t) + '</span><span style="font-size:12px;color:#C9D1CD">' + bar["name"] + '</span></div>' + up_html() + OWNER_LINKS_OFF + _paper(bar, path))
+
+
+# ------------------------------------------------------------------ the two hooks
+def _here(bar, path):
+    if "only" in bar:
+        return path.rstrip("/") in bar["only"]
+    return path.startswith(bar["under"]) and path not in bar.get("not_on", ()) and not path.startswith(bar.get("skip") or ("\n",))
+
+
+def _as_text(bar, resp, path):
+    """True when the page's text can be read. A file page is turned into text here; anything else sent as a stream is left alone."""
+    if resp.direct_passthrough and path.rstrip("/") in bar.get("files", ()):
+        resp.direct_passthrough = False
+        resp.set_data(resp.get_data())
+        resp.headers.pop("ETag", None)
+        resp.headers.pop("Last-Modified", None)
+        resp.headers["Cache-Control"] = "no-store"
+        return True
+    return not (resp.direct_passthrough or resp.is_streamed)
+
+
+def after(resp, req, who, app):
+    """The way-back bar put in after <body>, for a login that has one, on a page where it belongs and has none yet."""
+    try:
+        if req.method != "GET" or resp.status_code != 200 or resp.mimetype != "text/html":
+            return resp
+        bar, path = BARS[app].get(who()), req.path or ""
+        if bar is None or not _here(bar, path) or off(bar["off"]) or not _as_text(bar, resp, path):
+            return resp
+        html = resp.get_data(as_text=True)
+        low = html.lower()
+        if bar["id"] in html or any(x in html for x in bar.get("there", ())) or any(x in low for x in bar.get("words", ())):
+            return resp
+        i = low.find("<body")
+        j = html.find(">", i) if i >= 0 else -1
+        if j >= 0:
+            resp.set_data(html[:j + 1] + bar_html(bar, html, path) + html[j + 1:])
+    except Exception:                                               # noqa: BLE001 -- the page exactly as it was
+        pass
+    return resp
+
+
+def before(req, who, app):
+    """Two things ahead of a page: the door a login's screens must hear 'nothing' from (the answer is returned as a dict), and a file page that will
+    get a bar is always sent whole -- a 'not modified' answer would show the browser's old copy without it."""
+    try:
+        path = req.path or ""
+        quiet = [b for b in BARS[app].values() if b.get("quiet") == path]
+        if quiet and BARS[app].get(who()) in quiet and not off(quiet[0]["off"]):
+            return dict(ok=True, open=0, bar=False)
+        if req.method == "GET" and path.rstrip("/") in _FILES and path.rstrip("/") in (BARS[app].get(who()) or {}).get("files", ()):
+            req.environ.pop("HTTP_IF_NONE_MATCH", None)
+            req.environ.pop("HTTP_IF_MODIFIED_SINCE", None)
+    except Exception:                                               # noqa: BLE001
+        pass
+    return None
