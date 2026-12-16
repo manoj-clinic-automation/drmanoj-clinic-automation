@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S723 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S726 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S723 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S721 close** (the NK Pathology chat, Opus 5.5, full EOS), 16-Dec-2026, afternoon — the NK Pathology sections refreshed here (the screens redrawn, the critical values; 725 = the lab PC's small updates); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S713 close** (the Scan App chat), 16-Dec-2026, afternoon — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S722 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, midday — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -1036,7 +1037,7 @@ Session 725: the lab PC's small updates (they stopped 9:30 am – 3 pm on 16-Dec
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S723 close (16-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S726 close (16-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1056,9 +1057,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a116 · ALISHA'S HOME — YOUR WORD TO START.** Open the next parent chat on Opus 5.5 and say it. First a mock-up beside Shivani's; nothing is built before your final.
+**1a118 · THE EXTRA SUNDAY JOBS — when you want.** You said they come later: for Shavez, Alisha, Shivani and others. Say them in any parent chat.
 
-**1a117 · DR BHAWNA — TWO CRITICAL VALUES WERE WAITING FOR HER** on 16-Dec, 3:22 pm. Approve, then 'Sure? Approve'.
+**1a119 · ONE SIGN-IN AS SHIVANI, AFTER 8 AM — when convenient.** In the built-in browser; the parent chat then checks last evening's X-rays on her list. The same one evening for Alisha, after 8 pm.
 
 **1a112 · THE HELP CENTRE — say earlier, later or drop.** It is in the plan as proposed (an outline on 25-Dec, then built home by home).
 
@@ -1389,6 +1390,15 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S726 CLOSE — 16-Dec-2026 (the parent, Opus 5.5)
+
+- **Alisha's home** — live: evening work from 5 pm, closing from 8 pm.
+- **Who calls whom** — Shivani today and grace, Alisha grace not reached and overdue, Shavez procedures and lapsed; the newest on top.
+- **The call list** — its spare places go to the newest patients, no longer October's.
+- **Telecaller numbers** — off the missed calls and the alarms.
+- **Last evening's X-rays** — on Shivani's morning list from 8 am.
+- **Answered by you:** Alisha's home started and passed; the phones are charged in the evening, not handed in; the Sunday jobs later.
 
 ## ✅ DONE AT THE S723 CLOSE — 16-Dec-2026 (the parent, Opus 5.5)
 
