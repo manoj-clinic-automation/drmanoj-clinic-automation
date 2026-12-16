@@ -42,10 +42,12 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import lab_journey as J                                                    # noqa: E402
 
-KIT = "S1363_LAB_ACTIVITY_WATCH"                # + S1387 + S1390 + S1391_LAB_ACTIVITY_DETAIL (15-Dec-2026)
+KIT = "S1363_LAB_ACTIVITY_WATCH"                # + S1387 + S1390 + S1391 + S1393 + S1395_LAB_ACTIVITY_CARDS_TABLE (15-Dec-2026)
 PAGE = "/finance/lab/activity"
 API = "/finance/lab/api/activity"
 API_MARK = "/finance/lab/api/activity_mark"
+API_MARK_MANY = "/finance/lab/api/activity_mark_many"      # S1395: OK all shown
+TABLE = "/finance/lab/activity/table"                     # S1395: every flagged change, filtered
 SOURCE = "labpc"
 OFF_ALL = os.path.join(J.LAB_HOME, "_off", "PUSH_OFF")
 OFF_OWN = os.path.join(J.LAB_HOME, "_off", "ACTIVITY_PUSH_OFF")
@@ -182,6 +184,32 @@ def test_names(c):
         return {}
 
 
+SHORT = {"COMPLETE HAEMOGRAM": "CBC", "CBC": "CBC", "HAEMOGLOBIN": "Hb", "ESR (WGN)": "ESR", "ESR": "ESR",
+         "BLOOD UREA": "Urea", "UREA": "Urea", "SERUM CREATININE": "Creatinine", "CREATININE": "Creatinine",
+         "S.G.P.T": "SGPT", "SGPT": "SGPT", "S.G.O.T": "SGOT", "SGOT": "SGOT", "SERUM URIC ACID": "Uric acid",
+         "URIC ACID": "Uric acid", "SERUM IONIC CALCIUM": "Ionic Ca", "R.A.FACTOR": "RA factor", "RA.FACTOR": "RA factor",
+         "RA FACTOR": "RA factor", "C-REACTIVE PROTEIN": "CRP", "CRP": "CRP", "VIT B12": "B12", "VITAMIN B12": "B12",
+         "VITAMIN D": "Vit D", "VIT D": "Vit D", "HBA1C": "HbA1c", "SERUM CHOLESTEROL": "Cholesterol",
+         "LIPID PROFILE": "Lipid profile", "THYROID PROFILE": "Thyroid", "UR/M": "Urine R/M", "URINE R/M": "Urine R/M",
+         "URINE CULTURE": "Urine culture", "BLOOD SUGAR FASTING": "Sugar F", "BLOOD SUGAR PP": "Sugar PP",
+         "BLOOD SUGAR RANDOM": "Sugar R", "LIVER FUNCTION TEST": "LFT", "KIDNEY FUNCTION TEST": "KFT"}
+
+
+def short(name):
+    """S1393: a test's everyday name -- COMPLETE HAEMOGRAM -> CBC, R.A.FACTOR (QUANTITATIVE) -> RA factor."""
+    n = re.sub(r"\s+", " ", str(name or "")).strip()
+    base = re.sub(r"\s*\((?:QUANT|QUAL)[A-Z]*\)?\s*$", "", n, flags=re.I).strip() or n
+    for k in (n.upper(), base.upper(), re.sub(r"\s*\(.*$", "", n).strip().upper()):
+        if k in SHORT:
+            return SHORT[k]
+    b = re.sub(r"^(?:SERUM|BLOOD|S\.)\s+", "", base, flags=re.I).strip() or base
+    if b.upper() in SHORT:
+        return SHORT[b.upper()]
+    if b.isupper() and len(b) > 5:
+        b = " ".join(w.capitalize() if len(w) > 4 and w.isalpha() else w for w in b.split())
+    return b
+
+
 def tests(c, s):
     """Labmate's booked-test text -> a list of names (codes named from the masters; other text kept as written)."""
     s = str(s or "").strip()
@@ -194,11 +222,11 @@ def tests(c, s):
         for x in codes:
             if x.startswith("G99"):
                 continue
-            n = names.get(x) or x
+            n = short(names.get(x) or x)
             if n not in out:
                 out.append(n)
         return out
-    return [w.strip() for w in re.split(r"[,;|]+", s) if w.strip()]
+    return [short(w.strip()) for w in re.split(r"[,;|]+", s) if w.strip()]
 
 
 def _tt(xs, n=6):
@@ -311,7 +339,9 @@ def describe(c, row, prev, prints=0):
     if act == "RA" and not parts:
         parts.append("%s received in all" % J.inr(rec))
     if not parts:
-        parts.append("no change in tests or money" if prev else "bill %s, received %s" % (J.inr(net), J.inr(rec)))
+        parts.append("tests same, amount same" if prev else "bill %s, received %s" % (J.inr(net), J.inr(rec)))
+    elif prev and not any(p.endswith(" added") or p.endswith(" removed") for p in parts) and act in ("M", "BR"):
+        parts.append("tests same")
     return head + " — " + "; ".join(parts)
 
 
@@ -328,9 +358,32 @@ def _printed_before(row, prev, earlier):
 RED_MAYBE = ("M", "RM", "BR", "CR")              # a change of money that may be red against the line before it
 
 
-def _red_of(r, prev, earlier):
-    """S1387: why a line is red (None when not) -- the one rule for the page, the pushes and the console line."""
+def prev_bill(earlier):
+    """S1393: the last BILL or RECEIPT line before this one -- a print or report line's test field holds results."""
+    for e in reversed(earlier or []):
+        if e["act"] in MONEY_ACTS:
+            return e
+    return None
+
+
+def _reduced(a, b):
+    """S1393: money went down from line a to line b -- bill lower, discount higher or less received."""
+    if not a or not b:
+        return False
+    return (_f(b.get("net")) < _f(a.get("net")) - 0.5 or _f(b.get("disc")) > _f(a.get("disc")) + 0.5
+            or _f(b.get("receipt")) < _f(a.get("receipt")) - 0.5)
+
+
+def _red_of(r, prev, earlier, nxt=None, now=None):
+    """S1387: why a line is red (None when not) -- the one rule for the page, the pushes and the console line.
+    S1393 (his word 20:01): prev is the previous BILL line; a booking amount reduced (BR) or a receipt amount changed
+    (CR) is red only when the money actually goes down -- on the line itself or, for BR, on the next bill line (or,
+    with none after it, in the bill as Labmate has it now)."""
     red = RED_ACTS.get(r["act"])
+    if r["act"] == "BR" and not (_reduced(prev, r) or _reduced(r, nxt) or (nxt is None and _reduced(r, now))):
+        red = None
+    if r["act"] == "CR" and not (prev and _f(r.get("receipt")) < _f(prev.get("receipt")) - 0.5):
+        red = None
     if prev and r["act"] in RED_MAYBE:
         cut = (_f(r.get("net")) < _f(prev.get("net")) - 0.5 or _f(r.get("disc")) > _f(prev.get("disc")) + 0.5)
         rec_down = _f(r.get("receipt")) < _f(prev.get("receipt")) - 0.5
@@ -353,9 +406,17 @@ def _red_rows(c, day_from, day_to, source=SOURCE):
         if r["act"] not in RED_ACTS and r["act"] not in RED_MAYBE:
             continue
         earlier = before(c, r) if r["act"] in RED_MAYBE else []
-        red = _red_of(r, earlier[-1] if earlier else None, earlier)
+        red = _red_of(r, prev_bill(earlier), earlier, *_br_ctx(c, r))
         if red:
             yield r, earlier, red
+
+
+def _br_ctx(c, r):
+    """S1393: (the next bill line, the bill now) for a BR line; (None, None) for any other."""
+    if r["act"] != "BR":
+        return None, None
+    nx = after(c, r)
+    return nx, (bill_now(c, r["source"], r["refno"]) if nx is None else None)
 
 
 def red_keys(c, day_from, day_to, source=SOURCE):
@@ -368,10 +429,16 @@ def red_keys(c, day_from, day_to, source=SOURCE):
 
 def _line(c, r, earlier):
     """S1390: one log line as the page shows it -- its patient and what was done (red and evening filled by the caller)."""
-    prev = earlier[-1] if earlier else None
+    prev = prev_bill(earlier)                                             # S1393: against the previous bill line
     prints = sum(1 for e in earlier if e["act"] in ("P", "DP")) + (1 if r["act"] in ("P", "DP") else 0)
     p = patient(c, r["source"], r["refno"])
     what = describe(c, r, prev, prints)
+    if r["act"] == "BR" and what.endswith("tests same, amount same"):
+        nx, now = _br_ctx(c, r)
+        if nx is not None and _reduced(r, nx):
+            what = "Booking amount reduced — %s (next bill entry %s)" % ("; ".join(_diff(c, r, nx)), _hm(nx["at"]))
+        elif nx is None and now and _reduced(r, now):
+            what = "Booking amount reduced — %s (the bill as Labmate has it now)" % "; ".join(_diff(c, r, now))
     return {"key": "row|%s|%s" % (r["source"], r["id"]), "id": r["id"], "at": r["at"], "hm": _hm(r["at"]),
             "login": r["login"], "pc": str(r.get("pc") or ""), "act": r["act"], "refno": r["refno"],
             "who": patient_text(p, r) if r["refno"] else "No patient — a login action", "what": what, "red": None,
@@ -379,11 +446,13 @@ def _line(c, r, earlier):
 
 
 def after(c, row):
-    """S1391: the next line of the same bill, or None."""
+    """S1391: the next BILL or RECEIPT line of the same bill, or None. S1392: never a report or print line -- their
+    test field holds results, not the booked tests."""
     if not row.get("refno"):
         return None
-    r = c.execute(_sel() + " WHERE source=? AND refno=? AND id>? ORDER BY id LIMIT 1",
-                  (row["source"], row["refno"], row["id"])).fetchone()
+    codes = list(MONEY_ACTS)
+    r = c.execute(_sel() + " WHERE source=? AND refno=? AND id>? AND act IN (%s) ORDER BY id LIMIT 1" % ",".join(
+        "?" * len(codes)), [row["source"], row["refno"], row["id"]] + codes).fetchone()
     return _row(r) if r else None
 
 
@@ -434,32 +503,25 @@ def _diff(c, a, b):
 
 
 def detail(c, ln):
-    """S1391: the lines under 'What was done' on a red card -- the tests on the bill, the money at that moment, the
-    change when the line itself shows none (a booking amount reduced), and the bill as Labmate has it now."""
+    """S1391 / S1393 (his word 20:01: the card short): one line only, and only when the bill as Labmate has it now
+    differs from the line -- 'Labmate now: bill ... received ... balance ...'."""
     r = ln.get("_row")
     if not r or not r.get("refno"):
         return []
-    prev = ln.get("_prev")
-    out = []
-    t = tests(c, r.get("booked_test")) or (tests(c, prev.get("booked_test")) if prev else [])
-    if t:
-        out.append("Tests on the bill (%d): %s" % (len(t), ", ".join(t)))
-    out.append("Money at %s: %s" % (ln["hm"], _money_line(r)))
     now = bill_now(c, r["source"], r["refno"])
-    if ln["what"].endswith("no change in tests or money"):
-        nx = after(c, r)
-        ch = _diff(c, r, nx) if nx else []
-        if ch:
-            out.append("The change, seen on the next line of this bill (%s %s): %s" % (
-                nx["act"], _hm(nx["at"]), "; ".join(ch)))
-        else:
-            ch = _diff(c, r, now) if now else []
-            out.append(("The change, seen in the bill as Labmate has it now: %s" % "; ".join(ch)) if ch else
-                       "Labmate's line and its bill show no change in tests or money for this action.")
-    if now:
-        out.append("Bill now in Labmate: %s%s" % (_money_line(now), " · CANCELLED" if _truthy(now.get("cancelled"))
-                                                  and str(now.get("cancelled")) not in ("0", "") else ""))
-    return out
+    if not now:
+        return []
+    gone = _truthy(now.get("cancelled")) and str(now.get("cancelled")) not in ("0", "")
+    same = all(abs(_f(now.get(k)) - _f(r.get(k))) < 0.5 for k in ("net", "disc", "receipt") if now.get(k) is not None)
+    if same and not gone:
+        return []
+    bits = ["bill %s" % J.inr(now.get("net"))]
+    if _f(now.get("disc")) >= 0.5:
+        bits.append("discount %s" % J.inr(now.get("disc")))
+    bits.append("received %s" % J.inr(now.get("receipt")))
+    if now.get("bal") is not None:
+        bits.append("balance %s" % J.inr(now.get("bal")))
+    return ["Labmate now: %s%s" % (" · ".join(bits), " · CANCELLED" if gone else "")]
 
 
 def analyse(c, day, source=SOURCE):
@@ -471,10 +533,10 @@ def analyse(c, day, source=SOURCE):
     seen_disc, dp_n = set(), {}
     for r in rows:
         earlier = before(c, r)
-        prev = earlier[-1] if earlier else None
+        prev = prev_bill(earlier)                                         # S1393: the previous BILL line
         ln = _line(c, r, earlier)                                         # S1390: one builder, the page and the old days
         # red: Labmate's own serious actions (S1387: one rule, _red_of, shared with red_keys)
-        ln["red"] = _red_of(r, prev, earlier)
+        ln["red"] = _red_of(r, prev, earlier, *_br_ctx(c, r))
         if prev and r["act"] == "M" and not ln["red"]:
             cut = (_f(r.get("net")) < _f(prev.get("net")) - 0.5 or _f(r.get("disc")) > _f(prev.get("disc")) + 0.5)
             if (cut or tests(c, r.get("booked_test")) != tests(c, prev.get("booked_test"))
@@ -705,14 +767,53 @@ CSS = (".bd{max-width:1100px}.sec{margin:18px 0 8px;font-size:19px;font-weight:7
        ".lg b{grid-column:1/-1;margin-top:6px}.msg{min-height:20px;font-size:14px;margin:6px 0}"
        ".rc .dt{font-size:14px;color:#22302B;border-left:3px solid #E2E8E5;padding-left:8px}"
        "details.mo{border:1px solid #E2E8E5;border-radius:12px;background:#fff;margin:8px 0;padding:0 12px 10px}"
-       "details.mo summary{min-height:46px;display:flex;align-items:center;font-weight:700;font-size:16px;cursor:pointer}")
+       "details.mo summary{min-height:46px;display:flex;align-items:center;font-weight:700;font-size:16px;cursor:pointer}"
+       ".rg{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}"
+       ".ac{background:#fff;border:1px solid #f1c4d4;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}"
+       ".ac.done{border-color:#CDE5D3}.ac .ah{background:#fdecf2;padding:10px 14px;display:flex;justify-content:space-between;"
+       "align-items:center;gap:8px}.ac .ah b{color:#a10b45;font-size:15px}.ac.done .ah{background:#EDF7EF}"
+       ".ac.done .ah b{color:#1f6b33}.ac .cd{background:#a10b45}.ac.done .cd{background:#1f6b33}"
+       ".ac .ab{padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px}"
+       ".ac .am{color:#5b6478;font-size:12.5px;font-weight:500}.ac .ap{font-size:16px;color:#0b1f4b}"
+       ".ac .ap span{font-weight:500;color:#5b6478;font-size:13px}.ac .adr{color:#5b6478;font-size:13px;margin-top:-6px}"
+       ".ac .ax{background:#fff4e0;border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:3px}"
+       ".ac .al,.ac .al2{color:#7a4a00;font-size:12px;font-weight:700;letter-spacing:.02em}.ac .al2{color:#5b6478;"
+       "text-transform:uppercase;margin-bottom:4px}.ac .av{color:#5a3600;font-size:15px;font-weight:600;line-height:1.45}"
+       ".ac .as{color:#1f6b33;font-size:12.5px;font-weight:600}.ac .anw{color:#5b6478;font-size:12.5px}"
+       ".ac .tg{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:baseline;font-size:13.5px}"
+       ".ac .tt{color:#5b6478;font-weight:600;white-space:nowrap}.ac .tw2 i{color:#5b6478;font-style:normal}"
+       ".ac .fl{color:#a10b45;font-weight:700}.ac .abt{display:grid;grid-template-columns:1fr 1fr;gap:8px}"
+       ".ac .abt button{min-height:44px;border-radius:10px;border:2px solid #0b1f4b;background:#fff;color:#0b1f4b;"
+       "font-weight:600;font-size:15px}.ac .abt button.p{background:#0b1f4b;color:#fff}"
+       ".ac .amk{color:#1f6b33;font-weight:600;font-size:14px}.ac .amk.ck{color:#a10b45}"
+       ".fl2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fl2 a{min-height:44px;display:inline-flex;align-items:center;"
+       "padding:0 14px;border-radius:22px;border:1.5px solid #0b1f4b;background:#fff;color:#0b1f4b;text-decoration:none;"
+       "font-size:13.5px}.fl2 a.on{background:#0b1f4b;color:#fff}.fl2.lg2 a{border-radius:12px;min-height:48px;font-size:14.5px}"
+       ".fl3{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0}.fl3 label{display:flex;flex-direction:column;"
+       "gap:3px;font-size:12px;color:#4a5570}.fl3 input,.fl3 select{min-height:42px;border:1px solid #c9d2ea;border-radius:9px;"
+       "padding:0 10px;font-size:14px;background:#fff}.fl3 button{min-height:42px;padding:0 16px;border-radius:9px;border:0;"
+       "background:#0b1f4b;color:#fff;font-weight:600}.lbl{color:#4a5570;font-size:12px;font-weight:700;letter-spacing:.02em;"
+       "margin-top:10px}.at2 td{vertical-align:top}.at2 .r1{color:#5a3600;font-weight:600}.at2 .r2{color:#1f6b33;"
+       "font-size:12px;font-weight:600}.at2 .r3{color:#a10b45;font-size:12px;font-weight:700}.at2 .r4{color:#5b6478;"
+       "font-size:12px}.at2 .mb{display:flex;gap:6px}.at2 .mb button{min-height:40px;padding:0 12px;border-radius:8px;"
+       "border:1.5px solid #0b1f4b;background:#fff;color:#0b1f4b;font-weight:600}.at2 .mb button.p{background:#0b1f4b;"
+       "color:#fff}")
 
 JS = ("function amark(k,v,el){var m=document.getElementById('msg');el.disabled=true;fetch('%s',{method:'POST',"
       "headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({k:k,v:v})})"
       ".then(function(r){return r.json().then(function(j){return [r.status,j]})}).then(function(x){if(x[0]==200&&x[1].ok)"
       "{if(m){m.textContent='Saved'}setTimeout(function(){location.reload()},500)}else{if(m){m.textContent=x[1].message||"
       "'Not saved'}el.disabled=false}}).catch(function(){if(m){m.textContent='Not saved — no connection'}el.disabled=false})}"
-      % API_MARK)
+      % API_MARK
+      + "function amany(el){var ks=[].map.call(document.querySelectorAll('[data-wk]'),function(e){return e.getAttribute('data-wk')});"
+      "if(!ks.length)return;if(!el.getAttribute('data-arm')){el.setAttribute('data-arm','1');el.setAttribute('data-t',el.textContent);"
+      "el.textContent='Tap again to mark '+ks.length+' as OK';setTimeout(function(){el.removeAttribute('data-arm');"
+      "el.textContent=el.getAttribute('data-t')},6000);return}var m=document.getElementById('msg');el.disabled=true;"
+      "fetch('%s',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',"
+      "body:JSON.stringify({keys:ks,v:'ok'})}).then(function(r){return r.json().then(function(j){return [r.status,j]})})"
+      ".then(function(x){if(x[0]==200&&x[1].ok){if(m){m.textContent='Saved '+x[1].n}setTimeout(function(){location.reload()},500)}"
+      "else{if(m){m.textContent=x[1].message||'Not saved'}el.disabled=false}}).catch(function(){if(m){m.textContent="
+      "'Not saved — no connection'}el.disabled=false})}" % API_MARK_MANY)
 
 
 def _e(s):
@@ -728,7 +829,206 @@ def _page(title, body, code=200):
     return r
 
 
-def _card(ln, m):
+
+# ================================================================================ S1395: the phone card and the table
+FULL = {"M": "Bill modified", "BR": "Booking amount reduced", "CR": "Receipt amount changed", "D": "Bill deleted",
+        "DR": "Report deleted", "RC": "Receipt cancelled", "RD": "Receipt deleted", "CP": "Labmate password changed",
+        "RM": "Receipt modified", "RA": "Money received", "A": "Bill made", "LOG": "Labmate's own log altered"}
+CODE_ORDER = ("M", "BR", "CR", "D", "DR", "RC", "RD", "CP")
+STAGE = {"print": "after the report was printed", "values": "after values, before print", "none": "before values"}
+STAGE_SHORT = {"print": "After print", "values": "After values, before print", "none": "Before values"}
+DEG_RX = re.compile(r"\b(?:M\.?\s?B\.?\s?B\.?\s?S|M\.?\s?D|M\.?\s?S|D\.?\s?C\.?\s?H|D\.?\s?N\.?\s?B|D\.?\s?G\.?\s?O|"
+                    r"F\.?\s?R\.?\s?C\.?\s?S|B\.?\s?A\.?\s?M\.?\s?S|B\.?\s?H\.?\s?M\.?\s?S|PH\.?\s?D|D\.?\s?ORTHO|"
+                    r"M\.?\s?CH|D\.?\s?M)\.?(?=\s|,|$)", re.I)
+KEEP_UP = {"DTH", "OPD", "IPD", "NK", "ICU", "ENT", "TPA", "PC", "II", "III", "IV"}
+
+
+def _title(s):
+    out = []
+    for w in str(s or "").split():
+        if w.upper() in KEEP_UP:
+            out.append(w.upper())
+        elif re.fullmatch(r"(?:[A-Za-z]\.)*[A-Za-z]\.?", w):
+            out.append(w.upper())
+        else:
+            out.append(w[:1].upper() + w[1:].lower())
+    return " ".join(out)
+
+
+def nice_name(name):
+    """'ZAHID HUSSAIN ( 4447)' -> 'Zahid Hussain' (an ID written into the name is shown once, beside it)."""
+    n = re.sub(r"\(\s*[\w/-]*\d[\w/-]*\s*\)", " ", str(name or ""))
+    return _title(re.sub(r"\s+", " ", n).strip()) or "No name"
+
+
+def nice_doctor(ref):
+    """'MANOJ KUMAR AGARWAL, M.B.B.S., M.S.' -> 'Dr Manoj Kumar Agarwal'; 'SELF' -> 'Self'; 'DTH OPD' stays."""
+    r = str(ref or "").strip()
+    if not r:
+        return ""
+    r = r.split(",")[0]
+    r = DEG_RX.sub(" ", r)
+    r = re.sub(r"^\s*DR\.?\s+", "", r, flags=re.I)
+    r = re.sub(r"\s+", " ", r).strip(" .-")
+    if not r:
+        return ""
+    if re.search(r"\b(SELF|OPD|IPD|DTH|HOSPITAL|CLINIC|NURSING|CENTRE|CENTER|LAB)\b", r, re.I):
+        return _title(r)
+    return "Dr " + _title(r)
+
+
+def nice_pc(pc):
+    p = str(pc or "").strip()
+    if not p:
+        return "—"
+    if re.fullmatch(r"LAB-?PC", p, re.I):
+        return "Lab PC"
+    return _title(p.replace("-", " "))
+
+
+def nice_day(iso):
+    try:
+        return dt.date.fromisoformat(str(iso)[:10]).strftime("%d %b")
+    except ValueError:
+        return str(iso or "")[:10]
+
+
+def stage_of(earlier):
+    acts = set(e["act"] for e in earlier or [])
+    if acts & {"P", "DP"}:
+        return "print"
+    if acts & {"SR", "MR"}:
+        return "values"
+    return "none"
+
+
+def _cap(x):
+    return x[:1].upper() + x[1:] if x else x
+
+
+def split_what(what):
+    """'Bill changed — discount ₹0 → ₹400; bill ...; tests same' -> ('Bill changed', 'Discount ₹0 → ₹400 · Bill ...', True)."""
+    w = str(what or "")
+    head, _, rest = w.partition(" — ")
+    parts = [x.strip() for x in rest.split("; ") if x.strip()] if rest else []
+    same = any(x.startswith("tests same") for x in parts)
+    keep = []
+    for x in parts:
+        if x.startswith("tests same"):
+            if x != "tests same":
+                keep.append(_cap(x.replace("tests same, ", "")))
+            continue
+        keep.append(_cap(x))
+    return head or w, " · ".join(keep), same
+
+
+def _step(c, x, prevb):
+    """one line of a bill's day, in plain words."""
+    a = x["act"]
+    if a == "A":
+        t = tests(c, x.get("booked_test"))
+        return "Bill made" + (" · %s" % _tt(t, 4) if t else "") + " · %s" % J.inr(x.get("net"))
+    if a == "RA":
+        got = _f(x.get("receipt")) - (_f(prevb.get("receipt")) if prevb else 0)
+        return "%s received" % J.inr(got if got >= 0.5 else x.get("receipt"))
+    if a in ("SR", "MR", "P", "DP", "DR", "D", "RC", "RD", "CP"):
+        return {"SR": "Report values saved", "MR": "Report values changed", "P": "Report printed",
+                "DP": "Report printed again", "DR": "Report deleted", "D": "Bill deleted", "RC": "Receipt cancelled",
+                "RD": "Receipt deleted", "CP": "Labmate password changed"}[a]
+    head, change, same = split_what(describe(c, x, prevb))
+    if change in ("", "Amount same"):
+        return head + " · no change"
+    return head + " · " + change + (" · same tests" if same else "")
+
+
+def bill_day(c, r, limit=12):
+    """every line of this bill, oldest first: (time, words, login, flagged). Repeats of the same step fold into one."""
+    if not r.get("refno"):
+        return []
+    rows = [_row(z) for z in c.execute(_sel() + " WHERE source=? AND refno=? ORDER BY id", (r["source"], r["refno"]))]
+    out, prevb, d0 = [], None, str(r.get("at") or "")[:10]
+    for x in rows:
+        if x["act"] == "CP":
+            continue
+        words = _step(c, x, prevb)
+        tm = _hm(x["at"]) if x["at"][:10] == d0 else "%s %s" % (nice_day(x["at"]), _hm(x["at"]))
+        flag = x["id"] == r["id"]
+        if out and out[-1][1].split(" ×")[0] == words and not flag and not out[-1][3] and out[-1][2] == x["login"]:
+            n = int(out[-1][1].split(" ×")[1]) + 1 if " ×" in out[-1][1] else 2
+            out[-1] = (out[-1][0], "%s ×%d" % (words, n), x["login"], False)
+        else:
+            out.append((tm, words, x["login"], flag))
+        if x["act"] in MONEY_ACTS:
+            prevb = x
+    if len(out) > limit:
+        fi = next((i for i, z in enumerate(out) if z[3]), len(out) - 1)
+        keep = sorted(set(range(0, 2)) | set(range(max(2, fi - (limit - 4)), min(len(out), fi + 2))))
+        cut = []
+        for i in keep:
+            if cut and i - cut[-1][0] > 1:
+                cut.append((None, ("…", "…", "", False)))
+            cut.append((i, out[i]))
+        out = [z for _i, z in cut]
+    return out
+
+
+SHORTW = (("Bill made", "made"), ("Report values saved", "values"), ("Report values changed", "values changed"),
+          ("Report printed again", "reprinted"), ("Report printed", "printed"), ("Report deleted", "report deleted"),
+          ("Bill deleted", "deleted"), ("Receipt cancelled", "receipt cancelled"), ("Receipt deleted", "receipt deleted"),
+          ("Booking amount reduced", "reduced"), ("Receipt amount changed", "receipt changed"), ("Bill changed", "changed"),
+          ("Receipt changed", "receipt changed"))
+
+
+def one_line(day):
+    """'Made 10:15 · values 13:30 · printed 14:05 · changed 20:09'."""
+    bits = []
+    for tm, words, _lg, _f in day:
+        if tm is None or words == "…":
+            bits.append("…")
+            continue
+        w = words
+        if "received" in words and not words.startswith("Bill"):
+            w = words.split(" ×")[0].replace(" received", " in")
+        else:
+            for a, b in SHORTW:
+                if words.startswith(a):
+                    w = b + (" ×" + words.split(" ×")[1] if " ×" in words else "")
+                    break
+        bits.append("%s %s" % (w, tm))
+    s = " · ".join(bits)
+    return _cap(s)
+
+
+def enrich(c, ln):
+    """S1395: the card's parts -- patient, doctor, change, stage, the bill's day. Replaces S1391's detail lines."""
+    r = ln.get("_row")
+    if not r or not r.get("refno"):
+        ln["v"] = None
+        return []
+    earlier = before(c, r)
+    p = patient(c, r["source"], r["refno"])
+    head, change, same = split_what(ln.get("what"))
+    st = stage_of(earlier)
+    idt = (p.get("clinic_id") or "") or (("…" + p["phone4"]) if p.get("phone4") else "")
+    now = bill_now(c, r["source"], r["refno"])
+    nowl = ""
+    if now and r["act"] in MONEY_ACTS:
+        diff = [k for k in ("net", "disc", "receipt") if now.get(k) is not None and abs(_f(now.get(k)) - _f(r.get(k))) >= 0.5]
+        if diff:
+            nowl = "Labmate now: bill %s · discount %s · received %s%s" % (
+                J.inr(now.get("net")), J.inr(now.get("disc")), J.inr(now.get("receipt")),
+                (" · balance %s" % J.inr(now.get("bal"))) if now.get("bal") is not None else "")
+    day = bill_day(c, r)
+    ln["v"] = {"name": nice_name(p.get("name")) if p.get("known") else "Patient not in our copy", "id": idt,
+               "lab": p.get("lab_no") or r.get("srlno") or "", "date": nice_day(p.get("date") or r["at"]),
+               "doctor": nice_doctor(p.get("ref")), "head": head, "change": change, "same": same, "stage": st,
+               "day": day, "line": one_line(day), "now": nowl,
+               "search": " ".join(str(x or "") for x in (p.get("name"), p.get("lab_no"), p.get("clinic_id"),
+                                                          r.get("refno"), p.get("phone4"))).lower()}
+    return []
+
+
+def _card_old(ln, m):
     mk = m.get(ln["key"])
     if mk:
         state = "<div class='mu'>%s by %s, %s · <a href='#' onclick=\"amark('%s','undo',this);return false\">undo</a></div>" % (
@@ -744,6 +1044,55 @@ def _card(ln, m):
                 " done" if mk else "", ln["id"], _e(ln["red"]), _e(ln["act"] or "LOG"), _e(ln["who"]), _e(ln["what"]),
                 "".join("<div class='dt'>%s</div>" % _e(x) for x in ln.get("detail") or []),
                 _e(ln["login"] or "—"), _e(ln["pc"] or "—"), _e(J.dm(ln["at"][:10])), _e(ln["hm"]), state, btn))
+
+
+def _marked(mk):
+    nm = {"manoj": "Manoj", "bhawna": "Bhawna"}.get(str(mk[1] or ""), str(mk[1] or ""))
+    return "%s · %s %s" % ("OK" if mk[0] == "ok" else "Check", nm, str(mk[2] or "")[11:16])
+
+
+def _card(ln, m):
+    """S1395: his card (20:17-20:38, canvas v5) -- pink band, login . PC . time, the patient, the amber change box with
+    its stage, 'Same tests', the bill's day, OK / Check."""
+    v = ln.get("v")
+    if not v:                                                             # a login action or a log line: the same card, shorter
+        hd, ch, _sm = split_what(ln.get("what"))
+        if not ch:
+            hd, ch = FULL.get(ln.get("act") or "", "What was done"), ln.get("what") or ""
+        v = {"name": ln.get("who") or "", "id": "", "lab": "", "date": "", "doctor": "", "head": hd,
+             "change": ch, "same": False, "stage": None, "day": [], "now": ""}
+    mk = m.get(ln["key"])
+    k = _e(ln["key"])
+    if mk:
+        foot = ("<div class='amk%s'>%s · <a href='#' onclick=\"amark('%s','undo',this);return false\">undo</a></div>" % (
+            " ck" if mk[0] == "check" else "", _e(_marked(mk)), k))
+    else:
+        foot = ("<div class='abt'><button class='p' onclick=\"amark('%s','ok',this)\">OK</button>"
+                "<button onclick=\"amark('%s','check',this)\">Check</button></div>" % (k, k))
+    day = "".join("<span class='tt%s'>%s</span><span class='tw2%s'>%s%s</span>" % (
+        " fl" if fl else "", _e(tm or ""), " fl" if fl else "", _e(w),
+        ("" if fl or not lg else " <i>· %s</i>" % _e(lg)) if w != "…" else "") +
+        ("" if not fl else "") for tm, w, lg, fl in v["day"])
+    flagged = next((z for z in v["day"] if z[3]), None)
+    if flagged and flagged[2]:
+        day = day.replace("<span class='tw2 fl'>%s</span>" % _e(flagged[1]),
+                          "<span class='tw2 fl'>%s · %s</span>" % (_e(flagged[1]), _e(flagged[2])), 1)
+    return ("<div class='ac%s' id='k%s'><div class='ah'><b>%s</b><span class='cd'>%s</span></div><div class='ab'>"
+            "<div class='am'>%s · %s · %s, %s</div>"
+            "<div class='ap'><b>%s</b> <span>%s</span></div>%s"
+            "<div class='ax'><div class='al'>%s%s</div>%s%s</div>%s"
+            "%s%s</div></div>" % (
+                " done" if mk else "", ln["id"], _e(ln["red"]), _e(ln["act"] or "LOG"),
+                _e(ln["login"] or "—"), _e(nice_pc(ln["pc"])), _e(nice_day(ln["at"])), _e(ln["hm"]),
+                _e(v["name"]), _e(" · ".join(x for x in (("(%s)" % v["id"]) if v["id"] else "", ("lab no %s" % v["lab"])
+                                                         if v["lab"] else "", v["date"]) if x)),
+                ("<div class='adr'>%s</div>" % _e(v["doctor"])) if v["doctor"] else "",
+                _e(v["head"].upper()), (" · " + _e(STAGE[v["stage"]].upper())) if v.get("stage") else "",
+                ("<div class='av'>%s</div>" % _e(v["change"])) if v["change"] else "",
+                "<div class='as'>Same tests</div>" if v["same"] else "",
+                ("<div class='anw'>%s</div>" % _e(v["now"])) if v["now"] else "",
+                ("<div class='ad2'><div class='al2'>The bill's day</div><div class='tg'>%s</div></div>" % day) if day else "",
+                foot))
 
 
 def page():
@@ -772,9 +1121,9 @@ def page():
         old = waiting(c, day) if day == today else []
         for x in list(a["red"]) + list(old):                              # S1391: tests, money, the change, the bill now
             try:
-                x["detail"] = detail(c, x)
+                x["detail"] = enrich(c, x)                                # S1395: the card's parts
             except Exception:                                              # noqa: BLE001
-                x["detail"] = []
+                x["detail"], x["v"] = [], None
         names = login_names()
     finally:
         c.close()
@@ -783,9 +1132,9 @@ def page():
     nx = (d0 + dt.timedelta(days=1)).isoformat()
     h = ["<div class='dn'><a class='%s' href='%s'>Today</a><a href='%s?d=%s'>‹ %s</a>%s"
          "<form method='get' action='%s' style='display:inline'><input type='date' name='d' value='%s' "
-         "onchange='this.form.submit()' aria-label='Pick a day'></form></div>" % (
+         "onchange='this.form.submit()' aria-label='Pick a day'></form><a href='%s'>All changes — table</a></div>" % (
              "on" if day == today else "", PAGE, PAGE, yd, _e(J.dm(yd)),
-             ("<a href='%s?d=%s'>%s ›</a>" % (PAGE, nx, _e(J.dm(nx)))) if nx <= today else "", PAGE, day),
+             ("<a href='%s?d=%s'>%s ›</a>" % (PAGE, nx, _e(J.dm(nx)))) if nx <= today else "", PAGE, day, TABLE),
          "<div class='msg' id='msg'></div>"]
     if f_login or f_act:
         rows = [x for x in a["lines"] if (not f_login or x["login"] == f_login) and (not f_act or x["act"] == f_act)]
@@ -918,6 +1267,178 @@ def api_mark():
     return jsonify(ok=True), 200
 
 
+def mark_many(c, keys, verdict, who):
+    """S1395: one verdict on many lines (OK all shown); each key checked as mark() does; at most 500."""
+    if verdict not in ("ok", "check"):
+        raise ValueError("ok or check")
+    keys = [str(k or "") for k in (keys or [])][:500]
+    for k in keys:
+        if not re.fullmatch(r"(?:row|gone|alt)\|[a-z]{3,10}\|\d{1,12}", k):
+            raise ValueError("not a line of the log")
+    ensure(c)
+    at = J.stamp()
+    for k in keys:
+        c.execute("INSERT OR REPLACE INTO lab_act_mark (akey, verdict, who, at) VALUES (?,?,?,?)", (k, verdict, who, at))
+    c.commit()
+    return len(keys)
+
+
+def api_mark_many():
+    from flask import jsonify, request                                     # noqa: PLC0415
+    LS = _web()
+    u = LS.user()
+    if not may(u):
+        return jsonify(ok=False, message="not for this login"), 403
+    j = request.get_json(silent=True) or {}
+    try:
+        c = J.con()
+    except Exception:                                                      # noqa: BLE001
+        return jsonify(ok=False, message="not saved -- the lab's data is not writable just now"), 503
+    try:
+        n = mark_many(c, j.get("keys") or [], str(j.get("v") or ""), u)
+    except ValueError as ex:
+        return jsonify(ok=False, message=str(ex)), 400
+    finally:
+        c.close()
+    return jsonify(ok=True, n=n), 200
+
+
+def table_rows(c, frm, to):
+    """S1395: every flagged line from frm to to (newest first), each with its card's parts."""
+    out = []
+    for r, earlier, red in _red_rows(c, frm, to):
+        ln = _line(c, r, earlier if r["act"] in RED_MAYBE else before(c, r))
+        ln["red"] = red
+        try:
+            enrich(c, ln)
+        except Exception:                                                  # noqa: BLE001
+            ln["v"] = None
+        out.append(ln)
+    out.sort(key=lambda x: (x["at"], x["id"]), reverse=True)
+    return out
+
+
+def _q(base, **kw):
+    from urllib.parse import urlencode                                     # noqa: PLC0415
+    d = dict((k, v) for k, v in base.items() if v)
+    for k, v in kw.items():
+        if v:
+            d[k] = v
+        else:
+            d.pop(k, None)
+    return TABLE + ("?" + urlencode(d) if d else "")
+
+
+def table_page():
+    """S1395: /finance/lab/activity/table -- the login filter first, the codes with full forms, search, dates, status."""
+    from flask import request                                              # noqa: PLC0415
+    LS = _web()
+    u = LS.user()
+    if not may(u):
+        return _page("Labmate activity — table", "<div class='err'>This page is not open for this login.</div>", 403)
+    today = J.today()
+    d0 = dt.date.fromisoformat(today)
+
+    def _d(k, dflt):
+        v = str(request.args.get(k) or "")[:10]
+        try:
+            dt.date.fromisoformat(v)
+            return v
+        except ValueError:
+            return dflt
+    frm = _d("from", (d0 - dt.timedelta(days=WAIT_DAYS)).isoformat())
+    to = _d("to", today)
+    if frm > to:
+        frm, to = to, frm
+    st = str(request.args.get("st") or "waiting").lower()
+    st = st if st in ("waiting", "ok", "check", "all") else "waiting"
+    f_login = str(request.args.get("login") or "").strip().upper()[:8]
+    f_code = str(request.args.get("code") or "").strip().upper()[:4]
+    q = str(request.args.get("q") or "").strip()[:60]
+    base = {"from": frm if frm != (d0 - dt.timedelta(days=WAIT_DAYS)).isoformat() else "", "to": to if to != today else "",
+            "st": st if st != "waiting" else "", "login": f_login, "code": f_code, "q": q}
+    try:
+        c = ro()
+    except Exception:                                                      # noqa: BLE001
+        return _page("Labmate activity — table", "<div class='err'>The lab's data is not readable just now.</div>", 503)
+    try:
+        _PT.clear()
+        rows = table_rows(c, frm, to)
+        m = marks(c)
+        names = login_names()
+    finally:
+        c.close()
+
+    def _st(x):
+        mk = m.get(x["key"])
+        return "waiting" if not mk else mk[0]
+    ql = q.lower()
+    pool = [x for x in rows if (st == "all" or _st(x) == st)
+            and (not ql or ql in ((x.get("v") or {}).get("search") or "") or ql in str(x.get("refno") or "").lower())]
+    by_login, by_code = {}, {}
+    for x in pool:
+        if not f_code or x["act"] == f_code:
+            by_login[x["login"] or "?"] = by_login.get(x["login"] or "?", 0) + 1
+        if not f_login or x["login"] == f_login:
+            by_code[x["act"]] = by_code.get(x["act"], 0) + 1
+    shown = [x for x in pool if (not f_login or x["login"] == f_login) and (not f_code or x["act"] == f_code)]
+    h = ["<div class='dn'><a href='%s'>‹ The cards</a><a class='on' href='%s'>All changes — table</a></div>" % (PAGE, TABLE),
+         "<div class='msg' id='msg'></div>",
+         "<div class='mu'>Every flagged change from %s to %s, newest first. %d shown.</div>" % (
+             _e(nice_day(frm)), _e(nice_day(to)), len(shown)),
+         "<form class='fl3' method='get' action='%s'><label>Search<input type='text' name='q' value='%s' "
+         "placeholder='Name, lab no, ID' style='width:200px'></label><label>From<input type='date' name='from' value='%s'>"
+         "</label><label>To<input type='date' name='to' value='%s'></label><label>Status<select name='st'>%s</select>"
+         "</label><input type='hidden' name='login' value='%s'><input type='hidden' name='code' value='%s'>"
+         "<button type='submit'>Show</button></form>" % (
+             TABLE, _e(q), frm, to, "".join("<option value='%s'%s>%s</option>" % (k, " selected" if k == st else "", n)
+                                            for k, n in (("waiting", "Waiting"), ("ok", "OK"), ("check", "Check"),
+                                                         ("all", "All"))), _e(f_login), _e(f_code))]
+    logins = ["AAR", "BHA", "MGR"] + sorted(k for k in by_login if k not in ("AAR", "BHA", "MGR", "?"))
+    h.append("<div class='lbl'>LOGIN</div><div class='fl2 lg2'><a class='%s' href='%s'>All logins · %d</a>%s</div>" % (
+        "on" if not f_login else "", _e(_q(base, login="")), sum(by_login.values()), "".join(
+            "<a class='%s' href='%s'><b>%s</b>&nbsp;· %s · %d</a>" % (
+                "on" if f_login == lg else "", _e(_q(base, login=lg)), _e(lg), _e(names.get(lg, lg)), by_login.get(lg, 0))
+            for lg in logins)))
+    codes = list(CODE_ORDER) + sorted(k for k in by_code if k not in CODE_ORDER)
+    h.append("<div class='lbl'>WHAT WAS DONE</div><div class='fl2'><a class='%s' href='%s'>All · %d</a>%s</div>" % (
+        "on" if not f_code else "", _e(_q(base, code="")), sum(by_code.values()), "".join(
+            "<a class='%s' href='%s'><b>%s</b>&nbsp;· %s · %d</a>" % (
+                "on" if f_code == cd else "", _e(_q(base, code=cd)), _e(cd), _e(FULL.get(cd, NAME.get(cd, ("", cd))[1])),
+                by_code.get(cd, 0)) for cd in codes)))
+    if not shown:
+        h.append("<div class='mu' style='margin:12px 0'>Nothing for this choice.</div>")
+        return _page("Labmate activity — table", "".join(h))
+    trs = []
+    for x in shown[:500]:
+        v = x.get("v") or {}
+        mk = m.get(x["key"])
+        k = _e(x["key"])
+        mark_cell = ("<div class='%s'>%s</div>" % ("r2" if mk[0] == "ok" else "r3", _e(_marked(mk))) if mk else
+                     "<div class='mb'><button class='p' onclick=\"amark('%s','ok',this)\">OK</button>"
+                     "<button onclick=\"amark('%s','check',this)\">Check</button></div>" % (k, k))
+        trs.append(
+            "<tr%s><td>%s %s<div class='r4'>%s · %s</div></td><td><b style='color:#a10b45'>%s</b><div class='r4'>%s</div>"
+            "</td><td><b>%s</b>%s<div class='r4'>%s</div></td><td><span class='r1'>%s</span>%s<div class='r3'>%s</div>"
+            "<div class='r4'>%s</div></td><td>%s</td></tr>" % (
+                "" if mk else " data-wk='%s'" % k, _e(nice_day(x["at"])), _e(x["hm"]), _e(x["login"] or "—"),
+                _e(nice_pc(x["pc"])), _e(x["act"]), _e(x["red"]), _e(v.get("name") or x.get("who") or ""),
+                (" (%s)" % _e(v["id"])) if v.get("id") else "",
+                _e(" · ".join(z for z in (("lab no %s" % v["lab"]) if v.get("lab") else "", v.get("doctor") or "") if z)),
+                _e(v.get("change") or (v.get("head") if v else x.get("what")) or ""),
+                "<div class='r2'>Same tests</div>" if v.get("same") else "",
+                _e(STAGE_SHORT.get(v.get("stage"), "")) if v else "", _e(v.get("line") or ""), mark_cell))
+    h.append("<div class='tw'><table class='tb at2'><tr><th style='width:12%%'>When · login</th><th style='width:14%%'>"
+             "Code</th><th style='width:22%%'>Patient</th><th style='width:35%%'>What changed</th><th style='width:17%%'>"
+             "Your mark</th></tr>%s</table></div>" % "".join(trs))
+    wn = sum(1 for x in shown[:500] if x["key"] not in m)
+    if wn:
+        h.append("<div style='margin:12px 0'><button style='min-height:44px;padding:0 16px;border-radius:10px;border:2px "
+                 "solid #0b1f4b;background:#fff;color:#0b1f4b;font-weight:600' onclick='amany(this)'>OK all shown (%d)"
+                 "</button></div>" % wn)
+    return _page("Labmate activity — table", "".join(h))
+
+
 def attach(bp, fin_db_getter=None):
     """Called by lab_door.py at import time."""
     LS = _web()
@@ -926,6 +1447,8 @@ def attach(bp, fin_db_getter=None):
     bp.add_url_rule(PAGE, "s1363_activity", page)
     bp.add_url_rule(API, "s1363_api_activity", api)
     bp.add_url_rule(API_MARK, "s1363_activity_mark", api_mark, methods=["POST"])
+    bp.add_url_rule(API_MARK_MANY, "s1395_activity_mark_many", api_mark_many, methods=["POST"])   # S1395
+    bp.add_url_rule(TABLE, "s1395_activity_table", table_page)                                    # S1395
     return bp
 
 
