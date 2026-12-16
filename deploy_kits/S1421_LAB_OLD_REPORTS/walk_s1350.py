@@ -438,6 +438,11 @@ safe("R1", R1)
 
 def R2():
     """each count is the length of the list the reception page itself shows; something to count in each"""
+    c = J.con()                                                            # S1421: printed is not yet reception's; received is
+    x = next(d for d in J.items(c, TODAY) if d["printed"] and not d["over"])
+    J.add_event(c, "lab_handed", "ranjit", x["sid"], x["bkey"])
+    c.commit()
+    c.close()
     fresh()
     s, j, _t = card("shivani")
     c = J.con()
@@ -520,7 +525,7 @@ safe("R8", R8)
 
 def R9():
     """read only: the card calls above wrote nothing; Labmate untouched"""
-    return lc("SELECT COUNT(*) FROM lab_event")[0][0] == EV0 and lm_md5() == LM0, "events %s -> %s" % (
+    return lc("SELECT COUNT(*) FROM lab_event")[0][0] == EV0 + 1 and lm_md5() == LM0, "events %s -> %s" % (
         EV0, lc("SELECT COUNT(*) FROM lab_event")[0][0])
 
 

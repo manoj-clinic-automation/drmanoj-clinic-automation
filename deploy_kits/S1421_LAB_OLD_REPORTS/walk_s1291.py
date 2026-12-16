@@ -315,7 +315,7 @@ import html as _h
 okb = _h.unescape(lp[1]).count("k:'lab_ok'")
 printed_pending = len([d for d in it.values() if d["printed"] and not d["lab_ok"]])
 check("W11", lp[0] == 200 and "देर हो गई" in lp[1] and "छपी, चेक करें" in lp[1] and
-      okb == printed_pending and "Agilus को भेजे" not in lp[1] and "MADE UP BULK" not in lp[1],   # S1291: no SRL flag, no tap -> no section
+      okb == printed_pending and "बाहर भेजी / बाकी रिपोर्ट" not in lp[1] and "MADE UP BULK" not in lp[1],   # S1291: no SRL flag, no tap -> no section
       (lp[0], okb, printed_pending))
 
 # ---- W13 OK, then handed to reception with a pre-signed sheet; PS counts
@@ -476,7 +476,7 @@ setv("lab.journey.on", "1")
 
 
 def srl_part(html):
-    h = "Agilus को भेजे"
+    h = "बाहर भेजी / बाकी रिपोर्ट"
     return (html.split(h, 1)[1] if h in html else ""), html.split(h, 1)[0]
 
 
@@ -491,7 +491,7 @@ out2, rest2 = srl_part(p2[1])
 check("W22", p1[0] == 200 and iz["22"]["sent_out"] and not iz["21"]["sent_out"] and not iz["7"]["sent_out"] and
       iz["21"]["hours"] >= 24 and iz["7"]["hours"] >= 24 and "MADE UP BIOPSY" in out1 and
       "MADE UP CULTURE" not in out1 and "MADE UP GEETA" not in out1 and "MADE UP CULTURE" in rest1 and
-      "MADE UP GEETA" in rest1 and "k:'srl_sent'" in _h.unescape(cul_row) and tap[1].get("ok") and "MADE UP CULTURE" in out2 and
+      "MADE UP GEETA" in rest1 and "a:'place'" in _h.unescape(cul_row) and tap[1].get("ok") and "MADE UP CULTURE" in out2 and
       "MADE UP CULTURE" not in rest2 and "MADE UP BIOPSY" in out2 and "MADE UP GEETA" not in out2,
       (p1[0], iz["22"]["sent_out"], iz["21"]["sent_out"], iz["7"]["sent_out"], iz["21"]["hours"], iz["7"]["hours"],
        "BIOPSY" in out1, "CULTURE" in out1, "GEETA" in out1, bool(cul_row), tap, "CULTURE" in out2))

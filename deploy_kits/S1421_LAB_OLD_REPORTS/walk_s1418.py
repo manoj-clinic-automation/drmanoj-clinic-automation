@@ -370,20 +370,23 @@ def R1():
     t = text(h)
     old = h.split("id='pichhle'", 1)[-1].split("आज ·", 1)[0]
     i = h.find("AMAN FNAC")
-    return s == 200 and i > 0 and "AMAN FNAC" in old and "लैब में · दिन 2" in text(old) and re.search(r"पिछले दिनों की \d+ रिपोर्ट अभी हमारे पास", t) \
+    return s == 200 and i > 0 and "AMAN FNAC" in old and "लैब में · दिन 2" in text(old) and re.search(r"पुरानी रिपोर्ट — रिसेप्शन पर \d+ · अभी नहीं आईं \d+", t) \
         and h.find("href='#pichhle'") < h.find("id='lab'") < h.find("id='pichhle'") < h.find("आज ·"), (s, i, t[:300])
 
 
 def R2():
     _s, h = get("shivani", "r")
     _s, g = get("shivani", "r/reports")
-    return "BIMLA OLD" in h and "BIMLA OLD" in g and "रिपोर्ट तैयार" in text(h), ("BIMLA OLD" in h, "BIMLA OLD" in g)
+    return "BIMLA OLD" in h and "BIMLA OLD" in g and "छपी — लैब से लेनी है" in text(h), ("BIMLA OLD" in h, "BIMLA OLD" in g)
 
 
 def R3():
     """the FNAC made outside Labmate: given from the Reports page by its own button, and gone from both pages"""
     _s, g = get("shivani", "r/reports")
-    sec = g.split("अभी लैब में", 1)[-1].split("<section>")[0]
+    sec = g.split("id='purani'", 1)[-1].split("id='dhoondo'")[0]             # S1421: first 'रिपोर्ट आ गई', then 'दी ✓'
+    came = B["fnac"] in H.unescape(sec) and api({"a": "back", "bk": B["fnac"]}).get("ok")
+    g = get("shivani", "r/reports")[1]
+    sec = g.split("id='purani'", 1)[-1] if came else ""
     m = re.search(r'onclick="(give\([^"]*%s[^"]*)"' % re.escape(B["fnac"].split("|")[1]), sec)
     gid = re.search(r"give\(this,'(\w+)'", H.unescape(m.group(1))).group(1) if m else ""
     one = len(re.findall(r"data-g='%s'" % gid, g))

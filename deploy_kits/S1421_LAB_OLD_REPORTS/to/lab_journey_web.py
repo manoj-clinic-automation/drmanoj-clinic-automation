@@ -266,7 +266,7 @@ def _row_rec(d):
     if s and st[0] in ("lab", "late") and d["state"] in ("waiting",):
         below += LK.btn("हटाएँ", "if(this.dataset.s!=='1'){this.dataset.s='1';this.textContent='पक्का हटाएँ?';return;}"
                         "jpost({a:'cancel',id:%d},this)" % s["id"])
-    tone = {"late": "R", "printed": "A", "at_rec": "B", "given": "G"}.get(st[0], "N")
+    tone = {"late": "R", "printed": "A", "at_rec": "B", "given": "G", "out": "B"}.get(st[0], "N")
     h = LK.row(d["name"], LK.strip_of(d), "\x00", "r" if st[0] == "late" else "",
                (LK.chip("URGENT", "R") if d["urgent"] else "") + LK.chip(st[1], tone), below=below)
     return h.replace("\x00", third)
@@ -357,10 +357,10 @@ def samples_page():
         rows = LK.box([_row_rec(d) for d in its]) if its else "<div class='cd'>अभी कोई एंट्री नहीं।</div>"
         carry = strip = ""
         if old:                                                            # S1418: never out of sight till it is given
-            strip = ("<a class='kal' style='margin-bottom:8px' href='#pichhle'><span>पिछले दिनों की %d रिपोर्ट अभी हमारे पास"
-                     "</span><span>देखें</span></a>" % len(old))
-            carry = ("<div id='pichhle'>%s<div class='msg'><a href='%s/reports'>रिपोर्ट देनी है? Reports खोलें ›</a></div></div>"
-                     % (LK.sec("पिछले दिनों की — अभी हमारे पास · %d" % len(old), LK.box([_old_row(d) for d in old]), "am"), R))
+            strip = ("<a class='kal' style='margin-bottom:8px' href='#pichhle'><span>पुरानी रिपोर्ट — रिसेप्शन पर %d · अभी नहीं आईं %d"
+                     "</span><span>देखें</span></a>" % (len([d for d in old if _here(d)]), len([d for d in old if not _here(d)])))
+            carry = ("<div id='pichhle'>%s<div class='msg'><a href='%s/reports#purani'>रिपोर्ट देनी है? Reports खोलें ›</a></div></div>"
+                     % (LK.sec("पुरानी रिपोर्ट · %d" % len(old), LK.box([_old_row(d) for d in old]), "am"), R))
         other = ("<div class='msg'><a href='%s%s'>%s ›</a></div>" % (
             R, "" if day == y else "?din=kal", "आज की एंट्री" if day == y else "कल की एंट्री"))
         return shell("Reception — NK Pathology", rec_head(u, day) + rec_tabs("samples", n_rep) +
@@ -381,9 +381,10 @@ def _with_us(c):
     t = J.today()
     since = max(LS.setting("lab.journey.since", "") or t, (dt.date.fromisoformat(t) - dt.timedelta(days=WITH_US_DAYS)).isoformat())
     gone_s, gone_b, out, again = set(), set(), [], {}
-    for sid, bk in c.execute("SELECT DISTINCT sample_id, bkey FROM lab_event WHERE kind='kept'").fetchall():
+    for sid, bk in c.execute("SELECT DISTINCT sample_id, bkey FROM lab_event WHERE kind IN ('kept','in_lab','out_back') OR (kind="
+                             "'srl_sent' AND value IS NOT NULL) OR kind='part_left'").fetchall():
         x = J.item_of(c, sid, bk) if (sid or bk) else None
-        if x and x["kept"] and not x["over"] and (x["day"] or t) < t:
+        if x and not x["over"] and (x["back"] or x["part"] or (x["proc"] and x["proc"]["new"])) and (x["day"] or t) < t:
             again[(x["sid"], x["bkey"])] = x                               # S1421: 'still with us' stands above an earlier 'given'
     out += list(again.values())
     for sid, bk in c.execute("SELECT DISTINCT sample_id, bkey FROM lab_event WHERE kind='handed_over'"):
@@ -434,42 +435,118 @@ def find_section(c):
         else:
             for d in _find_day(c, day, no):
                 o = d["over"]
-                if not o and (d["kept"] or (d["day"] or "") >= J.backlog_cut()):
-                    rows.append(LK.row(d["name"], LK.strip_of(d), LK.tests(d), "g", LK.chip("लिस्ट में है", "G")))
+                if not o and (d["back"] or d["part"] or d["proc"] or (d["day"] or "") >= J.backlog_cut()):
+                    chip, col, line = _place(d)
+                    rows.append(LK.row(d["name"], LK.strip_of(d), " · ".join(x for x in (LK.tests(d), "लिस्ट में है", line) if x), "",
+                                       LK.chip(chip, col), "", _place_form(d, LS.user())))
                     continue
                 said = "दी गई नहीं लिखी" if not o else ("पुरानी — दी हुई मानी गई" if d["backlog_given"] else "दी ✓ · %s · %s" % (
                     json.loads(o["value"] or "{}").get("to") or "", LK.when(J.parse_t(o["at"]))))
-                rows.append(LK.row(d["name"], LK.strip_of(d), " · ".join(x for x in (LK.tests(d), said) if x), "a", "",
-                                   LK.btn("हमारे पास है", "jpost({a:'still',sid:%s,bk:%s},this)" % (
-                                       json.dumps(d["sid"]), json.dumps(d["bkey"])), "go")))
+                rows.append(LK.row(d["name"], LK.strip_of(d), " · ".join(x for x in (LK.tests(d), said) if x), "a", "", "",
+                                   LK.btn("रिसेप्शन पर है", "jpost({a:'still',sid:%s,bk:%s},this)" % (
+                                       json.dumps(d["sid"]), json.dumps(d["bkey"])), "go") + _place_form(d, LS.user()).replace(
+                                           ">कहाँ है · कब तक<", ">अभी बन रही है<").replace(">रिपोर्ट आ गई<", " style='display:none'><", 1)))
             msg = "" if rows else "इस तारीख में Lab No. %s नहीं मिला" % esc(no)
     form = ("<form method='get' action='%s/reports#dhoondo' class='row' style='gap:8px'><input class='in' type='date' name='fd' "
             "aria-label='तारीख' value='%s' max='%s' style='flex:2'><input class='in' name='fl' aria-label='Lab No.' inputmode='numeric' "
             "placeholder='Lab No.' value='%s' style='flex:1'><button class='bt2'>खोजें</button></form>" % (R, esc(day), t, esc(no)))
-    return ("<div id='dhoondo'></div>" + LK.sec("रिपोर्ट हमारे पास है, पर लिस्ट में नहीं", "<div class='cd'>%s%s</div>%s" % (
+    return ("<div id='dhoondo'></div>" + LK.sec("रिपोर्ट हमारे पास है या बन रही है, पर लिस्ट में नहीं", "<div class='cd'>%s%s</div>%s" % (
         form, "<div class='ks' style='margin-top:8px'>%s</div>" % msg if msg else "", LK.box(rows) if rows else ""), "bl",
         "तारीख और Lab No. से खोजें"))
 
 
 def _ready(x):
-    return bool((x["printed"] or x["handed"] or x["rec"]) and not x["over"])
+    """At the counter, to be given: it came back or is printed / handed by the lab -- and was not given, whole or this part."""
+    return bool(not x["over"] and (x["back"] or ((x["printed"] or x["handed"] or x["rec"]) and not x["part"])))
+
+
+def _here(x):
+    """In reception's hands: the lab handed it, or reception marked it received -- theirs till it is given (his 17:50)."""
+    return bool(not x["over"] and (x["back"] or ((x["handed"] or x["rec"]) and not x["part"])))
+
+
+def _making(x):
+    """Still being made, here or outside (a part of it may be given or printed already)."""
+    return bool(not x["over"] and not x["back"] and ((x["proc"] and (x["proc"]["new"] or not x["printed"])) or x["part"] or
+                                                     not (x["printed"] or x["handed"] or x["rec"])))
+
+
+def in_process(c, old=None):
+    """Every report somebody marked as being made (an outside lab, or ours with a day) and every part still to come."""
+    x = [d for d in (_with_us(c) if old is None else old) + J.items(c, J.today()) if _making(d) and (d["proc"] or d["part"])]
+    return sorted(x, key=lambda d: (not J.overdue(d), J.expected(d) or "9", d["day"] or ""))
+
+
+def _place(d, en=False):
+    """(the chip: where it is, its colour, the line: when it comes)."""
+    p, x = d["proc"], J.expected(d)
+    lab = p["lab"] if p else ""
+    day_s = J.dm(x) if x else ""
+    if _here(d):
+        return ("At reception" if en else "रिसेप्शन पर"), "G", ""
+    if not _making(d):
+        return ("Printed, in the lab" if en else "छपी — लैब से लेनी है"), "A", ""
+    chip = (("At %s" % lab) if en else "%s में" % lab) if lab else ("Agilus · दिन %d" % LK.day_n(d) if d["sent_out"] and not en else (
+        "In our lab" if en else "लैब में · दिन %d" % LK.day_n(d)))
+    late = J.overdue(d)
+    if not x:
+        when = "no day fixed" if en else "रिपोर्ट की तारीख तय नहीं"
+    elif late:
+        when = ("was expected %s — ask" % day_s) if en else "रिपोर्ट %s को आनी थी — पूछें" % day_s
+    else:
+        when = ("expected %s" % day_s) if en else "रिपोर्ट %s तक" % day_s
+    bits = [when]
+    if p and p.get("sent") and lab:
+        bits.insert(0, ("sent %s" if en else "%s को भेजा") % J.dm(p["sent"]))
+    if d["part"]:
+        bits.append("the rest given" if en else "बाकी रिपोर्ट दे दी")
+    return chip, "R" if late else ("B" if lab or d["sent_out"] else "A"), " · ".join(bits)
+
+
+def _due_guess(d):
+    """The day the form opens with: the test's own time, else two days; never a day gone by."""
+    t = dt.date.fromisoformat(J.today())
+    x = J.expected(d)
+    if x and x > t.isoformat():
+        return x
+    return (t + dt.timedelta(days=1 if x else 2)).isoformat()
+
+
+def _place_form(d, u):
+    """'आ गई' and the one form: where the report is, and by what day it comes (reception and the lab)."""
+    i = "pl" + _safe(d)
+    lab = (d["proc"] or {}).get("lab") or ""
+    labs = J.out_labs()
+    if lab and lab not in labs:
+        labs.append(lab)
+    opts = "".join("<option value='%s'%s>%s</option>" % (esc(v), " selected" if v == lab else "", esc(n)) for v, n in
+                   [("", "हमारी लैब में")] + [(x, "%s में" % x) for x in labs] + [("दूसरी लैब", "दूसरी लैब में")])
+    return ("%s%s<div id='%s' style='display:none;flex:1 1 100%%'><div class='row' style='gap:6px'><select class='kbt' id='%sl' "
+            "aria-label='कहाँ है' style='flex:1'>%s</select><input class='in' type='date' id='%sd' aria-label='कब तक' value='%s' min='%s' "
+            "style='flex:1'>%s</div></div>" % (
+                LK.btn("कहाँ है · कब तक", "var e=document.getElementById('%s');e.style.display=e.style.display==='none'?'block':'none'" % i),
+                LK.btn("रिपोर्ट आ गई", "jpost({a:'back',%s},this)" % _tid(d), "gn"), i, i, opts, i, _due_guess(d), J.today(),
+                LK.btn("Save", "jpost({a:'place',%s,lab:v('%sl'),due:v('%sd')},this)" % (_tid(d), i, i), "go")))
+
+
+def _making_row(d, u):
+    """One report still being made: where it is, when it comes, 'आ गई'."""
+    chip, col, line = _place(d)
+    return LK.row(d["name"], LK.strip_of(d), " · ".join(x for x in (LK.tests(d), line) if x), "r" if col == "R" else "",
+                  (LK.chip("URGENT", "R") if d["urgent"] else "") + LK.chip(chip, col), below=_place_form(d, u))
 
 
 def _to_give(c, old=None):
-    """Reports to hand over: printed (or handed by the lab), not yet given -- every earlier day's, then today's."""
+    """Reception's inventory: every report received there and not yet given -- every earlier day's, then today's."""
     old = _with_us(c) if old is None else old
-    return [x for x in old if _ready(x)] + [x for x in J.items(c, J.today()) if _ready(x)]
+    return [x for x in old if _here(x)] + [x for x in J.items(c, J.today()) if _here(x)]
 
 
 def _old_row(d):
     """An earlier day's report still with us, on the Samples page."""
-    if _ready(d):
-        tag = LK.chip("रिपोर्ट तैयार — देनी है", "G")
-    elif d["srl_sent"] or d["sent_out"]:
-        tag = LK.chip("Agilus · दिन %d" % LK.day_n(d), "B")
-    else:
-        tag = LK.chip("लैब में · दिन %d" % LK.day_n(d), "A")
-    return LK.row(d["name"], LK.strip_of(d), LK.tests(d), tag=(LK.chip("URGENT", "R") if d["urgent"] else "") + tag)
+    chip, col, line = _place(d)
+    tag = LK.chip(chip, col)
+    return LK.row(d["name"], LK.strip_of(d), " · ".join(x for x in (LK.tests(d), line) if x), "r" if col == "R" else "", tag=(LK.chip("URGENT", "R") if d["urgent"] else "") + tag)
 
 
 def is_dth(d):
@@ -489,7 +566,7 @@ def _takers(d):
     return (f[2] if f else ()) or ("मरीज़",)
 
 
-def _give_card(d, i, con=None):
+def _give_card(d, i, con=None, old=False):
     """One report to hand over, compact (S1408: S1282's card and S1334's balance in one): the name buttons and 'दी ✓'."""
     s = d["sample"]
     tk = list(_takers(d))
@@ -538,9 +615,18 @@ def _give_card(d, i, con=None):
     line = " · ".join(x for x in ("Lab No. %s" % d["lab_no"], J.dm(d["day"]),
                                   ("IPD %s" % s["ipd_no"]) if s and s["ipd_no"] else
                                   (d["origin"] if not counter and d["origin"] != "Lab" else "")) if x)
-    give = LK.btn("दी ✓", "give(this,'%s',%s,%s,%s)" % (g, json.dumps(d["sid"]), json.dumps(d["bkey"]),
-                                                          "1" if need_bal else "0"), "go")
-    return LK.row(d["name"], line, LK.tests(d), tag=tag)[:-len("</div>")] + "%s<div class='ku'>%s</div></div>" % (extra, names + sel + give)
+    slow, quick = J.slow_tests(d)
+    ask = (", ".join(x[:30] for x in slow[:2]) or "बाकी") if not d["back"] and ((slow and quick) or (d["proc"] and d["proc"]["new"])) else ""
+    give = LK.btn("दी ✓", "give(this,'%s',%s,%s,%s,%s)" % (g, json.dumps(d["sid"]), json.dumps(d["bkey"]),
+                                                             "1" if need_bal else "0", json.dumps(ask, ensure_ascii=False)), "go")
+    if d["proc"] and d["proc"]["new"]:                                     # the rest of it is still outside
+        x = J.expected(d)
+        tag += LK.chip("%s %s%s" % (", ".join(slow[:1]) or "बाकी", ("%s में" % d["proc"]["lab"]) if d["proc"]["lab"] else "लैब में",
+                                     " · %s तक" % J.dm(x) if x else ""), "R" if J.overdue(d) else "B")
+    if old:                                                                # the one list of older reports: where each one is
+        tag = LK.chip(*_place(d)[:2]) + (tag if not (d["back"] or (d["proc"] and d["proc"]["new"])) or owes or bal else "")
+    got = "" if _here(d) else LK.btn("रिपोर्ट आ गई", "jpost({a:'back',%s},this)" % _tid(d), "gn")
+    return LK.row(d["name"], line, LK.tests(d), tag=tag)[:-len("</div>")] + "%s<div class='ku'>%s</div></div>" % (extra, got + names + sel + give)
 
 
 def reports_page():
@@ -559,39 +645,53 @@ def reports_page():
                           " at<?", J.day_span(t)).fetchone()[0]
         al = J.alerts(c, "reception", day=t)
         parts = [preview_note(u)]
-        rows = []
+        rows, late = [], {}
         for a in al:
             x = J.item_of(c, a["sample_id"], a["bkey"]) if (a["sample_id"] or a["bkey"]) else None
-            seen = LK.btn("देखा", "jpost({a:'seen',id:%d},this)" % a["id"])
             if x and "|late|" in (a["akey"] or ""):
-                rows.append(LK.row(x["name"], LK.strip_of(x), "%s · देने का समय %s" % (LK.tests(x), LK.promised(x)), "r",
-                                   LK.chip("देर", "R"), right=seen))
+                late[(x["sid"], x["bkey"])] = a["id"]                      # the row itself says 'late', with its 'seen'
             else:
-                rows.append(LK.row(a["text"], "", right=seen))
-        told = set((a["sample_id"], a["bkey"]) for a in al)
-        mine = [d for d in give if not is_dth(d)]
-        dth = [d for d in give if is_dth(d)]
+                rows.append(LK.row(a["text"], "", right=LK.btn("देखा", "jpost({a:'seen',id:%d},this)" % a["id"])))
+        day = J.items(c, t)
+        here = [d for d in day if _here(d)]
+        mine = [d for d in here if not is_dth(d)]
+        dth = [d for d in here if is_dth(d)]
+        away = sorted((d for d in day if not d["over"] and not _here(d)), key=lambda d: (
+            not d["late_min"], not _ready(d), d["due"] or J.now().replace(hour=23, minute=59)))
+        n_old = len([d for d in old if _here(d)])
+        parts.append("<div class='ksg' id='ginti'><div><b>%d</b><span><u>रिसेप्शन पर</u>देनी है</span></div><div><b>%d</b><span>"
+                     "<u>अभी नहीं आईं</u>लैब / बाहर</span></div></div>" % (len(here) + n_old, len(away) + len(old) - n_old))
         if rows:
-            parts.append(LK.sec("देर हो रही है · %d" % len(rows), LK.box(rows, "r"), "rd"))
+            parts.append(LK.sec("लैब का संदेश · %d" % len(rows), LK.box(rows, "r"), "rd"))
         if mine:
-            parts.append(LK.sec("मरीज़ / सेंटर · %d" % len(mine), LK.box([_give_card(d, k, c) for k, d in enumerate(mine)])))
+            parts.append(LK.sec("आज की · मरीज़ / सेंटर · %d" % len(mine), LK.box([_give_card(d, k, c) for k, d in enumerate(mine)])))
         if dth:
-            parts.append(LK.sec("DTH / आयुष्मान · %d" % len(dth), LK.box(
+            parts.append(LK.sec("आज की · DTH / आयुष्मान · %d" % len(dth), LK.box(
                 [_give_card(d, len(mine) + k, c) for k, d in enumerate(dth)]), "bl"))
-        if not give:
-            parts.append("<div class='cd'>अभी कोई रिपोर्ट देनी नहीं।</div>")
-        # S1418: an earlier day's sample still in the lab stands open here, with the same 'दी ✓' -- FNAC, biopsy and Agilus
-        # reports are made outside Labmate, so Labmate never says 'printed' for them
-        wait = [d for d in old if not _ready(d)]
-        if wait:
-            parts.append(LK.sec("पिछले दिनों की — अभी लैब में · %d" % len(wait), LK.box(
-                [_give_card(d, len(give) + k, c) for k, d in enumerate(wait)], "a"), "am", "रिपोर्ट मिल गई हो तो यहीं से दें"))
-        lab = [d for d in J.items(c, t) if not _ready(d) and not d["over"] and (d["sid"], d["bkey"]) not in told]
-        if lab:
-            parts.append(LK.fold("आज की — लैब में · %d" % len(lab), LK.box([LK.row(
-                d["name"], LK.strip_of(d), " · ".join(x for x in (LK.tests(d), ("देने का समय %s" % LK.promised(d)) if d["due"]
-                                                                 else "") if x),
-                "r" if d["late_min"] else "", LK.chip("देर", "R") if d["late_min"] else "") for d in lab]), "खोलें"))
+        if not here:
+            parts.append("<div class='cd'>आज की कोई रिपोर्ट देनी नहीं।</div>")
+        k0 = len(here)
+        if away:
+            out = []
+            for k, d in enumerate(away):
+                if _ready(d):
+                    out.append(_give_card(d, k0 + k, c, old=True))
+                elif d["proc"] or d["part"]:
+                    out.append(_making_row(d, u))
+                else:
+                    see = late.get((d["sid"], d["bkey"]))
+                    out.append(LK.row(d["name"], LK.strip_of(d), " · ".join(x for x in (LK.tests(d), ("देने का समय %s" % LK.promised(d))
+                                                                                    if d["due"] else "") if x),
+                                      "r" if d["late_min"] else "", LK.chip("लैब में · देर %s" % J.dur_hi(d["late_min"]), "R") if d["late_min"]
+                                      else LK.chip("लैब में", "A"), right=LK.btn("देखा", "jpost({a:'seen',id:%d},this)" % see) if see else "",
+                                      below=_place_form(d, u) if J.slow_tests(d)[0] or not d["tests"] else ""))
+            parts.append(LK.sec("आज की · अभी रिसेप्शन पर नहीं · %d" % len(away), LK.box(out), "am"))
+            k0 += len(away)
+        # his 17:50: the older ones are ONE list, for any patient who asks -- each marked: at reception, or where it is and till when
+        if old:
+            parts.append("<div id='purani'></div>" + LK.sec("पुरानी रिपोर्ट · %d" % len(old), LK.box(
+                [_give_card(d, k0 + k, c, old=True) if _ready(d) else _making_row(d, u) for k, d in enumerate(old)]), "",
+                "रिसेप्शन पर %d · अभी नहीं आईं %d" % (n_old, len(old) - n_old)))
         parts.append(find_section(c))
         parts.append("<div class='msg'>आज दीं: %d</div>" % given)
         parts.append(staff_section(c))
@@ -602,9 +702,10 @@ def reports_page():
                   "+g+'\"]');for(var i=0;i<b.length;i++){b[i].classList.remove('on')}var n=document.getElementById(g+'n');"
                   "if(n&&s.value){n.textContent=s.value}}function who(g){var e=document.querySelector('[data-g=\"'+g+'\"]."
                   "on');if(e)return e.getAttribute('data-v');var s=document.getElementById(g+'o');return s?s.value:''}"
-                  "function give(el,g,sid,bk,nb){var to=who(g);if(!to){alert('किसे दी?');return;}var b=nb?who(g+'b'):'';"
-                  "if(nb&&!b){alert('Balance: Cash / UPI / नहीं लिया?');return;}jpost({a:'handover',sid:sid,bk:bk,to:to,"
-                  "bal:b},el)}</script>")
+                  "function give(el,g,sid,bk,nb,slow){var to=who(g);if(!to){alert('किसे दी?');return;}var b=nb?who(g+'b'):'';"
+                  "if(nb&&!b){alert('Balance: Cash / UPI / नहीं लिया?');return;}var part=0;"
+                  "if(slow&&!confirm(slow+' की रिपोर्ट भी दे दी?\\n\\nOK = हाँ, पूरी दी\\nCancel = नहीं, वो अभी बाकी है')){part=1}"
+                  "jpost({a:'handover',sid:sid,bk:bk,to:to,bal:b,part:part,what:part?slow:''},el)}</script>")
         return shell("Reports — NK Pathology", rec_head(u, title="रिपोर्ट") + rec_tabs("reports", len(give)) +
                      "<div class='bd'>%s</div>%s" % ("".join(parts), script))
     finally:
@@ -753,9 +854,10 @@ def _row_lab(d, rep=False):
         right = (LK.btn("Not OK", "jpost({a:'tap',k:'lab_notok',%s},this)" % _tid(d), "rd") +
                  LK.btn("OK", "jpost({a:'tap',k:'lab_ok',%s},this)" % _tid(d), "gn"))
     else:
-        if d["srl_sent"]:
-            third += " · Agilus को भेजा %s" % LK.when(J.parse_t(d["srl_sent"]["at"]))
-            tone = "b"
+        if d["proc"]:
+            chip, col, line = _place(d)
+            third += " · %s" % line
+            tone, tag = "r" if col == "R" else "b", tag + LK.chip(chip, col)
         elif d["no_test"]:
             pass
         elif d["late_min"]:
@@ -767,8 +869,8 @@ def _row_lab(d, rep=False):
         elif d["due"]:
             third += " · देने का समय %s" % LK.promised(d)
             tag += LK.chip("30 मिनट में", "A") if d["soon"] else ""
-        if (d["sent_out"] or d["variable"] or d["hours"] >= 24) and not d["srl_sent"] and not d["no_test"]:
-            right = LK.btn("Agilus को भेजा", "jpost({a:'tap',k:'srl_sent',%s},this)" % _tid(d))
+        if d["proc"] or d["sent_out"] or d["variable"] or d["hours"] >= 24 or d["no_test"]:
+            below = _place_form(d, LS.user())
     return LK.row(d["name"], LK.strip_of(d), third[3:] if third.startswith(" · ") else third, tone, tag, right, below)
 
 
@@ -786,8 +888,10 @@ def lab_page():
         return broken("लैब", ex)
     try:
         its = _carried(c) + _lab_items(c)
-        pend = [d for d in its if not d["lab_ok"] and not d["handed"] and not d["over"]]
-        rep = [d for d in its if d["lab_ok"] and not d["handed"] and not d["over"]]
+        pend = [d for d in its if not d["lab_ok"] and not d["handed"] and not d["over"] and not d["back"] and not d["part"]]
+        rep = [d for d in its if d["lab_ok"] and not d["handed"] and not d["over"] and not d["back"] and not d["part"]]
+        have = set((d["sid"], d["bkey"]) for d in pend)
+        more = [d for d in in_process(c) if (d["sid"], d["bkey"]) not in have]       # S1421: older, or a part still to come
         ps = J.ps_state(c, "lab")
         head = LS.header("लैब", "%s · %s" % (J.dm(J.today()), esc(display(u))),
                          right="<span class='pill'>PS %d</span>" % ps["in_hand"])
@@ -797,13 +901,13 @@ def lab_page():
             body += ("<section><div class='cd'><div class='row'><input class='in' id='psn' placeholder='PS खराब — क्यों?'>"
                      "<button class='bt2' onclick=\"jpost({a:'ps',k:'spoilt',place:'lab',note:v('psn')},this)\">PS खराब"
                      "</button></div></div></section>")
-            return shell("लैब — NK Pathology", head + lab_tabs("rep", len(pend), len(rep)) + "<div class='bd'>%s%s</div>"
+            return shell("लैब — NK Pathology", head + lab_tabs("rep", len(pend) + len(more), len(rep)) + "<div class='bd'>%s%s</div>"
                          % (preview_note(u), body))
 
         def kind(d):
             if d["printed"]:
                 return "check"
-            if d["sent_out"] or d["srl_sent"]:                             # S1291 (F-2150): the Agilus flag or the tap only
+            if d["sent_out"] or d["srl_sent"] or (d["proc"] and d["proc"]["new"]):        # S1291 (F-2150): the flag or the tap only
                 return "out"
             if d["no_test"]:
                 return "notest"
@@ -818,12 +922,17 @@ def lab_page():
         parts = [preview_note(u)]
         for k, ttl, cls, tone in (("late", "देर हो गई", "rd", "r"), ("notest", "Labmate में टेस्ट लिखिए", "am", "a"),
                                   ("lab", "लैब में", "", ""), ("long", "लंबे टेस्ट", "bl", "b"),
-                                  ("check", "छपी, चेक करें", "gn", ""), ("out", "Agilus को भेजे", "gr", "")):
-            if by.get(k):
+                                  ("check", "छपी, चेक करें", "gn", ""), ("out", "बाहर भेजी / बाकी रिपोर्ट", "bl", "")):
+            if k == "out" and (more or by.get(k)):
+                both = sorted([(d, 0) for d in by.get(k, [])] + [(d, 1) for d in more],
+                              key=lambda z: (not J.overdue(z[0]), J.expected(z[0]) or "9", z[0]["day"] or ""))
+                parts.append(LK.sec("%s · %d" % (ttl, len(both)), LK.box([_making_row(d, u) for d, _m in both], tone), cls,
+                                    "कहाँ है, कब तक आएगी"))
+            elif by.get(k):
                 parts.append(LK.sec("%s · %d" % (ttl, len(by[k])), LK.box([_row_lab(d) for d in by[k]], tone), cls))
-        if not pend:
+        if not pend and not more:
             parts.append("<div class='cd'>अभी कुछ पेंडिंग नहीं।</div>")
-        return shell("लैब — NK Pathology", head + lab_tabs("pending", len(pend), len(rep)) + "<div class='bd'>%s</div>"
+        return shell("लैब — NK Pathology", head + lab_tabs("pending", len(pend) + len(more), len(rep)) + "<div class='bd'>%s</div>"
                      % "".join(parts))
     finally:
         c.close()
@@ -858,10 +967,13 @@ def desk_page():
     try:
         import lab_alerts as LA                                            # noqa: PLC0415
         its = [d for d in _carried(c) + _lab_items(c) if d["sid"] or d["bill"]]
-        wait = [d for d in its if not d["printed"] and not d["over"] and not d["handed"]]
+        outs = in_process(c)
+        mine = set((d["sid"], d["bkey"]) for d in outs)
+        wait = [d for d in its if not d["printed"] and not d["over"] and not d["handed"] and not d["back"] and
+                (d["sid"], d["bkey"]) not in mine]
         rank = {"late": 0, "notest": 1, "lab": 2, "long": 3, "out": 4}
         wait.sort(key=lambda d: (rank[desk_kind(d)], -(d["late_min"] or 0), d["day"] or ""))
-        prt = [d for d in its if (d["printed"] or d["handed"]) and not d["over"]]
+        prt = [d for d in its if (d["printed"] or d["handed"] or d["back"]) and not d["over"] and (d["sid"], d["bkey"]) not in mine]
         al_ = LA.alert_list(c, u, owner=LS.is_owner(u))
         n_cr = len([a for a in al_ if a["kind"] == "critical"])
         ttl = " · ".join(x for x in (("Critical values · %d" % n_cr) if n_cr else "", ("Alerts · %d" % (len(al_) - n_cr)) if
@@ -878,6 +990,8 @@ def desk_page():
             preview_note(u), al, LK.sec("Sugar tests", sug, "bl") if sug else "",
             LK.sec("Not printed yet · %d" % len(wait), LK.box([LK.tap_open(desk_row(d), _timeline_html(d)) for d in wait])
                    if wait else "<div class='knone'>None.</div>"),
+            LK.sec("Outside, or a part still to come · %d" % len(outs), LK.box([LK.tap_open(_out_row(d), _timeline_html(d)) for d in outs]),
+                   "bl") if outs else "",
             LK.fold("Printed, with reception · %d" % len(prt), LK.box([LK.tap_open(LK.row(
                 d["name"], LK.strip_of(d), "%s · printed %s" % (LK.tests(d), LK.t12(d["first_print"]) or "—")),
                 _timeline_html(d)) for d in prt])) if prt else "",
@@ -892,6 +1006,13 @@ def desk_page():
                      + desk_tabs("desk") + "<div class='bd'>%s</div>" % body, lang="en")
     finally:
         c.close()
+
+
+def _out_row(d):
+    """One report outside / still to come, on Dr Bhawna's desk: where it is and the day it is expected."""
+    chip, col, line = _place(d, en=True)
+    return LK.row(d["name"], LK.strip_of(d), " · ".join(x for x in (LK.tests(d), line) if x), "r" if col == "R" else "b",
+                  (LK.chip("URGENT", "R") if d["urgent"] else "") + LK.chip(chip, col))
 
 
 def desk_kind(d):
@@ -1106,6 +1227,17 @@ def api():
             sid = j.get("sid")
             J.hand_over(c, u, int(sid) if sid else None, str(j.get("to") or "")[:40], time_hm=(j.get("time") or None),
                         bal_how=(j.get("bal") or None), bk=(str(j.get("bk")) if j.get("bk") else None))
+            if j.get("part"):
+                J.part_left(c, u, int(sid) if sid else None, (str(j.get("bk")) if j.get("bk") else None), str(j.get("what") or "")[:60])
+            return jsonify({"ok": True})
+        if a in ("place", "back"):                                         # S1421: reception, the lab and Dr Bhawna alike
+            if not (may_rec(u) or may_lab(u) or may_desk(u)):
+                return _bad("ये आपके लिए नहीं", 403)
+            sid, bk = J.as_int(j.get("sid")), (str(j.get("bk")) if j.get("bk") else None)
+            if a == "back":
+                J.set_back(c, u, sid, bk)
+            else:
+                J.set_place(c, u, sid, bk, str(j.get("lab") or ""), j.get("due"))
             return jsonify({"ok": True})
         if a == "still":                                                   # S1421: the report is still with us
             sid = j.get("sid")

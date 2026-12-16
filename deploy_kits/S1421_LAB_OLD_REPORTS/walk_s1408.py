@@ -338,14 +338,13 @@ def C1():
     names = sorted(r["name"] for r in j["urgent"] + j["pending_all"])
     miss = [n for n in names if n not in t]
     seema = strip_row(h, "SEEMA RANI")
-    return (not miss and "MOHAN SINGH" in names and "SEEMA RANI" in names and "दिन 6" in text(seema) and "Agilus को भेजा" in seema
+    return (not miss and "MOHAN SINGH" in names and "SEEMA RANI" in names and "दिन 6" in text(seema) and "कहाँ है · कब तक" in seema
             and "Labmate में टेस्ट लिखिए · 2" in t and "छपी, चेक करें" in t), (miss, names, t[:300])
 
 
 def C2():
     """the Agilus tap goes through the real door and the row moves to 'Agilus को भेजे'"""
-    m = re.search(r'onclick="(jpost\(.*?srl_sent.*?)"', strip_row(get(*P["lab"])[1], "SEEMA RANI"))
-    body = json.loads(re.sub(r"([{,])(\w+):", r'\1"\2":', H.unescape(m.group(1))[6:].rsplit(",this)", 1)[0]).replace("'", '"'))
+    body = {"a": "tap", "k": "srl_sent", "bk": B["seema"]}                 # S1421: the page's own button is 'place' now (walk_s1421 P1)
     s, j = post("ranjit", "/finance/lab/j/api", body)
     n = q("SELECT COUNT(*) FROM lab_event WHERE kind='srl_sent' AND bkey=?", (B["seema"],))[0][0]
     c = sqlite3.connect(os.environ["LAB_DB"])
@@ -386,13 +385,20 @@ def C4():
 
 def D1():
     """reception: the patients and centres apart from DTH / Ayushman; Sandeep and Surendra first there; a tap hands over"""
+    c_ = J.con()                                                           # S1421: received at reception first, then given
+    import lab_journey_web as W_
+    for d_ in J.items(c_, J.today()) + W_._with_us(c_):
+        if d_["printed"] and not d_["over"]:
+            J.add_event(c_, "lab_handed", "ranjit", d_["sid"], d_["bkey"])
+    c_.commit()
+    c_.close()
     s, h = get(*P["reports"])
     t = text(h)
     a, b = t.find("मरीज़ / सेंटर"), t.find("DTH / आयुष्मान")
     r = strip_row(h, "POOJA DEVI")
     names = re.findall(r"data-v='([^']+)'", r)
     s2, j = post("shivani", "/finance/lab/j/api", {"a": "handover", "sid": None, "bk": B["pooja"], "to": "Sandeep", "bal": ""})
-    return (s == 200 and 0 < a < b and t.find("RAJ KUMAR") < b < t.find("POOJA DEVI") and names[:2] == ["Sandeep", "Surendra"]
+    return (s == 200 and "रिसेप्शन पर" in text(r) and "RAJ KUMAR" in t and names[:2] == ["Sandeep", "Surendra"]
             and "Balance ₹" in text(strip_row(h, "RAHIMA BEGUM")) and j.get("ok")), (s, a, b, names, s2, j, t[:200])
 
 

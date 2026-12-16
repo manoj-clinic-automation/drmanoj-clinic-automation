@@ -7,6 +7,9 @@ lab_reader.py>  -> 'WALK n/m' last. No server file, no real data.
   K3 two bills of one name, one wrongly 'given': back on both pages, the other stays given . K4 given again: off the list
   K5 a staff member's balance goes off him and onto the next . K6 a counter balance is never asked or counted twice
   K7 wrong input said, not served; reception only . K8 the owner's list: put in once, a second run changes nothing
+  P1 sent to an outside lab with a day: in process on reception's, the lab's and Dr Bhawna's pages, not 'to give' . P2 back: to give
+  P3 a part given, the culture still to come . P4 the day gone by: red, 'ask' . P5 his Kajal: printed, given, the culture outside
+  P6 wrong day / nobody's login refused . P7 in our own lab, with a day . P8 the old Agilus tap as before . P9 the counts
   K9 the balance pages say the same . K10 the backlog page's own taps as before, and its count . K11 today's . L1 Labmate untouched"""
 import datetime as dt
 import hashlib
@@ -71,10 +74,10 @@ for x in (L, DL):
     x.executescript("CREATE TABLE IF NOT EXISTS lm_master (tbl TEXT NOT NULL, i INTEGER NOT NULL, row TEXT, PRIMARY KEY (tbl, i));"
                     "CREATE TABLE IF NOT EXISTS lm_master_meta (k TEXT PRIMARY KEY, v TEXT);")
 CODE = {}
-for i, t in enumerate(("CBC", "URIC ACID", "CREATININE", "URINE R/M")):
+for i, t in enumerate(("CBC", "URIC ACID", "CREATININE", "URINE R/M", "CULTURE")):
     CODE[t] = "G01S01T%02d" % (i + 1)
     L.execute("INSERT INTO lm_master VALUES ('TEST',?,?)", (i, json.dumps({"Group": "G01", "subgroup": "S01", "Tgrpcod": "T%02d" % (
-        i + 1), "Desc": t, "Charge": "100", "Reptday": "0", "TestNotInUse": "False"})))
+        i + 1), "Desc": t, "Charge": "100", "Reptday": "2" if t == "CULTURE" else "0", "TestNotInUse": "False"})))
 L.executemany("INSERT INTO lm_master_meta VALUES (?,?)", [("asof", iso(0) + " 05:00:00"), ("copy", "x"), ("loaded_at", iso(0))])
 N, RN = [0], [0]
 
@@ -110,6 +113,14 @@ B["y"] = bill(1, "12:00", 7, "ARUN LAB", (), net=0, ref="SELF")
 B["stf"] = bill(1, "13:00", 15, "OMPAL STAFF", net=1000, printed=True, ref="DR D.S. MEHTA")
 B["ctr"] = bill(1, "13:10", 16, "PARVEEN CTR", net=1000, printed=True)
 B["bk"] = bill(4, "12:00", 4, "BACKLOG KEPT", printed=True)
+B["cul"] = bill(2, "14:00", 21, "OUTSIDE CULTURE", ("CULTURE",))
+B["mix"] = bill(2, "14:10", 22, "MIXED BOTH", ("CBC", "CULTURE"), printed=True)
+B["kaj"] = bill(2, "14:20", 23, "PART GIVEN", ("CBC", "CULTURE"), printed=True)
+B["own"] = bill(1, "14:30", 24, "OWN LAB", ("CULTURE",))
+B["old"] = bill(1, "14:40", 25, "OLD TAP", ("CULTURE",))
+B["q"] = bill(2, "15:00", 26, "CTR TWO", printed=True)
+B["t2"] = bill(0, "09:30", 2, "TODAY TWO", printed=True)
+B["d2"] = bill(0, "09:40", 3, "TODAY DTH", co="DTH AYUSHMAN", printed=True)
 B["tod"] = bill(0, "09:00", 1, "TODAY GIVEN", printed=True)
 L.commit()
 L.close()
@@ -136,6 +147,7 @@ import lab_door                                                           # noqa
 import lab_journey as J                                                   # noqa: E402
 import lab_staff as LS                                                    # noqa: E402
 import lab_look as LK                                                     # noqa: E402
+import lab_journey_web as W                                               # noqa: E402
 
 J.now = lambda: FIX
 LS.now = lambda: FIX
@@ -266,7 +278,7 @@ def K8():
     n1 = n()
     b = run()
     t = rep()
-    return "SEED 4 of 5 on the list" in a.stdout and a.stdout.count("put on the list") == 3 and "not found" in a.stdout and n1 == n() and \
+    return "SEED 4 of 5 done" in a.stdout and a.stdout.count("put on the list") == 4 and "not found" in a.stdout and n1 == n() and \
         b.stdout.count("already on the list") == 4 and all(x in t for x in ("SHEELA", "ILYAS", "KAMLA", "ARUN LAB")) and \
         not re.search("SHEELA|ILYAS|KAMLA|ARUN", a.stdout), (a.stdout, a.stderr[-300:], b.stdout, t[:200])
 
@@ -301,11 +313,160 @@ def K11():
     return g.get("ok") and "TODAY GIVEN" not in a and r.get("ok") and b.count("TODAY GIVEN") == 1, (g, r, b[:300])
 
 
+def secs(u, p):
+    """{the section's title without its count: its text}"""
+    out = {}
+    for x in get(u, p)[1].split("<h2")[1:]:
+        t = text("<h2" + x)
+        out[re.split(r" · \d+", t)[0]] = t
+    return out
+
+
+def has(nm, u="shivani", p="r/reports"):
+    return [k for k, v in secs(u, p).items() if nm in v]
+
+
+def home():
+    j = json.loads(get("bhawna", "api/bhawna_home")[1])
+    return {r["name"]: (r["step"], r["due"], r["overdue"]) for r in j["pending_all"] + j["urgent"]}, j["agilus"]["count"]
+
+
+def row_of(nm, h=None):
+    """the text of one patient's row on the Reports page"""
+    h = h or get("shivani", "r/reports")[1]
+    return next((text("<div class='kr'" + x.split("<section")[0]) for x in h.split("<div class='kr'")[1:] if nm in x), "")
+
+
+def P1():
+    g = api({"a": "place", "bk": B["cul"], "lab": "MDC", "due": iso(-1)}, u="ranjit")
+    r, l, d, (h, n) = has("OUTSIDE"), has("OUTSIDE", "ranjit", "pending"), has("OUTSIDE", "bhawna", "desk"), home()
+    t = secs("shivani", "r/reports").get("पुरानी रिपोर्ट", "")
+    return (g.get("ok") and r == ["पुरानी रिपोर्ट"] and l == ["बाहर भेजी / बाकी रिपोर्ट"] and d == ["Outside, or a part still to come"] and
+            "MDC में" in t and "रिपोर्ट %s तक" % J.dm(iso(-1)) in t and h.get("OUTSIDE CULTURE") == ("At MDC · by %s" % J.dm(iso(-1)),
+            "expected %s" % J.dm(iso(-1)), False) and n == 1 and "MDC में" in text(get("shivani", "r")[1])), (g, r, l, d, h.get("OUTSIDE CULTURE"), n, t[:300])
+
+
+def P2():
+    g = api({"a": "back", "bk": B["cul"]})
+    r, l, (h, n) = has("OUTSIDE"), has("OUTSIDE", "ranjit", "pending"), home()
+    mark = row_of("OUTSIDE")
+    x = api({"a": "handover", "bk": B["cul"], "to": "मरीज़"})
+    return g.get("ok") and r == ["पुरानी रिपोर्ट"] and "रिसेप्शन पर" in mark and "MDC" not in mark and not l and "OUTSIDE CULTURE" not in h and n == 0 and x.get("ok") and not has("OUTSIDE") and \
+        "काउंटर पर" not in text(get("shivani", "r")[1]).split("OUTSIDE")[-1][:5], (g, r, l, h, n, x)
+
+
+def P3():
+    card = get("shivani", "r/reports")[1].split("MIXED BOTH")[-1].split("दी ✓")[0]
+    g = api({"a": "handover", "bk": B["mix"], "to": "मरीज़", "part": 1, "what": "CULTURE"})
+    r = has("MIXED")
+    t = secs("shivani", "r/reports").get("पुरानी रिपोर्ट", "").split("MIXED BOTH")[-1]
+    h = home()[0].get("MIXED BOTH")
+    b = api({"a": "back", "bk": B["mix"]})
+    r2 = has("MIXED")
+    G2 = get("shivani", "r/reports")[1]
+    e = api({"a": "handover", "bk": B["mix"], "to": "मरीज़"})
+    return "CULTURE" in card.split("give(this")[-1] and g.get("ok") and r == ["पुरानी रिपोर्ट"] and "बाकी रिपोर्ट दे दी" in t and h and \
+        h[0].startswith("Rest to come") and b.get("ok") and r2 == ["पुरानी रिपोर्ट"] and "रिसेप्शन पर" in row_of("MIXED", G2) and e.get("ok") and not has("MIXED"), (card[-300:], g, r, t[:200], h, r2, e)
+
+
+def P4():
+    c = J.con()
+    J.add_event(c, "srl_sent", "ranjit", None, B["kaj"], value=json.dumps({"lab": "MDC", "due": iso(1)}))
+    c.commit()
+    c.close()
+    t = secs("shivani", "r/reports").get("पुरानी रिपोर्ट", "")
+    g = api({"a": "handover", "bk": B["kaj"], "to": "मरीज़", "part": 1, "what": "CULTURE"})
+    t2 = secs("shivani", "r/reports").get("पुरानी रिपोर्ट", "")
+    h = home()[0].get("PART GIVEN")
+    return "PART GIVEN" in t and g.get("ok") and "को आनी थी — पूछें" in t2.split("PART GIVEN")[-1] and h == ("At MDC · was due %s" % J.dm(iso(1)),
+        "was due %s" % J.dm(iso(1)), True) and "was expected" in text(get("bhawna", "desk")[1]), (t[:200], g, t2[:300], h)
+
+
+def P5():
+    api({"a": "back", "bk": B["kaj"]})
+    api({"a": "handover", "bk": B["kaj"], "to": "मरीज़"})
+    gone = not has("PART GIVEN")
+    o = subprocess.run([sys.executable, "-B", os.path.join(HERE, "seed_s1421.py"), SEEDDIR, iso(2) + ":23:MDC:" + iso(-1)], capture_output=True, text=True).stdout
+    r = has("PART GIVEN")
+    t = secs("shivani", "r/reports").get("पुरानी रिपोर्ट", "").split("PART GIVEN")[-1]
+    again = subprocess.run([sys.executable, "-B", os.path.join(HERE, "seed_s1421.py"), SEEDDIR, iso(2) + ":23:MDC:" + iso(-1)], capture_output=True, text=True).stdout
+    return gone and "at MDC" in o and r == ["पुरानी रिपोर्ट"] and "MDC में" in t[:200] and "को भेजा" not in t[:250] and "बाकी रिपोर्ट दे दी" in t and \
+        "already on the list" in again, (gone, o, r, t[:300], again)
+
+
+def P6():
+    x = [api({"a": "place", "bk": B["own"], "lab": "MDC", "due": v}) for v in ("", iso(1), iso(-90), "x")] + \
+        [api({"a": a, "bk": B["own"], "lab": "MDC", "due": iso(-1)}, u="") for a in ("place", "back")] + [api({"a": "back"})]
+    api({"a": "place", "bk": B["own"], "lab": "<b>'x", "due": iso(-1)})
+    return not any(z.get("ok") for z in x) and "<b>'x" not in get("shivani", "r/reports")[1], x
+
+
+def P7():
+    g = api({"a": "place", "bk": B["own"], "lab": "", "due": iso(-3)}, u="bhawna")
+    h = home()[0].get("OWN LAB")
+    t = secs("shivani", "r/reports").get("पुरानी रिपोर्ट", "").split("OWN LAB")[-1]
+    return g.get("ok") and h and h[0] == "In our lab · by %s" % J.dm(iso(-3)) and "लैब में" in t[:200] and "रिपोर्ट %s तक" % J.dm(iso(-3)) in t[:300], (g, h, t[:300])
+
+
+def P8():
+    g = api({"a": "tap", "k": "srl_sent", "bk": B["old"]}, u="ranjit")
+    l, (h, n) = has("OLD TAP", "ranjit", "pending"), home()
+    return g.get("ok") and l == ["बाहर भेजी / बाकी रिपोर्ट"] and "OLD TAP" not in h and n == 2, (g, l, h.get("OLD TAP"), n)
+
+
+def P9():
+    W._rc_cache.update(data=None)
+    j = json.loads(get("shivani", "api/reception_card")[1])
+    h = get("shivani", "r/reports")[1]
+    a, b = [int(x) for x in re.findall(r"<b>(\d+)</b>", h.split("id='ginti'")[1].split("<section")[0])]
+    sub_ = re.search(r"रिसेप्शन पर (\d+) · अभी नहीं आईं (\d+)", text(h.split("id='purani'")[1]))
+    st = text(get("shivani", "r")[1])
+    rows = [text(x) for x in h.split("id='dhoondo'")[0].split("<div class='kr'")[1:]]
+    return (j["reports_waiting"] == a and "Reports %d" % a in st and a + b == len(rows) and sub_ and
+            "पुरानी रिपोर्ट — रिसेप्शन पर %s · अभी नहीं आईं %s" % sub_.groups() in st and
+            j["earlier_open"] == int(sub_.group(1)) + int(sub_.group(2))), (j, a, b, len(rows), sub_ and sub_.groups(), st[:200])
+
+
+def Q1():
+    """printed but still in the lab: not reception's yet; received: theirs; given: gone. One list of the older ones, oldest first"""
+    r0 = row_of("CTR TWO")
+    a = [x for x in re.findall(r"<b>(\d+)</b>", get("shivani", "r/reports")[1].split("id='ginti'")[1][:400])][:2]
+    g = api({"a": "back", "bk": B["q"]})
+    r1 = row_of("CTR TWO")
+    b = [x for x in re.findall(r"<b>(\d+)</b>", get("shivani", "r/reports")[1].split("id='ginti'")[1][:400])][:2]
+    old = get("shivani", "r/reports")[1].split("id='purani'")[1].split("id='dhoondo'")[0]
+    days = [dt.datetime.strptime(x + " " + iso(0)[:4], "%d %b %Y").date() for x in re.findall(r"Lab No\. \d+ · (\d+ \w{3})", text(old))]
+    x = api({"a": "handover", "bk": B["q"], "to": "मरीज़"})
+    return ("छपी — लैब से लेनी है" in r0 and "रिपोर्ट आ गई" in r0 and g.get("ok") and "रिसेप्शन पर" in r1 and "रिपोर्ट आ गई" not in r1 and
+            int(b[0]) == int(a[0]) + 1 and int(b[1]) == int(a[1]) - 1 and len(days) >= 5 and days == sorted(days) and x.get("ok") and not row_of("CTR TWO")), (
+                r0, a, g, r1, b, days, x)
+
+
+def Q2():
+    """today's: the printed one waits in the lab, then at reception, apart from the older ones; the lab's own hand-over does the same"""
+    h = secs("shivani", "r/reports")
+    t0 = [k for k, v in h.items() if "TODAY TWO" in v]
+    g = api({"a": "tap", "k": "lab_handed", "bk": B["t2"]}, u="ranjit")
+    t1 = has("TODAY TWO")
+    api({"a": "tap", "k": "rec_received", "bk": B["d2"]})
+    g = g if has("TODAY DTH") == ["आज की · DTH / आयुष्मान"] and "Sandeep" in row_of("TODAY DTH").split("Staff")[0] else {}
+    return t0 == ["आज की · अभी रिसेप्शन पर नहीं"] and g.get("ok") and t1 == ["आज की · मरीज़ / सेंटर"], (t0, g, t1)
+
+
+def Q3():
+    """his word 'given': the owner's list hands them over, once"""
+    run = lambda: subprocess.run([sys.executable, "-B", os.path.join(HERE, "seed_s1421.py"), SEEDDIR, iso(43) + ":13:given", iso(5) + ":1:given"],  # noqa: E731
+                                 capture_output=True, text=True).stdout
+    a, b = run(), run()
+    return "no. 13: given" in a and not row_of("SHEELA") and "a balance is open" in a and row_of("ILYAS") and "already given" in b, (a, b)
+
+
 def L1():
     return lm_md5() == MD0 and not [k for k in vars(lab_door) if k.endswith("_FAILED") and vars(lab_door)[k]], "changed or not mounted"
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+os.environ["S1421_NOW"] = FIX.isoformat()
 SEEDDIR = os.path.join(TMP, "mix")
 os.makedirs(SEEDDIR)
 for d in (LIVE, TO):
@@ -313,7 +474,7 @@ for d in (LIVE, TO):
         if n.endswith(".py"):
             shutil.copy(os.path.join(d, n), SEEDDIR)
 for nm, fn in (("K1", K1), ("K2", K2), ("K3", K3), ("K4", K4), ("K5", K5), ("K6", K6), ("K7", K7), ("K8", K8), ("K9", K9), ("K10", K10),
-               ("K11", K11), ("L1", L1)):
+               ("K11", K11), ("P1", P1), ("P2", P2), ("P3", P3), ("P4", P4), ("P5", P5), ("P6", P6), ("P7", P7), ("P8", P8), ("P9", P9), ("Q1", Q1), ("Q2", Q2), ("Q3", Q3), ("L1", L1)):
     safe(nm, fn)
 shutil.rmtree(TMP, ignore_errors=True)
 print("WALK %d/%d" % (sum(RES), len(RES)))

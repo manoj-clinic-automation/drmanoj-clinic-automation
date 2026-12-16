@@ -839,6 +839,105 @@ def with_us_again(evs):
     return bool(k and k["kind"] == "kept" and not (o and o["id"] > k["id"]))
 
 
+def _val(e):
+    try:
+        v = json.loads(e["value"] or "{}")
+    except ValueError:
+        v = {}
+    return v if isinstance(v, dict) else {}
+
+
+def place_of(evs):
+    """S1421 (his 17:34, 16-Dec): where a report is, from the taps in their order -- {"over": given whole, "proc": still being made
+    ({"lab": the outside lab's name or "" for ours, "due": the day it is expected, "new", "ev"}), "back": at the counter,
+    "part": the rest was given, this is still to come}."""
+    p = {"over": None, "proc": None, "back": None, "part": None}
+    was = None
+    for e in evs:
+        k, v = e["kind"], None
+        if k == "handed_over":
+            was = p["proc"]
+            p.update(over=e, proc=None, back=None, part=None)
+        elif k == "part_left":                                             # the same tap: one test of it is still to come
+            p.update(over=None, proc=was, part=p["over"] or e)
+        elif k == "kept":
+            was = p["over"]
+            p.update(over=None, proc=None, back=e)
+        elif k == "kept_undo":
+            if p["back"] and p["back"]["kind"] == "kept":
+                p.update(over=was, back=None)
+        elif k == "out_back":
+            p.update(over=None, proc=None, back=e)
+        elif k == "in_lab" or (k == "srl_sent" and e["value"]):
+            v = _val(e)
+            if p["over"]:
+                p["part"] = p["over"]
+            p.update(over=None, back=None, proc={"lab": v.get("lab") or "", "due": v.get("due") or None, "new": True, "ev": e,
+                                                 "sent": "" if v.get("said") else e["at"][:10]})
+        elif k == "srl_sent" and not p["over"]:                            # the old tap: Agilus, no day with it
+            p["proc"] = {"lab": "Agilus", "due": None, "new": False, "ev": e, "sent": e["at"][:10]}
+    return p
+
+
+def out_labs():
+    """The outside labs on the form (setting lab.out.labs)."""
+    return [x.strip()[:20] for x in str(setting_fin("lab.out.labs", "MDC,Agilus") or "MDC,Agilus").split(",") if x.strip()]
+
+
+def expected(d):
+    """The day a report still being made is expected ('YYYY-MM-DD'), or None when no day is fixed."""
+    if d["proc"] and d["proc"]["due"]:
+        return d["proc"]["due"]
+    return d["due"].date().isoformat() if d["due"] else None
+
+
+def overdue(d):
+    """A report outside, or with a day of its own, that has not come by that day."""
+    x = expected(d)
+    return bool((d["proc"] or d["part"]) and x and x < today())
+
+
+def slow_tests(d):
+    """(the tests that take more than a day, go outside or have no fixed time; how many others the bill has)."""
+    slow = [t[1] for t in d["tests"] if t[3] or (t[2] or 0) > 24 or is_variable([t])]
+    return slow, len(d["tests"]) - len(slow)
+
+
+def set_place(c, who, sid, bk, lab, due, said=None):
+    """The report is still being made: in an outside lab, or ours ('') -- and the day it is expected."""
+    if not sid and not bk:
+        raise ValueError("रिपोर्ट नहीं मिली")
+    lab = re.sub(r"[^\w .&-]", "", (lab or "").strip())[:20]
+    try:
+        x = dt.date.fromisoformat(str(due or ""))
+    except ValueError:
+        raise ValueError("रिपोर्ट किस तारीख तक आएगी?")
+    t = dt.date.fromisoformat(today())
+    if not t <= x <= t + dt.timedelta(days=60):
+        raise ValueError("आज या आगे की तारीख लिखें")
+    v = {"due": x.isoformat()}
+    if lab:
+        v["lab"] = lab
+    if said:
+        v["said"] = said
+    add_event(c, "srl_sent" if lab else "in_lab", who, sid, bk, value=json.dumps(v, ensure_ascii=False))
+    c.commit()
+
+
+def part_left(c, who, sid, bk, what=""):
+    """Said with the hand-over: one test of this report is still to come."""
+    add_event(c, "part_left", who, sid, bk, value=json.dumps({"what": what}, ensure_ascii=False))
+    c.commit()
+
+
+def set_back(c, who, sid, bk):
+    """The report is at the counter, to be given."""
+    if not sid and not bk:
+        raise ValueError("रिपोर्ट नहीं मिली")
+    add_event(c, "out_back", who, sid, bk)
+    c.commit()
+
+
 def paid_at_giving(evs):
     """How the patient's balance was taken when the report was given before ('cash' / 'upi'), or None: never asked twice."""
     for e in reversed([x for x in evs if x["kind"] == "handed_over"]):
@@ -914,11 +1013,12 @@ def _item(c, s, b, state, color, finding):
     lab_ok = ok is not None and ok["kind"] == "lab_ok"
     handed = last_of(evs, "lab_handed")
     rec = last_of(evs, "rec_received")
-    over = None if with_us_again(evs) else last_of(evs, "handed_over")
-    srl_sent = last_of(evs, "srl_sent")
+    pl = place_of(evs)
+    over, proc, back, part = pl["over"], pl["proc"], pl["back"], pl["part"]
+    srl_sent = proc["ev"] if proc and proc["lab"] else None
     signed = last_of(evs, "signed", "sign_back")
     n = now()
-    late = mins(n, due) if (due and not printed and not over) else None
+    late = mins(n, due) if (due and not printed and not over and not back and not part and not (proc and proc["new"])) else None
     d = {"sid": s["id"] if s else None, "bkey": bk, "day": (s or {}).get("day") or ((b or {}).get("bill_date") or "")[:10],
          "lab_no": (s or {}).get("lab_no") or norm_num((b or {}).get("srlno")), "sample": s, "bill": b,
          "name": (b or {}).get("name") or no_name(s), "kind": s["kind"] if s else None, "origin": _origin(c, s, b),
@@ -927,6 +1027,7 @@ def _item(c, s, b, state, color, finding):
          "received": received, "urgent": urgent, "due": due, "late_min": late if (late is not None and late > 0) else None,
          "soon": (late is not None and -ALERT_LAB_AMBER <= late <= 0), "ok_ev": ok, "lab_ok": lab_ok,
          "handed": handed, "rec": rec, "over": over, "srl_sent": srl_sent, "signed": signed,
+         "proc": proc, "back": back, "part": part,
          "sent_out": any(t[3] for t in tests),                  # S1291 (F-2150): the masters' SRL flag only
          "no_test": no_test, "variable": variable,
          "balance": (s or {}).get("balance") or 0}
@@ -957,6 +1058,11 @@ def status_of(d):
     if d["over"]:
         v = json.loads(d["over"]["value"] or "{}")
         return ("given", "दी ✓", "%s %s" % (v.get("to") or "", (v.get("time") or d["over"]["at"][11:16])))
+    if d["back"]:
+        return ("at_rec", "रिसेप्शन पर", "")
+    if d["part"] or (d["proc"] and d["proc"]["new"] and not d["printed"]):
+        return ("out", ("%s में" % d["proc"]["lab"]) if d["proc"] and d["proc"]["lab"] else "लैब में",
+                ("रिपोर्ट %s तक" % dm(expected(d))) if expected(d) else "")
     if d["rec"] or d["handed"]:
         return ("at_rec", "रिपोर्ट आ गई", "")
     if d["printed"]:
@@ -995,11 +1101,20 @@ def timeline(d):
         elif k == "rec_received":
             out.append((t, "Reception received · %s" % e["who"]))
         elif k == "srl_sent":
-            out.append((t, "Sent to Agilus · %s" % e["who"]))
+            v = _val(e)
+            out.append((t, "%s %s%s · %s" % ("At" if v.get("said") else "Sent to", v.get("lab") or "Agilus",
+                                             (" · expected %s" % dm(v["due"])) if v.get("due") else "", e["who"])))
+        elif k == "in_lab":
+            v = _val(e)
+            out.append((t, "Still being made in the lab%s · %s" % ((" · expected %s" % dm(v["due"])) if v.get("due") else "", e["who"])))
+        elif k in ("out_back", "kept"):
+            out.append((t, "Received at reception · %s" % e["who"]))
         elif k == "handed_over":
             v = json.loads(e["value"] or "{}")
             out.append((t, "Handed over · to %s · %s%s" % (v.get("to") or "?", e["who"],
                                                           (" · balance %s" % v.get("bal")) if v.get("bal") else "")))
+        elif k == "part_left":
+            out.append((t, "Only a part given: %s still to come" % (_val(e).get("what") or "the rest")))
         elif k in ("signed", "sign_back"):
             out.append((t, "Dr Bhawna · %s" % ("signed" if k == "signed" else "sent back")))
         elif k == "cancelled":
@@ -1037,8 +1152,7 @@ def hand_over(c, who, sid, to, time_hm=None, bal_how=None, bk=None, staff_for_ba
     s = sample(c, sid) if sid else None
     bal = (s or {}).get("balance") or 0
     v = {"to": to}
-    was = events_for(c, sid, bk)
-    took = paid_at_giving(was) if with_us_again(was) else None
+    took = paid_at_giving(events_for(c, sid, bk))
     if time_hm:
         if not re.fullmatch(r"\d{1,2}:\d{2}", time_hm):
             raise ValueError("समय सही नहीं")
@@ -1333,7 +1447,7 @@ def alert_done(c, a):
         return d["state"] != "differs" or not k.endswith("|differs|%s" % d["finding"])
     if "|wrong|" in k:
         return d["state"] != "wrong_entry"
-    if d["printed"] or d["over"] or d["handed"]:
+    if d["printed"] or d["over"] or d["handed"] or d["back"]:
         return True
     if "|notest|" in k:
         return not d["no_test"]
@@ -2041,7 +2155,8 @@ def _item(c, s, b, state, color, finding):
     d["kept"] = False
     try:
         d["kept"] = with_us_again(d["events"])             # S1421: printed or not (an FNAC is never 'printed' in Labmate)
-        if (d["day"] or "9") < backlog_cut() and (d["printed"] or d["handed"] or d["rec"]):
+        if (d["day"] or "9") < backlog_cut() and (d["printed"] or d["handed"] or d["rec"]) and not (
+                d["back"] or d["part"] or (d["proc"] and d["proc"]["new"])):
             if not d["over"] and not d["kept"]:
                 o = _bk_over(d["day"])
                 o["sample_id"], o["bkey"] = d["sid"], d["bkey"]
@@ -2077,7 +2192,8 @@ def _given(c, bk):
     if m and m[0]:
         evs = evs + events_for(c, m[0], None)
         evs.sort(key=lambda e: (e["at"] or "", e["id"]))
-    if with_us_again(evs):
+    p = place_of(evs)
+    if p["back"] or (p["proc"] and p["proc"]["new"] and not p["part"]):
         return None
     return {"to": "मरीज़", "at": "%s 23:59:00" % day, "who": "backlog", "backlog": True}
 
