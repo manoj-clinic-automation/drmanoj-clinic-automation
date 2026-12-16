@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S714 close** (the Sanjeevni chat), 15-Dec-2026, night — the Sanjeevni sections refreshed here (Darpan's pending days, the order pages fast, the Vaapsi Desk the return slip only; the 16-Dec checks next; session 718 on Opus); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S717 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S709 close** (the NK Pathology chat, Opus 5.5, full EOS), 15-Dec-2026, evening — the NK Pathology sections refreshed here (the Labmate activity watch, the lab staff alerts and buttons, Saran from September live; 719 = consolidation); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S714 close** (the Sanjeevni chat), 15-Dec-2026, night — the Sanjeevni sections refreshed here (Darpan's pending days, the order pages fast, the Vaapsi Desk the return slip only; the 16-Dec checks next; session 718 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S716 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S715 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S712 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -478,19 +480,24 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S708 close (15-Dec, early morning)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S709 close (15-Dec, evening)
 
 1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Today (15-Dec):** where Saran Hospital's account starts — from December 2026, from November 2026, or all of 2026 (Rs 12,900 of older balances shows as carried). No Saran statement printed until then.
-3. **Next session (709):** your decision on the **rates where different rates exist** — one small canvas, one row per difference.
-4. **Then:** the **Labmate support team** — corrections in Labmate of rates, packages and tests; the **full forms of the log codes** (a ready-to-send list will be made for you).
-5. **Tell Shavez:** clear the old balances by 21-Dec — `https://followup.dr-manoj.in/finance/lab/backlog`.
-6. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC.
-7. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
+2. **The automation project:** the 'Labmate activity' tile on your portal and on Dr Bhawna's home (message `nkpath_S709_activity_links` sent; your paste to that chat if it has not picked it up).
+3. **Next NK session (719):** Opus; tidy-up only — nothing to decide.
+4. **Later:** the Labmate support list (corrections of rates, packages, tests; the full forms of the log codes) — a ready-to-send Doc will be made for you.
+5. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC.
+6. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S708 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S709 close
 
-Session 709: Saran's start month as a setting (F-2181) → the rates list for your decision → the Labmate support list (rates, packages, tests; log-code full forms) → the DTH laptop's feed confirmed → Dr Bhawna's report texts → kits 10 · 11.
+Session 719: consolidation only (D1465) — the lab files changed today read whole and folded, the activity pages under ~2 s, superseded kits retired, the system map and Book refreshed. Then: the Labmate support list → the DTH laptop's feed → Dr Bhawna's report texts → kits 10 · 11.
+
+## ✅ DONE AT THE S709 CLOSE — 15-Dec-2026 (the NK Pathology project)
+
+- **Labmate activity** — cards and a table, login filter first, codes in full, OK one by one or all; three months back; phone alerts and the 20:30 list; a line on your Command console.
+- **Lab staff** — their home fast; phone alerts for urgent samples and home collections; the OK / Not OK buttons repaired on every lab page.
+- **Saran Hospital** — account from September 2026.
 
 ## ✅ DONE AT THE S708 CLOSE — 15-Dec-2026 (the NK Pathology project)
 
@@ -1005,7 +1012,7 @@ Session 709: Saran's start month as a setting (F-2181) → the rates list for yo
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S716 close (15-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S717 close (15-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1025,9 +1032,13 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a103 · FOUR LAB PHONES — ONE TAP EACH.** Ranjit, Sandeep, Surendra and Vikky: close the Clinic app, open it, tap the bar at the top, press Allow. After that the alert stays on by itself. (Sukhveer's and Dr Bhawna's are on.)
+**1a107 · THE REVIEW CHAT — OPEN IT ON FABLE, AND NOTE YOUR USAGE.** The next parent chat (720) only reads and gives you a short report. Note the usage figure in your Claude settings before it starts and after the report; then you decide whether the other projects use Fable.
 
-**1a106 · YOUR CONSOLE'S LAB LINE — NOTHING TO DO.** One line only, today's Labmate changes to check; it goes when you or Dr Bhawna mark them OK. The older ones, about three months, are on the lab's own page.
+**1a108 · SIGN IN ONCE AS SHAVEZ — when convenient.** In the built-in browser; tell the parent chat, and it walks his whole round: home, old tiles, back, his pages, log out.
+
+**1a103 · THREE LAB PHONES — ONE TAP EACH.** Sandeep, Surendra and Vikky: close the Clinic app, open it, tap the bar at the top, press Allow. After that the alert stays on by itself.
+
+**1a106 · LABMATE ACTIVITY — LIVE, NOTHING TO DO.** A tile of its own on your portal and on Dr Bhawna's home. Your console shows one line only, when something of today is to be checked.
 
 ```
 https://followup.dr-manoj.in/finance/lab/activity
@@ -1352,6 +1363,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S717 CLOSE — 15-Dec-2026 (the parent, Opus 5.5)
+
+- **Calls** — a caller who was called back and spoken to leaves the missed list within about 30 seconds.
+- **Log out and the way back** — on Shavez's, Sukhveer's, Ranjit's and Dr Bhawna's homes; the Staff Ledger has its way back too.
+- **Labmate activity** — the tile, for you and Dr Bhawna.
+- **Answered by you:** Report baaki stays off Shavez's home, Staff Ledger entry goes on it; the clean-up goes project by project, the parent's review first on Fable; Shivani and Alisha do not wait for it.
 
 ## ✅ DONE AT THE S716 CLOSE — 15-Dec-2026 (the parent, Opus 5.5)
 
