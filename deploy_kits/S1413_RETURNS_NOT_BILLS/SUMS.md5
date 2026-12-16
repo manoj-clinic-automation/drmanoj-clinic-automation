@@ -1,0 +1,17 @@
+b92bcee3a723bbb3e0d251c055ff6738  ./FROM_PINS.md5
+3602717529926b945c0ee0e7070f57f3  ./KIT_ID.txt
+5cde132d8dc298f223f9549317c0f145  ./README.md
+4d32494e84b78c8b26074759f174b074  ./TO_PINS.md5
+5bf73148e2fcd2316cd23c539b8ce5ab  ./install_S1413_RETURNS_NOT_BILLS.sh
+e92f7036661386a02b7096cf3174fb19  ./mutate_s1413.py
+fc141106494e93a6d88b5c4e8d7a0d4d  ./to/marg_billwatch.py
+37170286faa054a9a0d2112fe71300a7  ./to/order_due_book.py
+f64d0ce0a74a7441fe11d6fc0bf948d9  ./to/order_sheet.py
+e7ef8ebe32174bea6ef9deb4a9110385  ./to/pharm_alert.py
+a85b0666c5fb9629cd20c896125b04c2  ./to/porders.py
+b3d4385741b3a19680e7dde3341df6a3  ./to/porders_s454.py
+430f10e09bf016e9749405b8fcf48a41  ./to/purchase_app.py
+5d16c082c55a35d58dae31efae81bc2b  ./to/scan_register.py
+f7caf5169609e88d6edb476aa2529e49  ./to/strength_check.py
+194c02117b6a3d9c008c6a5db8029f3b  ./undo_s1413.sh
+90ea71a73ba21a09596048767cf4dfc2  ./walk_s1413.py

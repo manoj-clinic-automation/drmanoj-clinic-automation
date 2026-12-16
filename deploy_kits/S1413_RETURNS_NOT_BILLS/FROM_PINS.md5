@@ -1,0 +1,9 @@
+16724d2450a9b38f34e8c03c71b02ec9  finance/porders.py
+5c9752aa4083fa1d33574d1d5130b657  finance/porders_s454.py
+d53a9b2a8168451b90c8a3d6c3edd3e1  finance/order_sheet.py
+cac1aeeb13a1ceab3255a942d425595e  finance/order_due_book.py
+2d38615349d805c32aeb0a2a48e589f5  finance/purchase_app.py
+ff6cb77a4fd45fe571e73dfd3b558639  finance/scan_register.py
+bd80691579399b6fbdc4cfa25844ffe1  finance/marg_billwatch.py
+fc18b7fe1e9cb6eb5cb2ddde6f8534d3  finance/pharm_alert.py
+587b8bd8b68235a4e586ed9538ee68e5  finance/strength_check.py
