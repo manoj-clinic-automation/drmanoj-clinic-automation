@@ -10,6 +10,7 @@ row more than 60 days old, and the page leaves out what the tracker itself calls
 **Files:** calls_console.py b75e6cb6, calls_staff.py d62e23b9, processor.py c3d00749, reception_home.py 7c8e06ce -> TO_PINS.md5.
 **Not in this kit:** his rules for a successful call, the whole list without the 120 limit (plan step p14).
 **Proof:** walk_s1426.py 16/16 with six controls; rehearsed: dry, red at 4 and 5, install, again, undo, undo again, drift.
+The engine is tested with its own Python (/root/followup_tracker/venv, 3.11): the first run on the server, 20:0x on 16-Dec, stopped at [3/5] because the portal's is older and cannot open it. Nothing had been placed.
 
 **The one line (VPS):**
 

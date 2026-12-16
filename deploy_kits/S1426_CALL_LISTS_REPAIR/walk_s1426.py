@@ -5,7 +5,7 @@ import datetime as dt, hashlib, importlib.util, json, os, re, shutil, sqlite3, s
 sys.dont_write_bytecode = True
 K = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, K)
 import walk_s1405 as W
-LOG = "/portal/console"
+TPY = os.environ.get("TPY") or sys.executable                      # the tracker's own Python (3.11): the portal's is older and cannot open the engine
 
 def fp(p): return hashlib.sha256(("salt|%s" % p).encode()).hexdigest()[:32]
 
@@ -69,7 +69,7 @@ def clears(path, T):
             "fu=pd.DataFrame([dict(Followup_ID=a,Followup_Status=b) for a,b in (('F1','Expired Unresolved'),('F2','Probable Dropout'),('F3','Returned Late'),('F4','Grace Period'))])\n"
             "P.reconcile_calls=lambda *a,**k:{'rows':[]}\nx=P.sync_reinstatements(pd.DataFrame(),fu,pd.DataFrame(),pd.DataFrame(),dt.date(2026,12,16))\n"
             "print(json.dumps([x,{r.Followup_ID:[r.Status,str(r.Cleared_Reason)] for r in P.load_reinstatements().itertuples()}]))")
-    p = subprocess.run([sys.executable, "-W", "ignore", "-B", "-c", code, d], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    p = subprocess.run([TPY, "-W", "ignore", "-B", "-c", code, d], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if p.returncode: raise RuntimeError(p.stderr.decode()[-400:])
     return json.loads(p.stdout.decode().strip().splitlines()[-1])
 

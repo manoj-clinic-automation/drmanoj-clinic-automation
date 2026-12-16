@@ -7,7 +7,7 @@
 set -u
 KIT="S1426_CALL_LISTS_REPAIR"; KDIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="${ROOT:-/root}"; FD="${FD:-$ROOT/finance}"; PD="${PD:-$ROOT/portal}"; FT="${FT:-$ROOT/followup_tracker}"
-SPY="${SPY:-$ROOT/wa/venv/bin/python3}"; LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; SYSTEMCTL="${SYSTEMCTL:-systemctl}"
+SPY="${SPY:-$ROOT/wa/venv/bin/python3}"; export TPY="${TPY:-$FT/venv/bin/python3}"; LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; SYSTEMCTL="${SYSTEMCTL:-systemctl}"
 RPORT="${RPORT:-8099}"; RSVC="${RSVC:-clinic-portal}"; FPORT="${FPORT:-8106}"; FSVC="${FSVC:-clinic-finance}"
 FILES="$PD/calls_console.py:b75e6cb6 $PD/calls_staff.py:d62e23b9 $FT/processor.py:c3d00749 $FD/reception_home.py:7c8e06ce"
 SCR="$(mktemp -d "${TMPROOT:-/tmp}/s1426_inst.XXXXXX")"; chmod 700 "$SCR"; TOOK_LOCK=0; CHANGED=0; FINISHED=0; T0="$(date +%s)"
@@ -56,6 +56,7 @@ md5sum -c SUMS.md5 >/dev/null 2>&1 || stop "!! [1/5] SUMS.md5 gate failed - kit 
 for e in $FILES; do [ -n "$(pin "${e%:*}")" ] || stop "!! [1/5] no pin for ${e%:*} - nothing installed"; done
 say "   [1/5] kit sums ok"
 [ -x "$SPY" ] || stop "!! [2/5] $SPY is not there - STOP. Tell Claude."
+"$TPY" -c 'import sys,pandas; sys.exit(sys.version_info < (3,10))' >/dev/null 2>&1 || stop "!! [2/5] the tracker's own Python ($TPY) does not answer - nothing changed. Tell Claude."
 all=1; for e in $FILES; do [ "$(m5 "${e%:*}")" = "$(pin "${e%:*}")" ] || all=0; done
 [ $all = 1 ] && { say "$KIT: ALREADY in place - nothing to do"; exit 0; }
 for e in $FILES; do f="${e%:*}"; [ "$(m8 "$f")" = "${e##*:}" ] || stop "!! [2/5] $(basename "$f") is $(m8 "$f"), not ${e##*:} - it changed after this kit was built. Nothing changed. Tell Claude."; done
@@ -75,6 +76,7 @@ CHANGED=1
 for e in $FILES; do f="${e%:*}"; n="$(basename "$f")"; swap_in "$f" "$SCR/new/$n" "$f" && [ "$(m5 "$f")" = "$(pin "$n")" ] || restore "[4/5] $n did not read back"
   case "$n" in *.py) :;; *) continue;; esac
   py -c 'import py_compile,sys; py_compile.compile(sys.argv[1], cfile=sys.argv[2], doraise=True)' "$f" "$SCR/c.pyc" >/dev/null || restore "[4/5] $n does not compile in place"; done
+"$TPY" -B -c 'import sys; compile(open(sys.argv[1],encoding="utf-8").read(), sys.argv[1], "exec")' "$FT/processor.py" >/dev/null 2>&1 || restore "[4/5] processor.py does not compile with the tracker's Python"
 [ "${FORCE_RED_AT:-}" = "4" ] && restore "[4/5] forced red (rehearsal)"
 say "   [4/5] placed and read back: $(for e in $FILES; do printf '%s %s . ' "$(basename "${e%:*}")" "$(m8 "${e%:*}")"; done)(backups .bak_S1426_*)"
 T0="$(date +%s)"; restarts; H="$(healths)"
