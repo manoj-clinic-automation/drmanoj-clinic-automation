@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""live_look.py <folder with the new lab_*.py> <the live finance folder> <the live lab folder> <scratch folder>
+S1408's live-shape gate: a COPY of the live lab.db (and of the DTH laptop's) is made in the scratch folder, and every lab
+page is opened on that copy, as each login, with the new files. The live databases are only read (mode=ro); no phone is
+rung (the pushes go to a file in the scratch folder). Prints counts and seconds only -- never a name or a number."""
+import json
+import os
+import re
+import shutil
+import sqlite3
+import sys
+import time
+
+NEW, FIN, LAB, TMP = (os.path.abspath(x) for x in sys.argv[1:5])
+os.makedirs(os.path.join(TMP, "dth"), exist_ok=True)
+for p in ("lab.db", "dth/lab.db"):
+    if os.path.isfile(os.path.join(LAB, p)):
+        a = sqlite3.connect("file:%s?mode=ro" % os.path.join(LAB, p), uri=True, timeout=30)
+        b = sqlite3.connect(os.path.join(TMP, p))
+        a.backup(b)
+        a.close()
+        b.close()
+for p in ("lab_heartbeat.json", "lab_heartbeat_dth.json"):
+    if os.path.isfile(os.path.join(LAB, p)):
+        shutil.copy(os.path.join(LAB, p), TMP)
+FDB = os.environ.get("FIN_DB", os.path.join(FIN, "finance.db"))
+STUB = os.path.join(TMP, "pushes.jsonl")
+os.environ.update(LAB_HOME=TMP, LAB_DB=os.path.join(TMP, "lab.db"), LAB_DTH_DB=os.path.join(TMP, "dth", "lab.db"), FIN_DB=FDB,
+                  LAB_BEAT=os.path.join(TMP, "lab_heartbeat.json"), LAB_BEAT_DTH=os.path.join(TMP, "lab_heartbeat_dth.json"),
+                  LAB_MASTERS_SRC=os.environ.get("LAB_MASTERS_SRC", os.path.join(LAB, "masters", "masters_sources.json")), LAB_PUSH_STUB=STUB)
+sys.path.insert(0, FIN)
+sys.path.insert(0, NEW)
+f = sqlite3.connect("file:%s?mode=ro" % FDB, uri=True, timeout=10, check_same_thread=False)
+WHO = {"user": ""}
+fa = type(sys)("finance_app")
+fa.current_user = lambda: {"user": WHO["user"]} if WHO["user"] else {}
+sys.modules["finance_app"] = fa
+from flask import Flask                                                   # noqa: E402
+
+import lab_door                                                           # noqa: E402
+import lab_journey as J                                                   # noqa: E402
+import lab_alerts as AL                                                   # noqa: E402
+import lab_critical as CR                                                 # noqa: E402
+
+app = Flask("live_look")
+lab_door.init(app, lambda: f)
+cl = app.test_client()
+bad, slow, seen = [], [], {}
+bad += ["%s not mounted" % k for k in vars(lab_door) if k.endswith("_FAILED") and vars(lab_door)[k]]
+c = J.con()
+had = c.execute("SELECT COUNT(*) FROM lab_alert WHERE seen_at IS NULL").fetchone()[0] if J.has(c, "lab_alert") else 0
+c.close()
+T0 = time.time()
+said = J.tick()
+tick_s = time.time() - T0
+for u, p in (("sukhveer", "subah"), ("ranjit", "subah"), ("sukhveer", "subah?batch=ipd"), ("sukhveer", "subah?batch=receipt"),
+             ("ranjit", "pending"), ("ranjit", "pending?tab=rep"), ("ranjit", "subah/discharge"), ("bhawna", "desk"),
+             ("bhawna", "desk/ps"), ("bhawna", "alerts"), ("manoj", "alerts"), ("bhawna", "balances"), ("bhawna", "payments"),
+             ("bhawna", "api/bhawna_home"), ("ranjit", "api/staff_home"), ("shivani", "r"), ("shivani", "r?k=dth"),
+             ("shivani", "r/reports"), ("shivani", "r/books"), ("shivani", "r/balance"), ("shivani", "r/estimate"),
+             ("manoj", "backlog"), ("manoj", "check"), ("manoj", "activity"), ("manoj", "activity/table"), ("manoj", "masters"),
+             ("manoj", "fix")):
+    WHO["user"] = u
+    t = time.time()
+    r = cl.get("/finance/lab/" + p)
+    t = time.time() - t
+    h = r.get_data(as_text=True)
+    seen[(u, p)] = h
+    slow.append((t, p))
+    if r.status_code != 200 or "Traceback" in h:
+        bad.append("%s as %s: %s" % (p, u, r.status_code))
+text = lambda h: re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", h))      # noqa: E731
+m = [x for x in re.findall(r"Lab No\. (\d+)", text(seen[("sukhveer", "subah")] + seen[("sukhveer", "subah?batch=ipd")])) if int(x) >= 7000]
+if m:
+    bad.append("%d sugar patients still on the morning list" % len(m))
+if "चालू नहीं" in seen[("ranjit", "pending")]:
+    bad.append("pending closed to ranjit")
+home = json.loads(seen[("bhawna", "api/bhawna_home")])
+staff = json.loads(seen[("ranjit", "api/staff_home")])
+if len(home.get("critical") or []) != len(staff.get("critical") or []) or any("strip_line" not in r for r in home["pending_all"]):
+    bad.append("the two homes do not carry the same critical values, or a row has no strip line")
+c = J.con()
+now = c.execute("SELECT COUNT(*) FROM lab_alert WHERE seen_at IS NULL").fetchone()[0]
+c.close()
+WHO["user"] = ""
+AL.tick()
+rang = sum(1 for _x in open(STUB, encoding="utf-8")) if os.path.isfile(STUB) else 0
+slow.sort(reverse=True)
+s = home.get("sugar") or {}
+if slow[0][0] > 20:
+    bad.append("slow: %s %.0f s" % (slow[0][1], slow[0][0]))
+print("LOOK %s; %d pages open, the slowest %s %.1f s, the tick %.1f s; alerts open %d -> %d; critical values open %d; phones that "
+      "would ring now %d; sugar today %s" % ("ok" if not bad else "BAD " + " | ".join(bad)[:300], len(slow), slow[0][1], slow[0][0],
+                                              tick_s, had, now, len(home.get("critical") or []), rang, json.dumps(s.get("today"))))

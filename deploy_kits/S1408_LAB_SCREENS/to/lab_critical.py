@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""lab_critical.py -- S1408_LAB_SCREENS (NK Pathology, session 721, 16-Dec-2026). Critical (panic) values: the ONE list,
+read by Dr Bhawna's home and alerts, the lab staff's homes and pages, and the phone alerts. His words of 14:11:
+
+  A critical value goes away ONLY when
+    (a) a new report was PRINTED and that test's value is no longer in the critical range, or
+    (b) Dr Bhawna approved it.
+
+How (a) is known: Labmate's own log keeps every save of a report's values (SR saved, MR changed) and every print (P, DP).
+While the value is critical the table keeps the time of the last save. It is over when the value now held is not critical
+AND Labmate saved the report again after that AND printed it after that last save. A corrected value not yet printed does
+not close it; nor does an emptied value, a missing line, a change of day, a hand-over or a bill taken off. When in doubt
+it stays. An approval is for the value she saw: another critical value on the same test opens it again.
+
+  table lab_critical (NK's own, in lab.db): one row per result line; Labmate's tables are only read
+  sweep(c)      every 2 minutes (lab_alerts.py push) and when a page asks: new values in, corrected-and-printed ones closed
+  open_list(c)  the rows still open, newest first         approve(c, who, id)  Dr Bhawna's (or the owner's) word
+  pushes(c)     [(key, login, title, body, url)] for the phones of Dr Bhawna, Ranjit and Sukhveer
+The limits are S1330's (finance setting lab.critical.rules overrides). The daily series of the lab PC, as before; the
+7000 / 8000 sugar series is not read here.
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import lab_journey as J                                                    # noqa: E402
+import lab_look as LK                                                      # noqa: E402
+
+KIT = "S1408_LAB_SCREENS"
+BACK_DAYS = 30                      # bills this far back are watched
+FIRST_DAYS = 3                      # at the first run ever: values of the last 3 days
+EVERY = float(os.environ.get("LAB_CRIT_EVERY", "20"))                          # seconds between two sweeps by the pages of one process
+ALERTS, LAB = "/finance/lab/alerts", "/finance/lab/pending"
+SCHEMA = ("CREATE TABLE IF NOT EXISTS lab_critical (id INTEGER PRIMARY KEY AUTOINCREMENT, bkey TEXT NOT NULL, rid TEXT NOT"
+          " NULL, code TEXT, value TEXT, which TEXT, save_at TEXT, first_at TEXT, quiet INTEGER DEFAULT 0, approved_by TEXT,"
+          " approved_at TEXT, approved_value TEXT, closed_at TEXT, close_value TEXT, UNIQUE (bkey, rid))",
+          "CREATE TABLE IF NOT EXISTS lab_critical_meta (k TEXT PRIMARY KEY, v TEXT)")
+# (name regex, unit regex or None, low, high) -- the first rule whose name AND unit match decides; None = no limit
+CRIT_DEFAULT = (
+    (r"HAEMOGLOBIN|HEMOGLOBIN|^HB\b|\bHB\b", None, 7.0, 20.0),
+    (r"PLATELET", r"LAKH", 0.2, None),
+    (r"PLATELET", r"CU\s*MM|CMM|/MM|/UL|/µL", 20000.0, None),
+    (r"PLATELET", None, 20.0, None),                                  # x10^3 /µL
+    (r"TOTAL LEU|\bTLC\b|\bWBC\b|LEUCOCYTE COUNT|LEUKOCYTE COUNT", r"CU\s*MM|CMM|/MM|/UL|/µL", 2000.0, 30000.0),
+    (r"TOTAL LEU|\bTLC\b|\bWBC\b|LEUCOCYTE COUNT|LEUKOCYTE COUNT", None, 2.0, 30.0),
+    (r"POTASSIUM|\bK\+?\b", None, 2.8, 6.2),
+    (r"SODIUM|\bNA\+?\b", None, 120.0, 160.0),
+    (r"GLUCOSE|SUGAR", None, 50.0, 400.0),
+    (r"CREATININE", None, None, 7.0),
+    (r"IONI[SZC]", r"MMOL", 0.8, 1.55),                                # S1330: ionised calcium first --
+    (r"IONI[SZC]", r"MG", 3.2, 6.2),                                  # never judged by total calcium's limits
+    (r"CALCIUM", r"MG", 6.5, 13.0),
+    (r"\bINR\b", None, None, 5.0),
+)
+_LAST = {}
+_RULES = {"t": 0.0, "v": None}
+
+
+def num(v):
+    m = re.match(r"^\s*[<>]?\s*(-?\d+(?:\.\d+)?)\s*$", ("%s" % (v,)) if v is not None else "")
+    return float(m.group(1)) if m else None
+
+
+def crit_rules():
+    if _RULES["v"] is None or time.time() - _RULES["t"] > 30:
+        out, v = CRIT_DEFAULT, J.setting_fin("lab.critical.rules", "") or ""
+        if v.strip():
+            try:
+                out = tuple((r[0], r[1] if len(r) > 3 else None, r[-2], r[-1]) for r in json.loads(v))
+            except (ValueError, TypeError, IndexError):
+                out = CRIT_DEFAULT
+        _RULES.update(t=time.time(), v=out)
+    return _RULES["v"]
+
+
+def is_critical(name, unit, value):
+    """'low' / 'high' when the value passes a panic limit for this test, else None."""
+    x = num(value)
+    if x is None:
+        return None
+    nm, un = ("%s" % (name or "")).upper(), ("%s" % (unit or "")).upper()
+    for rx, urx, lo, hi in crit_rules():
+        if re.search(rx, nm) and (urx is None or re.search(urx, un)):
+            if lo is not None and x < float(lo):
+                return "low"
+            if hi is not None and x > float(hi):
+                return "high"
+            return None
+    return None
+
+
+def ensure(c):
+    for s in SCHEMA:
+        c.execute(s)
+
+
+def _log(c, src, ref):
+    """(the last save of the report's values, the last print), as Labmate's log has them: ISO times or ''."""
+    if not J.has(c, "lm_activity"):
+        return "", ""
+    r = dict(c.execute("SELECT CASE WHEN act IN ('SR','MR') THEN 's' ELSE 'p' END, MAX(at) FROM lm_activity WHERE source=? AND"
+                       " refno=? AND act IN ('SR','MR','P','DP') GROUP BY 1", (src, ref)).fetchall())
+    return r.get("s") or "", r.get("p") or ""
+
+
+def _since(c):
+    """The first bill day watched; kept from the first run, so an old list never floods the phones."""
+    r = c.execute("SELECT v FROM lab_critical_meta WHERE k='since'").fetchone()
+    first = r is None
+    t = dt.date.fromisoformat(J.today())
+    v = r[0] if r else (t - dt.timedelta(days=FIRST_DAYS)).isoformat()
+    if first:
+        c.execute("INSERT OR IGNORE INTO lab_critical_meta VALUES ('since', ?)", (v,))
+    return max(v, (t - dt.timedelta(days=BACK_DAYS)).isoformat()), first
+
+
+def sweep(c, force=False):
+    """New critical values in, corrected-and-printed ones closed. Returns (opened, closed)."""
+    key = c.execute("PRAGMA database_list").fetchone()[2]
+    if not force and time.time() - _LAST.get(key, 0) < EVERY:
+        return 0, 0
+    _LAST[key] = time.time()
+    ensure(c)
+    if not J.has(c, "lm_results"):
+        return 0, 0
+    since, first = _since(c)
+    names = J.test_master(c)[0]
+    have = dict(((r[0], r[1]), r[2:]) for r in c.execute(
+        "SELECT bkey, rid, id, value, save_at, approved_value, closed_at, code FROM lab_critical"))
+    called = {}
+    if J.has(c, "lab_crit_call"):
+        called = {(a, b): (v, w, t) for a, b, v, w, t in c.execute("SELECT bkey, rid, value, called_by, called_at FROM"
+                                                                   " lab_crit_call")}
+    n_open = n_close = 0
+    memo, now_rows, today = {}, {}, J.today()
+    for src, ref, day, srl, rid, code, val, unit in c.execute(
+            "SELECT b.source, b.refno, b.bill_date, b.srlno, r.rid, r.code, r.value, r.unit FROM bills b JOIN lm_results r ON"
+            " r.source=b.source AND r.refno=b.refno WHERE +b.source=? AND b.bill_date>=? AND b.cancelled=0",
+            (J.MACHINE, since)).fetchall():
+        if J.is_bulk(srl):
+            continue
+        k = (code, unit, val)
+        if k not in memo:
+            memo[k] = is_critical(names.get(code) or code, unit, val)
+        bk, rid = J.bkey(src, ref), str(rid)
+        now_rows.setdefault(bk, {})[rid] = (code, val, memo[k])
+        if not memo[k]:
+            continue
+        h = have.get((bk, rid))
+        if h is None:
+            sv = _log(c, src, ref)[0]
+            c.execute("INSERT OR IGNORE INTO lab_critical (bkey, rid, code, value, which, save_at, first_at, quiet) VALUES"
+                      " (?,?,?,?,?,?,?,?)", (bk, rid, code, val, memo[k], sv, J.stamp(), 1 if first and day[:10] < today else 0))
+            x = called.get((bk, rid))
+            if x and num(x[0]) == num(val):                                # answered before this kit, on this very value
+                c.execute("UPDATE lab_critical SET approved_by=?, approved_at=?, approved_value=? WHERE bkey=? AND rid=?",
+                          (x[1], x[2], val, bk, rid))
+            else:
+                n_open += 1
+            continue
+        hid, hval, hsave, happ, hclosed, _hc = h
+        if happ is not None and num(happ) == num(val):
+            continue                                                       # she approved this value
+        sv = _log(c, src, ref)[0]
+        if hclosed or happ is not None or num(hval) != num(val):
+            c.execute("UPDATE lab_critical SET value=?, which=?, save_at=?, quiet=0, approved_by=NULL, approved_at=NULL,"
+                      " approved_value=NULL, closed_at=NULL, close_value=NULL WHERE id=?", (val, memo[k], sv, hid))
+            n_open += 1
+        elif sv != (hsave or ""):
+            c.execute("UPDATE lab_critical SET save_at=? WHERE id=?", (sv, hid))
+    for (bk, rid), (hid, hval, hsave, happ, hclosed, hcode) in have.items():
+        if hclosed or happ is not None:
+            continue
+        rows = now_rows.get(bk) or {}
+        x = rows.get(rid)
+        if x is None:                                                      # Labmate gave the line a new number
+            same = [(r, v) for r, v in rows.items() if v[0] == hcode]
+            x = same[0][1] if len(same) == 1 else None
+        if x is None or x[2] or num(x[1]) is None:
+            continue
+        src, _, ref = bk.partition("|")
+        sv, pr = _log(c, src, ref)
+        if sv and sv > (hsave or "") and pr and pr >= sv:
+            c.execute("UPDATE lab_critical SET closed_at=?, close_value=? WHERE id=?", (J.stamp(), x[1], hid))
+            n_close += 1
+    c.commit()
+    return n_open, n_close
+
+
+def open_list(c, staff=False, force=False):
+    """Every critical value still open, the newest first, as the homes and the pages show it."""
+    try:
+        sweep(c, force)
+    except Exception as ex:                                                # noqa: BLE001 -- the list as it last stood
+        print("lab_critical: sweep %s" % type(ex).__name__, file=sys.stderr)
+        c.rollback()
+    if not J.has(c, "lab_critical"):
+        return []
+    names = J.test_master(c)[0]
+    out = []
+    for hid, bk, rid, code, val, which, first_at, quiet in c.execute(
+            "SELECT id, bkey, rid, code, value, which, first_at, quiet FROM lab_critical WHERE approved_at IS NULL AND closed_at"
+            " IS NULL ORDER BY first_at DESC, id DESC").fetchall():
+        src, _, ref = bk.partition("|")
+        b = c.execute("SELECT srlno, name, bill_date, refby FROM bills WHERE source=? AND refno=?", (src, ref)).fetchone() or \
+            ("", "", "", "")
+        r = c.execute("SELECT value, unit, nfrom, nto FROM lm_results WHERE source=? AND refno=? AND rid=?", (src, ref, rid)
+                      ).fetchone() or (None, "", "", "")
+        lab_no = J.norm_num(b[0])
+        at = J.entry_info(c, src, ref)[0] or J.parse_t(b[2])
+        fixed = r[0] if num(r[0]) is not None and not is_critical(names.get(code) or code, r[1], r[0]) else None
+        doc = (b[3] or "").strip()
+        out.append({"id": "%s#%s" % (bk, rid), "bkey": bk, "rid": rid, "test": names.get(code) or code, "value": val,
+                    "unit": r[1] or "", "range": "%s–%s" % (r[2] or "", r[3] or ""), "which": which, "name": b[1] or "",
+                    "lab_no": ref or lab_no, "lab_no_short": lab_no, "lab_no_full": ref, "doctor": doc, "ref_doctor": doc,
+                    "strip_line": LK.strip(lab_no, at, b[2][:10] if b[2] else None), "corrected": fixed,
+                    "since": first_at, "quiet": bool(quiet), "row": hid,
+                    "report_url": "/finance/lab/report?k=%s" % bk, "url": LAB if staff else "/finance/lab/report?k=%s" % bk})
+    return out
+
+
+def approve(c, who, bk, rid):
+    """Her word on the value as it stands. False when there is no such reading."""
+    ensure(c)
+    src, _, ref = bk.partition("|")
+    r = c.execute("SELECT value, code FROM lm_results WHERE source=? AND refno=? AND rid=?", (src, ref, rid)).fetchone() \
+        if J.has(c, "lm_results") else None
+    h = c.execute("SELECT id, value FROM lab_critical WHERE bkey=? AND rid=?", (bk, rid)).fetchone()
+    if not r and not h:
+        return None
+    val = h[1] if h else r[0]
+    c.execute("INSERT OR IGNORE INTO lab_critical (bkey, rid, code, value, save_at, first_at, quiet) VALUES (?,?,?,?,'',?,1)",
+              (bk, rid, r[1] if r else None, val, J.stamp()))
+    c.execute("UPDATE lab_critical SET approved_by=?, approved_at=?, approved_value=? WHERE bkey=? AND rid=? AND approved_at IS"
+              " NULL", (who, J.stamp(), val, bk, rid))
+    return val
+
+
+def line(x, hi=False):
+    """'POTASSIUM 6.8 mmol/L ↑ · normal 3.5–5.1 · Dr Khanduja' and, once corrected, what it waits for."""
+    rng = x["range"] if x["range"].strip("–") else ""
+    bits = ["%s %s %s %s" % (x["test"], x["value"], x["unit"], "↑" if x["which"] == "high" else "↓"),
+            ("normal %s" % rng) if rng else "", LK.doc(x["doctor"])]
+    if x["corrected"] is not None:
+        bits.append(("अब %s, रिपोर्ट दोबारा नहीं छपी" if hi else "now %s, not printed again yet") % x["corrected"])
+    return re.sub(r"  +", " ", " · ".join(b.strip() for b in bits if b and b.strip()))
+
+
+def pushes(c):
+    """The phone alerts of every open value: Dr Bhawna, Ranjit and Sukhveer, once for each value."""
+    out = []
+    words = lambda v: [w.strip().lower() for w in str(v or "").split(",") if w.strip()]      # noqa: E731
+    desk = words(J.setting_fin("lab.desk.logins", "") or "bhawna")
+    lab = words(J.setting_fin("lab.urgent.logins", "") or "sukhveer,ranjit")
+    for x in open_list(c, force=True):
+        if x["quiet"] or x["corrected"] is not None:
+            continue
+        title = "Critical: %s %s %s" % (x["test"][:40], x["value"], x["unit"])
+        body = " · ".join(v for v in (x["name"][:40], x["strip_line"], LK.doc(x["doctor"])) if v)
+        for u in desk + [w for w in lab if w not in desk]:
+            out.append(("crit|%s|%s|%s|%s" % (x["bkey"], x["rid"], x["value"], u), u, title.strip(), body,
+                        ALERTS if u in desk else LAB, "lab-crit-%s" % x["row"]))
+    return out
