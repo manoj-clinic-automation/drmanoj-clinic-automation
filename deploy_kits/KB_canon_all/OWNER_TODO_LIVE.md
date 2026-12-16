@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S720 close** (the parent, Fable 5.2, EOS-light), 16-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S722 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, midday — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S720 close** (the parent, Fable 5.2, EOS-light), 16-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S719 close** (the NK Pathology chat, Opus 5.5, full EOS), 16-Dec-2026, morning — the NK Pathology sections refreshed here (the clean-up done, the lab pages fast; 721 = the Labmate support list); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S717 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S709 close** (the NK Pathology chat, Opus 5.5, full EOS), 15-Dec-2026, evening — the NK Pathology sections refreshed here (the Labmate activity watch, the lab staff alerts and buttons, Saran from September live; 719 = consolidation); the other projects' sections as their closes left them.
@@ -1018,7 +1019,7 @@ Session 721: the Labmate support list (rates, packages, tests, duplicates) as a 
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S720 close (16-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S722 close (16-Dec, midday)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1028,7 +1029,7 @@ https://claude.ai/artifact/EtwtRpK4nAbmY98KB4yijk
 
 **NOW**
 
-**1 · ONE DOUBLE-CLICK — this session's records** (nothing follows it on the server; the kit is already installed):
+**1 · ONE DOUBLE-CLICK — this session's records** and the Call Console kit (nothing follows it today; its one server line is for 17-Dec, the new chat gives it):
 
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
@@ -1038,11 +1039,11 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a109 · THE NEXT PARENT CHAT — OPEN IT ON OPUS 5.5.** It starts with the Call Console speed-up, then the common frame for the homes. From 17-Dec a message on your phone at 07:15 each morning says the day's step, the model to open the chat on and what is needed from you.
+**1a113 · THE NEXT PARENT CHAT — OPEN IT ON OPUS 5.5.** It installs the staff's Call Console page with you, then corrects the rows on Shivani's home that open the wrong page, then the lab data on it, then Alisha's mock-up.
 
-**1a110 · THE 'CLEAN-UP PLAN' CARD — YOUR FINAL ON ITS MOCK-UP.** The next chat shows it: every pending step of all four projects on your Command console. Install 17-Dec.
+**1a114 · THE LAB DATA — SHOW ME EACH THING THAT LOOKS WRONG.** One photo, or one line. The card on a home is corrected in the parent chat; anything inside the lab's own pages I pass to the NK Pathology chat. You need not choose.
 
-**1a111 · SHIVANI'S ANSWER on the two-page sample.** The only thing that holds her home (17-Dec); Alisha's follows on 18-Dec.
+**1a115 · SHIVANI — SIGNED IN ONCE, when convenient.** So that her pages are read exactly as she sees them.
 
 **1a112 · THE HELP CENTRE — say earlier, later or drop.** It is in the plan as proposed (an outline on 25-Dec, then built home by home).
 
@@ -1063,8 +1064,6 @@ https://followup.dr-manoj.in/finance/lab/activity
 ```
 https://followup.dr-manoj.in/finance/clinic/money
 ```
-
-**1a99 · SHIVANI'S HOME — HER ANSWER.** Send her the two-page sample (Shivani_home_namoona.pdf) and tell me what she says. I build it on her answer. Alisha's comes next.
 
 **1a93 · 15-DEC ADVANCE TAX — PRESS MARK PAID WHEN YOU PAY.** On your income tax page, one card each for you, the HUF and Dr Bhawna; pay with "Pay" (your login) or "e-Pay Tax" (without login). Save as paid now shows Saving… then Saved ✓; a wrong mark undoes with two taps. Type the CA's figures there only if you want a daily reminder until you pay.
 
@@ -1375,6 +1374,15 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S722 CLOSE — 16-Dec-2026 (the parent, Opus 5.5)
+
+- **Your Call Console** — opens in under half a second.
+- **Shivani's new home** — live since 11:03.
+- **The Clean-up plan card** — live on your Command console since 12:01, all four projects; one line on your phone at 07:15 from 17-Dec; the old Claude message off.
+- **One common frame for every home** — nothing to see; the next homes are quicker to build.
+- **The staff's Call Console page** — built for Shivani, Alisha and Shavez; install 17-Dec.
+- **Answered by you:** Shivani has today's follow-ups and the grace period; Alisha and Shavez the lower groups; Shivani's corrections come before Alisha's home.
 
 ## ✅ DONE AT THE S720 CLOSE — 16-Dec-2026 (the parent, Fable 5.2)
 
