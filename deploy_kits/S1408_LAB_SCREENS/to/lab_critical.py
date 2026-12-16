@@ -105,32 +105,36 @@ def _log(c, src, ref):
     """(the last save of the report's values, the last print), as Labmate's log has them: ISO times or ''."""
     if not J.has(c, "lm_activity"):
         return "", ""
-    r = dict(c.execute("SELECT CASE WHEN act IN ('SR','MR') THEN 's' ELSE 'p' END, MAX(at) FROM lm_activity WHERE source=? AND"
+    r = dict(c.execute("SELECT CASE WHEN act IN ('SR','MR') THEN 's' ELSE 'p' END, MAX(at) FROM lm_activity WHERE +source=? AND"
                        " refno=? AND act IN ('SR','MR','P','DP') GROUP BY 1", (src, ref)).fetchall())
     return r.get("s") or "", r.get("p") or ""
 
 
-def _since(c):
+def _since(c, ops):
     """The first bill day watched; kept from the first run, so an old list never floods the phones."""
     r = c.execute("SELECT v FROM lab_critical_meta WHERE k='since'").fetchone()
     first = r is None
     t = dt.date.fromisoformat(J.today())
     v = r[0] if r else (t - dt.timedelta(days=FIRST_DAYS)).isoformat()
     if first:
-        c.execute("INSERT OR IGNORE INTO lab_critical_meta VALUES ('since', ?)", (v,))
+        ops.append(("INSERT OR IGNORE INTO lab_critical_meta VALUES ('since', ?)", (v,)))
     return max(v, (t - dt.timedelta(days=BACK_DAYS)).isoformat()), first
 
 
 def sweep(c, force=False):
-    """New critical values in, corrected-and-printed ones closed. Returns (opened, closed)."""
+    """New critical values in, corrected-and-printed ones closed. Returns (opened, closed). Everything is read first, with
+    nothing held; what changed is then written in one short go. A page never waits for the database: the cron writes."""
     key = c.execute("PRAGMA database_list").fetchone()[2]
     if not force and time.time() - _LAST.get(key, 0) < EVERY:
         return 0, 0
     _LAST[key] = time.time()
-    ensure(c)
+    if not J.has(c, "lab_critical_meta"):
+        ensure(c)
+    c.commit()
     if not J.has(c, "lm_results"):
         return 0, 0
-    since, first = _since(c)
+    ops = []
+    since, first = _since(c, ops)
     names = J.test_master(c)[0]
     have = dict(((r[0], r[1]), r[2:]) for r in c.execute(
         "SELECT bkey, rid, id, value, save_at, approved_value, closed_at, code FROM lab_critical"))
@@ -156,12 +160,12 @@ def sweep(c, force=False):
         h = have.get((bk, rid))
         if h is None:
             sv = _log(c, src, ref)[0]
-            c.execute("INSERT OR IGNORE INTO lab_critical (bkey, rid, code, value, which, save_at, first_at, quiet) VALUES"
-                      " (?,?,?,?,?,?,?,?)", (bk, rid, code, val, memo[k], sv, J.stamp(), 1 if first and day[:10] < today else 0))
+            ops.append(("INSERT OR IGNORE INTO lab_critical (bkey, rid, code, value, which, save_at, first_at, quiet) VALUES"
+                        " (?,?,?,?,?,?,?,?)", (bk, rid, code, val, memo[k], sv, J.stamp(), 1 if first and day[:10] < today else 0)))
             x = called.get((bk, rid))
             if x and num(x[0]) == num(val):                                # answered before this kit, on this very value
-                c.execute("UPDATE lab_critical SET approved_by=?, approved_at=?, approved_value=? WHERE bkey=? AND rid=?",
-                          (x[1], x[2], val, bk, rid))
+                ops.append(("UPDATE lab_critical SET approved_by=?, approved_at=?, approved_value=? WHERE bkey=? AND rid=?",
+                            (x[1], x[2], val, bk, rid)))
             else:
                 n_open += 1
             continue
@@ -170,11 +174,11 @@ def sweep(c, force=False):
             continue                                                       # she approved this value
         sv = _log(c, src, ref)[0]
         if hclosed or happ is not None or num(hval) != num(val):
-            c.execute("UPDATE lab_critical SET value=?, which=?, save_at=?, quiet=0, approved_by=NULL, approved_at=NULL,"
-                      " approved_value=NULL, closed_at=NULL, close_value=NULL WHERE id=?", (val, memo[k], sv, hid))
+            ops.append(("UPDATE lab_critical SET value=?, which=?, save_at=?, quiet=0, approved_by=NULL, approved_at=NULL,"
+                        " approved_value=NULL, closed_at=NULL, close_value=NULL WHERE id=?", (val, memo[k], sv, hid)))
             n_open += 1
         elif sv != (hsave or ""):
-            c.execute("UPDATE lab_critical SET save_at=? WHERE id=?", (sv, hid))
+            ops.append(("UPDATE lab_critical SET save_at=? WHERE id=?", (sv, hid)))
     for (bk, rid), (hid, hval, hsave, happ, hclosed, hcode) in have.items():
         if hclosed or happ is not None:
             continue
@@ -188,9 +192,18 @@ def sweep(c, force=False):
         src, _, ref = bk.partition("|")
         sv, pr = _log(c, src, ref)
         if sv and sv > (hsave or "") and pr and pr >= sv:
-            c.execute("UPDATE lab_critical SET closed_at=?, close_value=? WHERE id=?", (J.stamp(), x[1], hid))
+            ops.append(("UPDATE lab_critical SET closed_at=?, close_value=? WHERE id=?", (J.stamp(), x[1], hid)))
             n_close += 1
-    c.commit()
+    if ops:
+        if not force:
+            c.execute("PRAGMA busy_timeout=1500")
+        try:
+            for q, a in ops:
+                c.execute(q, a)
+            c.commit()
+        finally:
+            if not force:
+                c.execute("PRAGMA busy_timeout=20000")
     return n_open, n_close
 
 

@@ -14,10 +14,12 @@ The six lab screens the owner approved at 13:56 (mock-up v3), his words of 13:46
 | `lab_staff_fast.py` | 9e28a85a | the staff home's feed carries `critical` |
 | `lab_collect.py` | 7e360819 | the next slip counts Labmate's Req. No; the four ranges off the screen; pages refresh when the lab PC goes / comes back |
 | `lab_activity.py` | a9bffba0 | one cut of a bill (BR + M within 5 min) = one card |
+| `lab_staff_push.py` | dd2bee0f | the database is let go after each phone rung |
 | `lab_masters_page.py` | c56a5a6e | the engineer's list never marks a package with a rate, or a test inside a package; "Essential 2" no longer paired with "A" |
 
 New tables in `lab.db` (NK's own): `lab_critical`, `lab_critical_meta`. Labmate's tables are only read. No cron line added: `lab_alerts.py push` (S1348, every 2 minutes) carries the critical values and the lab PC watch.
 Settings (all optional): `lab.link.hours` 9-20 . `lab.link.silent` 20 . `lab.staff.open_old_per_day` 2 . `lab.critical.rules` . `lab.urgent.logins`.
 
-Proof: `walk_s1408` 28/28 (the old files red); the 27 earlier lab walks green (twelve carry the new screens' words -- "S1408 edition"; `walk_s1398` without its byte-for-byte part, `walk_s1399` G1 without it: the pages are meant to differ). The installer opens every page on a COPY of the live `lab.db` before anything is placed.
+Proof: `walk_s1408` 30/30 (the old files red); the 27 earlier lab walks green (twelve carry the new screens' words -- "S1408 edition"; `walk_s1398` without its byte-for-byte part, `walk_s1399` G1 without it: the pages are meant to differ). The installer opens every page on a COPY of the live `lab.db` before anything is placed.
+Second placing (14:4x 16-Dec). The first install, 14:26, undid itself at [5/6]: "database is locked". Cause, shown again here with slow phones: the push held `lab.db` from the first phone rung to the last (Labmate's critical values x three people: 29.5 s held), and the journey's 2-minute check waits 20 s. Now: each push lets the database go after every phone (0.02 s), also in the staff's and the activity watch's push, which had the same fault; the alerts and the critical values are judged first and written in one short go; a page never waits to write. Walk L1, L2 (red on the first placing). The installer tries its last check six times when the database is busy.
 Undo: `undo_s1408.sh`.

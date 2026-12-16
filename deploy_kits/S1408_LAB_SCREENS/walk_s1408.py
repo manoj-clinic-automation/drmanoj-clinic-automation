@@ -606,6 +606,76 @@ def V6():
     return not bad, bad[:5]
 
 
+def longest_hold(work):
+    """the longest a second writer had to wait for the database while work() ran: (seconds, work's answer)"""
+    import threading                                                       # noqa: PLC0415
+    worst, stop = [0.0], threading.Event()
+
+    def probe():
+        c = sqlite3.connect(os.environ["LAB_DB"], timeout=120, isolation_level=None)
+        while not stop.is_set():
+            t = time.time()
+            c.execute("BEGIN IMMEDIATE")
+            c.execute("ROLLBACK")
+            worst[0] = max(worst[0], time.time() - t)
+            time.sleep(0.01)
+        c.close()
+    th = threading.Thread(target=probe)
+    th.start()
+    time.sleep(0.05)
+    try:
+        r = work()
+    finally:
+        stop.set()
+        th.join()
+    return worst[0], r
+
+
+def L1():
+    """ringing the phones never holds the database: slow phones, and a second writer waits under a second (the first
+    install, 14:26 16-Dec, undid itself on this) -- her alerts' push, the staff's push, the activity watch's push"""
+    import lab_staff_push as SP                                            # noqa: PLC0415
+    real = AL._push
+
+    def slow(u, p):
+        time.sleep(0.4)
+        return real(u, p)
+    AL._push = slow
+    got = []
+    try:
+        for m, t in ((AL, "lab_push_sent"), (SP, "lab_staff_sent"), (AC, "lab_act_sent")):
+            c = J.con()
+            m.ensure(c)
+            c.execute("INSERT OR IGNORE INTO %s (pkey, who, at, sent, failed) VALUES ('seed','cron','',0,0)" % t)
+            c.commit()
+            c.close()
+            keep, n0 = m.wanted, q("SELECT COUNT(*) FROM %s" % t)[0][0]
+            m.wanted = lambda *a, **k: [("walk|%d" % i, "ranjit", AL._payload("t", "b", "/x", "walk")) for i in range(6)]
+            try:
+                got.append((m.__name__, round(longest_hold(m.tick)[0], 2), q("SELECT COUNT(*) FROM %s" % t)[0][0] - n0))
+            finally:
+                m.wanted = keep
+    finally:
+        AL._push = real
+    return all(h < 1.0 and n == 6 for _m, h, n in got), got
+
+
+def L2():
+    """closing the alerts never holds it either, however long each takes to judge"""
+    c = J.con()
+    c.executemany("INSERT INTO lab_alert (akey, bkey, level, to_whom, text, at) VALUES (?,?,'amber','owner','x',?)",
+                  [("b%s|late|w%d" % (B["raj"], i), B["raj"], iso(0)) for i in range(12)])
+    c.commit()
+    real = J.alert_done
+    J.alert_done = lambda *a: (time.sleep(0.2), real(*a))[1]
+    try:
+        h, n = longest_hold(lambda: J.clear_alerts(c))
+    finally:
+        J.alert_done = real
+        c.close()
+    return n >= 12 and h < 1.0, (h, n)
+
+
 NODE = shutil.which("node")
 
 
@@ -640,7 +710,7 @@ def K2():
 
 for nm, fn in (("A1", A1), ("A2", A2), ("A3", A3), ("B1", B1), ("B2", B2), ("B3", B3), ("C1", C1), ("C2", C2), ("C3", C3),
                ("C4", C4), ("D1", D1), ("D2", D2), ("D3", D3), ("D4", D4), ("E1", E1), ("E2", E2), ("F1", F1), ("G1", G1),
-               ("G2", G2), ("G3", G3), ("V6", V6), ("V1", V1), ("K1", K1), ("K2", K2), ("V2", V2), ("V3", V3), ("V4", V4), ("V5", V5)):
+               ("G2", G2), ("G3", G3), ("V6", V6), ("V1", V1), ("K1", K1), ("K2", K2), ("V2", V2), ("V3", V3), ("V4", V4), ("V5", V5), ("L1", L1), ("L2", L2)):
     safe(nm, fn)
 if OUT:
     labmate("110", "MR", "13:50:00")

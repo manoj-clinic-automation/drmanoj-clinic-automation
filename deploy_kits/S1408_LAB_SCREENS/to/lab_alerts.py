@@ -439,6 +439,7 @@ def tick(lab_path=None):
                 continue
             c.execute("INSERT INTO lab_push_sent (pkey, who, at, sent, failed) VALUES (?,?,?,?,?)",
                       (k, u, J.stamp(), int(a or 0), int(b or 0)))
+            c.commit()                                     # S1408: never hold the database while the next phone is rung
             sent += 1
         if first:
             c.execute("INSERT OR IGNORE INTO lab_push_sent (pkey, who, at, sent, failed) VALUES ('seed', 'cron', ?, 0, 0)",

@@ -1233,16 +1233,18 @@ def alert_done(c, a):
 
 def clear_alerts(c):
     """S1408: every open alert whose matter is over is closed by the server (seen_by 'auto'). Returns how many."""
-    n = 0
+    c.commit()                                             # every alert is judged first, with nothing held; then one short
+    over = []                                              # write (the first install, 14:26 16-Dec: the database stood locked)
     for aid, akey, sid, bk in c.execute("SELECT id, akey, sample_id, bkey FROM lab_alert WHERE seen_at IS NULL").fetchall():
         try:
-            over = alert_done(c, {"akey": akey, "sample_id": sid, "bkey": bk})
+            if alert_done(c, {"akey": akey, "sample_id": sid, "bkey": bk}):
+                over.append((stamp(), aid))
         except Exception:                                                  # noqa: BLE001 -- in doubt it stays open
-            over = False
-        if over:
-            n += c.execute("UPDATE lab_alert SET seen_at=?, seen_by='auto' WHERE id=? AND seen_at IS NULL",
-                           (stamp(), aid)).rowcount or 0
-    c.commit()
+            pass
+    n = 0
+    if over:
+        n = c.executemany("UPDATE lab_alert SET seen_at=?, seen_by='auto' WHERE id=? AND seen_at IS NULL", over).rowcount or 0
+        c.commit()
     return n
 
 
