@@ -13,3 +13,6 @@ a 'given' could not be taken back; a bill whose blood tests were given took its 
   (default MDC,Agilus) names the outside labs.
 - Earlier walks with new words for the same thing: walk_s1291 W22, walk_s1408 C1 C2 D1, walk_s1418 R1 R2 R3, walk_s1345 and walk_s1350 R2 R9.
 Files: lab_journey.py ccd87f05 -> a34f8348 . lab_journey_web.py 68a865c6 -> 4a19a0fa . lab_bhawna.py d63024d4 -> 2a10e48b. Undo: undo_s1421.sh.
+17:58 first try: every walk green, placed, put back by the installer: one 'Traceback' in the finance log within seconds of the restart,
+not shown. The installer now reads the log by log_look.py: says the page, file and error; only an error in the lab's own files puts
+the old files back, another page's is named and left.

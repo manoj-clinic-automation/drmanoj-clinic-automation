@@ -24,6 +24,8 @@ say() { echo "$@"; }
 hz() { if [ -n "${HEALTH_CMD:-}" ]; then $HEALTH_CMD; else curl -s -o /dev/null -m 8 -w '%{http_code}' "http://127.0.0.1:8106/finance/healthz"; fi; }
 door() { if [ -n "${DOOR_CMD:-}" ]; then $DOOR_CMD "$1"; else curl -s -o /dev/null -m 20 -w '%{http_code}' "http://127.0.0.1:8106$1"; fi; }
 flog() { if [ -n "${LOG_CMD:-}" ]; then $LOG_CMD; else journalctl -u "$SVC" --since "@$T0" --no-pager 2>/dev/null; fi; }
+flogcat() { if [ -n "${LOGCAT_CMD:-}" ]; then $LOGCAT_CMD "$@"; else journalctl -u "$SVC" -o cat --no-pager "$@" 2>/dev/null; fi; }
+loglook() { flogcat "$@" | "$FPY" -B "$KDIR/log_look.py"; }
 wait200() { local h=000; for _t in $(seq 1 20); do sleep "${NAP:-3}"; h=$(hz); [ "$h" = 200 ] && break; done; echo "$h"; }
 release_lock() { [ "$TOOK_LOCK" = 1 ] || return 0; rm -f "${LOCK:?}/owner"; rmdir "$LOCK" 2>/dev/null; TOOK_LOCK=0; }
 on_exit() { rm -f "$FIN"/.lab_*.py.s1421 "$FIN"/.staff_home.py.s1421; release_lock; rm -rf "${SCR:?}"; find "$KDIR" -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null; }
@@ -60,11 +62,14 @@ f0=$(hz); [ "$f0" = 200 ] || stop "!! [2/5] finance answers $f0 before the insta
 mkdir -p "$SCR/live" "$SCR/was_live" && \cp -p "$FIN"/lab_*.py "$SCR/was_live/" && \cp -p "$FIN"/lab_*.py "$FIN/staff_home.py" "$LAB/lab_reader.py" "$SCR/live/" && \cp -p "$LAB/lab_reader.py" "$SCR/was_live/" && \cp -p "$KDIR"/to/*.py "$SCR/live/" \
   || stop "!! [2/5] could not lay out the walk folders"
 EARLIER="${EARLIER_ONLY:-walk_s1418 walk_s1408 walk_s1399 walk_s1398 walk_s1381 walk_s1377 walk_s1376 walk_s1368 walk_s1351 walk_s1350 walk_s1348 walk_s1345 walk_s1342 walk_s1341 walk_s1336 walk_s1334 walk_s1330 walk_s1329 walk_s1311 walk_s1304 walk_s1291 walk_s1293 walk_s1295 walk_s1297 walk_s1301 walk_s1302 walk_s1303 walk_s1312 walk_s1317}"
-for f in $(for x in $FILES; do echo to/$x; done) agent/lab_agent.py live_look.py seed_s1421.py walk_s1421.py $(for w in $EARLIER; do echo $w.py; done); do
+for f in $(for x in $FILES; do echo to/$x; done) agent/lab_agent.py live_look.py log_look.py seed_s1421.py walk_s1421.py $(for w in $EARLIER; do echo $w.py; done); do
   PYTHONPYCACHEPREFIX="$SCR/pyc" "$FPY" -W ignore -m py_compile "$KDIR/$f" || stop "!! [2/5] $f does not compile - nothing installed"; done
 NEED=$(( $(du -k "$LAB/lab.db" 2>/dev/null | awk '{print $1}') * 2 + 200000 )); FREE=$(df -Pk "$SCR" | awk 'NR==2{print $4}')
 [ "${FREE:-0}" -gt "$NEED" ] || stop "!! [2/5] not enough room in $SCR for a copy of the lab's database - nothing installed. Tell Claude."
 say "[2/5] lab_journey ccd87f05, lab_journey_web 68a865c6, lab_bhawna d63024d4 and the other 18 lab files at their pins; finance $f0; the kit compiles"
+P0=$(loglook --since "2026-12-16 17:58:25" --until "2026-12-16 17:59:40"); p0=$?        # the first try, 17:58: what was it
+echo "$P0" | sed 's/^/      the 17:58 try: /'
+[ "$p0" = 1 ] && stop "!! [2/5] the first try's error was in the lab's own pages - nothing installed. Send this screen to Claude."
 W1=$(walk walk_s1421 "$KDIR/to" "$SCR/was_live"); R1=$(echo "$W1" | tail -1)
 case "$R1" in "WALK "*) a=${R1#WALK }; [ "${a%/*}" = "${a#*/}" ] && [ "${a%/*}" -ge "$WALK_MIN" ] || { echo "$W1" | grep -E "RED" | head -8 | cut -c1-260; stop "!! [3/5] the walk: $R1 - nothing installed"; };;
   *) echo "$W1" | tail -4 | cut -c1-220; stop "!! [3/5] the walk did not finish: $R1 - nothing installed";; esac
@@ -94,9 +99,13 @@ c1=$(wait200); [ "$c1" = 200 ] || restore "finance healthz $c1 after the restart
 DD=""
 for d in /finance/lab/alerts /finance/lab/desk /finance/lab/subah /finance/lab/api/bhawna_home /finance/lab/activity /finance/lab/activity/table /finance/lab/api/staff_home /finance/lab/pending /finance/lab/r /finance/lab/r/reports /finance/lab/statement /finance/lab/api/reception_card /finance/lab/balances /finance/lab/discharge /finance/lab/masters; do
   x=$(door $d); DD="$DD$x "; case "$x" in 302|401|403) ;; *) restore "$d answers $x to an unsigned caller (closed wanted)";; esac; done
-sleep "${NAP:-3}"; bad=$(flog | grep -iE "Traceback|is not mounted|are not mounted|NOT mounted" | head -3)
+sleep "${NAP:-6}"; bad=$(flog | grep -iE "is not mounted|are not mounted|NOT mounted" | head -3)
 [ -z "$bad" ] || restore "the service log after the restart: $(echo "$bad" | head -1 | cut -c1-140)"
-say "[4/5] the three files placed (backups .bak_S1421_*), read back; $SVC restarted $(TZ=Asia/Kolkata date '+%H:%M IST') (finance $c1); the lab pages closed to an unsigned caller ($DD); the log clean"
+LL=$(loglook --since "@$T0"); ll=$?; LOGSAID="the log clean"
+if [ "$ll" = 2 ]; then T1=$(( $(date +%s) + 5 )); sleep "${NAP:-25}"; loglook --since "@$T1" >/dev/null; [ $? = 0 ] || ll=1; fi
+[ "$ll" = 1 ] && { echo "$LL" | sed 's/^/      /'; restore "an error in the lab's own pages after the restart (above)"; }
+[ "$LL" = "LOG no error" ] || { echo "$LL" | sed 's/^/      /'; LOGSAID="the lab's pages clean in the log"; }
+say "[4/5] the three files placed (backups .bak_S1421_*), read back; $SVC restarted $(TZ=Asia/Kolkata date '+%H:%M IST') (finance $c1); the lab pages closed to an unsigned caller ($DD); $LOGSAID"
 [ "${REHEARSE_RED_AT:-}" = 5 ] && restore "rehearsal: a forced red at [5/5]"
 (cd /tmp && PYTHONPYCACHEPREFIX="$SCR/pyc" TZ=Asia/Kolkata timeout 200 "$FPY" -W ignore -B "$KDIR/seed_s1421.py" "$FIN" ${SEED:-2026-11-03:13 2026-12-10:2 2026-12-13:1 2026-12-14:7:MDC:2026-12-17 2026-12-14:8 2026-12-15:7 2026-12-09:9:given 2026-12-11:20:given 2026-12-11:22:given 2026-12-12:8:given} 2>&1) | tail -14 | cut -c1-200 | sed 's/^/      /'
 say "[5/5] $KIT INSTALLED $(TZ=Asia/Kolkata date '+%d-%b %H:%M IST'). Undo: bash /root/deploy/repo/deploy_kits/$KIT/undo_s1421.sh"

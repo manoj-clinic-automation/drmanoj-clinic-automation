@@ -1,9 +1,10 @@
 37c4ec46707e0faf98a376da8978f396  KIT_ID.txt
-3340889f94348cfd62f6c50533d68ea3  README.md
+5e962a3dc3d13aea6291b8c409590136  README.md
 233faa498ccec78ef5aecda93f058b2e  TO_PINS.md5
 993b43e15002ea0b5b6d068ec2f988e6  agent/lab_agent.py
-1242452c2d00b4facf31b96a19dc8f84  install_S1421_LAB_OLD_REPORTS.sh
+8315f41dc3cf5ebec336eb4fc73344ef  install_S1421_LAB_OLD_REPORTS.sh
 5a7e748fb9adfd182504fe5af1242438  live_look.py
+e37abdaa68fbb54c8b243832a2af2379  log_look.py
 c77acc6fe8822c75de631d22c535e24c  seed_s1421.py
 2a10e48b9859b241bccb19ff58c43d0a  to/lab_bhawna.py
 a34f8348d1dd80e3e70073635ae4d9ca  to/lab_journey.py
