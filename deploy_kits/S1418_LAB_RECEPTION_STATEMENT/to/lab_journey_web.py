@@ -443,7 +443,7 @@ def _takers(d):
     return (f[2] if f else ()) or ("मरीज़",)
 
 
-def _give_card(d, i):
+def _give_card(d, i, con=None):
     """One report to hand over, compact (S1408: S1282's card and S1334's balance in one): the name buttons and 'दी ✓'."""
     s = d["sample"]
     tk = list(_takers(d))
@@ -451,11 +451,12 @@ def _give_card(d, i):
     r = None
     if d.get("bkey"):
         try:
-            c = J.con()
+            c = con or J.con()
             try:
                 r = J.bal_of(c, d["bkey"])
             finally:
-                c.close()
+                if con is None:
+                    c.close()
         except Exception:                                                  # noqa: BLE001
             r = None
     owes = bool(r and r["state"] == "open" and r["due"] > J.BAL_MIN)
@@ -527,10 +528,10 @@ def reports_page():
         if rows:
             parts.append(LK.sec("देर हो रही है · %d" % len(rows), LK.box(rows, "r"), "rd"))
         if mine:
-            parts.append(LK.sec("मरीज़ / सेंटर · %d" % len(mine), LK.box([_give_card(d, k) for k, d in enumerate(mine)])))
+            parts.append(LK.sec("मरीज़ / सेंटर · %d" % len(mine), LK.box([_give_card(d, k, c) for k, d in enumerate(mine)])))
         if dth:
             parts.append(LK.sec("DTH / आयुष्मान · %d" % len(dth), LK.box(
-                [_give_card(d, len(mine) + k) for k, d in enumerate(dth)]), "bl"))
+                [_give_card(d, len(mine) + k, c) for k, d in enumerate(dth)]), "bl"))
         if not give:
             parts.append("<div class='cd'>अभी कोई रिपोर्ट देनी नहीं।</div>")
         # S1418: an earlier day's sample still in the lab stands open here, with the same 'दी ✓' -- FNAC, biopsy and Agilus
@@ -538,7 +539,7 @@ def reports_page():
         wait = [d for d in old if not _ready(d)]
         if wait:
             parts.append(LK.sec("पिछले दिनों की — अभी लैब में · %d" % len(wait), LK.box(
-                [_give_card(d, len(give) + k) for k, d in enumerate(wait)], "a"), "am", "रिपोर्ट मिल गई हो तो यहीं से दें"))
+                [_give_card(d, len(give) + k, c) for k, d in enumerate(wait)], "a"), "am", "रिपोर्ट मिल गई हो तो यहीं से दें"))
         lab = [d for d in J.items(c, t) if not _ready(d) and not d["over"] and (d["sid"], d["bkey"]) not in told]
         if lab:
             parts.append(LK.fold("आज की — लैब में · %d" % len(lab), LK.box([LK.row(

@@ -26,4 +26,8 @@ statement, and the patient's own balance stayed open. Now `staff_dues` (lab_jour
 Balance alike; each deposit is written against the patient (cash / UPI / part) and shows with name, Lab No., date, doctor, bill and
 what is left on the statement, the payments page and the staff member's own account (`lab_collect.py`). A sum with no patient is
 refused. Money reception marked 'to come' counts on the day it comes, even where Labmate shows the bill all paid. Walks 1345 and 1350 changed in T3-T6 (the new page) and R6 (the new field).
+**17:03, the first try on the server stopped at [3/5], nothing placed:** walk_s1399 5/6 there (the red line was not printed; its speed check is the likely one); the Reports page worked out the
+whole balance ledger for the new staff list and opened the database once per card (0.6 s here, the limit is 1.5 s). Now 0.1 s (it was 0.33
+before this kit). The installer tries a red earlier walk three times and prints its red line.
+
 Install: `bash install_S1418_LAB_RECEPTION_STATEMENT.sh` (DRY=1 looks only). Undo: `undo_s1418.sh`.

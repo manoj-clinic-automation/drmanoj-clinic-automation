@@ -1074,11 +1074,23 @@ def _patient_row(c, sid, was, due):
             "doctor": (b.get("refby") or (s or {}).get("book") or "").strip(), "lab_bal": was, "due": due}
 
 
+def _held_by_staff(c):
+    """The ledger's lines that sit on a staff member, without working out the whole ledger: only a bill whose report was
+    handed to someone by name, or that the old-balances page gave to a staff member, can be one."""
+    keys = set(k for (k,) in c.execute(
+        "SELECT bkey FROM lab_event WHERE kind='handed_over' UNION SELECT m.bkey FROM lab_event e JOIN lab_match m ON"
+        " m.sample_id=e.sample_id WHERE e.kind='handed_over' UNION SELECT bkey FROM lab_bal WHERE kind='bk_owed'") if k)
+    since = (dt.date.fromisoformat(today()) - dt.timedelta(days=bal_days())).isoformat()
+    bills = [b for b in _bal_bill_rows(c, since=since) if b["key"] in keys]
+    marks = _bal_marks(c, [b["key"] for b in bills])
+    rows = [_bal_row(c, b, marks, today()) for b in bills]
+    return [r for r in rows if r["state"] == "open" and r["where"] == "staff"]
+
+
 def staff_dues(c, L=None):
     """What each staff member still has to bring, patient by patient: the ledger's lines that sit on a staff member, and the
     balances of reception's own entries that Labmate does not show. {"key" (bill, or 's:<sample id>'), "staff", "row"}."""
-    L = ledger(c) if L is None else L
-    out = [{"key": r["bkey"], "staff": r["holder"], "row": r} for r in L["staff"]]
+    out = [{"key": r["bkey"], "staff": r["holder"], "row": r} for r in (_held_by_staff(c) if L is None else L["staff"])]
     for (st, sid), left in owed_left(c).items():
         if not sid or left <= BAL_MIN:
             continue

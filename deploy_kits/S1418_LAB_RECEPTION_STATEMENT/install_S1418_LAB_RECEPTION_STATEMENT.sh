@@ -73,8 +73,11 @@ W0=$(walk walk_s1418 "$KDIR/was" "$SCR/was_live")
 echo "$W0" | grep -q "^RED *M1 " && echo "$W0" | grep -q "^RED *M3 " && echo "$W0" | grep -q "^RED *R1 " || stop "!! [3/5] the walk is not red on the OLD files ($(echo "$W0" | tail -1 | cut -c1-120)) - it proves nothing; nothing installed"
 say "[3/5] the walk on made-up databases: $R1 (the old files: $(echo "$W0" | tail -1) )"
 for RW in $EARLIER; do
-  RR=$(W1398_WAS="$SCR/live" walk $RW "$SCR/live" "$SCR/live" | tail -1)
-  case "$RR" in "WALK "*) a=${RR#WALK }; [ "${a%/*}" = "${a#*/}" ] || stop "!! [3/5] the earlier walk $RW on the new files: $RR - nothing installed";; *) stop "!! [3/5] the earlier walk $RW did not finish: $(echo "$RR" | cut -c1-160) - nothing installed";; esac; done
+  for _try in 1 2 3; do                                             # a busy server can be slow once: a real fault is red every time
+    RO=$(W1398_WAS="$SCR/live" walk $RW "$SCR/live" "$SCR/live"); RR=$(echo "$RO" | tail -1); GOOD=0
+    case "$RR" in "WALK "*) a=${RR#WALK }; [ "${a%/*}" = "${a#*/}" ] && GOOD=1;; esac
+    [ "$GOOD" = 1 ] && break; sleep "${NAP:-5}"; done
+  [ "$GOOD" = 1 ] || { echo "$RO" | grep -E "^RED|times" | head -6 | cut -c1-260; stop "!! [3/5] the earlier walk $RW on the new files: $(echo "$RR" | cut -c1-160) - nothing installed"; }; done
 say "      the $(echo $EARLIER | wc -w) earlier lab walks on the new files: all green"
 L1=$(look "$SCR/live")
 case "$L1" in "LOOK ok;"*) ;; *) stop "!! [3/5] the new files on a copy of the live data: $(echo "$L1" | cut -c1-300) - nothing installed";; esac
