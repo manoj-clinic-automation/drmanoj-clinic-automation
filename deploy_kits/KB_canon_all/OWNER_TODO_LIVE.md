@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S725 close** (the NK Pathology chat, Opus 5.5, full EOS), 16-Dec-2026, evening — the NK Pathology sections refreshed here (the statement, where every report is; 728 = the test that must not be lost, then the outsourced tests); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S727 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S725 close** (the NK Pathology chat, Opus 5.5, full EOS), 16-Dec-2026, evening — the NK Pathology sections refreshed here (the statement, where every report is; 728 = the test that must not be lost, then the outsourced tests); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S726 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S723 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S721 close** (the NK Pathology chat, Opus 5.5, full EOS), 16-Dec-2026, afternoon — the NK Pathology sections refreshed here (the screens redrawn, the critical values; 725 = the lab PC's small updates); the other projects' sections as their closes left them.
@@ -1048,7 +1049,7 @@ Session 728: a culture or outside test with no result stays on the list by itsel
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S726 close (16-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S727 close (16-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1067,6 +1068,12 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 **1a86 · BIKE PUC — ADD ITS DATE WHEN YOU HAVE THE PAPER.** The other vehicle papers are done (your word 13-Dec).
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
+
+**1a120 · THE NEXT CLINIC SESSION (729) — OPEN IT ON FABLE.** The whole call list, with your rules for a finished call. A mock-up first.
+
+**1a121 · TELL BHATI THREE THINGS.** (1) 8-Dec: one home patient is entered twice, ₹500 and ₹300; he removes the wrong one: Home visit → that patient → Hisaab → 'Galat entry hatao'. (2) A missed petty entry: the same button, then the day in 'Kis din?'. (3) An old wrong petty entry: 'Galat hai'; it comes to your petty book page.
+
+**1a122 · `D:\dr-manoj-git\_to_delete_S727\` — DELETE WHEN YOU LIKE.** One compiled file that had stopped the publish; the note inside says why it is safe.
 
 **1a118 · THE EXTRA SUNDAY JOBS — when you want.** You said they come later: for Shavez, Alisha, Shivani and others. Say them in any parent chat.
 
@@ -1401,6 +1408,15 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S727 CLOSE — 16-Dec-2026 (the parent, Opus 5.5)
+
+- **Bhati's slips** — the next numbers filled in, one phone screen.
+- **Bhati's petty book** — the whole month; a missed entry on its own day; an old wrong one comes to you.
+- **Two days corrected** — 25-Oct's duplicate sheet out, 7-Dec's physio cash ₹1,450; 51 of 51 days match.
+- **Your Call Console** — the newest on top, each patient of a family on his own row.
+- **The Command console** — tidied inside; the plan stands at 8 of 19.
+- **Answered by you:** Shavez was paid ₹4,000 twice on 8-Nov and on 29-Nov; the call list work goes to a fresh session on Fable.
 
 ## ✅ DONE AT THE S726 CLOSE — 16-Dec-2026 (the parent, Opus 5.5)
 
