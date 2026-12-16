@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S726 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S725 close** (the NK Pathology chat, Opus 5.5, full EOS), 16-Dec-2026, evening — the NK Pathology sections refreshed here (the statement, where every report is; 728 = the test that must not be lost, then the outsourced tests); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S726 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S723 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S721 close** (the NK Pathology chat, Opus 5.5, full EOS), 16-Dec-2026, afternoon — the NK Pathology sections refreshed here (the screens redrawn, the critical values; 725 = the lab PC's small updates); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S713 close** (the Scan App chat), 16-Dec-2026, afternoon — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -487,18 +488,28 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S721 close (16-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S725 close (16-Dec, evening)
 
 1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **The list for Labmate's support:** read it, send it — `https://claude.ai/artifact/C9bYhYGwPrsAHv58qo7MbY`
-3. **Two bills, one tap each on "Change":** `https://followup.dr-manoj.in/finance/lab/fix`
-4. **When convenient:** log in as Dr Bhawna in the assistant's browser, then Ranjit and Sukhveer, for the read-back of the new screens.
-5. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC.
-6. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
+2. **Before session 728, if you can:** ask Sukhveer which test of lab no. 2 (16 Dec) was sent out at 5:30 pm, and to which lab. If Dr Anju's outsourced list is not `OUTSOURCE LIST.xlsx`, its name.
+3. **Someone at DTH** to open Google Drive on the DTH laptop.
+4. **The list for Labmate's support:** read it, send it — `https://claude.ai/artifact/C9bYhYGwPrsAHv58qo7MbY`
+5. **Two bills, one tap each on "Change":** `https://followup.dr-manoj.in/finance/lab/fix`
+6. **When convenient:** log in as Ranjit, then Sukhveer, in the assistant's browser, for the read-back of their screens.
+7. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC.
+8. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S721 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S725 close
 
-Session 725: the lab PC's small updates (they stopped 9:30 am – 3 pm on 16-Dec with no warning), then the balance line's two figures. Then: the DTH laptop's feed → Dr Bhawna's report texts → kits 10 · 11.
+Session 728: a culture or outside test with no result stays on the list by itself. Then Dr Anju's outsourced tests and the Agilus list in the system (search box, requisition number). Then: the balance line's two figures → the DTH laptop's update → Dr Bhawna's report texts → kits 10 · 11.
+
+## ✅ DONE AT THE S725 CLOSE — 16-Dec-2026 (the NK Pathology project)
+
+- **The day statement** with its cash; staff deposits patient by patient.
+- **Reception's reports:** what is there, what is not yet, the older ones in one list with the place and the day.
+- **FNAC, PAP, biopsy** on Dr Bhawna's desk; Agilus and MDC each by its own road.
+- **Dr Bhawna's pages** read from her login and put right.
+- **The lab PC's update** in 4 seconds; the morning's silence explained.
 
 ## ✅ DONE AT THE S721 CLOSE — 16-Dec-2026 (the NK Pathology project)
 
