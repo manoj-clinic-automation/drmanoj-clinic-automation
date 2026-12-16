@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S713 close** (the Scan App chat), 16-Dec-2026, afternoon — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S723 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S721 close** (the NK Pathology chat, Opus 5.5, full EOS), 16-Dec-2026, afternoon — the NK Pathology sections refreshed here (the screens redrawn, the critical values; 725 = the lab PC's small updates); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S713 close** (the Scan App chat), 16-Dec-2026, afternoon — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S722 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, midday — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S720 close** (the parent, Fable 5.2, EOS-light), 16-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S719 close** (the NK Pathology chat, Opus 5.5, full EOS), 16-Dec-2026, morning — the NK Pathology sections refreshed here (the clean-up done, the lab pages fast; 721 = the Labmate support list); the other projects' sections as their closes left them.
@@ -484,16 +486,24 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S719 close (16-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S721 close (16-Dec, afternoon)
 
 1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Next NK session (721):** the Labmate support list — you will get a ready document to send.
-3. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC.
-4. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
+2. **The list for Labmate's support:** read it, send it — `https://claude.ai/artifact/C9bYhYGwPrsAHv58qo7MbY`
+3. **Two bills, one tap each on "Change":** `https://followup.dr-manoj.in/finance/lab/fix`
+4. **When convenient:** log in as Dr Bhawna in the assistant's browser, then Ranjit and Sukhveer, for the read-back of the new screens.
+5. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC.
+6. **Standing (D713):** the packs page — the 25 card shops; the card and ICICI passwords.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S719 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S721 close
 
-Session 721: the Labmate support list (rates, packages, tests, duplicates) as a Doc. Then: the DTH laptop's feed → Dr Bhawna's report texts → kits 10 · 11.
+Session 725: the lab PC's small updates (they stopped 9:30 am – 3 pm on 16-Dec with no warning), then the balance line's two figures. Then: the DTH laptop's feed → Dr Bhawna's report texts → kits 10 · 11.
+
+## ✅ DONE AT THE S721 CLOSE — 16-Dec-2026 (the NK Pathology project)
+
+- **The lab's screens redrawn** as you approved; alerts that go by themselves; the sugar patients off the morning list.
+- **Critical values** for Dr Bhawna, Ranjit and Sukhveer, with a phone alert; the twelve false ones of 3:00 pm withdrawn and their cause mended.
+- **The list for Labmate's support** written, waiting for you.
 
 ## ✅ DONE AT THE S719 CLOSE — 16-Dec-2026 (the NK Pathology project)
 
@@ -1026,7 +1036,7 @@ Session 721: the Labmate support list (rates, packages, tests, duplicates) as a 
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S722 close (16-Dec, midday)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S723 close (16-Dec, afternoon)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1036,7 +1046,7 @@ https://claude.ai/artifact/EtwtRpK4nAbmY98KB4yijk
 
 **NOW**
 
-**1 · ONE DOUBLE-CLICK — this session's records** and the Call Console kit (nothing follows it today; its one server line is for 17-Dec, the new chat gives it):
+**1 · ONE DOUBLE-CLICK — this session's records** (nothing follows it on the server):
 
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
@@ -1046,11 +1056,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a113 · THE NEXT PARENT CHAT — OPEN IT ON OPUS 5.5.** It installs the staff's Call Console page with you, then corrects the rows on Shivani's home that open the wrong page, then the lab data on it, then Alisha's mock-up.
+**1a116 · ALISHA'S HOME — YOUR WORD TO START.** Open the next parent chat on Opus 5.5 and say it. First a mock-up beside Shivani's; nothing is built before your final.
 
-**1a114 · THE LAB DATA — SHOW ME EACH THING THAT LOOKS WRONG.** One photo, or one line. The card on a home is corrected in the parent chat; anything inside the lab's own pages I pass to the NK Pathology chat. You need not choose.
-
-**1a115 · SHIVANI — SIGNED IN ONCE, when convenient.** So that her pages are read exactly as she sees them.
+**1a117 · DR BHAWNA — TWO CRITICAL VALUES WERE WAITING FOR HER** on 16-Dec, 3:22 pm. Approve, then 'Sure? Approve'.
 
 **1a112 · THE HELP CENTRE — say earlier, later or drop.** It is in the plan as proposed (an outline on 25-Dec, then built home by home).
 
@@ -1381,6 +1389,15 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S723 CLOSE — 16-Dec-2026 (the parent, Opus 5.5)
+
+- **Shivani's home** — corrected and cleared by you; Purchase return has its own count and button.
+- **The staff's Call Console page** — live for Shivani, Alisha and Shavez.
+- **Dr Bhawna's, Ranjit's and Sukhveer's homes** — redrawn; critical values; Dr Bhawna approves in two taps.
+- **X-ray photos** — thirteen moved to their right patients; a photo whose name does not match its ID now waits in Check karein.
+- **The staff home checklist, version 2** — everything learnt, in one place, for Alisha and the homes after her.
+- **Answered by you:** the lab data (closed); 'Purchase return' is the name; Alisha's home later, on your word.
 
 ## ✅ DONE AT THE S722 CLOSE — 16-Dec-2026 (the parent, Opus 5.5)
 
