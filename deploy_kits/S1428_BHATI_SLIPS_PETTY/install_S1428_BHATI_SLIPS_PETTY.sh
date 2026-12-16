@@ -9,7 +9,7 @@ KIT="S1428_BHATI_SLIPS_PETTY"; KDIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="${ROOT:-/root}"; FD="${FD:-$ROOT/finance}"; DB="${DB:-$FD/finance.db}"
 SPY="${SPY:-$ROOT/wa/venv/bin/python3}"; LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; SYSTEMCTL="${SYSTEMCTL:-systemctl}"
 FPORT="${FPORT:-8106}"; FSVC="${FSVC:-clinic-finance}"
-FILES="$FD/physio_book.py:06359876 $FD/petty_book.py:bbbc4d82 $FD/owner_console.py:91522337 $FD/bhawna_home.py:88e758db"
+FILES="$FD/physio_book.py:06359876 $FD/petty_book.py:bbbc4d82 $FD/owner_console.py:91522337 $FD/bhawna_home.py:23114915"
 SCR="$(mktemp -d "${TMPROOT:-/tmp}/s1428_inst.XXXXXX")"; chmod 700 "$SCR"; TOOK_LOCK=0; CHANGED=0; FINISHED=0; T0="$(date +%s)"
 pin() { awk -v f="$(basename "$1")" '$2==f{print $1}' "$KDIR/TO_PINS.md5"; }
 m5() { if [ -f "$1" ]; then md5sum "$1" | awk '{print $1}'; else echo ABSENT; fi; }

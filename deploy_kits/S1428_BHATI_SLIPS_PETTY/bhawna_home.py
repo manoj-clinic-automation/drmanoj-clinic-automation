@@ -20,15 +20,25 @@ WHAT IT IS:
   OFF: the file /root/finance/_off/S1321 -- her home sends her to the old tile home and the bar is not drawn (the portal checks the
   same file). A fault in any part: that part says so on her home; the rest of the finance app is untouched.
 No data written. No patient data here (the lab rows come from NK's route straight to her browser).
+
+S1401_HOME_FRAME (the parent, S722, 16-Dec-2026): /finance/mine is every home's door. Who has one, which module draws it, the bars on the pages they
+open and the foot are the common frame's table (/root/portal/home_frame.py, through home_foot.py); the bar hooks that were written here, in
+staff_home.py and in shavez_home.py are its after() and before(). Without the frame: the old tile home, no bars.
+
+S1409_LAB_HOMES_LOOK (the parent, S723, 16-Dec-2026; NK S721's list, the owner's go on canvas SX6VfhWkgaZDzfodpmxVgF v3, board 3): the lab tile -- darker words on
+stronger colours (no text size changed), patients as rows of one box; with NK's `strip_line` a row is name + tag / Lab No. and date / tests; dates '14 Dec';
+'Agilus' for SRL; NK's `sugar` as two boxes at the foot. Without NK's fields a row says what it said before.
 """
 import datetime as dt
+import importlib
 import os
 import sys
 
+import home_foot
 from flask import Blueprint, Response, jsonify, redirect, request
 
 KIT = "S1321_BHAWNA_HOME"
-VERSION = "S1397"  # + S1397 (Log out at the foot; the Labmate activity tile; her bar on Physiotherapy) + S1379 (her phone-alert bar; a home left open renews itself when the version moves, F-2211)
+VERSION = "S1414"  # S1414 (a critical value: approve in two taps, a corrected value not yet printed) + S1409 (the lab tile's look) + S1397 (Log out at the foot; the Labmate activity tile; her bar on Physiotherapy) + S1379 (her phone-alert bar; a home left open renews itself when the version moves, F-2211)
 # S1358  # + S1358 (an alert's time reads 14-Dec 20:20)
 # S1354  # + S1354 (NK's Alerts block on her lab card) . S1332  # + S1332 (the lab staff homes, through staff_home.py) . S1321 + S1326 (no Check karein bar for her) + S1331 (Sanjeevni's cash card embedded on her home)
 bp = Blueprint("bhawna_home_s1321", __name__)
@@ -37,19 +47,11 @@ _require = None
 _current_user = None
 UNIT = "medical"
 HOME_USERS = {"bhawna": "dr_bhawna", "manoj": "dr_manoj"}      # login -> her/his party on Darpan's handovers (darpan_kal_day.handed_to)
-BAR_USERS = ("bhawna",)
-BAR_PREFIXES = ("/finance/physio", "/finance/petty", "/finance/darpan/kal", "/finance/lab", "/finance/mine/")
-BAR_SKIP = ("/finance/darpan/kal/card",)   # S1331: the cash card is drawn inside a frame on her home -- no bar inside it
 LAB_API = "/finance/lab/api/bhawna_home"
 LAB_DESK = "/finance/lab/desk"
 SCAN_URL = "/scanapp"
-PORTAL = "/portal"
 OLD_HOME = "/portal?tiles=1"
 ATT_DIR = os.environ.get("CONSOLE_ATT_DIR", "/root")
-OFF_FILE = os.environ.get("S1321_OFF", "/root/finance/_off/S1321")
-BAR_ID = "s1321bar"
-CKBAR_API = "/finance/checks/api/bar"
-CKBAR_OFF_USERS = ("bhawna",)                            # S1326: his word 10:07 -- reception's 'Check karein: N' bar is not hers
 
 
 def init(app, db_getter, require_fn, current_user_fn, unit="medical"):
@@ -57,17 +59,15 @@ def init(app, db_getter, require_fn, current_user_fn, unit="medical"):
     global _db, _require, _current_user, UNIT
     _db, _require, _current_user, UNIT = db_getter, require_fn, current_user_fn, unit
     app.register_blueprint(bp)
-    app.after_request(_bar_hook)
-    app.before_request(_ckbar_hook)
-    try:                                                 # S1332: the lab staff homes' Home bar (staff_home.py beside this file)
-        import staff_home                                # noqa: PLC0415
-        staff_home.init(app, _login)
-    except Exception as ex:                              # noqa: BLE001 -- her home and every page as before
-        print("S1332 staff_home NOT mounted: %r" % (ex,), file=sys.stderr)
+    f = home_foot.frame()
+    if f is not None:
+        app.after_request(lambda resp: f.after(resp, request, _login, "finance"))
+        app.before_request(_before)
 
 
-def _off():
-    return os.path.exists(OFF_FILE)
+def _before():
+    a = home_foot.frame().before(request, _login, "finance")
+    return None if a is None else jsonify(**a)
 
 
 def _now():
@@ -141,36 +141,11 @@ def build(con, login, today):
     return out
 
 
-def _s1332():
-    """S1332: staff_home.py, or None when it is missing or faulty (then everything as S1331)."""
-    try:
-        import staff_home                                # noqa: PLC0415
-        return staff_home
-    except Exception:                                    # noqa: BLE001
-        return None
-
-
-def _s1332_who():
-    """(staff_home, login, preview) for a lab staff login, or the owner's ?as=<login> preview; (None, None, False) otherwise."""
-    sh = _s1332()
-    if sh is None:
-        return None, None, False
-    lg = _login()
-    if sh.is_staff(lg):
-        return sh, lg, False
-    a = str(request.args.get("as") or "").strip().lower()
-    if lg == "manoj" and sh.is_staff(a):
-        return sh, a, True
-    return None, None, False
-
-
-def _s1397_foot(lang, preview, old):
-    """S1397: the old tiles and Log out (home_foot.py); a fault: the old tiles alone, as before."""
-    try:
-        import home_foot                                 # noqa: PLC0415
-        return home_foot.foot(lang, preview, old)
-    except Exception:                                    # noqa: BLE001
-        return '<div class=foot><a href="' + old + '">' + ("Saare tiles" if lang == "hi" else "All my tiles") + '</a></div>'
+def _staff():
+    """(the home's module, its login, preview) for a staff login or the owner's ?as=<login>; (None, None, False): not a staff home."""
+    f = home_foot.frame()
+    lg, pv = f.whose(_login(), request.args.get("as")) if f else (None, False)
+    return (importlib.import_module(f.HOMES[lg]["module"]) if lg else None), lg, pv
 
 
 NO_HOME = ("<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>No new home yet</title></head>"
@@ -187,31 +162,41 @@ def _s1397_no_home():
 # ------------------------------------------------------------------ routes
 @bp.route("/finance/mine")
 def home():
-    sh, sl, pv = _s1332_who()                           # S1332: the lab staff homes
-    if sh is not None:
-        try:
-            return sh.old_home() if (sh.off() and not pv) else sh.page(sl, preview=pv)
-        except Exception:                                # noqa: BLE001 -- their tile home, as before
-            return redirect(OLD_HOME)
+    f = home_foot.frame()
+    if f is None:
+        return redirect(OLD_HOME)
+    try:
+        m, sl, pv = _staff()
+        if m is not None:
+            return redirect(OLD_HOME) if (f.off(f.HOMES[sl]["off"]) and not pv) else Response(m.page(sl, preview=pv), mimetype="text/html")
+    except Exception:                                    # noqa: BLE001 -- their tile home, as before
+        return redirect(OLD_HOME)
     nh = _s1397_no_home()
     if nh is not None:
         return nh
-    if _off():
+    if f.off(f.HOMES["bhawna"]["off"]):
         return redirect(OLD_HOME)
     lg, err = _me()
     if err:
         return err
     page = HOME_HTML.replace("__PREVIEW__", "" if lg == "bhawna" else PREVIEW_LINE)
     page = page.replace("__LAB_API__", LAB_API).replace("__LAB_DESK__", LAB_DESK).replace("__SCAN__", SCAN_URL)
-    page = page.replace("__FOOT__", _s1397_foot("en", lg != "bhawna", OLD_HOME)).replace("__VERSION__", VERSION)
+    page = page.replace("__FOOT__", home_foot.foot("en", lg != "bhawna", OLD_HOME, f.HOMES["bhawna"]["help"])).replace("__VERSION__", VERSION)
     return Response(page, mimetype="text/html")
 
 
-@bp.route("/finance/mine/api")
+@bp.route("/finance/mine/api", methods=["GET", "POST"])
 def api():
-    sh, sl, pv = _s1332_who()                           # S1332
-    if sh is not None:
-        return jsonify(sh.build(sl, _now().date()))
+    try:
+        m, sl, _pv = _staff()
+        if request.method == "POST":                     # S1421: 'done' on a line of her own evening list (reception_home.tick); never from a preview
+            if m is None or _pv or not hasattr(m, "tick") or not isinstance(request.get_json(silent=True), dict):
+                return jsonify(ok=False, error="not_this_login"), 403
+            return jsonify(m.tick(sl, request.get_json(silent=True), _now()))
+        if m is not None:
+            return jsonify(m.api(sl, _now().date()))
+    except Exception as ex:                              # noqa: BLE001 -- the page says which part is missing
+        return jsonify(ok=False, error=type(ex).__name__), 503
     lg, err = _me()
     if err:
         return jsonify(ok=False, error="not_this_login"), 403
@@ -247,54 +232,6 @@ def _esc(s):
             .replace('"', "&quot;").replace("'", "&#39;"))
 
 
-# ------------------------------------------------------------------ S1326: no Check karein bar for her
-def _ckbar_hook():
-    """S1326 (the owner, 14-Dec-2026 10:07: the red 'Check karein: 118' bar on her pages should not be there): the bar's own door
-    answers 'no bar' for the login bhawna -- exactly as it already does for the owner (check_screens S1022). Check karein itself, its
-    tile and every other login are untouched. The off file brings the bar back. A fault: the door as before."""
-    try:
-        if request.path != CKBAR_API or _off():
-            return None
-        if _login() in CKBAR_OFF_USERS:
-            return jsonify(ok=True, open=0, bar=False)
-    except Exception:                                    # noqa: BLE001
-        pass
-    return None
-
-
-# ------------------------------------------------------------------ the Portal home bar (her pages only)
-BAR_HTML = ('<div id="' + BAR_ID + '" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#0E6E5C;'
-            'padding:8px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.2);'
-            'font-family:system-ui,-apple-system,sans-serif"><a href="' + PORTAL + '" style="display:inline-flex;align-items:center;'
-            'gap:6px;background:#fff;color:#0E6E5C;font-size:15px;font-weight:800;border-radius:10px;padding:10px 14px;'
-            'min-height:44px;box-sizing:border-box;text-decoration:none">&#8962; Portal home</a></div>'
-            '<div style="height:62px" aria-hidden="true"></div>')
-
-
-def _bar_hook(resp):
-    """Display only: for the login bhawna, a fixed 'Portal home' bar on the HTML pages under BAR_PREFIXES. Anything odd: untouched."""
-    try:
-        if request.method != "GET" or resp.status_code != 200 or not request.path.startswith(BAR_PREFIXES) or request.path.startswith(BAR_SKIP):
-            return resp
-        if resp.mimetype != "text/html" or resp.direct_passthrough or resp.is_streamed or _off():
-            return resp
-        if _login() not in BAR_USERS:
-            return resp
-        html = resp.get_data(as_text=True)
-        if BAR_ID in html or "portal home" in html.lower():
-            return resp                                  # the page already has its own way home (e.g. Sanjeevni's own bar): no second one
-        i = html.lower().find("<body")
-        if i < 0:
-            return resp
-        j = html.find(">", i)
-        if j < 0:
-            return resp
-        resp.set_data(html[:j + 1] + BAR_HTML + html[j + 1:])
-    except Exception:                                    # noqa: BLE001 -- the page exactly as it was
-        pass
-    return resp
-
-
 PREVIEW_LINE = ('<div style="background:#FFF4D6;color:#7A520A;font-size:12px;padding:6px 10px;border-radius:8px;margin-bottom:8px">'
                 'Preview of Dr Bhawna&#39;s home. The Sanjeevni line shows the days handed to you.</div>')
 
@@ -308,39 +245,41 @@ HOME_HTML = r"""<!doctype html><html lang=en><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes>
 <title>Dr Bhawna</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#F4F6F5;font-family:-apple-system,system-ui,Inter,sans-serif;color:#161C1A;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}body{margin:0;background:#E3EBE8;font-family:-apple-system,system-ui,Inter,sans-serif;color:#101C19;-webkit-text-size-adjust:100%}
 main{max-width:480px;margin:0 auto;padding:14px 12px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
 a{text-decoration:none;color:inherit}.hd{display:flex;align-items:baseline;justify-content:space-between;padding:0 2px}
-.hd h1{margin:0;font-size:18px}.mut{font-size:12px;color:#5B6661}
+.hd h1{margin:0;font-size:18px}.mut{font-size:12px;font-weight:600;color:#2C3A36}
 .t{display:flex;flex-direction:column;gap:6px;border-radius:12px;padding:10px 12px;border:1px solid}
-.lab{background:#fff;border-color:#CFE3DD;border-left:6px solid #0E6E5C;gap:8px}
+.lab{background:#fff;border-color:#A9BAB3;border-left:6px solid #0B5F5F;gap:8px}
 .att{background:#EEF4FB;border-color:#CFE0F2;border-left:6px solid #1D5B8C}
 .pet{background:#FBF5E8;border-color:#EEDDB8;border-left:6px solid #A9730E}
 .scn{background:#F3EFFA;border-color:#DED3F0;border-left:6px solid #5B3E96;flex-direction:row;align-items:center;gap:8px}
 .snj{background:#EDF6EE;border-color:#CDE5D0;border-left:6px solid #2E7D3A;flex-direction:row;align-items:center;justify-content:space-between}
 .ttl{font-size:14px;font-weight:800}.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.ps{background:#E3F0FA;color:#1D5B8C;font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;white-space:nowrap}
-.cnt{display:flex;gap:12px;font-size:12px;color:#5B6661;flex-wrap:wrap}.cnt b{font-size:14px}
-.box{border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:6px}.box.u{background:#FBECEA}.box.p{background:#FBF5E8}
+.ps{background:#D5E5F8;color:#17487F;font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.cnt{display:flex;gap:12px;font-size:12px;font-weight:700;color:#101C19;flex-wrap:wrap}.cnt b{font-size:14px}
+.box{border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:6px}.box.u{background:#FBDDD8}.box.p{background:#FFEFCB}
 .cap{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.pt{display:flex;flex-direction:column;gap:1px}.l1,.l2{display:flex;justify-content:space-between;gap:6px}.l1{font-size:13px}.l2{font-size:12px;color:#3B4642}
-.dth{color:#1D5B8C;font-weight:700}.stp{font-size:11px;font-weight:700;border:1px solid;border-radius:4px;padding:0 5px;white-space:nowrap}
-.crit{background:#B23A2E;color:#fff;border-radius:8px;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.crit button{background:#fff;color:#B23A2E;font-size:12px;font-weight:800;border:0;border-radius:6px;padding:8px 10px;min-height:36px}
+.pt{display:flex;flex-direction:column;gap:1px}.l1,.l2{display:flex;justify-content:space-between;gap:6px}.l1{font-size:13px}.l2{font-size:12px;font-weight:600;color:#2C3A36}
+.dth{color:#17487F;font-weight:700}.stp{font-size:11px;font-weight:700;border:1px solid;border-radius:4px;padding:0 5px;white-space:nowrap}
+.crit{background:#9E2318;color:#fff;border-radius:8px;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.crit button{background:#fff;color:#9E2318;font-size:12px;font-weight:800;border:0;border-radius:6px;padding:8px 10px;min-height:36px}
 .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:11px;line-height:1.3}.mini a{border:1px solid;border-radius:8px;padding:4px 6px}
 .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:3px;font-size:13px}.gr div{display:flex;justify-content:space-between}
-.foot{font-size:12px;color:#5B6661;text-align:center;padding-top:4px}.foot a{color:#0E6E5C;font-weight:600}
+#labbody{display:flex;flex-direction:column;gap:8px}.rows{background:#fff;border:1px solid #A9BAB3;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}.rows .pt{padding:7px 10px}.rows .pt+.pt{border-top:1px solid #A9BAB3}.pt b{font-weight:800}.ln2{font-size:12px;font-weight:700;color:#2C3A36}.ln3{font-size:12px;font-weight:600;color:#2C3A36}.tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.sg{flex:1;background:#fff;border:1px solid #7FA5D3;border-radius:10px;padding:7px 10px;display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.3}.sg>b{font-size:24px;line-height:1;font-weight:800;color:#17487F}
+.foot{font-size:12px;font-weight:600;color:#2C3A36;text-align:center;padding-top:4px}.foot a{color:#0E6E5C;font-weight:600}
 </style></head><body><main>
 __PREVIEW__
 <div class=hd><h1>Dr Bhawna</h1><div class=mut id=clock></div></div>
 
 <div class="t lab" id=lab>
- <div class=l1 style="align-items:center"><div><div class=ttl style="font-size:15px;color:#0E6E5C">NK Lab — today</div>
- <div style="font-size:10px;color:#5B6661">time = report promised by · tag = where it is now</div></div><span class=ps id=ps hidden></span></div>
+ <div class=l1 style="align-items:center"><div><div class=ttl style="font-size:15px;color:#0B5F5F">NK Lab — today</div>
+ <div id=lablg style="font-size:10px;font-weight:600;color:#2C3A36">time = report promised by · tag = where it is now</div></div><span class=ps id=ps hidden></span></div>
  <div id=labbody><a href="__LAB_DESK__" class=mut>Lab data coming — open the lab desk →</a></div>
 </div>
 
-<a class="t" href="/finance/lab/activity" id=lact style="background:#fff;border-color:#CFE3DD;border-left:6px solid #0E6E5C;flex-direction:row;align-items:center;justify-content:space-between;min-height:44px"><span class=ttl style="color:#0E6E5C">Labmate activity</span><span class=mut>discounts · bills changed · open →</span></a>
+<a class="t" href="/finance/lab/activity" id=lact style="background:#fff;border-color:#A9BAB3;border-left:6px solid #0B5F5F;flex-direction:row;align-items:center;justify-content:space-between;min-height:44px"><span class=ttl style="color:#0B5F5F">Labmate activity</span><span class=mut>discounts · bills changed · open →</span></a>
 
 <a class="t att" href="/finance/mine/att" id=att><div class=l1 style="align-items:center"><span class=ttl style="color:#1D5B8C">Attendance</span><span class=mut id=attn></span></div>
  <div class=gr id=attg><span class=mut>Reading…</span></div></a>
@@ -375,39 +314,64 @@ function mine(){fetch('/finance/mine/api',{credentials:'same-origin',cache:'no-s
  else g.appendChild(el('span','mut','Today’s punches could not be read just now.'));
  var p=j.petty||{};document.getElementById('pamt').textContent=p.ok?rs(p.hand_p):'—';document.getElementById('pdate').textContent=p.ok?(p.last_date?dm(p.last_date):'no entry yet'):'could not be read';
 }).catch(function(){});}
-function step(r){var t=r.step||'',c='#5B6661',bg='#fff';if(/running/i.test(t)){c='#1D5B8C';bg='#E3F0FA';}else if(/not printed/i.test(t)){c='#B23A2E';}else if(/sent out/i.test(t)){c='#5B3E96';bg='#F3EFFA';}
+/* S1409: a date reads '14 Dec' -- a lab field that begins with one, a date with its time, a '14-Dec'; a range such as 10-12 is never touched */
+var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dd(d,m){return Number(d)+' '+MN[Number(m)-1];}
+function nd(s,field){s=String(s==null?'':s);var D='(0?[1-9]|[12]\\d|3[01])-(0[1-9]|1[0-2])';
+ if(field)s=s.replace(new RegExp('^'+D+'(?=$|[\\s,])'),function(_,d,m){return dd(d,m);});
+ return s.replace(new RegExp('(^|[^\\d-])'+D+'(?=,? \\d\\d:\\d\\d)','g'),function(_,p,d,m){return p+dd(d,m);}).replace(/\b(\d{1,2})-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,function(_,d,m){return Number(d)+' '+m;});}
+function agl(s){return String(s==null?'':s).replace(/\bSRL\b/g,'Agilus');}
+function tag(t,c,bg){var s=el('span','stp',t);s.style.color=c;s.style.background=bg;s.style.borderColor=c;return s;}
+function lateTag(n){n=Number(n);return tag(n>=60?(Math.round(n/60)+' h late'):(n+' min late'),'#FFFFFF','#9E2318');}
+/* name + tag . Lab No. and date, once . tests and the doctor (his 14:08: keep the doctor) */
+function strip(r,stepTag){var a=el('a','pt');var l=el('div','l1'),g=el('span','tags');l.appendChild(el('b',null,r.name||''));
+ if(Number(r.late_min)>0)g.appendChild(lateTag(r.late_min));if(r.dth&&!/DTH/.test(r.strip_line))g.appendChild(tag('DTH','#17487F','#D5E5F8'));if(stepTag)g.appendChild(stepTag);l.appendChild(g);a.appendChild(l);
+ a.appendChild(el('div','ln2',agl(nd(r.strip_line))));var t3=[agl(r.tests),r.doctor||''].filter(Boolean).join(' · ');if(t3)a.appendChild(el('div','ln3',t3));return a;}
+function step(r){var t=agl(r.step),c='#2C3A36',bg='#fff';if(/running/i.test(t)){c='#17487F';bg='#D5E5F8';}else if(/not printed/i.test(t)){c='#9E2318';bg='#FBDDD8';}else if(/sent out/i.test(t)){c='#5B3E96';bg='#F3EFFA';}
  var s=el('span','stp',t);s.style.color=c;s.style.background=bg;s.style.borderColor=c;return s;}
-function prow(r,urgent){var a=el('a','pt');a.href=sh(r.url);var l1=el('div','l1'),n=el('span');n.appendChild(el('b',null,r.name||''));
- n.appendChild(document.createTextNode(' '));var no=el('span',null,'#'+(r.lab_no||''));no.style.color='#5B6661';n.appendChild(no);l1.appendChild(n);
- var tm;if(r.late_min>0){tm=el('span',null,'late '+r.late_min+'m');tm.style.cssText='color:#fff;background:#B23A2E;border-radius:4px;padding:0 4px;font-weight:800;font-size:12px';}
- else{tm=el('span',null,r.due||'');tm.style.cssText='font-weight:'+(urgent?'800':'700')+';color:'+(urgent?'#B23A2E':'#7A520A');}l1.appendChild(tm);a.appendChild(l1);
- var l2=el('div','l2'),w=el('span');w.appendChild(document.createTextNode((r.tests||'')+' · '));if(r.dth){w.appendChild(el('span','dth','DTH'));w.appendChild(document.createTextNode(' · '));}
+function prow(r,urgent){if(r.strip_line){var q=strip(r,r.step?step(r):null);q.href=sh(r.url);return q;}
+ var a=el('a','pt');a.href=sh(r.url);var l1=el('div','l1'),n=el('span');n.appendChild(el('b',null,r.name||''));
+ n.appendChild(document.createTextNode(' '));var no=el('span',null,'#'+(r.lab_no||''));no.style.cssText='color:#2C3A36;font-weight:600';n.appendChild(no);l1.appendChild(n);
+ var tm;if(r.late_min>0){tm=el('span',null,'late '+r.late_min+'m');tm.style.cssText='color:#fff;background:#9E2318;border-radius:4px;padding:0 4px;font-weight:800;font-size:12px';}
+ else{tm=el('span',null,nd(r.due,true));tm.style.cssText='font-weight:'+(urgent?'800':'700')+';color:'+(urgent?'#9E2318':'#6B4200');}l1.appendChild(tm);a.appendChild(l1);
+ var l2=el('div','l2'),w=el('span');w.appendChild(document.createTextNode(agl(r.tests)+' · '));if(r.dth){w.appendChild(el('span','dth','DTH'));w.appendChild(document.createTextNode(' · '));}
  w.appendChild(document.createTextNode(r.doctor||''));l2.appendChild(w);if(r.step)l2.appendChild(step(r));a.appendChild(l2);return a;}
 function lab(){fetch('__LAB_API__',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
  if(!j||!j.ok)return;var b=document.getElementById('labbody');b.textContent='';
+ document.getElementById('lablg').style.display=(j.urgent||[]).concat(j.pending||[]).some(function(r){return r.strip_line;})?'none':'';   /* the two words it explains are gone from the rows */
  var ps=document.getElementById('ps');if(j.ps){ps.textContent='(PS: Lab '+(j.ps.lab||0)+' · DTH '+(j.ps.dth||0)+')';ps.hidden=false;}
- var c=j.counts||{},cn=el('div','cnt');[['samples','#161C1A'],['reported','#0E6E5C'],['pending','#A9730E'],['urgent','#B23A2E']].forEach(function(k){var s=el('span');var v=el('b',null,String(c[k[0]]||0));v.style.color=k[1];s.appendChild(v);s.appendChild(document.createTextNode(' '+k[0]));cn.appendChild(s);});b.appendChild(cn);
+ var c=j.counts||{},cn=el('div','cnt');[['samples','#101C19'],['reported','#1B5E38'],['pending','#6B4200'],['urgent','#9E2318']].forEach(function(k){var s=el('span');var v=el('b',null,String(c[k[0]]||0));v.style.color=k[1];s.appendChild(v);s.appendChild(document.createTextNode(' '+k[0]));cn.appendChild(s);});b.appendChild(cn);
  (j.critical||[]).forEach(function(x){var d=el('div','crit'),t=el('div');t.style.cssText='display:flex;flex-direction:column;gap:1px';t.appendChild(el('span','cap','Critical · call now'));
-  var l=el('span');l.style.fontSize='13px';l.appendChild(el('b',null,(x.test||'')+' '+(x.value||'')));l.appendChild(document.createTextNode(' · '+(x.name||'')+' #'+(x.lab_no||'')+' · '+(x.doctor||'')));t.appendChild(l);d.appendChild(t);
-  var bt=el('button',null,'Called ✓');bt.type='button';bt.onclick=function(){if(!(typeof j.called_url==='string'&&j.called_url.indexOf('/finance/lab/')===0))return;bt.disabled=true;bt.textContent='Saving…';
-   fetch(j.called_url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:x.id})}).then(function(r){return r.ok?r.json():null;}).then(function(k){if(k&&k.ok){d.remove();}else{bt.disabled=false;bt.textContent='Not saved — tap again';}}).catch(function(){bt.disabled=false;bt.textContent='Not saved — tap again';});};
+  var l=el('span');l.style.fontSize='13px';l.appendChild(el('b',null,agl(x.test)+' '+(x.value||'')));l.appendChild(document.createTextNode(' · '));var cn1=el('b',null,x.name||'');cn1.style.fontWeight='800';l.appendChild(cn1);
+  l.appendChild(document.createTextNode((x.strip_line?'':(' #'+(x.lab_no||'')))+' · '+(x.doctor||'')));t.appendChild(l);if(x.strip_line){var cl=el('span',null,nd(x.strip_line));cl.style.cssText='font-size:12px;font-weight:700';t.appendChild(cl);}
+  if(x.corrected!==null&&typeof x.corrected!=='undefined'){var co=el('span',null,'now '+x.corrected+', not printed again yet');co.style.cssText='font-size:12px;font-weight:700';t.appendChild(co);}d.appendChild(t);   /* S1414 */
+  var bt=el('button',null,'Approve'),sure=0,hs;bt.type='button';bt.onclick=function(){if(!(typeof j.called_url==='string'&&j.called_url.indexOf('/finance/lab/')===0))return;   /* S1414: NK's door records her approval */
+   if(!sure){sure=1;bt.textContent='Sure? Approve';hs=setTimeout(function(){sure=0;bt.textContent='Approve';},6000);return;}clearTimeout(hs);bt.disabled=true;bt.textContent='Saving…';
+   fetch(j.called_url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:x.id})}).then(function(r){return r.ok?r.json():null;}).then(function(k){if(k&&k.ok){bt.textContent='Approved ✓';setTimeout(function(){d.remove();},1200);}else{bt.disabled=false;bt.textContent='Not saved — tap again';}}).catch(function(){bt.disabled=false;bt.textContent='Not saved — tap again';});};
   d.appendChild(bt);b.appendChild(d);});
- function dm(v){var m=/^(\d{4})-(\d\d)-(\d\d)(?:[T ](\d\d:\d\d))?/.exec(String(v));return m?m[3]+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+(m[4]?' '+m[4]:''):String(v);} /* S1358 */
+ function dm(v){var m=/^(\d{4})-(\d\d)-(\d\d)(?:[T ](\d\d:\d\d))?/.exec(String(v));return m?dd(m[3],m[2])+(m[4]?', '+m[4]:''):nd(v,true);} /* S1358 */
  /* S1354: NK's alerts (S1348) -- red first, a row with a url opens it, 'Open all' */
- var al=j.alerts||{},ai=(al.items||[]).slice();if(Number(al.n||0)>0&&ai.length){var LV={red:['#B23A2E','#FBECEA'],amber:['#7A520A','#FBF5E8'],blue:['#1D5B8C','#E3F0FA'],green:['#0E6E5C','#E2F0EB']};
-  ai.sort(function(x,y){return (x.level==='red'?0:1)-(y.level==='red'?0:1);});var rc=Number(al.red_n||0)>0?'#B23A2E':'#7A520A';
-  var ab=el('div','box');ab.style.cssText='border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:6px;background:'+(Number(al.red_n||0)>0?'#FBECEA':'#FBF5E8');
-  var ac=el('div','cap','Alerts · '+Number(al.n)+(Number(al.red_n||0)?(' · '+Number(al.red_n)+' red'):''));ac.style.color=rc;ab.appendChild(ac);
-  ai.slice(0,5).forEach(function(x){var t=LV[x.level]||LV.amber,a=el(x.url?'a':'div');if(x.url)a.href=sh(x.url);a.style.cssText='display:flex;flex-direction:column;gap:1px;border-left:4px solid '+t[0]+';background:#fff;border-radius:6px;padding:5px 8px';
-   var l1=el('div');l1.style.cssText='display:flex;justify-content:space-between;gap:6px;font-size:13px';var tt=el('b',null,x.title||'');tt.style.color=t[0];l1.appendChild(tt);if(x.at){var w=el('span',null,dm(x.at));w.style.cssText='font-size:11px;color:#5B6661;white-space:nowrap';l1.appendChild(w);}a.appendChild(l1);
-   if(x.text){var tx=el('span',null,x.text);tx.style.cssText='font-size:12px;color:#3B4642';a.appendChild(tx);}ab.appendChild(a);});
+ var al=j.alerts||{},ai=(al.items||[]).slice();if(Number(al.n||0)>0&&ai.length){var LV={red:['#9E2318','#FBDDD8'],amber:['#6B4200','#FFEFCB'],blue:['#17487F','#D5E5F8'],green:['#1B5E38','#D9EFE2']};
+  ai.sort(function(x,y){return (x.level==='red'?0:1)-(y.level==='red'?0:1);});var rc=Number(al.red_n||0)>0?'#9E2318':'#6B4200';
+  var ab=el('div','box');ab.style.cssText='border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:6px;background:'+(Number(al.red_n||0)>0?'#FBDDD8':'#FFEFCB');
+  var ac=el('div','cap','Alerts · '+Number(al.n)+(Number(al.red_n||0)?(' · '+Number(al.red_n)+' red'):''));ac.style.color=rc;ab.appendChild(ac);var aw=el('div','rows');ab.appendChild(aw);
+  ai.slice(0,5).forEach(function(x){var t=LV[x.level]||LV.amber;
+   if(x.name&&x.strip_line){var sp=strip({name:x.name,strip_line:x.strip_line,tests:x.tests||''},tag(agl(nd(x.tag||x.title)),t[0],t[1]));if(x.url)sp.href=sh(x.url);sp.style.borderLeft='4px solid '+t[0];aw.appendChild(sp);return;}   /* S1409: an alert NK sends as a patient */
+   var a=el(x.url?'a':'div','pt');if(x.url)a.href=sh(x.url);a.style.borderLeft='4px solid '+t[0];
+   var l1=el('div');l1.style.cssText='display:flex;justify-content:space-between;gap:6px;font-size:13px';var tt=el('b',null,agl(nd(x.title)));tt.style.color=t[0];l1.appendChild(tt);if(x.at){var w=el('span',null,dm(x.at));w.style.cssText='font-size:11px;font-weight:600;color:#2C3A36;white-space:nowrap';l1.appendChild(w);}a.appendChild(l1);
+   if(x.text){var tx=el('span',null,agl(nd(x.text)));tx.style.cssText='font-size:12px;font-weight:600;color:#2C3A36';a.appendChild(tx);}aw.appendChild(a);});
   var oa=el('a',null,'Open all alerts →');oa.href=sh(al.url||'/finance/lab/alerts');oa.style.cssText='font-size:12px;font-weight:700;color:'+rc;ab.appendChild(oa);b.appendChild(ab);}
  var m=el('div','mini');function mi(href,col,big,txt,sub){var a=el('a');a.href=sh(href);a.style.borderColor=col;var v=el('b',null,big);v.style.cssText='font-size:14px;color:'+col;a.appendChild(v);a.appendChild(document.createTextNode(' '+txt));if(sub){a.appendChild(el('br'));var s=el('span',null,sub);s.style.color=col;a.appendChild(s);}m.appendChild(a);}
- mi(j.to_sign_url,'#0E6E5C',String(j.to_sign||0),'to sign');var ag=j.agilus||{};mi(ag.url,'#5B3E96',String(ag.n||0),'at Agilus',ag.n?('oldest '+(ag.oldest_days||0)+' days'):'');
- var mo=j.money||{};mi(mo.url,'#2E7D3A',rs(mo.total_p),'yesterday',mo.matches===true?'matches bills ✓':(mo.matches===false?'does not match':''));b.appendChild(m);
- function sec(cls,cap,col,list,more,urgent){if(!list||!list.length)return;var bx=el('div','box '+cls);var cp=el('div','cap',cap);cp.style.color=col;bx.appendChild(cp);list.forEach(function(r){bx.appendChild(prow(r,urgent));});
+ mi(j.to_sign_url,'#0B5F5F',String(j.to_sign||0),'to sign');var ag=j.agilus||{};mi(ag.url,'#5B3E96',String(ag.n||0),'at Agilus',ag.n?('oldest '+(ag.oldest_days||0)+' days'):'');
+ var mo=j.money||{};mi(mo.url,'#1B5E38',rs(mo.total_p),'yesterday',mo.matches===true?'matches bills ✓':(mo.matches===false?'does not match':''));b.appendChild(m);
+ function sec(cls,cap,col,list,more,urgent){if(!list||!list.length)return;var bx=el('div','box '+cls);var cp=el('div','cap',cap);cp.style.color=col;bx.appendChild(cp);var rw=el('div','rows');list.forEach(function(r){rw.appendChild(prow(r,urgent));});bx.appendChild(rw);
   if(more){var mm=el('a',null,'+ '+more+' more · open lab desk →');mm.href='__LAB_DESK__';mm.style.cssText='font-size:12px;font-weight:600;color:'+col;bx.appendChild(mm);}b.appendChild(bx);}
- sec('u','Urgent · '+(j.urgent||[]).length,'#B23A2E',j.urgent,0,true);sec('p','Pending today · '+((j.pending||[]).length+(j.pending_more||0)),'#A9730E',j.pending,j.pending_more||0,false);
+ sec('u','Urgent · '+(j.urgent||[]).length,'#9E2318',j.urgent,0,true);sec('p','Pending today · '+((j.pending||[]).length+(j.pending_more||0)),'#6B4200',j.pending,j.pending_more||0,false);
+ /* S1409: NK's sugar counts, at the foot */
+ var sg=j.sugar||{},sv=[['Today so far',sg.today],['Yesterday',sg.yesterday]].filter(function(x){return x[1]&&typeof x[1]==='object';});
+ if(sv.length){var sh1=el('div',null,'Sugar tests');sh1.style.cssText='font-size:14px;font-weight:800;color:#17487F;margin:8px 0 4px';b.appendChild(sh1);var sr=el('div');sr.id='sugar';sr.style.cssText='display:flex;gap:8px';
+  sv.forEach(function(x){var l=Number(x[1].lab||0),d=Number(x[1].dth||0),c=el('div','sg'),t=el('div');c.appendChild(el('b',null,String(l+d)));var n=el('div',null,x[0]);n.style.fontWeight='800';t.appendChild(n);
+   var m=el('div',null,'Lab '+l+' · DTH '+d);m.style.cssText='font-weight:700;color:#2C3A36';t.appendChild(m);c.appendChild(t);sr.appendChild(c);});b.appendChild(sr);}
 }).catch(function(){});}
 /* S1331: Sanjeevni's cash card -- its height from its own message; if it does not load, the old link instead */
 (function(){var f=document.getElementById('cashf'),o=document.getElementById('snjold');if(!f)return;
