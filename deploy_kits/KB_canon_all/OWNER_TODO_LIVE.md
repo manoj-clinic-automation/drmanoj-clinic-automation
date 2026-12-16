@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S722 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, midday — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S713 close** (the Scan App chat), 16-Dec-2026, afternoon — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S722 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, midday — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S720 close** (the parent, Fable 5.2, EOS-light), 16-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S719 close** (the NK Pathology chat, Opus 5.5, full EOS), 16-Dec-2026, morning — the NK Pathology sections refreshed here (the clean-up done, the lab pages fast; 721 = the Labmate support list); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S717 close** (the parent, Opus 5.5, full EOS), 15-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -656,22 +657,28 @@ Session 721: the Labmate support list (rates, packages, tests, duplicates) as a 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S711 close (15-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S713 close (16-Dec, afternoon)
 
+- **The arms licence** — renewal due 26-12-2026.
 - **Set your defaults per procedure, once** — 0 of 32 set; one cast first, then 'Copy from another procedure'. `https://followup.dr-manoj.in/scanapp/procroom/defaults`
-- **The X-ray envelope kit (S1364) did not install** — its one line again (in the next chat); then say 'switch on' for automatic X-ray film orders.
-- **Awdhesh's number** on the X-ray Contacts list — your yes (the one ending 9278 in your contacts).
-- **Sukhveer: a fresh count of both X-ray envelope sizes** — the last count looks swapped (F-2195).
+- **Out of stock in the Procedure room** — Gauze than, Betadine lotion, Betadine scrub, Savlon: order, or correct the count. `https://followup.dr-manoj.in/scanapp/procroom`
+- **BioMérieux's tax invoice** for the Mini VIDAS AMC (Rs 33,099, paid) — scan it under NK Pathology and tell me, so it is not counted twice.
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager · the packs page: the 25 card shops; the card and ICICI passwords (carried).
 
-*Detail: `S711_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_713.md` (S1364 install; the stationery page — Issue on top, sections folded).*
+*Detail: `S713_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_724.md` (the review of the Scan App, on Fable).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S711 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S713 close
 
-- **713 (reserved)** — S1364 installed and read on the page; your switch for automatic X-ray film orders.
-- **The stationery page (your 15:58):** the Issue button on top of the page; 'This month's issues' and every section folded, opened by a tap — a mock-up first.
-- The 16-Dec bundle's pins (stationery · procroom · xray_order · xray_film; portal_bar · reader_watch).
-- F-2106 · F-1956 · F-2011.
+- **724 (reserved)** — the review of the whole Scan App (c1, Fable, reading only); then the clean-up installs from 28-Dec (c2, Opus).
+- The AMC form finds a machine whose name the paper writes as one word (F-2237).
+- The 'Add a paper' page fits a phone without a sideways scroll.
+- The 17-Dec bundle's pins (procroom · asset_machine · rm). F-2106 · F-1956 · F-2011.
+
+## ✅ DONE AT THE S713 CLOSE — 16-Dec-2026 (the Scan App project)
+
+- **Stationery as one page**, for you and Shavez; **automatic X-ray film orders ON**; an envelope lot is 500.
+- **Yuvika's handwritten challans** reach the Procedure room by themselves; **your tiles** are back on that page.
+- **A machine's AMC is filed from its bill**; the Mini VIDAS AMC filed till 14-12-2027; your console's next upkeep and next renewal.
 
 ## ✅ DONE AT THE S711 CLOSE — 15-Dec-2026 (the Scan App project)
 
