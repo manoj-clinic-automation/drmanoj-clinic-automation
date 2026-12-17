@@ -1,3 +1,5 @@
+# WITHDRAWN at the S730 close, 17-Dec-2026 (F-2280): never installed; its installer now installs nothing. The test master is built anew (D1502).
+
 # S1432_LAB_TEST_MASTER (NK Pathology, session 730, 17-Dec-2026)
 His 'yes' 01:08 on the drawing (canvas 5f4e36d2, boards PackRates and PackRatesPhone), and: every test of the rates page and of his Excel lists in it.
 - NEW /root/finance/lab_master.py: 'Tests and packages' at /finance/lab/rates and /finance/lab/packages. Rates, samples and report times of every test;
