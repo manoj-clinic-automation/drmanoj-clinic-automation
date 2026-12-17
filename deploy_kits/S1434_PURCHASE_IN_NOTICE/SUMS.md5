@@ -1,0 +1,10 @@
+a0b26152d0083417e3ccf1fbf2c4b4c9  ./FROM_PINS.md5
+532b3de153b57cddb1ff3e3533aec703  ./KIT_ID.txt
+797aed5ed5168db6084c7064be40eca6  ./README.md
+30d785bf3ebdadb18784ad44729abe8a  ./TO_PINS.md5
+1471df552741896fe639ffe8c3b353e6  ./install_S1434_PURCHASE_IN_NOTICE.sh
+c8fcfbaf9ccea3086bb9a060f5e69244  ./mutate_s1434.py
+bcc12df6e1854045164fee9e2641d52a  ./to/marg_hand_change.py
+fa111d6196954d1da51d7960a1618c68  ./to/owner_notice.py
+b776bfc7a1874db03120487fea137f14  ./undo_s1434.sh
+8b38a195e21fcb31a78b9749c234fe6e  ./walk_s1434.py

@@ -1,0 +1,14 @@
+1831898a360c580c8bdbfa02657e321c  ./FROM_PINS.md5
+ab48674c99b335935f8b5b55b7617127  ./KIT_ID.txt
+d55b3ff16ff665f1edb52c011ef69708  ./README.md
+49b8cd0beb8ba3b856151062d8d98354  ./TO_PINS.md5
+8cd51daa28c404e6039e93d65db30e60  ./install_S1435_PUBLISH_FROM_TERMIUS.sh
+e84618f416abae136e381959e71cb7a2  ./mutate_s1435.py
+4c931f8c757d7954db6a76a488445ce6  ./pc/REMOVE_PHONE_PUBLISH.bat
+05a442f4b1b956415aa5386ae36806a5  ./pc/SETUP_AND_PUBLISH.bat
+f5b2cde4240cf6064d869d2c124773f7  ./pc/publish_agent.py
+c7fe9daac98d38596ccd075f7277b690  ./pc/register_publish_agent.ps1
+1296f1be72ea755d776571f4754854c0  ./to/marg_door.py
+5897da481c4a3c6fe16a5b62c01aa22d  ./undo_s1435.sh
+bb793117d86a1ccbdebba534a457d248  ./vps/publish
+0807d5ccfc2af68d2b8744a206c7c9b1  ./walk_s1435.py

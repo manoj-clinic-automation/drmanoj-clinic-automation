@@ -1,0 +1,82 @@
+#!/bin/bash
+# =============================================================================
+#  publish -- S1435 (17-Dec-2026). The owner's publish, typed on the server from his phone.
+#    publish            his PC runs PUBLISH_ALL.bat; this waits, and checks GitHub itself
+#    publish S1434      the same, and then the install of that kit (the number or the whole name); no install unless the publish is checked
+#    publish last       what the last one said
+#  It keeps running if the phone loses the line:  publish last  shows the rest.  Its output is also in /root/deploy/publish.log
+# =============================================================================
+set -u
+D="${S1435_DIR:-/root/deploy/publish_ask}"; REPO="${S1435_REPO:-/root/deploy/repo}"; LOGF="${S1435_LOG:-/root/deploy/publish.log}"
+KTMP="${S1435_KTMP:-/tmp}"; ILOG="${S1435_ILOG:-/root/deploy}"; PY="${APY:-/usr/bin/python3}"
+WAIT_PC="${S1435_WAIT_PC:-120}"; WAIT_END="${S1435_WAIT_END:-690}"; STEP="${S1435_STEP:-2}"
+say() { echo "$@"; }
+now() { TZ=Asia/Kolkata date '+%H:%M:%S'; }
+jget() { "$PY" -c "import json,sys
+try: v=json.load(open(sys.argv[1],encoding='utf-8')).get(sys.argv[2],'')
+except Exception: v=''
+print('yes' if v is True else 'no' if v is False else v)" "$1" "$2" 2>/dev/null; }
+
+if [ "${1:-}" = last ]; then [ -s "$LOGF" ] && cat "$LOGF" || echo "No publish has been asked from here yet."; exit 0; fi
+KIT="${1:-}"
+if [ $# -gt 1 ] || { [ -n "$KIT" ] && ! [[ "$KIT" =~ ^S[0-9]{3,5}(_[A-Z0-9_]+)?$ ]]; }; then
+  echo "Type:  publish      or   publish S1434      or   publish last"; exit 2; fi
+
+if [ "${S1435_INNER:-}" != 1 ]; then                       # the outer half: start the real one detached, show its words, hand back its ending
+  mkdir -p "$D" && chmod 700 "$D" || { echo "!! cannot make $D"; exit 1; }
+  exec 9>"$D/.lock"; flock -n 9 || { echo "A publish is already going on. See it with:  publish last"; exit 1; }
+  : > "$LOGF"; rm -f "$D/exit"
+  S1435_INNER=1 setsid nohup bash "$0" "$@" >> "$LOGF" 2>&1 < /dev/null &
+  P=$!; exec 9>&-
+  tail -n +1 -s 0.5 -f --pid=$P "$LOGF"
+  exit "$(cat "$D/exit" 2>/dev/null || echo 1)"
+fi
+
+end() { echo "$1" > "$D/exit"; rm -f "$D/ask.json"; exit "$1"; }
+trap 'echo 1 > "$D/exit"; rm -f "$D/ask.json"; exit 1' INT TERM
+rm -f "$D/ask.json" "$D/claimed.json" "$D/done.json"
+ID="$(tr -dc 'a-f0-9' < /dev/urandom | head -c 24)"
+"$PY" -c "import json,os,sys,time
+p=sys.argv[1]+'/ask.json'; json.dump({'id':sys.argv[2],'at':time.time()},open(p+'.t','w')); os.replace(p+'.t',p)" "$D" "$ID" || { say "!! could not ask"; end 1; }
+say "[$(now)] Asking your PC to publish ..."
+T=$SECONDS
+while [ "$(jget "$D/claimed.json" id)" != "$ID" ]; do
+  if [ $((SECONDS - T)) -ge "$WAIT_PC" ]; then
+    if mv "$D/ask.json" "$D/given_up.json" 2>/dev/null; then
+      say "!! Your PC did not answer in $((WAIT_PC / 60)) minutes. It may be off, asleep, logged out or offline."
+      say "   NOTHING was published$( [ -n "$KIT" ] && echo ' or installed' ). The double-click on the PC works as before."; end 1; fi
+  fi
+  sleep "$STEP"
+done
+say "[$(now)] The PC is publishing ..."
+T=$SECONDS
+while [ "$(jget "$D/done.json" id)" != "$ID" ]; do
+  [ $((SECONDS - T)) -ge "$WAIT_END" ] && { say "!! The PC started the publish but has not said how it ended. NOT checked$( [ -n "$KIT" ] && echo ', nothing installed' ). Send this screen to Claude."; end 1; }
+  sleep "$STEP"
+done
+if [ "$(jget "$D/done.json" ok)" != yes ]; then
+  say "!! NOT PUBLISHED$( [ -n "$KIT" ] && echo ', nothing installed' ). What the PC said:"; say "------------------------------------------------------------"
+  jget "$D/done.json" text | tail -25 | cut -c1-200
+  say "------------------------------------------------------------"; say "Send this screen to Claude."; end 1
+fi
+HEAD="$(jget "$D/done.json" head)"
+cd "$REPO" || { say "!! $REPO is not there"; end 1; }
+OKP=0; for i in 1 2 3 4 5 6; do                            # GitHub is believed, not the PC's note
+  if git pull --ff-only -q > "$D/pull.txt" 2>&1 && [[ "$HEAD" =~ ^[0-9a-f]{7,40}$ ]] && git merge-base --is-ancestor "$HEAD" HEAD 2>/dev/null; then OKP=1; break; fi
+  sleep "$STEP"; done
+[ "$OKP" = 1 ] || { say "!! The PC says it published ${HEAD:-?}, but the server could not see it on GitHub. Nothing installed."; tail -3 "$D/pull.txt" | cut -c1-200; say "Send this screen to Claude."; end 1; }
+say "[$(now)] PUBLISHED AND VERIFIED (${HEAD:0:10})"
+[ -n "$KIT" ] || end 0
+
+shopt -s nullglob
+M=(); for k in "$REPO/deploy_kits/$KIT" "$REPO/deploy_kits/${KIT}"_*; do [ -d "$k" ] && M+=("$k"); done
+if [ ${#M[@]} -ne 1 ]; then say "!! Published, but $( [ ${#M[@]} = 0 ] && echo "there is no kit $KIT" || echo "more than one kit is called $KIT" ). Nothing installed."
+  for k in "${M[@]}"; do say "     publish $(basename "$k")"; done; end 1; fi
+K="$(basename "${M[0]}")"; I=("${M[0]}"/install_*.sh)
+[ ${#I[@]} -eq 1 ] || { say "!! Published, but $K has ${#I[@]} installers. Nothing installed. Ask Claude for its line."; end 1; }
+W="$KTMP/kit_${K}"; rm -rf "${W:?}"; \cp -rp "${M[0]}" "$W" || { say "!! could not copy $K"; end 1; }
+say "[$(now)] Installing $K ..."; say ""
+bash "$W/$(basename "${I[0]}")" 2>&1 | tee "$ILOG/${K%%_*}_install.log"; R=${PIPESTATUS[0]}
+rm -rf "${W:?}"; say ""
+[ "$R" = 0 ] && say "[$(now)] DONE: $K" || say "!! $K did not install (code $R). Send this screen to Claude."
+end "$R"
