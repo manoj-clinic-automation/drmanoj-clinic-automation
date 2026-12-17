@@ -1,0 +1,12 @@
+64f8ab337db886af938d787c0179fa68  ./FROM_PINS.md5
+62c0844e2ddbbc4bcd3195fc375e26eb  ./KIT_ID.txt
+d2eb19ec49b62055d6da5970bd92127e  ./README.md
+96518e2b0dbf33ce668efff353629c82  ./TO_PINS.md5
+8a2738dd71eb95f25b31097dd46e7495  ./install_S1436_BILL_LINES.sh
+12f0973fafa06b862dbaecae7e701c6d  ./mutate_s1436.py
+41ffab1092bd6cba71fec1a958145dc8  ./to/amir_day.py
+1f4c0fa99ca095a2e451ed36ef1ff96f  ./to/amir_visit.py
+0d7051515dcb9259d3adbbe74b507fc1  ./to/bill_lines.py
+f1a8742a08ea135d3906375940041d87  ./to/provisional_s781.py
+7f08a99ac1c2d373274d8b649b87f376  ./undo_s1436.sh
+205c182cf1c3beb49287d83a7c74099a  ./walk_s1436.py
