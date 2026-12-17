@@ -7,7 +7,7 @@ e84618f416abae136e381959e71cb7a2  ./mutate_s1435.py
 4c931f8c757d7954db6a76a488445ce6  ./pc/REMOVE_PHONE_PUBLISH.bat
 05a442f4b1b956415aa5386ae36806a5  ./pc/SETUP_AND_PUBLISH.bat
 f5b2cde4240cf6064d869d2c124773f7  ./pc/publish_agent.py
-c7fe9daac98d38596ccd075f7277b690  ./pc/register_publish_agent.ps1
+8f80dcaa9c402ccb9932dac4d4d60984  ./pc/register_publish_agent.ps1
 1296f1be72ea755d776571f4754854c0  ./to/marg_door.py
 5897da481c4a3c6fe16a5b62c01aa22d  ./undo_s1435.sh
 bb793117d86a1ccbdebba534a457d248  ./vps/publish
