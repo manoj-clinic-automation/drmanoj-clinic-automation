@@ -1,0 +1,10 @@
+2d7cad3a478f8572fa7d919c6fae0442  ./FROM_PINS.md5
+545d81633fa2d9ef816304371a3feea4  ./KIT_ID.txt
+2c903b168b2791cd9e11cc957c670240  ./README.md
+0ce20a6b6f659d56a6146d1def55e5ef  ./TO_PINS.md5
+974e0150f9f44d86a895b8594a982b68  ./install_S1437_CONSOLE_SANJ_BARS.sh
+04e175e9cc263ceb18162c61a5fc4aba  ./mutate_s1437.py
+0aa0bc093a8dc16682db0c46401c42cc  ./to/owner_console.html
+f38008e3f717d5d42c3cf3aa9a5acf3e  ./to/owner_console.py
+ed5bb0c2ea71b297c6b9ea66b2aa176d  ./undo_s1437.sh
+f70c3bcaa69c29736357b24d44712a2b  ./walk_s1437.py
