@@ -1,0 +1,12 @@
+8f2c507119e6ecb39ce95f38a0308406  ./FROM_PINS.md5
+a10f521656dd6911132cf41752a78496  ./KIT_ID.txt
+107241db5a6d30c337947e09301e0a0a  ./README.md
+26dcc23568b573ed1daec9ffdfa77b86  ./TO_PINS.md5
+27ce6d0b6b8e0cb858ccd008bafe9c61  ./install_S1439_FREE_GOODS_READ.sh
+8d63633e78831991de136192a280902d  ./mutate_s1439.py
+6c979c0d6faa27eae0cecedaeacd3992  ./to/assetapp/claude_free_pass.py
+7cb4ede62be1aa487c1ece16dca86796  ./to/assetapp/claude_reader.py
+dc9b548604752a1492bd24ae6ecb6870  ./to/finance/bill_lines.py
+5641f4c632e15a6fa94f7dca988d27bc  ./to/finance/provisional_s781.py
+e3a78bc27e490c01e2ebb0897f4ba978  ./undo_s1439.sh
+2d0b4366dcba714cf67fd677762024ad  ./walk_s1439.py
