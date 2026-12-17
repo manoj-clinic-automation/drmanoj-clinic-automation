@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""live_look.py <folder with the new lab_*.py> <the live finance folder> <the live lab folder> <scratch folder>
+S1408's live-shape gate: a COPY of the live lab.db (and of the DTH laptop's) is made in the scratch folder, and every lab
+page is opened on that copy, as each login, with the new files. The live databases are only read (mode=ro); no phone is
+rung (the pushes go to a file in the scratch folder). Prints counts and seconds only -- never a name or a number."""
+import json
+import os
+import re
+import shutil
+import sqlite3
+import sys
+import time
+
+NEW, FIN, LAB, TMP = (os.path.abspath(x) for x in sys.argv[1:5])
+os.makedirs(os.path.join(TMP, "dth"), exist_ok=True)
+for p in ("lab.db", "dth/lab.db"):
+    if os.path.isfile(os.path.join(LAB, p)):
+        a = sqlite3.connect("file:%s?mode=ro" % os.path.join(LAB, p), uri=True, timeout=30)
+        b = sqlite3.connect(os.path.join(TMP, p))
+        a.backup(b)
+        a.close()
+        b.close()
+for p in ("lab_heartbeat.json", "lab_heartbeat_dth.json"):
+    if os.path.isfile(os.path.join(LAB, p)):
+        shutil.copy(os.path.join(LAB, p), TMP)
+FDB = os.environ.get("FIN_DB", os.path.join(FIN, "finance.db"))
+STUB = os.path.join(TMP, "pushes.jsonl")
+os.environ.update(LAB_HOME=TMP, LAB_DB=os.path.join(TMP, "lab.db"), LAB_DTH_DB=os.path.join(TMP, "dth", "lab.db"), FIN_DB=FDB,
+                  LAB_BEAT=os.path.join(TMP, "lab_heartbeat.json"), LAB_BEAT_DTH=os.path.join(TMP, "lab_heartbeat_dth.json"),
+                  LAB_MASTERS_SRC=os.environ.get("LAB_MASTERS_SRC", os.path.join(LAB, "masters", "masters_sources.json")), LAB_PUSH_STUB=STUB)
+sys.path.insert(0, FIN)
+sys.path.insert(0, NEW)
+f = sqlite3.connect("file:%s?mode=ro" % FDB, uri=True, timeout=10, check_same_thread=False)
+WHO = {"user": ""}
+fa = type(sys)("finance_app")
+fa.current_user = lambda: {"user": WHO["user"]} if WHO["user"] else {}
+sys.modules["finance_app"] = fa
+from flask import Flask                                                   # noqa: E402
+
+import lab_door                                                           # noqa: E402
+import lab_journey as J                                                   # noqa: E402
+import lab_alerts as AL                                                   # noqa: E402
+import lab_critical as CR                                                 # noqa: E402
+
+app = Flask("live_look")
+lab_door.init(app, lambda: f)
+cl = app.test_client()
+bad, slow, seen = [], [], {}
+bad += ["%s not mounted" % k for k in vars(lab_door) if k.endswith("_FAILED") and vars(lab_door)[k]]
+c = J.con()
+had = c.execute("SELECT COUNT(*) FROM lab_alert WHERE seen_at IS NULL").fetchone()[0] if J.has(c, "lab_alert") else 0
+c.close()
+c = J.con()
+was = c.execute("SELECT id, code FROM lab_critical WHERE approved_at IS NULL AND closed_at IS NULL").fetchall() if J.has(c, "lab_critical") else []
+left = CR.open_list(c, force=True)
+nm = J.test_master(c)[0]
+ids = set(x["row"] for x in left)
+
+
+def tally(xs):
+    d = {}
+    for x in xs:
+        d[x] = d.get(x, 0) + 1
+    return ", ".join("%s %d" % z for z in sorted(d.items())) or "none"
+
+
+crit_said = "critical open %d -> %d; withdrawn: %s; left: %s" % (len(was), len(left), tally(
+    nm.get(k) or k for i, k in was if i not in ids), tally(x["test"] for x in left))
+blank = c.execute("SELECT COUNT(*) FROM lm_results WHERE unit IS NULL").fetchone()[0]
+c.close()
+import datetime as _dt                                                     # noqa: E402
+YDAY = (_dt.date.fromisoformat(J.today()) - _dt.timedelta(days=1)).isoformat()
+c = J.con()                                                                # S1433: the bills of 70 days with no test line, as they read now
+named, bare = [], 0
+for k in range(0, 71):
+    for b in [b for bl in J.day_bills(c, (_dt.date.fromisoformat(J.today()) - _dt.timedelta(days=k)).isoformat()).values() for b in bl]:
+        src, ref = b["key"].split("|", 1)
+        if c.execute("SELECT 1 FROM bill_tests WHERE source=? AND refno=? AND code NOT LIKE 'G99%' LIMIT 1", (src, ref)).fetchone():
+            continue
+        x = [t[1] for t in J.tests_of(c, src, ref)]
+        named += [" + ".join(x)] if x else []
+        bare += 0 if x else 1
+c.close()
+log_said = "BILLS WITH NO TEST LINE, 70 days: named %d (%s), still without a name %d; " % (len(named), tally(named), bare)
+T0 = time.time()
+said = J.tick()
+tick_s = time.time() - T0
+for u, p in (("sukhveer", "subah"), ("ranjit", "subah"), ("sukhveer", "subah?batch=ipd"), ("sukhveer", "subah?batch=receipt"),
+             ("ranjit", "pending"), ("ranjit", "pending?tab=rep"), ("ranjit", "subah/discharge"), ("bhawna", "desk"),
+             ("bhawna", "desk/ps"), ("bhawna", "alerts"), ("manoj", "alerts"), ("bhawna", "balances"), ("bhawna", "payments"),
+             ("bhawna", "api/bhawna_home"), ("ranjit", "api/staff_home"), ("shivani", "r"), ("shivani", "r?k=dth"),
+             ("shivani", "r/reports"), ("shivani", "r?din=kal"), ("shivani", "statement"), ("bhawna", "statement?d=" + YDAY), ("shivani", "api/reception_card"), ("vikky", "c?t=h"), ("ranjit", "c?t=h"), ("shivani", "r/books"), ("shivani", "r/balance"), ("shivani", "r/estimate"),
+             ("manoj", "backlog"), ("manoj", "check"), ("manoj", "activity"), ("manoj", "activity/table"), ("manoj", "masters"),
+             ("manoj", "fix"), ("shivani", "test?b=r"), ("vikky", "test?b=c"), ("ranjit", "test?b=l"), ("manoj", "masters?tab=rates&show=differs"), ("manoj", "rates"), ("manoj", "packages"), ("manoj", "packages?v=more")):
+    WHO["user"] = u
+    t = time.time()
+    r = cl.get("/finance/lab/" + p)
+    t = time.time() - t
+    h = r.get_data(as_text=True)
+    seen[(u, p)] = h
+    slow.append((t, p))
+    if r.status_code != 200 or "Traceback" in h:
+        bad.append("%s as %s: %s" % (p, u, r.status_code))
+text = lambda h: re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", h))      # noqa: E731
+m = [x for x in re.findall(r"Lab No\. (\d+)", text(seen[("sukhveer", "subah")] + seen[("sukhveer", "subah?batch=ipd")])) if int(x) >= 7000]
+if m:
+    bad.append("%d sugar patients still on the morning list" % len(m))
+if "चालू नहीं" in seen[("ranjit", "pending")]:
+    bad.append("pending closed to ranjit")
+home = json.loads(seen[("bhawna", "api/bhawna_home")])
+staff = json.loads(seen[("ranjit", "api/staff_home")])
+if len(home.get("critical") or []) != len(staff.get("critical") or []) or any("strip_line" not in r for r in home["pending_all"]):
+    bad.append("the two homes do not carry the same critical values, or a row has no strip line")
+c = J.con()
+now = c.execute("SELECT COUNT(*) FROM lab_alert WHERE seen_at IS NULL").fetchone()[0]
+c.close()
+WHO["user"] = ""
+AL.tick()
+rang = sum(1 for _x in open(STUB, encoding="utf-8")) if os.path.isfile(STUB) else 0
+slow.sort(reverse=True)
+
+
+def stmt(h):
+    g = dict(re.findall(r"id='(cash|upi|all)'>([\d,.]+)<", h))
+    if "CHECK" not in h and len(g) < 3:
+        bad.append("the statement has no totals")
+    return "cash %s UPI %s to check %d not in Labmate %d" % (g.get("cash"), g.get("upi"), h.count(">CHECK<"), h.count("NOT IN LABMATE YET<"))
+
+
+card = json.loads(seen[("shivani", "api/reception_card")])
+shown = len(re.findall(r"class='kr'", (seen[("shivani", "r")].split("id='pichhle'", 1) + [""])[1].split("<section><h2>")[0]))
+if shown != card["earlier_open"]:
+    bad.append("earlier reports: the page shows %d, the card says %s" % (shown, card["earlier_open"]))
+new_said = "EARLIER REPORTS with us %d (ready %d today included); STATEMENT today %s; yesterday %s" % (
+    card["earlier_open"], card["reports_waiting"], stmt(seen[("shivani", "statement")]), stmt(seen[("bhawna", "statement?d=" + YDAY)]))
+s = home.get("sugar") or {}
+if slow[0][0] > 20:
+    bad.append("slow: %s %.0f s" % (slow[0][1], slow[0][0]))
+import lab_finder as FI                                                    # noqa: E402 -- S1427
+import lab_masters_page as MP                                              # noqa: E402
+met = {}
+c = J.con()
+for k, n in c.execute("SELECT code, COUNT(*) FROM bill_tests WHERE asof IS NOT NULL GROUP BY code"):
+    r_ = FI.row_of(nm.get(k)) if k in nm and (not k.startswith("G00") or "CULTURE" in (nm.get(k) or "").upper()) else None
+    if r_:
+        met.setdefault(r_["w"], []).append("%s %d" % (nm[k], n))
+m5 = MP.model5(c)
+if seen[("shivani", "test?b=r")].count("class='fr'") != len(FI.ROWS) or "/finance/lab/test?b=r" not in seen[("shivani", "r")] or \
+        "/finance/lab/test?b=l" not in seen[("ranjit", "pending")] or "/finance/lab/test?b=c" not in seen[("vikky", "c?t=h")]:
+    bad.append("the search page or the line to it")
+find_said = "THE LIST MEETS IN LABMATE: %s; RATES left %d, differ %d (card %s; list %s), to verify %d; Dr Bhawna's pending %d, Agilus %s, labs on the form %s; " % (
+    "; ".join("%s: %s" % (w, ", ".join(sorted(x))) for w, x in sorted(met.items())), m5["tiles"]["left"], m5["tiles"]["differ"],
+    ", ".join("%s %g/%g" % (r["lm_name"], r["lm"] or 0, r["card"]) for r in m5["rows"] + m5["profs"] if r["state"] == "waiting" and r["code5"] in FI.CARD and r.get("card")),
+    ", ".join("%s %g/%g" % (r["lm_name"], r["lm"] or 0, r["card"]) for r in m5["rows"] + m5["profs"] if r["state"] == "waiting" and r.get("card_from")),
+    len(m5["b3"]), home["counts"]["pending"], (home.get("agilus") or {}).get("n"), "/".join(J.out_labs()))
+print("LOOK %s; " % ("ok" if not bad else "BAD " + " | ".join(bad)[:300]) + log_said + find_said + new_said + "; %d pages open, the slowest %s %.1f s, the tick %.1f s; alerts open %d -> %d; %s; phones that "
+      "would ring now %d; result lines with no unit %d; sugar today %s" % (len(slow), slow[0][1], slow[0][0],
+                                              tick_s, had, now, crit_said, rang, blank, json.dumps(s.get("today"))))
