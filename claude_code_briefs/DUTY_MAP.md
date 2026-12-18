@@ -159,7 +159,7 @@ Meri attendance, Scan Purchase.
 | Each morning: Morning match first pass `[alisha.match_first_pass]` | a clinic day since 13-Sep with no `clinic_money_day` (maker_done / closed) | Morning match → /finance/clinic/match — yesterday only | JSON |
 | Explain each open match flag `[alisha.match_flags]` | `clinic_money_flag.owner=0, status='open'` | Morning match → the day's card | JSON |
 | Staff Register: enter each day (maker) | staff_register.db `day_review` missing / draft (none today) | Staff Register (tile shows "to enter") | none |
-| Check karein: blood test with no report once late `[alisha.check_blood]` | `blood_order` (from 19-Sep, the last 30 days, late by S1023's rule) with no `lab_report` within 14 days and no live `record_check` answer | Check karein → /finance/checks "Blood test likha tha, report nahi aayi" | JSON |
+| Check karein: blood test with no report once late `[alisha.check_blood]` | `blood_order` (from 19-Sep, the last 30 days, late by S1023's rule) with no `lab_report` within 30 days and no live `record_check` answer | Check karein → /finance/checks "Blood test likha tha, report nahi aayi" | JSON |
 | Check karein: X-ray file with no clinic ID `[alisha.check_xray_files]` | `xray_filing.state='check'` not answered `not_xray` / `id_fixed` | Check karein "X-ray file ka clinic ID nahi mila" | JSON |
 | Check karein: reports patients sent on WhatsApp | `record_wa` not yet saved / answered (none open) | Check karein | none |
 | Report baaki: put each X-ray photo in the folder by the 3 pm upload -- a morning X-ray the same day, an evening one from 08:00 the next day (S834, S1422) `[alisha.xray_photo]` | X-ray slip of the last 7 days, DUE (Docterz's shift; no line yet: the slip's own time), not filed by the one rule (`xray_match.py`, read from `xray_day_state`; S1025), not answered 'not done' or 'Sirf X-ray' (S1053) | Report baaki → /finance/slips/pending?t=xray "photo baaki" | JSON |
@@ -221,7 +221,7 @@ Home: **Report baaki** (blood tab), Forms & Downloads, Meri attendance, Scan Pur
 
 | Duty | Due when (system state) | Door on his home (tile → page) | Owner's line if missed |
 |---|---|---|---|
-| Get the lab to mail each blood report, tap "Mail kar diya" `[sukhveer.blood_mail]` | `blood_order` (last 30 days, before today; one the lab missed 14) with no `lab_report` within 14 days, not "not tested", not put off | Report baaki → /finance/slips/pending "der ho gayi" | JSON |
+| Get the lab to mail each blood report, tap "Mail kar diya" `[sukhveer.blood_mail]` | `blood_order` (last 30 days, before today; one the lab missed 14) with no `lab_report` within 30 days, not "not tested", not put off | Report baaki → /finance/slips/pending "der ho gayi" | JSON |
 
 ## The owner (login `manoj`)
 
@@ -318,3 +318,5 @@ Two rules, written into CLAUDE.md by S444 for every later kit:
 **16-Dec-2026 · kit S1413_RETURNS_NOT_BILLS (Sanjeevni S718; his word 14:23):** `[reception.bill_scan]` never counts a purchase return (a minus amount in Marg): the fallback SQL leaves it out of the order half, the bill half and `since`, as her own list now does. The return's paper is the dealer's credit note, on its own row and page "Dealer ka credit note" (/finance/porders/s454/credit) -- a wait, no duty. No duty added or moved. `DUTY_MAP.json` is v37.
 
 **16-Dec-2026 · kit S1422_XRAY_EVENING_DUE (the parent, S726 — map v37 → v38):** `[alisha.xray_photo]` takes an evening X-ray as due from 08:00 the next day (it was 15:00), so last evening's X-rays stand on the morning list of the one who files them (Shivani); the day's morning X-rays stay due at 15:00. Report baaki (`slip_log.py`) the same.
+
+**18-Dec-2026 · kit S1462_REPORT_RIGHT_PATIENT (the parent, S735; map v38 → v39):** `[alisha.check_blood]` and `[sukhveer.blood_mail]` take a lab report up to 30 days after the test (it was 14): a late report clears its line for as long as the line is on the list, as Report baaki and Check karein now do. No duty added or moved.
