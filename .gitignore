@@ -421,3 +421,6 @@ _scratch/
 # S1464 (NK Pathology S734): the same two lists as S1461's, for its walks' made-up database. Exact paths.
 !deploy_kits/S1464_LAB_FIND_ANYTHING/made/masters_sources.json
 !deploy_kits/S1464_LAB_FIND_ANYTHING/made/lm_rows.json
+# S1466 (NK Pathology S734): the same two lists as S1464's, for its walks' made-up database. Exact paths.
+!deploy_kits/S1466_LAB_URINE_RM/made/masters_sources.json
+!deploy_kits/S1466_LAB_URINE_RM/made/lm_rows.json
