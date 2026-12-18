@@ -403,3 +403,6 @@ _scratch/
 # S1452 (NK Pathology S734): the same two lists as S1446's (no patient, no number, no secret; in SUMS.md5), for its walks' made-up database. Exact paths.
 !deploy_kits/S1452_LAB_STAFF_TOOLS/made/masters_sources.json
 !deploy_kits/S1452_LAB_STAFF_TOOLS/made/lm_rows.json
+# S1454 (NK Pathology S734): the same two lists as S1452's, for its walks' made-up database. Exact paths.
+!deploy_kits/S1454_LAB_HOME_CHARGE/made/masters_sources.json
+!deploy_kits/S1454_LAB_HOME_CHARGE/made/lm_rows.json
