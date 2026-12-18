@@ -307,8 +307,10 @@ a_, b_, m_ = LT.rate_rows(M_, True)
 printed = [x for s_ in (a_, b_, m_) for _h, xs in s_ for x in xs]
 o_, n_ = LT._est_model(c)[0], LT.est_model(c)[0]
 c.close()
-if [(x["c"], x["r"], x["n"]) for x in o_] != [(x["c"], x["r"], x["n"]) for x in n_]:
-    bad.append("the Estimate's rates are not as before")
+NEW_ = {"G03": "Urine R/M", "G03S01": "Urine R/M", "G04": "Stool R/M", "G04S01": "Stool R/M"}      # S1466: these names change, no rate does
+dif_ = [(x["c"], x["n"], x["r"], y["c"], y["n"], y["r"]) for x, y in zip(o_, n_) if (x["c"], x["r"], NEW_.get(x["c"], x["n"])) != (y["c"], y["r"], y["n"])]
+if len(o_) != len(n_) or dif_:
+    bad.append("the Estimate is not as before: %d items, now %d; %s" % (len(o_), len(n_), dif_[:3]))
 by_ = dict((x["name"], x) for x in M_["tests"])
 lay_ = [t for _h, its in LT.L1 + LT.L2 for it in its for t in it[1][:1]]
 if [t for t in lay_ if not t.startswith("PKG:") and t not in by_] or len(printed) < 80:

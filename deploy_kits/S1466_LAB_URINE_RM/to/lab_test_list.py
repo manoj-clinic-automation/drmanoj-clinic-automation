@@ -192,7 +192,6 @@ LIST = (
     ("Gram stain", CU, "smear", "lm:G17S02T01|lm:G20S01T04|gram s staining", "", None, ("Other", "", "Room", 0), N, "", None, 1),
     ("AFB stain", CU, "zn tb", "afb stain", "", None, ("Other", "", "Room", 0), N, "", None, 1),
     ("Sputum for AFB", CU, "tb", "lm:G12S02T07|lm:G12S05T01", "", None, ("Other", "", "Room", 0), N, "", None, 1),
-    ("Sputum microscopic examination", CU, "", "lm:G12S02T08", "", None, ("Other", "", "Room", 0), N, "", None, 0),
     ("Sputum for Gram stain", CU, "", "lm:G12S05T02", "", None, ("Other", "", "Room", 0), N, "", None, 1),
     ("KLB stain (fungal scraping)", CU, "koh", "klb stain fungal scraping", "", None, ("Other", "", "Room", 0), N, "", None, 0),
     ("Vaginal smear, direct and Gram stain", CU, "", "lm:G05S01T44", "", None, ("Other", "", "Room", 0), N, "", None, 0),
