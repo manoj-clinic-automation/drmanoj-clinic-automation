@@ -1,0 +1,9 @@
+85d2447f8a19f3b82c1900772639a233  KIT_ID.txt
+88a87503c8b31d98cba13ba30de26b5f  README.md
+a494a9c1d6a4317dd8e581f4799cae89  TO_PINS.md5
+b87d4ca2b672c8be5f7b91aebe3d61e2  install_S1447_CALL_RULES.sh
+8ff89e607403eb24088a31bb27cf81da  call_facts.py
+d308dcb350db686e9c22430a4d875781  call_rules.py
+3ddfe6544b31c515dd2d4fc7f8522138  call_verdict.py
+84c4452d7bbc8202d853c328d548a24b  calls_console.py
+bab7a22719988faf55ca91bd753a978d  walk_s1447.py

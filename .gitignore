@@ -397,3 +397,6 @@ _scratch/
 # S1445 (NK Pathology S732): the walk's made-up database is built from these two -- the same frozen rate lists as S1201, and Labmate's test names and charges (no patient, no number, no secret; in SUMS.md5). Exact paths.
 !deploy_kits/S1445_LAB_TESTS_PACKAGES/made/masters_sources.json
 !deploy_kits/S1445_LAB_TESTS_PACKAGES/made/lm_rows.json
+# S1446 (NK Pathology S732): the same two lists as S1445's (no patient, no number, no secret; in SUMS.md5), for its walks' made-up database. Exact paths.
+!deploy_kits/S1446_BHAWNA_CHANGES_PRICES_DTH/made/masters_sources.json
+!deploy_kits/S1446_BHAWNA_CHANGES_PRICES_DTH/made/lm_rows.json
