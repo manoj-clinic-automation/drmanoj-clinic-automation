@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S731 close** (the NK Pathology chat, Opus 5.5, EOS-light), 17-Dec-2026, night — the NK Pathology sections refreshed here (nine modules; Dr Bhawna's drawn, FINAL; 732 = their build); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S729 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S731 close** (the NK Pathology chat, Opus 5.5, EOS-light), 17-Dec-2026, night — the NK Pathology sections refreshed here (nine modules; Dr Bhawna's drawn, FINAL; 732 = their build); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S730 close** (the NK Pathology chat, Opus 5.5, full EOS), 17-Dec-2026, evening — the NK Pathology sections refreshed here (the tests of every bill, Prolactin; 731 = the list of modules, Dr Bhawna's portal); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S728 close** (the NK Pathology chat, Opus 5.5, full EOS), 16-Dec-2026, night — the NK Pathology sections refreshed here (the test search, the rates, the packages; 730 = the second list for Labmate); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S727 close** (the parent, Opus 5.5, full EOS), 16-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -1073,7 +1074,7 @@ Session 732: Dr Bhawna's modules as drawn, in three parts — her home, samples,
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S727 close (16-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S729 close (18-Dec, morning)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1093,7 +1094,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a120 · THE NEXT CLINIC SESSION (729) — OPEN IT ON FABLE.** The whole call list, with your rules for a finished call. A mock-up first.
+**1a120 · THE NEXT CLINIC SESSION (733) — OPEN A NEW CHAT, ON OPUS, AND TYPE start.** First the whole call list with your rules for a finished call (a mock-up first); then the salary Month-end flow.
+
+**1a123 · TELL SHAVEZ ONCE.** A slip written to the wrong patient: 'Theek karein' on that slip; never a second slip.
 
 **1a121 · TELL BHATI THREE THINGS.** (1) 8-Dec: one home patient is entered twice, ₹500 and ₹300; he removes the wrong one: Home visit → that patient → Hisaab → 'Galat entry hatao'. (2) A missed petty entry: the same button, then the day in 'Kis din?'. (3) An old wrong petty entry: 'Galat hai'; it comes to your petty book page.
 
@@ -1257,7 +1260,7 @@ https://followup.dr-manoj.in/finance/packs
 
 **1a70 · THE PACKS PAGE AND THE AFTERNOON CHECK — LIVE, NOTHING TO DO.** Installed by you 20:50 (05-Dec) to 06:33 (06-Dec): the afternoon Docterz export is checked too ('Dopahar:'); on the packs page 'Not needed' beside an unplaced file, a send tick on every item (bank and card statements on by default), the tables with pending lines first, the statements on their own cadence every month, and every clinic group's scanned bills with a send tick.
 
-**1a69 · THE SALARY FLOW — PLAN FINAL, WAITS YOUR WORD.** The screens you passed (`https://claude.ai/artifact/SDmhNsALoB5cUoPhjLsF6K`): the ledger close inside the Month-end flow, two taps, the close report in plain words, the lock desk's stop on a salary below zero (carry · forgive fines · forgive an amount), two totals, the new-advance warning. Say when to build.
+**1a69 · THE SALARY MONTH-END FLOW — ON THE PLAN, LIVE BEFORE THE MONTH END (your word 18-Dec).** The screens you passed on 2-Dec (`https://claude.ai/artifact/SDmhNsALoB5cUoPhjLsF6K`): the ledger close inside the Month-end flow, two taps, the close report in plain words, the lock desk's stop on a salary below zero (carry · forgive fines · forgive an amount), two totals, the new-advance warning. Target 28-Dec, so December is closed on it.
 
 **1a68 · 27-NOV RS 600 — RECEPTION'S.** Docterz shows Rs 600 more consultation cash than the register; UPI matches the bank; no cash count that day. Either a patient did not pay or the register was written short — only reception can say.
 
@@ -1432,6 +1435,14 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S729 CLOSE — 18-Dec-2026 (the parent, Opus 5.5)
+
+- **A wrong slip** — 'Correct' on every saved slip, with Undo; the desk names a slip that is another patient's.
+- **16-Dec's X-ray slips 1737 and 1739** — put right; the day matches Docterz.
+- **15-Dec's Docterz statement** — the new slip book no longer shows as skipped numbers.
+- **"Has it corrected the issues?" (the call lists)** — answered: in part; the rest is the next session's first work.
+- **Answered by you:** Opus for the call list; the attendance and salary build before the month end.
 
 ## ✅ DONE AT THE S727 CLOSE — 16-Dec-2026 (the parent, Opus 5.5)
 
