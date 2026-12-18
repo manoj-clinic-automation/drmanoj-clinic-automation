@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S735 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S734 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S735 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S733 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S732 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S729 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -496,22 +497,33 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S732 close (18-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S734 close (18-Dec, evening)
 
 1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **27 tests without a rate** — tap "Show them", accept or change, Save: `https://followup.dr-manoj.in/finance/lab/tests`
-3. **Your real figures for salaries and internet** — `https://followup.dr-manoj.in/finance/lab/tests/expenses`
-4. **Next session:** a fresh NK Pathology chat, say "start": the staff's price tools, then WhatsApp from the lab phone.
-5. **Send the rates list to the Labmate team**, if not yet sent — `https://claude.ai/artifact/WS92QEjCLsYCMJX3KnmoiW`
-6. **Someone at DTH** to open Google Drive on the DTH laptop.
-7. **Two bills, one tap each:** `https://followup.dr-manoj.in/finance/lab/b/corrections`
-8. **When convenient:** log in as Ranjit, then Sukhveer, in the assistant's browser, for the read-back of their screens.
-9. **The website's logins** from the vendor, to keep with you (never in chat).
-10. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC.
+2. **Labmate's support:** send the Excel file and the message — `https://followup.dr-manoj.in/finance/lab/tools/labmate`
+3. **The lab phone:** mark it and send one test message — `https://followup.dr-manoj.in/finance/lab/tools/send`
+4. **The address and hours patients receive** — `https://followup.dr-manoj.in/finance/lab/tools/sent`
+5. **"MACROSCOPIC":** give it a name — `https://followup.dr-manoj.in/finance/lab/tests/names`
+6. **Your answer:** add the old tests inside five packages (A 1, PP1, PP2, A-1+, Screen 1) to Labmate's list?
+7. **Dr Bhawna** to read the three preparation notes before patients get them.
+8. **Tests without a rate** — `https://followup.dr-manoj.in/finance/lab/tests`
+9. **Your real figures for salaries and internet** — `https://followup.dr-manoj.in/finance/lab/tests/expenses`
+10. **Someone at DTH** to open Google Drive on the DTH laptop.
+11. **When convenient:** log in as Ranjit, then Sukhveer, in the assistant's browser, for the read-back of their screens.
+12. **The website's logins** from the vendor, to keep with you (never in chat).
+13. **When kit 10 comes:** where Labmate writes its PDF export on the lab PC.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S732 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S734 close
 
-Session 734: the A4 rate lists, the home collection charge and area, the "Why NK" card; then WhatsApp from the lab phone (the staff press Send) — as modules you can give to any staff, first Shivani, Alisha and Shavez. After them: the patients' page with QR → your own five → reception's enquiry page → the DTH laptop's update → Dr Bhawna's report texts → kits 10 · 11.
+Session 737: what real use shows first; then the patients' page with QR (drawn first) → Dr Bhawna's report texts (drawn first) → a tap for PSDTH used → the DTH laptop's update → reports and reminders on WhatsApp (kits 10 · 11).
+
+## ✅ DONE AT THE S734 CLOSE — 18-Dec-2026 (the NK Pathology project)
+
+- **The staff's tools** as modules you give and take; **WhatsApp** from the lab phone; **reception's Enquiry**; **your own NK page**.
+- **Cards:** paid or balance, one name for each test, and your own page to edit the names.
+- **Wrong test booked:** set right on our page, by you or Dr Bhawna.
+- **The list for Labmate's support**, with its Excel file and message.
+- **The test search** with every test; the Estimate's search on top.
 
 ## ✅ DONE AT THE S732 CLOSE — 18-Dec-2026 (the NK Pathology project)
 

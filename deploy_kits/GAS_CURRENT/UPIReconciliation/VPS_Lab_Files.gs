@@ -30,6 +30,9 @@
  *  when it is certain (the one open blood test of that name) or when reception has picked the patient on Report baaki,
  *  and the PDF is then filed exactly like the others. Until then the e-mail is simply asked about again next run.
  *
+ *  S1468 (S735, 18-Dec-2026): a report answered after this script stopped looking for it (4 days) is named by the server by
+ *  its mail id (the lab-noid door, 'late') and its PDF is filed like the others, ten a run. _fileLate below; nothing else changed.
+ *
  *  ONE TIME:  add this as a new file in the project, Save, choose  setupLabFiles  in the function box
  *  and press Run. It makes the folders, shares them with the server, installs the 15-minute trigger,
  *  files every report since 17-Sep, and prints a short check including this Drive's free space.
@@ -80,6 +83,7 @@ function setupLabFiles() {
 
 function fileLabReports() {
   _fileLab(REC_SEARCH);
+  try { _fileLate(); } catch (e) { Logger.log('Late reports step: ' + e); }
   try { _fileWa(); } catch (e) { Logger.log('WhatsApp step: ' + e); }
   try { _fileUploads(); } catch (e) { Logger.log('Papers step: ' + e); }
   try { _fileXray(); } catch (e) { Logger.log('X-ray step: ' + e); }
@@ -257,6 +261,43 @@ function _fileLab(query) {
   if (r.getResponseCode() !== 200) { Logger.log('server said ' + r.getResponseCode() + ' - will retry next run'); return; }
   keys.forEach(function (k) { props.setProperty(k, '1'); });
   Logger.log('filed ' + keys.length + ' report e-mail(s), ' + batch.length + ' line(s)');
+}
+
+/* S1468: the reports answered late -- the server gives the mail's id and the patient; filed as _fileLab files them. */
+function _fileLate() {
+  var props = PropertiesService.getScriptProperties();
+  var tok = props.getProperty('FINANCE_VPS_TOKEN');
+  if (!tok) return;
+  var q = UrlFetchApp.fetch(REC_NOID_URL, { method: 'post', contentType: 'application/json', payload: JSON.stringify({ reports: [], late: 1 }),
+                                            headers: { 'X-Finance-Cron': tok }, muteHttpExceptions: true });
+  if (q.getResponseCode() !== 200) return;
+  var late = JSON.parse(q.getContentText() || '{}').late || [], batch = [], keys = [];
+  for (var i = 0; i < late.length && i < 10; i++) {
+    var cid = String(late[i].clinic_id || ''), m = null;
+    if (!/^[0-9A-Za-z\-\/]{1,12}$/.test(cid)) continue;
+    try { m = GmailApp.getMessageById(String(late[i].msg_id)); } catch (e) { m = null; }
+    if (!m || m.getFrom().indexOf('nkpathology@gmail.com') < 0) continue;
+    var d = m.getDate(), at = Utilities.formatDate(d, REC_TZ, 'yyyy-MM-dd HH:mm:ss');
+    var base = Utilities.formatDate(d, REC_TZ, 'yyyy-MM-dd') + ' · ' + cid + ' · ' + _nameOf(m.getSubject()) + ' · Blood report';
+    var pdfs = m.getAttachments().filter(function (a) {
+      return (a.getContentType() || '').indexOf('pdf') >= 0 || /\.pdf$/i.test(a.getName() || '');
+    });
+    if (!pdfs.length) batch.push({ msg_id: m.getId(), clinic_id: cid, received_at: at, drive_id: '', file_name: '' });
+    for (var a = 0; a < pdfs.length; a++) {
+      var blob = pdfs[a].copyBlob();
+      var hex = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, blob.getBytes())
+        .map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+      var fid = props.getProperty('lab_md5_' + hex), name = base + (pdfs.length > 1 ? ' ' + (a + 1) : '') + '.pdf';
+      if (!fid) { fid = _dayFolder(d).createFile(blob.setName(name)).getId(); props.setProperty('lab_md5_' + hex, fid); }
+      batch.push({ msg_id: m.getId(), clinic_id: cid, received_at: at, drive_id: fid, file_name: name, mime: 'application/pdf', bytes: blob.getBytes().length });
+    }
+    keys.push('lab_filed_' + m.getId());
+  }
+  if (!batch.length) return;
+  var r = _call('lab-file', 'post', { files: batch });
+  if (r.getResponseCode() !== 200) { Logger.log('late reports: server said ' + r.getResponseCode() + ' - will retry next run'); return; }
+  keys.forEach(function (k) { props.setProperty(k, '1'); });
+  Logger.log('late reports: filed ' + keys.length);
 }
 
 /* S391: the clinic ID for a report e-mailed without one -- '' while the server is not certain (asked again next run). */
