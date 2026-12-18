@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S732 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S733 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S732 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S729 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S731 close** (the NK Pathology chat, Opus 5.5, EOS-light), 17-Dec-2026, night — the NK Pathology sections refreshed here (nine modules; Dr Bhawna's drawn, FINAL; 732 = their build); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S730 close** (the NK Pathology chat, Opus 5.5, full EOS), 17-Dec-2026, evening — the NK Pathology sections refreshed here (the tests of every bill, Prolactin; 731 = the list of modules, Dr Bhawna's portal); the other projects' sections as their closes left them.
@@ -1083,7 +1084,7 @@ Session 734: the A4 rate lists, the home collection charge and area, the "Why NK
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S729 close (18-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S733 close (18-Dec, afternoon)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1103,7 +1104,13 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a120 · THE NEXT CLINIC SESSION (733) — OPEN A NEW CHAT, ON OPUS, AND TYPE start.** First the whole call list with your rules for a finished call (a mock-up first); then the salary Month-end flow.
+**1a120 · THE NEXT CLINIC SESSION (735) — OPEN A NEW CHAT, ON OPUS, AND TYPE start.** First your four things of 18-Dec: blood reports, genset diesel, scooty and bike, the scooty's petrol alert. Then the salary Month-end flow, when you say 'start salary'.
+
+**1a124 · TODAY, 18-DEC — ASK THE LAB TO MAIL THE 4-DEC BLOOD REPORT AGAIN, WITH THE RIGHT CLINIC ID.** After tonight it no longer clears by itself. The 12-Dec one the same way, by 26-Dec.
+
+**1a125 · THE BUILT-IN BROWSER IS SIGNED IN AS SHIVANI.** Sign back in as yourself.
+
+**1a126 · THE CALL LIST AND SHAVEZ'S RED BAR — LIVE, NOTHING TO DO.** Problems, cost, distance and bad language go to him by themselves; you hear when it is given and when it is settled.
 
 **1a123 · TELL SHAVEZ ONCE.** A slip written to the wrong patient: 'Theek karein' on that slip; never a second slip.
 
@@ -1444,6 +1451,15 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S733 CLOSE — 18-Dec-2026 (the parent, Opus 5.5)
+
+- **The whole call list** — from the server, by your rules; the 198 hidden patients are on it.
+- **'Needs you' in your command console** — with the names.
+- **The hand-over to Shavez** — the red bar, the recording before the call, the result by itself, alerts to both.
+- **A procedure row says its diagnosis.**
+- **Every install is handed both ways** — Termius and the PC.
+- **Answered by you:** no reason picker.
 
 ## ✅ DONE AT THE S729 CLOSE — 18-Dec-2026 (the parent, Opus 5.5)
 
