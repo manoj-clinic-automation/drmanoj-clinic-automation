@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S733 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S735 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S733 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S732 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S729 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S731 close** (the NK Pathology chat, Opus 5.5, EOS-light), 17-Dec-2026, night — the NK Pathology sections refreshed here (nine modules; Dr Bhawna's drawn, FINAL; 732 = their build); the other projects' sections as their closes left them.
@@ -1084,7 +1085,7 @@ Session 734: the A4 rate lists, the home collection charge and area, the "Why NK
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S733 close (18-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S735 close (18-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1104,11 +1105,13 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a120 · THE NEXT CLINIC SESSION (735) — OPEN A NEW CHAT, ON OPUS, AND TYPE start.** First your four things of 18-Dec: blood reports, genset diesel, scooty and bike, the scooty's petrol alert. Then the salary Month-end flow, when you say 'start salary'.
+**1a120 · THE NEXT CLINIC SESSION (736) — OPEN A NEW CHAT, ON OPUS, AND TYPE start.** First the clinic Gmail script, so that an old blood report answered now also gets its PDF. Then the salary Month-end flow, when you say 'start salary'.
 
-**1a124 · TODAY, 18-DEC — ASK THE LAB TO MAIL THE 4-DEC BLOOD REPORT AGAIN, WITH THE RIGHT CLINIC ID.** After tonight it no longer clears by itself. The 12-Dec one the same way, by 26-Dec.
+**1a127 · 8 REPORTS UNDER 'WHOSE REPORT IS IT?' — ONE TAP EACH, BY ANYONE.** You, reception or the lab: `https://followup.dr-manoj.in/finance/slips/deskplace?desk=pending`
 
-**1a125 · THE BUILT-IN BROWSER IS SIGNED IN AS SHIVANI.** Sign back in as yourself.
+**1a128 · THE SCOOTY HAS ₹200 TWICE ON 7-DEC.** If it was one fill, void one: `https://followup.dr-manoj.in/scanapp/rm/vehicles/scooty`
+
+**1a129 · TELL RECEPTION ONCE.** The slip desk's clinic-ID box comes filled with the next new ID: for an old patient they type over it before Enter. One F5 on their PC.
 
 **1a126 · THE CALL LIST AND SHAVEZ'S RED BAR — LIVE, NOTHING TO DO.** Problems, cost, distance and bad language go to him by themselves; you hear when it is given and when it is settled.
 
@@ -1451,6 +1454,15 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S735 CLOSE — 18-Dec-2026 (the parent, Opus 5.5)
+
+- **The slip desk on one screen,** with your charge list on it.
+- **Reports pending** — a tab of the desk, in English.
+- **Blood reports on the right patient,** by the system or by one tap; no question about walk-ins.
+- **Scooty, bike and genset lines;** the petrol and diesel alerts.
+- **The call list** in the nightly backup.
+- **The 4-Dec blood report** had come already; it is with the right patient.
 
 ## ✅ DONE AT THE S733 CLOSE — 18-Dec-2026 (the parent, Opus 5.5)
 
