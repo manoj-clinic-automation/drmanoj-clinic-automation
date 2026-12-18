@@ -352,7 +352,7 @@ for i_, (cd, nm, ch) in enumerate((("G06S02T27", "FREE THYROXINE ( FT4 )", 440),
         L.execute("INSERT INTO lm_master VALUES ('TEST',?,?)", (5000 + i_, J9(cd, nm, ch)))
 L.execute("INSERT INTO lm_master VALUES ('subgroup',5100,?)", (json.dumps({"Group": "G17", "Tgrpcod": "S01", "Desc": "MACROSCOPIC", "Charge": "350"}),))
 B["ft4"] = bill(0, "11:21", 42, "MADE UP KIRTI", ("G06S02T04",), net=440)                       # billed: so it stands in the rates page's own rows too
-B["imr"] = bill(5, "10:15", 43, "MADE UP IMRAN", net=3500, bal=3500)
+B["imr"] = bill(5, "10:15", 43, "MADE UP ASLAM", net=3500, bal=3500)
 B["hold"] = bill(0, "11:30", 44, "MADE UP HOLD", net=600, bal=600, req="8244")
 B["twice"] = bill(3, "11:31", 45, "MADE UP TWICE", net=900, bal=900)
 B["csf"] = bill(0, "11:20", 41, "MADE UP NIRMALA", ("G17", "G17S01"), net=350)
@@ -390,7 +390,7 @@ def cards(u="manoj"):
     return out, [text(x) for x in re.findall(r"<h2[^>]*>(.*?)</h2>", h)], h
 
 
-NM = "Made Up Imran"
+NM = "Made Up Aslam"
 
 
 def w1():
@@ -405,7 +405,7 @@ def w1():
     return (len(a) == 1 and ha[0] == "Looks entered twice · 1" and "₹3,500 bill ₹3,400 paid ₹100 still due" in a[NM] and a[NM].count("Take out ") >= 2 and "from the patient" in a[NM] and "from Alisha" in a[NM] and "Write off" not in a[NM]
             and ok1 == 200 and "Looks" not in hb[0] and "₹1,700 paid ₹1,800 still due" in b[NM] and "Write off ₹1,800" in b[NM] and "taken out Entered twice" in b[NM]
             and ok2[0] == 200 and "₹1,700 paid ₹0 still due" in e[NM] and "₹1,800 written off 1,700 was to be charged · Dr Manoj" in e[NM] and "Write off" not in e[NM] and "Undo" in e[NM]
-            and r["state"] == "letgo" and round(d0 - L_["total"]) == 3500 and c1 - c0 == 1700 and "Made Up Imran" not in t), (a, ha, b, hb, ok2, e, d0, L_["total"], c1 - c0)
+            and r["state"] == "letgo" and round(d0 - L_["total"]) == 3500 and c1 - c0 == 1700 and "Made Up Aslam" not in t), (a, ha, b, hb, ok2, e, d0, L_["total"], c1 - c0)
 
 
 def w2():

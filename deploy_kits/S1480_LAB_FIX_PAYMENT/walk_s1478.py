@@ -352,7 +352,7 @@ for i_, (cd, nm, ch) in enumerate((("G06S02T27", "FREE THYROXINE ( FT4 )", 440),
         L.execute("INSERT INTO lm_master VALUES ('TEST',?,?)", (5000 + i_, J9(cd, nm, ch)))
 L.execute("INSERT INTO lm_master VALUES ('subgroup',5100,?)", (json.dumps({"Group": "G17", "Tgrpcod": "S01", "Desc": "MACROSCOPIC", "Charge": "350"}),))
 B["ft4"] = bill(0, "11:21", 42, "MADE UP KIRTI", ("G06S02T04",), net=440)                       # billed: so it stands in the rates page's own rows too
-B["imr"] = bill(5, "10:15", 43, "MADE UP IMRAN", net=3500, bal=3500)
+B["imr"] = bill(5, "10:15", 43, "MADE UP ASLAM", net=3500, bal=3500)
 B["hold"] = bill(0, "11:30", 44, "MADE UP HOLD", net=600, bal=600, req="8244")
 B["twice"] = bill(3, "11:31", 45, "MADE UP TWICE", net=900, bal=900)
 B["csf"] = bill(0, "11:20", 41, "MADE UP NIRMALA", ("G17", "G17S01"), net=350)
