@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S734 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S736 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S734 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S735 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S733 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S732 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -1097,7 +1098,7 @@ Session 737: what real use shows first; then the patients' page with QR (drawn f
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S735 close (18-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S736 close (18-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1117,9 +1118,11 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a120 · THE NEXT CLINIC SESSION (736) — OPEN A NEW CHAT, ON OPUS, AND TYPE start.** First the clinic Gmail script, so that an old blood report answered now also gets its PDF. Then the salary Month-end flow, when you say 'start salary'.
+**1a120 · THE NEXT CLINIC SESSION (738) — TOMORROW AFTER 1 PM: OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It reads the morning's recording of the server and plans how the background jobs start one after the other. Then the salary Month-end flow, when you say 'start salary'.
 
-**1a127 · 8 REPORTS UNDER 'WHOSE REPORT IS IT?' — ONE TAP EACH, BY ANYONE.** You, reception or the lab: `https://followup.dr-manoj.in/finance/slips/deskplace?desk=pending`
+**1a130 · TELL DARPAN ONCE.** His home is new; the old tiles are under 'Saare tiles'. Waiting for him there: 17-Dec's cash (₹14,560 expected) and the HARD COLLAR box check.
+
+**1a127 · THE REPORTS UNDER 'WHOSE REPORT IS IT?' — ONE TAP EACH, BY ANYONE.** You, reception or the lab: `https://followup.dr-manoj.in/finance/slips/deskplace?desk=pending`
 
 **1a128 · THE SCOOTY HAS ₹200 TWICE ON 7-DEC.** If it was one fill, void one: `https://followup.dr-manoj.in/scanapp/rm/vehicles/scooty`
 
@@ -1466,6 +1469,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S736 CLOSE — 18-Dec-2026 (the parent, Opus 5.5)
+
+- **Darpan's new home.**
+- **The pages no longer hang every ten minutes:** 41 seconds before, about 4 at most now.
+- **7 October's clinic revenue** stands at ₹14,000; it was moving between two figures.
+- **Old lab reports get their PDF:** six came by themselves.
 
 ## ✅ DONE AT THE S735 CLOSE — 18-Dec-2026 (the parent, Opus 5.5)
 
