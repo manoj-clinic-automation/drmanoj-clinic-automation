@@ -15,8 +15,10 @@ Alisha's grace period stands before Overdue, as it did.
 S1450_PROCEDURE_DIAGNOSIS (18-Dec-2026): a procedure patient with no diagnosis on record is said so, never an empty line.
 S1453_NEEDS_YOU_FOUND (18-Dec-2026, the owner 09:58: "I had trouble locating it"): 'Needs you' stands at the top, under 'Waiting for a call back', in its own colour;
 the address /portal/console#fu-needs opens it and goes to it.
-S1455_GIVE_TO_SHAVEZ (18-Dec-2026, the owner 10:20: "escalate to shavez, send me notifications"): 'Give to Shavez' on a patient who needs him, with a note; the patient
-stands on Shavez's call page, under the missed calls, until he writes back what was said; that comes to the owner as a notification and on the patient's row."""
+S1455_GIVE_TO_SHAVEZ (18-Dec-2026, the owner 10:20 and 10:32: "automatic escalation should be there for Shavez ... after resolution a flow that I am updated"): a patient
+who told of a problem, a complaint, the cost, or that he will not come goes to Shavez by itself (call_rules.auto_give); he stands in the red bar of Shavez's home and on
+his call page until Shavez writes what was said and says 'settled' or 'the doctor should see'. Settled: the owner gets a notification and nothing to do. The other: the
+patient stands in 'Needs you' with Shavez's words. 'Give to Shavez' with a note is there for the rest."""
 import datetime as _dt
 import re
 import sys
@@ -40,7 +42,8 @@ CSS = """<style>
 .hb .ft{display:flex;justify-content:space-between;gap:8px;font-weight:600}.hb .ft>span:last-child{color:#4A5562;font-weight:500;white-space:nowrap}
 .hb .big{font-size:21px;font-weight:700;line-height:1.2}.hb .r{color:#B3261E}.hb .a{color:#8A5A00}.hb .g{color:#1E6B3A}
 .hb .nums{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.hb .ch{display:inline-flex;flex-wrap:wrap;gap:3px 10px;font:12.5px ui-monospace,Consolas,monospace;color:#1d211f}.hb .ch>span{white-space:nowrap}
-.hb .need{border-color:#efc3be}.hb .need>summary{background:#fbe1de}.hb .gnote{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#fffaf0;border-top:1px solid #ebd3a0}.hb .gnote[hidden]{display:none}.hb .gnote input{flex:1;min-width:200px;min-height:44px;font:inherit;padding:0 10px;border:1px solid #c5b68a;border-radius:8px}.hb .say{background:#eef4fb;border-left:3px solid #1F5FBF;padding:6px 10px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+.hb .need{border-color:#efc3be}.hb .need>summary{background:#fbe1de}.hb .how{padding:8px 14px;font-size:13px;color:#3f4541;background:#fffaf0;border-top:1px solid #ebd3a0}.hb .setl{padding:10px 14px;border-top:1px solid #e3e0d6}
+.hb .gnote{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#fffaf0;border-top:1px solid #ebd3a0}.hb .gnote[hidden]{display:none}.hb .gnote input{flex:1;min-width:200px;min-height:44px;font:inherit;padding:0 10px;border:1px solid #c5b68a;border-radius:8px}.hb .say{background:#eef4fb;border-left:3px solid #1F5FBF;padding:6px 10px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
 .hb .need.ask{border:2px solid #d9a441}.hb .need.ask>summary{background:#fdf1c7}.hb .line>summary{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px}
 .hb .row{border-top:1px solid #E3E7EB;padding:9px 14px;display:flex;gap:10px;align-items:center}.hb .row>div:first-child{flex:1;min-width:0}.hb .nm{font-weight:600;overflow-wrap:anywhere}
 .hb .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:600;background:#ecebe4;color:#3f4541}.hb .tag.r{background:#fbe1de;color:#B3261E}.hb .tag.a{background:#fdf1c7;color:#7a5200}.hb .tag.g{background:#e3f0e7;color:#1E6B3A}
@@ -62,7 +65,7 @@ SUMS = MAC + """{% macro sec(k, title, n, L, left) %}<span class="ft"><span>{{ t
 HUB = """{% macro fold(k, name, words, n) %}<details class="line" data-fu="{{ k }}"><summary><span><b>{{ name }}</b> <span class="mut">{{ words }}</span></span><b style="white-space:nowrap">{{ n }} ▾</b></summary><div class="bd"><div class="ldg">Reading…</div></div></details>{% endmacro %}
 {{ css|safe }}<section class="hb" id="followups" aria-label="Follow-ups">
 {% if miss is not none %}<details class="need" data-fu="miss"><summary>{{ S.miss|safe }}</summary><div class="bd">{{ missbody|safe }}</div></details>{% endif %}
-<details class="need ask" data-fu="needs" id="fu-needs"><summary>{{ S.needs|safe }}</summary><div class="bd"><div class="ldg">Reading…</div></div></details>
+<details class="need ask" data-fu="needs" id="fu-needs"><summary>{{ S.needs|safe }}</summary><div class="how"><b>Close</b>: no more calls. <b>Keep calling</b>: the staff call again. <b>Give to Shavez</b>: he calls and writes back. Your tap takes the patient off this list and off the command console.</div><div class="bd"><div class="ldg">Reading…</div></div></details>
 <details class="need ask" data-fu="given" id="fu-given"><summary>{{ S.given|safe }}</summary><div class="bd"><div class="ldg">Reading…</div></div></details>
 <div class="hcard"><div class="htop" id="fuTop">{{ S.top|safe }}</div>
 {% for k in ('today','grace','overdue','lapsed') %}<details class="sec" data-fu="{{ k }}" id="fu-{{ k }}"><summary>{{ S[k]|safe }}</summary><div class="bd"><div class="ldg">Reading…</div></div></details>{% endfor %}
@@ -94,7 +97,7 @@ window.fuAct=function(b,act,ev){ if(ev) ev.preventDefault(); var now=Date.now(),
   if(act==='give'){ var g=r.querySelector('.gnote'); if(g.hidden){ g.hidden=false; nt.focus(); return; } o.note=nt.value.trim(); }
   b.disabled=true;
   fetch(B+'act',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Call-Console':'1'},body:JSON.stringify(o)})
-  .then(function(x){ return x.json(); }).then(function(j){ if(j.ok){ r.querySelectorAll('.b').forEach(function(x){ x.disabled=true; }); b.textContent=j.msg; tick(true); } else { b.disabled=false; toast(j.msg||'Not saved.'); } })
+  .then(function(x){ return x.json(); }).then(function(j){ if(j.ok){ r.querySelectorAll('.b').forEach(function(x){ x.disabled=true; }); b.textContent=j.msg; tick(true); setTimeout(function(){ fetch('/finance/console/api/state?refresh=1',{credentials:'same-origin'}).catch(function(){}); },4000); } else { b.disabled=false; toast(j.msg||'Not saved.'); } })
   .catch(function(){ b.disabled=false; toast('Not saved. The server did not answer, try again.'); }); };
 })();
 </script>"""
@@ -102,12 +105,12 @@ window.fuAct=function(b,act,ev){ if(ev) ev.preventDefault(); var now=Date.now(),
 BODY = MAC + """{% macro call(t) %}<div class="tlx"><span class="tmx">{{ t.dh }}, {{ t.t_h }}</span><span>{{ I[t.kind]|safe }}</span><div><div>{{ t.w }}</div>{% if t.sub %}<div class="mut">{{ t.sub }}</div>{% endif %}
 {% if t.ch == 'wa' %}<div class="txx">{{ t.body }}</div>{% elif t.tx_head and t.jk %}<div class="txx">“{{ t.tx_head }}”{% if t.tx_head|length >= 200 %} …{% endif %} <a href="#" onclick="return wholeTx(this,'{{ t.jk }}')">whole transcript</a></div>{% endif %}</div>
 {% if t.has_rec and t.jk and t.answered %}<button class="playx" type="button" data-jk="{{ t.jk }}" onclick="playJk('{{ t.jk }}',this)">▶ {{ t.dur_h or 'Play' }}</button>{% else %}<span></span>{% endif %}</div>{% endmacro %}
-{% if not rows %}<div class="ldg">Nobody here now.</div>{% endif %}
+{% if not rows %}<div class="ldg">{{ 'Nobody is with Shavez now.' if part == 'given' else 'Nobody here now.' }}</div>{% endif %}
 {% for r in rows %}{% if r.cut %}<div class="cut">{{ r.cut }}</div>{% endif %}<details class="pt"{% if part == 'needs' %} open{% endif %} data-pid="{{ r.pid }}" data-due="{{ r.due }}"><summary><span class="pl0"><span class="pl1"><span><span class="nm">{{ r.name or r.phone_h or 'no name' }}{% if r.cid %} · {{ r.cid }}{% endif %}</span> <span class="a" style="font-weight:600">{{ r.late }}</span></span>
 <span class="mut">{{ r.phone_h or 'no mobile' }}{% if r.dx %} · {{ r.dx }}{% endif %} · due {{ r.due_h }}</span>{% if r.also %}<span class="mut">Same number: <b>{{ r.also }}</b></span>{% endif %}{% if r.away %}<span class="mut"><b>Dr Manoj was away that day: offer a new date</b></span>{% endif %}
 {% if r.cs %}{{ ch(r.cs[-8:]) }}{% endif %}<span><span class="tag {{ r.tagc }}">{{ r.tag }}</span>{% if r.tag2 %} <span class="tag a">{{ r.tag2 }}</span>{% endif %}{% if r.hand %}<span class="say" style="display:block;margin-top:4px">{{ r.hand }}</span>{% endif %} <span class="mut">{{ r.cnt }} ▾</span></span></span>
 <span class="bs">{% if part == 'needs' %}<button class="b s" type="button" onclick="fuAct(this,'give',event)">{{ 'Give again' if r.given else 'Give to Shavez' }}</button>{% elif part == 'given' %}<button class="b s" type="button" onclick="fuAct(this,'takeback',event)">Take back</button>{% endif %}{% if part == 'needs' %}<button class="b s" type="button" onclick="fuAct(this,'keep',event)">Keep calling</button><button class="b s" type="button" onclick="fuAct(this,'close',event)">Close</button>{% elif part == 'closed_call' %}<button class="b s" type="button" onclick="fuAct(this,'back',event)">Put back</button>{% endif %}{% if r.phone and part != 'came' %}<button class="b" type="button" onclick="event.preventDefault();callBack('{{ r.phone }}',this)">Call</button>{% endif %}</span></span></summary>
-{% if part == 'needs' %}<div class="gnote" hidden><input type="text" maxlength="300" placeholder="What should Shavez do?" aria-label="Note to Shavez"><button class="b" type="button" onclick="fuAct(this,'give',event)">Send to Shavez</button></div>{% endif %}{% for t in r.hist %}{{ call(t) }}{% else %}<div class="ldg">No call or WhatsApp since the due date.</div>{% endfor %}</details>{% endfor %}"""
+{% if part == 'needs' %}<div class="gnote" hidden><input type="text" maxlength="300" placeholder="What should Shavez do?" aria-label="Note to Shavez"><button class="b" type="button" onclick="fuAct(this,'give',event)">Send to Shavez</button></div>{% endif %}{% for t in r.hist %}{{ call(t) }}{% else %}<div class="ldg">No call or WhatsApp since the due date.</div>{% endfor %}</details>{% endfor %}{% for g in settled %}<div class="setl"><b>{{ g.name }}</b>{% if g.cid %} · {{ g.cid }}{% endif %} <span class="mut">settled by {{ g.to_whom|title }}, {{ g.w }}</span><span class="say" style="display:block;margin-top:4px">{{ g.reply }}</span></div>{% endfor %}"""
 
 MISS = """{% macro ch(its) %}<span class="ch">{% for c in its %}<span>{{ c.svg|safe }}{{ c.t_h }}</span>{% endfor %}</span>{% endmacro %}{% for r in rows %}<div class="row"><div><span class="nm">{{ r.line.who if r.line else r.name }}</span>{% if r.phone_h and r.line and r.line.who != r.phone_h %} <span class="mut">{{ r.phone_h }}</span>{% endif %}<br>{% if r.line %}{{ ch(r.line.chain) }} {% endif %}<span class="mut">{{ r.w }}</span></div>{% if r.busy %}<span class="tag a">{{ r.busy }}</span>{% elif r.phone %}<button class="b" type="button" onclick="callBack('{{ r.phone }}',this)">Call</button>{% endif %}</div>{% else %}<div class="ldg">Nobody is waiting.</div>{% endfor %}"""
 
@@ -168,7 +171,8 @@ def summaries(fu, miss, now):
                                           n=len(fu["needs"]), w=_why(fu["needs"]) or "Nobody on the call list needs you now")
     late = [r for r in fu["given"]]
     out["given"] = render_template_string('<span class="ft"><span>With Shavez</span><span>{{ n }} ▾</span></span><span class="mut">{{ w }}</span>', n=len(late),
-                                          w=", ".join(r["name"] for r in late[:4]) if late else "Nobody is given to him now")
+                                          w=" · ".join(x for x in (", ".join(r["name"] for r in late[:4]) if late else "Nobody is with him now",
+                                                              "settled today: " + ", ".join(g["name"] for g in fu.get("settled") or [] if g["reply_at"][:10] == now.date().isoformat())) if not x.endswith(": ")))
     out["ask"] = line("Call not clear", ("asked to the one who called: " + ", ".join("%s %d" % x for x in sorted(asked.items()))) if asked else "", len(fu["ask"]))
     out["rest"] = line("Resting", _why(fu["rest"]), len(fu["rest"]))
     out["closed_call"] = line("Closed by a call", "last 7 days; you can put one back", len(fu["closed_call"]))
@@ -241,9 +245,9 @@ def body_html(fu, part, now):
         x["late"] = "" if r["age"] <= 0 else _n(r["age"], "day") + " late"
         x["tag"], x["tagc"] = _tag(r, part, today)
         x["tag2"] = "Staff wrote “%s”, the call says %s" % (r["differs"].lower(), CR.WORDS.get(r["st"]["said"], "")) if r.get("differs") else ""
-        g = r.get("given")
+        g = r.get("given") or r.get("settled")
         x["hand"] = "" if not g else (("%s, %s: %s" % (g["to_whom"].title(), _at(g["reply_at"], today), g["reply"])) if g["reply_at"] else
-                                      "Given to %s %s%s" % (g["to_whom"].title(), _at(g["at"], today), (": " + g["note"]) if g["note"] else ""))
+                                      "%s %s %s%s" % ("Went by itself to" if g["by_whom"] == "auto" else "Given to", g["to_whom"].title(), _at(g["at"], today), (": " + g["note"]) if g["note"] else ""))
         his = [t for t in r["hist"] if t.get("ch") != "wa" and t["direction"] == "In"]
         ours = [t for t in r["hist"] if t.get("ch") != "wa" and t["direction"] == "Out"]
         lost = sum(1 for t in his if not t["answered"])
@@ -263,7 +267,8 @@ def body_html(fu, part, now):
             hs.append(t)
         x["hist"] = hs
         rows.append(x)
-    return render_template_string(BODY, rows=rows, part=part, I=CC.ICONS, today=today.isoformat())
+    done = [dict(g, w=_at(g["reply_at"], today)) for g in fu.get("settled") or []] if part == "given" else []
+    return render_template_string(BODY, rows=rows, part=part, I=CC.ICONS, today=today.isoformat(), settled=done)
 
 
 # ---------------------------------------------------------------------------------------------- the staff page, in Hindi
@@ -296,7 +301,9 @@ def row_extra(r):
                     "away": bool(r.get("away"))}}
 
 
-WHY_HI = {"has a problem": "तकलीफ़ बताई है", "not satisfied": "आराम नहीं, नाराज़ हैं", "cost or distance": "खर्च या दूरी की बात", "not coming": "नहीं आएँगे कहा"}
+WHY_HI = {"has a problem": "तकलीफ़ बताई है", "not satisfied": "शिकायत है", "cost or distance": "खर्च या दूरी की बात", "not coming": "नहीं आएँगे कहा", CR.WORDS["staff_problem"]: "तकलीफ़ बताई है"}
+GUIDE = {"has a problem": "पूछें क्या तकलीफ़ है, पूरी बात सुनें।", "not satisfied": "शांति से पूरी बात सुनें, क्या शिकायत है।", "cost or distance": "पूछें क्या दिक्कत है, कब आ सकते हैं।",
+         "not coming": "पूछें क्यों नहीं आना, इलाज बीच में न छोड़ें।", CR.WORDS["staff_problem"]: "पूछें क्या तकलीफ़ है, पूरी बात सुनें।"}
 
 
 def given_rows(fu, key):
@@ -308,7 +315,7 @@ def given_rows(fu, key):
             continue
         m = re.match(r"no answer on (\d+) days", g["said"])
         out.append({"id": g["id"], "name": r["name"] or r["phone_h"], "cid": str(r["cid"] or ""), "phone": r["phone"], "phone_h": r["phone_h"], "dx": dx_hi(r["dx"]),
-                    "why": ("%s दिन फ़ोन नहीं उठाया" % m.group(1)) if m else WHY_HI.get(g["said"], ""), "note": g["note"], "at": _at(g["at"], _dt.date.fromisoformat(g["at"][:10]))})
+                    "why": ("%s दिन फ़ोन नहीं उठाया" % m.group(1)) if m else WHY_HI.get(g["said"], ""), "note": g["note"] or GUIDE.get(g["said"], ""), "at": _at(g["at"], _dt.date.fromisoformat(g["at"][:10]))})
     return out
 
 
@@ -529,10 +536,14 @@ def register_staff(app, staff_gate, S, login, doc, data):
             return jsonify({"ok": False, "msg": "पहले लिखें कि क्या बात हुई।"}), 400
         d = data(key)
         it = next((x for x in (d or {}).get("given") or [] if str(x["id"]) == str(b.get("id"))), None)
-        if it is None or not CR.answer_given(CR.store_path(S.CC), it["id"], text, key, S.CC.now_ist(None)):
+        how = str(b.get("how") or "")
+        if how not in CR.HOW:
+            return jsonify({"ok": False, "msg": "bad request"}), 400
+        if it is None or not CR.answer_given(CR.store_path(S.CC), it["id"], text, key, S.CC.now_ist(None), how):
             return jsonify({"ok": False, "msg": "यह मरीज़ अब आपकी लिस्ट में नहीं है। पेज फिर से खोलें।"}), 409
         CR.forget()
-        CR.tell(CR.OWNER, "%s wrote about %s" % (key.title(), it["name"]), text, "/portal/console#fu-needs", "calls-given-%s" % it["id"])
+        CR.tell(CR.OWNER, ("Settled by %s: %s" if how == "settled" else "%s asks you to decide: %s") % (key.title(), it["name"]), text,
+                "/portal/console#fu-given" if how == "settled" else "/portal/console#fu-needs", "calls-given-%s" % it["id"])
         return jsonify({"ok": True, "msg": "डॉक्टर साहब को भेज दिया ✓"})
 
     @app.route("/portal/console/staff/api/clear", methods=["POST"], endpoint="s1448_clear")

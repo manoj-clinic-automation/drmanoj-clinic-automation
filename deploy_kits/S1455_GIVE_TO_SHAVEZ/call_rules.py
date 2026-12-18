@@ -244,7 +244,7 @@ _SQL = ("CREATE TABLE IF NOT EXISTS answer (jk TEXT PRIMARY KEY, ans TEXT NOT NU
         "CREATE TABLE IF NOT EXISTS share (day TEXT NOT NULL, band TEXT NOT NULL, pid TEXT NOT NULL, ord INTEGER NOT NULL, PRIMARY KEY (day, band, pid))",
         "CREATE TABLE IF NOT EXISTS calling (phone TEXT PRIMARY KEY, who TEXT NOT NULL, at TEXT NOT NULL)",
         "CREATE TABLE IF NOT EXISTS given (id INTEGER PRIMARY KEY, pid TEXT NOT NULL, due TEXT NOT NULL, name TEXT NOT NULL, cid TEXT NOT NULL, phone TEXT NOT NULL, said TEXT NOT NULL, "
-        "to_whom TEXT NOT NULL, note TEXT NOT NULL, by_whom TEXT NOT NULL, at TEXT NOT NULL, reply TEXT NOT NULL DEFAULT '', reply_at TEXT NOT NULL DEFAULT '')",
+        "to_whom TEXT NOT NULL, note TEXT NOT NULL, by_whom TEXT NOT NULL, at TEXT NOT NULL, reply TEXT NOT NULL DEFAULT '', reply_at TEXT NOT NULL DEFAULT '', how TEXT NOT NULL DEFAULT '')",
         "CREATE TABLE IF NOT EXISTS told (k TEXT PRIMARY KEY, at TEXT NOT NULL)",
         "CREATE TABLE IF NOT EXISTS summary (k INTEGER PRIMARY KEY, v TEXT NOT NULL, at TEXT NOT NULL)")
 
@@ -310,7 +310,11 @@ def put_act(path, pid, due, act, who, now):
 
 
 # ---- S1455: a patient who needs him, handed to one of the staff, and what came of it
-_GIVEN = ("id", "pid", "due", "name", "cid", "phone", "said", "to_whom", "note", "by_whom", "at", "reply", "reply_at")
+_GIVEN = ("id", "pid", "due", "name", "cid", "phone", "said", "to_whom", "note", "by_whom", "at", "reply", "reply_at", "how")
+HOW = ("settled", "doctor")                                          # what the staff member made of it: it is settled, or the doctor must decide
+SETTLED_REST = 7                                                     # days a settled patient is left alone before the list asks for him again
+AUTO_TO = "shavez"                                                   # the owner, 18-Dec 10:32: "for these cases, automatic escalation should be there for Shavez"
+AUTO = ("has a problem", "not satisfied", "cost or distance", "not coming", WORDS["staff_problem"])      # what a patient said; "no answer on N days" stays with him
 
 
 def give(path, row, to_whom, note, who, now):
@@ -348,11 +352,11 @@ def given(path):
         return {}
 
 
-def answer_given(path, gid, text, who, now):
+def answer_given(path, gid, text, who, now, how="doctor"):
     """The staff member's own words on it. False = it is not his, or it is answered already."""
     con = _store(path)
     try:
-        n = con.execute("UPDATE given SET reply=?, reply_at=? WHERE id=? AND to_whom=? AND reply_at=''", (text, now.strftime("%Y-%m-%d %H:%M:%S"), gid, who)).rowcount
+        n = con.execute("UPDATE given SET reply=?, reply_at=?, how=? WHERE id=? AND to_whom=? AND reply_at=''", (text, now.strftime("%Y-%m-%d %H:%M:%S"), how, gid, who)).rowcount
         con.commit()
         return n == 1
     finally:
@@ -388,6 +392,27 @@ def tell(who, title, body, url, tag):
 OWNER, EVENING = "manoj", 18
 
 
+def auto_give(path, d, now):
+    """A patient who said something that needs a person goes to Shavez by itself, 8 to 21 h, once for each such call: one he took back, or decided, is never handed over again for the same call."""
+    if not 8 <= now.hour < 21:
+        return
+    moved = []
+    for r in list(d["needs"]):
+        if r.get("given") or r["st"]["why"] not in AUTO or not first_time(path, "auto:%s:%s:%s" % (r["pid"], r["due"], r["st"]["jk"]), now):
+            continue
+        give(path, {"pid": r["pid"], "due": r["due"], "name": r["name"], "cid": str(r["cid"] or ""), "phone": r["phone"], "said": r["st"]["why"]}, AUTO_TO, "", "auto", now)
+        r["given"] = given(path)[(r["pid"], r["due"])]
+        r["st"] = dict(r["st"], st="given")
+        d["needs"].remove(r)
+        d["given"].append(r)
+        moved.append(r)
+    if moved:
+        n = len(moved)
+        tell(AUTO_TO, "डॉक्टर साहब ने %s दिया" % ("एक मरीज़" if n == 1 else "%d मरीज़" % n), ", ".join(r["name"] or r["phone_h"] for r in moved[:5]) + " · फ़ोन करके बात करें", "/portal/console/staff", "calls-given")
+        tell(OWNER, "Given to %s: %s" % (AUTO_TO.title(), moved[0]["name"] or "1 patient" if n == 1 else "%d patients" % n),
+             "; ".join("%s: %s" % (r["name"] or r["phone_h"], r["st"]["why"]) for r in moved[:4]), "/portal/console#fu-given", "calls-auto")
+
+
 def watch(path, d, now):
     """The owner's own notices: a patient who has newly come to need him; a patient he handed over and nobody has answered for by six in the evening."""
     if not 8 <= now.hour < 21:
@@ -396,7 +421,7 @@ def watch(path, d, now):
         for r in d["needs"]:
             first_time(path, "need:%s:%s:%s" % (r["pid"], r["due"], r["st"]["jk"]), now)
         return
-    new = [r for r in d["needs"] if not r.get("given") and first_time(path, "need:%s:%s:%s" % (r["pid"], r["due"], r["st"]["jk"]), now)]
+    new = [r for r in d["needs"] if not r.get("given") and r["st"]["why"] not in AUTO and first_time(path, "need:%s:%s:%s" % (r["pid"], r["due"], r["st"]["jk"]), now)]
     if new:
         tell(OWNER, "Call list: %s" % ("%s needs you" % new[0]["name"] if len(new) == 1 else "%d patients need you" % len(new)),
              "; ".join("%s: %s" % (r["name"], r["st"]["why"]) for r in new[:4]), "/portal/console#fu-needs", "calls-needs")
@@ -671,6 +696,8 @@ def followup_list(CC, conn, now, fin_db=None, inbox_path=None, share_write=True)
     path = store_path(CC)
     ans, acts = marks(path)
     handed = given(path)
+    wk = (today - _dt.timedelta(days=6)).isoformat()
+    out["settled"] = sorted((g for g in handed.values() if g["how"] == "settled" and g["reply_at"][:10] >= wk), key=lambda g: g["reply_at"], reverse=True)
     away = CC.s870_away_days(fin, lo.isoformat(), today.isoformat())
     bands, who, t_closed = {k: [] for k, _t, _s in CC.FU_BANDS}, {}, []
     for r in rows:
@@ -685,9 +712,20 @@ def followup_list(CC, conn, now, fin_db=None, inbox_path=None, share_write=True)
         tries = [t for t in hist if t["day"] and t["day"] >= r["due"]]
         CC.fu_row_state(r, tries, r["visit"], today, strict=(r["age"] > 0), hist=hist)
         r["hist"] = [t for t in hist if t["day"] and t["day"] >= (r["dd"] - _dt.timedelta(days=3)).isoformat()]
+        g = handed.get((r["pid"], r["due"]))                         # S1455
+        done = g if g and g["reply_at"] and g["how"] == "settled" else None
+        mine = list(acts.get(r["pid"], ()))
+        if done:                                                     # settled by Shavez: the calls before his word are behind us
+            done_at = _dt.datetime.strptime(done["reply_at"], "%Y-%m-%d %H:%M:%S")
+            mine = sorted(mine + [(r["due"], "keep", done_at)], key=lambda x: x[2])
         s = {"st": "came", "why": "visit", "back": r["visit"], "kind": "normal", "said": "", "tries": 0, "jk": "", "who": "", "on": None} if r["visit"] is not None else \
-            decide(r, tries, r["group"], fx, ans, acts.get(r["pid"], ()), now, visited=r["any_visit"], here=bool(r["cid"]) and _ck(r["cid"]) in here)
-        g = handed.get((r["pid"], r["due"]))                         # S1455: he handed this patient over, and has not decided since
+            decide(r, tries, r["group"], fx, ans, mine, now, visited=r["any_visit"], here=bool(r["cid"]) and _ck(r["cid"]) in here)
+        if done:
+            r["settled"] = done
+            b = done_at.date() + _dt.timedelta(days=SETTLED_REST)
+            if s["st"] == "list" and today < b:
+                s = dict(s, st="rest", why="settled by %s" % done["to_whom"].title(), back=b)
+            g = None
         if g and s["st"] != "came" and not any(du == r["due"] and at.strftime("%Y-%m-%d %H:%M:%S") >= (g["reply_at"] or g["at"]) for du, _a, at in acts.get(r["pid"], ())):
             r["given"] = g
             s = dict(s, st="needs" if g["reply_at"] else "given", why=g["said"])
@@ -851,6 +889,12 @@ def forget():
 _SAID = [None]
 
 
+def settled_on(path, day):
+    """What the staff settled on this day: [[name, who, his words, hh:mm]], the newest first."""
+    rows = [g for g in given(path).values() if g["how"] == "settled" and g["reply_at"][:10] == day.isoformat()]
+    return [[g["name"], g["to_whom"], g["reply"], g["reply_at"][11:16]] for g in sorted(rows, key=lambda g: g["reply_at"], reverse=True)][:20]
+
+
 def keep_summary(path, d, now):
     """S1451: the list's own counts, once a minute, for his command console (finance/owner_console.py reads them): the one line,
     and (S1453) the patients who need him, for its own 'Needs you'. The store is the owner's alone (600)."""
@@ -859,6 +903,8 @@ def keep_summary(path, d, now):
     _SAID[0] = now
     L = d["fl"].values()
     v = {"whole": d["whole"], "goal": sum(x["goal"] for x in L), "called": sum(x["ct"] for x in L), "reached": sum(x["rt"] for x in L), "needs": len(d["needs"]),
+         "given": [[r["given"]["id"], r["name"] or r["phone_h"], r["given"]["to_whom"], r["given"]["said"], r["given"]["at"]] for r in d["given"][:40]],      # S1455: the red bar of his page, and the owner's line
+         "settled": settled_on(path, now.date()),
          "who": [[r["name"], str(r["cid"] or ""), r["phone"], (r["given"]["to_whom"].title() + ": " + r["given"]["reply"]) if r.get("given") else r["st"]["why"], r["st"]["on"].isoformat() if r["st"]["on"] else ""] for r in d["needs"][:40]]}
     con = _store(path)
     try:
@@ -886,6 +932,10 @@ def go_live(CC):
             print("S1448 the new call list failed, the old one is shown: %s" % type(ex).__name__, file=sys.stderr)
             return old(conn, now, fin_db=fin_db, inbox_path=inbox_path)
         _LAST[:] = [conn, now, d]
+        try:
+            auto_give(store_path(CC), d, now)                        # S1455
+        except Exception as ex:                                      # noqa: BLE001 -- he stays in Needs you
+            print("S1455 hand-over: %s" % type(ex).__name__, file=sys.stderr)
         try:
             if keep_summary(store_path(CC), d, now):
                 watch(store_path(CC), d, now)

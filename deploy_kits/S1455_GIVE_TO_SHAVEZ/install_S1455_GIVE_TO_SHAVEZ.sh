@@ -1,8 +1,9 @@
 #!/bin/bash
-# install_S1455_GIVE_TO_SHAVEZ.sh -- S1455 (the parent, S733, 18-Dec-2026; the owner 10:20). Needs S1453.
-#   /root/portal/call_list_page.py: 'Give to Shavez' on a patient who needs him, 'With Shavez' under it . /root/portal/calls_staff.py: the group on Shavez's call page,
-#   where he writes back . /root/portal/call_rules.py: the store of it, the owner's notices, and a call the AI could not follow is no longer 'has a problem'.
-#   [1/5] kit sums  [2/5] the ground  [3/5] walk 181/181  [4/5] backup, place, read back, compile  [5/5] both services restarted, health, log.
+# install_S1455_GIVE_TO_SHAVEZ.sh -- S1455 (the parent, S733, 18-Dec-2026; the owner 10:20 and 10:32). Needs S1453.
+#   /root/portal/: call_rules.py (a patient who told of a problem goes to Shavez by itself; the store of it, the notices; a call the AI could not follow is no longer
+#   'has a problem'), call_list_page.py ('With Shavez'), calls_staff.py (the group on Shavez's call page, where he writes back).
+#   /root/finance/: check_screens.py (the red bar on his pages), shavez_home.py (the red strip on his home), owner_console.py ('with Shavez', 'settled', under 'Waiting on staff').
+#   [1/5] kit sums  [2/5] the ground  [3/5] walk 199/199  [4/5] backup, place, read back, compile  [5/5] both services restarted, health, log.
 #   DRY=1: [1]-[3].   --undo: bash /root/deploy/repo/deploy_kits/S1455_GIVE_TO_SHAVEZ/install_S1455_GIVE_TO_SHAVEZ.sh --undo
 set -u
 KIT="S1455_GIVE_TO_SHAVEZ"; KDIR="$(cd "$(dirname "$0")" && pwd)"
@@ -10,7 +11,7 @@ ROOT="${ROOT:-/root}"; PD="${PD:-$ROOT/portal}"; WA="${WA:-$ROOT/wa}"; RA="${RA:
 SPY="${SPY:-$ROOT/wa/venv/bin/python3}"; LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; SYSTEMCTL="${SYSTEMCTL:-systemctl}"
 RPORT="${RPORT:-8099}"; RSVC="${RSVC:-clinic-portal}"
 FPORT="${FPORT:-8106}"; FSVC="${FSVC:-clinic-finance}"; FD="${FD:-$ROOT/finance}"
-FILES="$PD/call_rules.py:430c3d0e $PD/call_list_page.py:96d99d96 $PD/calls_staff.py:1a273dac"
+FILES="$PD/call_rules.py:430c3d0e $PD/call_list_page.py:96d99d96 $PD/calls_staff.py:1a273dac $FD/owner_console.py:a4ebdd24 $FD/check_screens.py:5cb1dc33 $FD/shavez_home.py:bfa48d4b"
 SCR="$(mktemp -d "${TMPROOT:-/tmp}/s1455_inst.XXXXXX")"; chmod 700 "$SCR"; TOOK_LOCK=0; CHANGED=0; FINISHED=0; T0="$(date +%s)"
 pin() { awk -v f="$(basename "$1")" '$2==f{print $1}' "$KDIR/TO_PINS.md5"; }
 m5() { if [ -f "$1" ]; then md5sum "$1" | awk '{print $1}'; else echo ABSENT; fi; }
@@ -63,14 +64,14 @@ say "   [1/5] kit sums ok"
 all=1; for e in $FILES; do [ "$(m5 "${e%:*}")" = "$(pin "${e%:*}")" ] || all=0; done
 [ $all = 1 ] && { say "$KIT: ALREADY in place - nothing to do"; exit 0; }
 for e in $FILES; do f="${e%:*}"; h="$(m8 "$f")"; [ "$h" = "${e##*:}" ] || stop "!! [2/5] $(basename "$f") is $h, not ${e##*:} - it changed after this kit was built. Nothing changed. Tell Claude."; done
-say "   [2/5] the ground: the three files at their pins"
+say "   [2/5] the ground: the six files at their pins"
 mkdir -p "$SCR/new"
-for n in call_facts.py calls_console.py calls_staff.py; do \cp "$PD/$n" "$SCR/new/" 2>/dev/null; done; \cp "$RA/call_facts.py" "$FD/owner_console.py" "$SCR/new/"
+for n in call_facts.py calls_console.py calls_staff.py; do \cp "$PD/$n" "$SCR/new/" 2>/dev/null; done; \cp "$RA/call_facts.py" "$SCR/new/"
 for e in $FILES; do n="$(basename "${e%:*}")"; \cp "$KDIR/$n" "$SCR/new/"; [ "$(m5 "$SCR/new/$n")" = "$(pin "$n")" ] || stop "!! [3/5] $n is not as pinned - nothing installed"; done
 W="$(py "$KDIR/walk_s1455.py" "$PD" "$SCR/new" "$SCR/walk" "$WA/portal_console.py")"
 r() { echo "$1" | grep -E '^RESULT S1455 ' | tail -1; }
-[ "$(r "$W")" = "RESULT S1455 181/181" ] || { echo "$W" | grep -E "^FAIL|Error" | head -5 | cut -c1-200; stop "!! [3/5] the walk: $(r "$W") - nothing installed. Send a photo of this screen to Claude."; }
-say "   [3/5] walk 181/181 on made-up patients"
+[ "$(r "$W")" = "RESULT S1455 199/199" ] || { echo "$W" | grep -E "^FAIL|Error" | head -5 | cut -c1-200; stop "!! [3/5] the walk: $(r "$W") - nothing installed. Send a photo of this screen to Claude."; }
+say "   [3/5] walk 199/199 on made-up patients"
 [ "${DRY:-0}" = 1 ] && { say "$KIT: DRY ok - nothing changed"; exit 0; }
 
 take_lock "[4/5]" install

@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 G = runpy.run_path(os.path.join(HERE, "walk_s1447.py"), run_name="walk")
 CC, CR, R, ck, ring, cdb, FIN, NOW, D, PH, P, RULES, TODAY = (G[k] for k in ("CC", "CR", "R", "ck", "ring", "cdb", "FIN", "NOW", "D", "PH", "P", "RULES", "TODAY"))
 from flask import Flask, request  # noqa: E402
+AUTO, CR.AUTO = CR.AUTO, ()                                        # first the road by hand; the one by itself is walked at the end
 REAL_TELL, CR.tell = CR.tell, lambda *x: None            # this walk runs on the box too: no made-up patient is ever told to a real phone
 
 # the clinic of walk_s1447 afresh: its own store emptied, some more calls
@@ -243,7 +244,7 @@ q = sqlite3.connect(RULES)
 v, at = q.execute("SELECT v, at FROM summary").fetchone()
 v = json.loads(v)
 ck("the list keeps its own counts", v["whole"] == d["whole"] and v["needs"] == len(d["needs"]) and v["goal"] == sum(x["goal"] for x in d["fl"].values()) and at == NOW.strftime("%Y-%m-%d %H:%M"), v)
-ck("with the patients who need him", [w[0] for w in v["who"]] == [x["name"] for x in d["needs"]] and set(v) == {"whole", "goal", "called", "reached", "needs", "who"})
+ck("with the patients who need him", [w[0] for w in v["who"]] == [x["name"] for x in d["needs"]] and set(v) == {"whole", "goal", "called", "reached", "needs", "who", "given", "settled"})
 q.execute("UPDATE summary SET at='x'")
 q.commit()
 CR._LAST[0] = None
@@ -349,19 +350,19 @@ code, j = post("/portal/console/staff/api/call", {"phone10": PH(3)}, "shavez", "
 ck("his Call button rings the number", code == 200 and j["ok"], j)
 gid = d["given"][0]["given"]["id"]
 ck("an empty answer is not taken", post("/portal/console/staff/api/given", {"id": gid, "text": " "}, "shavez", "X-Staff-Console")[0] == 400)
-ck("another's answer is not taken", post("/portal/console/staff/api/given", {"id": gid, "text": "baat ho gayi"}, "alisha", "X-Staff-Console")[0] == 409 and post("/portal/console/staff/api/given", {"id": gid, "text": "baat ho gayi"}, "manoj", "X-Staff-Console")[0] == 403)
+ck("another's answer is not taken", post("/portal/console/staff/api/given", {"id": gid, "text": "baat ho gayi", "how": "settled"}, "alisha", "X-Staff-Console")[0] == 409 and post("/portal/console/staff/api/given", {"id": gid, "text": "baat ho gayi", "how": "settled"}, "manoj", "X-Staff-Console")[0] == 403)
 TOLD.clear()
 lst(NOW.replace(hour=18, minute=5))
 lst(NOW.replace(hour=18, minute=9))
 ck("by six in the evening nothing from Shavez: the owner is told, once", len([t for t in TOLD if "has not answered yet" in t[1]]) == 1 and TOLD[0][0] == "manoj" and TOLD[0][3] == "/portal/console#fu-given", TOLD)
 TOLD.clear()
-code, j = post("/portal/console/staff/api/given", {"id": gid, "text": "Baat ho gayi, kal aayenge"}, "shavez", "X-Staff-Console")
-ck("Shavez writes back: the owner is told, with his words", code == 200 and [(t[0], t[2]) for t in TOLD] == [("manoj", "Baat ho gayi, kal aayenge")] and TOLD[0][3] == "/portal/console#fu-needs", (j, TOLD))
+code, j = post("/portal/console/staff/api/given", {"id": gid, "text": "Baat ho gayi, kal aayenge", "how": "doctor"}, "shavez", "X-Staff-Console")
+ck("Shavez sends him to the doctor: the owner is told, with his words", code == 200 and [(t[0], t[2]) for t in TOLD] == [("manoj", "Baat ho gayi, kal aayenge")] and TOLD[0][3] == "/portal/console#fu-needs", (j, TOLD))
 d = lst()
 b = get("/portal/console/api/fu/body/needs")[1]
 ck("he is back in Needs you with Shavez's words, for the owner to decide", "Chandan" in [r["name"] for r in d["needs"]] and not d["given"] and "Baat ho gayi, kal aayenge" in b and "Give again" in b)
 ck("... and off Shavez's page", "Baat ho" not in get("/portal/console/staff", "shavez")[1] and "डॉक्टर साहब ने दिया" not in get("/portal/console/staff", "shavez")[1])
-ck("a second answer is not taken", post("/portal/console/staff/api/given", {"id": gid, "text": "x y"}, "shavez", "X-Staff-Console")[0] == 409)
+ck("a second answer is not taken", post("/portal/console/staff/api/given", {"id": gid, "text": "x y", "how": "doctor"}, "shavez", "X-Staff-Console")[0] == 409)
 sm = json.loads(sqlite3.connect(RULES).execute("SELECT v FROM summary").fetchone()[0])
 ck("the command console's line carries his words", ["Shavez: Baat ho gayi, kal aayenge"] == [x[3] for x in sm["who"] if x[0] == "Chandan"], sm["who"])
 code, j = post("/portal/console/api/fu/act", {"pid": "1003", "due": need["Chandan"]["due"], "act": "close"}, "manoj", "X-Call-Console")
@@ -396,6 +397,71 @@ real_tell("manoj", "T", "b", "/x", "t")
 [t.join(3) for t in threading.enumerate() if t is not threading.current_thread()]
 ck("the notice goes on the clinic app's own road", GOT == [("manoj", "T", "/x")], GOT)
 # the rule he asked about: staff pressed 'to the doctor', the call itself says nothing of the kind
+CR.AUTO = AUTO
+wipe.execute("DELETE FROM act")
+wipe.execute("DELETE FROM given")
+wipe.execute("DELETE FROM told")
+wipe.commit()
+TOLD.clear()
+CR.tell = lambda *x: TOLD.append(x)
+d = lst(NOW.replace(hour=22))
+ck("by itself: not at night", len(d["needs"]) >= 2 and not d["given"] and not TOLD, [r_["name"] for r_ in d["needs"]])
+nn = [r_["name"] for r_ in d["needs"] if r_["st"]["why"] in AUTO]
+d = lst()
+ck("by itself: whoever told of a problem goes to Shavez, nobody taps", sorted(r_["name"] for r_ in d["given"]) == sorted(nn) and len(nn) >= 2 and not [r_ for r_ in d["needs"] if r_["st"]["why"] in AUTO], (nn, d["needs"]))
+ck("one notification each: to Shavez in Hindi, to the owner in English", [t[0] for t in TOLD] == ["shavez", "manoj"] and "मरीज़" in TOLD[0][1] and TOLD[1][1].startswith("Given to Shavez"), TOLD)
+TOLD.clear()
+lst()
+ck("... and not again", TOLD == [])
+s1 = get("/portal/console/staff", "shavez", name="staff_auto")[1]
+ck("his page says what to do, and has the two answers", "पूछें क्या तकलीफ़ है" in s1 and "बात हो गई, सुलझ गया" in s1 and "डॉक्टर साहब देखें" in s1)
+sm = lambda: json.loads(sqlite3.connect(RULES).execute("SELECT v FROM summary").fetchone()[0])     # noqa: E731
+ck("the summary names them for the red bar and the console", sorted(x[1] for x in sm()["given"]) == sorted(nn) and not [x for x in sm()["who"] if x[0] in nn], sm())
+sys.path.insert(0, KIT)
+exec(cut("def s1455_lines(", "\n\n\n"), ns)
+os.environ["CALL_RULES_STORE"] = RULES
+import check_screens as KS   # noqa: E402
+now_s = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+wipe.execute("UPDATE summary SET at=?", (now_s,))
+wipe.commit()
+bar_ = KS.s1455_given("shavez")
+ck("the red bar: his alone, with the names", bar_ and bar_["n"] == len(nn) and all(n_ in bar_["small"] for n_ in nn) and bar_["go"] == "/portal/console/staff" and KS.s1455_given("alisha") is None and KS.s1455_given("") is None, bar_)
+KS.R = types.SimpleNamespace(_who=lambda u: u, CP="/finance/checks")
+KS._json_gate = lambda: ("shavez", None)
+KS._s1455_bar_before = lambda: KS.jsonify(ok=True, open=3, bar=True, big="Check karein: 3 kaam baaki", small="X-ray photo 3", btn="K", go="/finance/checks?go=first")
+with app.test_request_context():
+    a1 = KS._s1022_api_bar().get_json()
+    KS._json_gate = lambda: ("alisha", None)
+    a2 = KS._s1022_api_bar().get_json()
+    KS.s1455_given, kg = (lambda w: 1 // 0), KS.s1455_given
+    a3 = KS._s1022_api_bar().get_json()
+    KS.s1455_given = kg
+ck("Check karein's own bar stands as it was beside it", a1["open"] == 3 and a1["big"].startswith("Check karein") and a1["dr"]["n"] == len(nn) and "dr" not in a2 and a2["open"] == 3 and a3 == a2, (a1, a3))
+ns["CALL_RULES_STORE"] = RULES
+ln = ns["s1455_lines"]()
+ck("the command console: with Shavez, by name, under 'Waiting on staff'", len(ln) == 1 and ln[0]["dot"] == "n" and "with Shavez" in ln[0]["text"] and all(n_ in ln[0]["text"] for n_ in nn), ln)
+sh_ = open(os.path.join(KIT, "shavez_home.py"), encoding="utf-8").read()
+ck("his home has the red strip above Check karein", 0 < sh_.index("id=dr ") < sh_.index("id=ck ") and "dr(d&&d.dr)" in sh_)
+g1 = d["given"][0]["given"]
+TOLD.clear()
+ck("an answer without one of the two is not taken", post("/portal/console/staff/api/given", {"id": g1["id"], "text": "ok theek"}, "shavez", "X-Staff-Console")[0] == 400)
+code, j = post("/portal/console/staff/api/given", {"id": g1["id"], "text": "Dawa se aaram hai", "how": "settled"}, "shavez", "X-Staff-Console")
+ck("settled: the owner is told, with the words", code == 200 and [(t[0], t[1], t[2]) for t in TOLD] == [("manoj", "Settled by Shavez: " + g1["name"], "Dawa se aaram hai")], (j, TOLD))
+TOLD.clear()
+d = lst()
+ck("... he has nothing to do: in no 'Needs you', resting a week", g1["name"] not in [r_["name"] for r_ in d["needs"] + d["given"]] and [r_["st"]["why"] for r_ in d["rest"] if r_["name"] == g1["name"]] == ["settled by Shavez"] and not TOLD, d["rest"])
+wipe.execute("UPDATE summary SET at=?", (now_s,))
+wipe.commit()
+ck("the red bar drops him at once", g1["name"] not in ((KS.s1455_given("shavez") or {}).get("small") or ""))
+ln = ns["s1455_lines"]()
+ck("the command console says what was settled", any(x["dot"] == "g" and "Dawa se aaram hai" in x["text"] and g1["name"] in x["b"] for x in ln), ln)
+ck("'With Shavez' keeps his words for a week", "Dawa se aaram hai" in get("/portal/console/api/fu/body/given", name="given2")[1])
+d8 = lst(NOW + dt.timedelta(days=8))
+ck("after a week the list asks for him again, never as a problem", g1["name"] in [r_["name"] for b_ in d8["bands"] for r_ in b_[3]] and g1["name"] not in [r_["name"] for r_ in d8["needs"] + d8["given"]], [r_["name"] for r_ in d8["needs"]])
+lst()
+g2 = next(r_ for r_ in lst()["given"])
+code, j = post("/portal/console/api/fu/act", {"pid": g2["pid"], "due": g2["due"], "act": "takeback"}, "manoj", "X-Call-Console")
+ck("what he takes back stays with him", code == 200 and g2["name"] in [r_["name"] for r_ in lst()["needs"]] and g2["name"] in [r_["name"] for r_ in lst()["needs"]], j)
 O = lambda **k: CR.outcome(dict(G["call"](3), **k), {}, {}, NOW)[0]     # noqa: E731
 ck("the AI could not follow the call, staff pressed 'to the doctor': not clear, never 'has a problem'", O(ai="UNCLEAR", claimed="problem") == "unclear")
 ck("the AI heard a problem: it stands", O(ai="escalated", claimed="") == "problem" and O(ai="problem", claimed="coming") == "problem")
