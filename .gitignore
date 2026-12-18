@@ -394,3 +394,6 @@ _scratch/
 !deploy_kits/S1245_STAFF_JOBS_LINES/to/finance/aaj_duties.json
 # S1280 (the parent S693): the kit carries tile_grants.json v57 (tile names, masks, groups only; no number, no secret; in SUMS.md5). Exact path.
 !deploy_kits/S1280_INCOME_TAX_PAGE/to/portal/tile_grants.json
+# S1445 (NK Pathology S732): the walk's made-up database is built from these two -- the same frozen rate lists as S1201, and Labmate's test names and charges (no patient, no number, no secret; in SUMS.md5). Exact paths.
+!deploy_kits/S1445_LAB_TESTS_PACKAGES/made/masters_sources.json
+!deploy_kits/S1445_LAB_TESTS_PACKAGES/made/lm_rows.json
