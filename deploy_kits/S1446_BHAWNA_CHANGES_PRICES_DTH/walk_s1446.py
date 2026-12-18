@@ -65,7 +65,7 @@ for x in (L, DL):
             x.execute("ALTER TABLE bills ADD COLUMN %s TEXT" % col)
     x.executescript("CREATE TABLE IF NOT EXISTS lm_master (tbl TEXT NOT NULL, i INTEGER NOT NULL, row TEXT, PRIMARY KEY (tbl, i));CREATE TABLE IF NOT EXISTS lm_master_meta (k TEXT PRIMARY KEY, v TEXT);")
 L.execute("CREATE TABLE admissions (id INTEGER PRIMARY KEY, fy TEXT, scheme TEXT, sno INTEGER, month TEXT, name TEXT, doctor TEXT, doa TEXT, dod TEXT, ipd TEXT, uhid TEXT, amount REAL, paid_month TEXT, source TEXT)")
-ROWS = json.load(open(KDIR + "/made/lm_rows.json", encoding="utf-8")) + [["G06S01T03", "FOLLICLE STIMULATING HORMONE", 500, 0], ["G06S01T05", "LUTEINIZING HORMONE", 500, 0]]
+ROWS = json.load(open(KDIR + "/made/lm_rows.json", encoding="utf-8")) + [["G06S01T03", "FOLLICLE STIMULATING HORMONE", 500, 0], ["G06S01T05", "LUTEINIZING HORMONE", 500, 0], ["G15S01T25", "ULTRASOUND FOLLICULAR STUDY", 800, 0], ["G08S01T88", "ANTI DS DNA OLD", 900, 0]]
 J9 = lambda c, nm, ch: json.dumps({"Group": c[:3], "subgroup": c[3:6], "Tgrpcod": c[6:], "Desc": nm, "Charge": str(ch), "Reptday": "0", "booked_code": "", "TestNotInUse": "False"})      # noqa: E731
 for i, (cd, nm, ch, _u) in enumerate(ROWS):
     if len(cd) == 9:
@@ -313,7 +313,7 @@ def p1():
     u = T["Serum uric acid"]; inn = [d["packs"][i]["n"] for i in u["in"]]
     return (u["r"] == 200 and u["c"] and u["at"] == "Our lab" and u["s"].startswith("Plain vial") and {"A 1", "VDP"} <= set(inn) and P["Screen 4"]["r"] == 2950 and P["Screen 4"]["mrp"] > 8000) and (
         P["Screen 4"]["k"] == 68 and T["A/G ratio"]["c"] is None and T["A/G ratio"]["r"] is None and T["KFT for walk-ins"]["r"] == 1750 and sum("follic" in (t["n"] + t["w"]).lower() for t in d["tests"]) == 1 and
-        T["FSH"]["r"] == 500 and T["FSH"]["c"] and not re.search(r"cost|profit", json.dumps(d), re.I) and len(d["packs"]) == 53), (u, inn, P["Screen 4"], T.get("FSH"), len(d["packs"]))
+        not any("ULTRA" in t["n"].upper() for t in d["tests"]) and T["ANTI DS DNA OLD"]["u"] == 1 and T["ANTI DS DNA OLD"]["o"] == 1 and T["ANTI DS DNA OLD"]["c"] is None and T["FSH"]["u"] == 0 and T["FSH"]["r"] == 500 and T["FSH"]["c"] and not re.search(r"cost|profit", json.dumps(d), re.I) and len(d["packs"]) == 53), (u, inn, P["Screen 4"], T.get("FSH"), len(d["packs"]))
 
 
 safe("P1", p1)

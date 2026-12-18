@@ -56,8 +56,14 @@ bad, slow, seen = [], [], {}
 _c = MP0.con_ro()
 MS_ = LM.master(_c)
 _c.close()
-if len(MS_["packs"]) < 53 or sum("follic" in (x["name"] + " " + str(x.get("lm") or "")).lower() for x in MS_["tests"]) > 1:
-    bad.append("packages %d, or FSH twice" % len(MS_["packs"]))
+fsh_ = [x["id"] for x in MS_["tests"] if any("FOLLICLE STIM" in n.upper() for _k, n in x["lm"]) or x["name"] == "FSH"]
+if len(MS_["packs"]) < 53:
+    bad.append("packages %d" % len(MS_["packs"]))
+if len(fsh_) > 1:
+    bad.append("FSH twice: %s" % fsh_)
+lost_ = [p["name"] for p in MS_["packs"] if any(i.startswith("n:") for i in p["tests"])]
+if lost_:
+    bad.append("a package holds a test nobody knows: %s" % lost_[:5])
 for u_, p_, w_ in (("manoj", "", 200), ("bhawna", "?t=uric%20acid", 200), ("manoj", "/costs", 200), ("manoj", "/expenses", 200), ("ranjit", "", 403)):
     WHO["user"] = u_
     t = time.time()

@@ -37,7 +37,7 @@ OTHER, OLD = "Others", "In Labmate, not used in two years"
 VIALS = ("EDTA", "Plain", "Fluoride", "Citrate", "Serum", "Urine cup", "Other")
 KEEP = ("Room", "Fridge", "Frozen")
 LABS = ("NK", "Agilus", "MDC", "Charak")
-IMAGING = ("G16",)                                                         # X-ray, ultrasound, CT ... templates (S668): not the lab's
+IMAGING = ("G15", "G16", "G22", "G26", "G29")                                                         # X-ray, ultrasound, CT ... templates (S668): not the lab's
 SYNC = "MRP = the total of the rates"
 P.KINDS = tuple(P.KINDS) + ("m_test", "m_cost", "m_sw")
 CARD = ("v", "q", "k", "f", "w", "no", "h", "ok", "how", "tell", "back", "n", "mem", "on", "pan")
