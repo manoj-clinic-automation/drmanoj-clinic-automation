@@ -1,0 +1,827 @@
+# -*- coding: utf-8 -*-
+"""call_rules.py -- S1447_CALL_RULES (the parent, S733, 18-Dec-2026; the owner's FINAL 08:16 IST, canvas FSqZrW5RBzM24KiHXMz62J). NEW.
+
+THE WHOLE FOLLOW-UP LIST, FROM THE SERVER, AND HIS RULES FOR A FINISHED CALL -- in one place (D1497, D1517; F-2265).
+Until now the list came from the evening's call sheet, cut at 120 names, through a Google Sheet. Of 344 due a call 224 stood on no screen.
+
+THE LIST (source): every appointment of every Docterz follow-up log the server holds (docterz_export), and the tracker's own ledger beside it. Each log names
+the next thirty days, so a missed evening is in the logs of the days before it. A date that a later log no longer holds was changed in Docterz and is left out.
+The first log that holds an appointment gives the day it was advised (D893 then needs no Clinical data report). 60 days back; a patient of the backlog (due
+from BACKLOG_FROM) who was never called stays past 60 days until he has been called once.
+
+THE RULES (decide): what the latest settled call says -- his own review, else the caller's answer to 'was the talk clear', else call_facts.py's reading of the
+transcript, else the judge's outcome, else what staff filed:
+  coming                        rests 3 days, or to the day after the day he named; then back as 'said coming, not come'
+  call later / not that day / out of town   the day he named, else 2 / 3 / 7 days
+  already seen                  a Docterz visit found -> came; none -> by diagnosis
+  on medicines, not coming because better, not coming with no reason   by diagnosis
+  complete, treated elsewhere, asked not to call, wrong number   closed
+  cost or distance, unhappy, has a problem   Needs you
+  not clear                     the one who called is asked the same day; not answered by the end of the day: back on the list the next day
+  no answer                     again the next day; on 3 days: Needs you
+BY DIAGNOSIS (dx_group): soft = arthritis, degenerative spine, sciatica, rheumatoid, gout, osteoporosis: a soft call after 15 days, once more after 15, then closed .
+  care = small injury, heel, tendon, simple pain; none = no diagnosis: one 'how are you' call after 7 days . keep = fracture, after surgery, infection, child:
+  back after 3 days; 'not coming' = Needs you. A soft or a how-are-you call that nobody picks up on 2 days waits for the message.
+
+Reads: finance.db, the tracker's ledger, call_facts.db, console.db -- all read-only. Writes: its own store only (PORTAL_CALL_RULES_DB, default
+/root/portal/call_rules.db): the caller's answers, his Keep / Close / Put back, and each day's share (so that the twenty stay the same twenty all day).
+compare() lays the new list beside the old one and gives every patient who stands on one and not on the other his reason. Counts only leave it.
+Display words are English here; the staff page has its own (call_list_page.py).
+S1448_CALL_LIST_LIVE (18-Dec-2026): go_live() puts this list in the old one's place for every page that reads calls_console.followup_list; a fault, or the
+file OFF, gives the old list back by itself. Added: who said coming and came, the backlog's mark, who is calling a number just now."""
+import csv
+import datetime as _dt
+import json
+import os
+import re
+import sqlite3
+import sys
+
+KIT = "S1448_CALL_LIST_LIVE"
+LEDGER = os.environ.get("CALL_RULES_LEDGER", "/root/followup_tracker/data/followup_ledger.csv")
+FACTS = os.environ.get("CALL_FACTS_DB", "/root/wa/call_facts.db")
+STORE_DEFAULT = "/root/portal/call_rules.db"
+FIN_DEFAULT = "/root/finance/finance.db"
+OFF = os.environ.get("CALL_LIST_OFF", "/root/portal/_off/S1448_CALL_LIST")
+CALLING_MIN = 4                     # a call placed from the page shows to the others as being made, at most so long
+BACK_DAYS = 60
+BACKLOG_FROM = "2026-10-19"         # the day the one-time backlog begins (his word 07:30 18-Dec: cleared in small batches, nobody dropped uncalled)
+BACKLOG_TILL = 150                  # ... and no further back than this, whatever happens
+EXPORT_SPAN = 30                    # a follow-up log names the next thirty days
+SHARE = {"overdue": (20, 0), "lapsed": (12, 8)}                     # a day: so many of the newest, so many of the oldest
+REST = {"call_later": 2, "not_that_day": 3, "out_of_town": 7}
+COMING_REST = 3
+SOFT_AFTER, CARE_AFTER, KEEP_AFTER = 15, 7, 3
+TRIES_TO_HIM, TRIES_TO_MSG = 3, 2
+PENDING_MIN = 30                    # an answered call waits this long for its reading before it is called not clear
+BYDX = ("on_medicines", "already_seen", "better", "refuses")
+AI_MAP = {"coming": "coming", "will_come": "coming", "appointment_booked": "coming", "out_of_town": "out_of_town", "on_medication": "on_medicines",
+          "cant_communicate": "unclear", "dikha_chuke": "already_seen", "problem": "problem", "escalated": "problem", "close_followup": "complete",
+          "not_interested": "refuses", "treatment_elsewhere": "elsewhere", "wrong_number": "wrong_number", "asked_not_to_call": "asked_stop",
+          "needs_callback": "call_later", "unclear": "unclear", "": "",
+          "resolved_on_call": "other", "info_given_will_act": "other", "enquiry_only": "other", "no_action": "other"}
+FILED_MAP = {"coming": "coming", "k_coming": "coming", "in_coming": "coming", "in_will_come": "coming", "in_appointment_booked": "coming", "not_coming": "refuses",
+             "k_not_coming": "refuses", "in_not_coming": "refuses", "call_again": "call_later", "k_call_again": "call_later", "in_call_again": "call_later",
+             "out_of_town": "out_of_town", "on_medication": "on_medicines", "dikha_chuke": "already_seen", "close_followup": "complete", "problem": "problem"}
+FINAL_MAP = {"coming": "coming", "came": "already_seen", "not coming": "refuses", "call again": "call_later"}
+ANSWERS = {"coming": "coming", "later": "call_later", "medicines": "on_medicines", "notcoming": "refuses", "no": "again", "yes": ""}
+WORDS = {"coming": "coming", "call_later": "call later", "not_that_day": "not that day", "out_of_town": "out of town", "on_medicines": "on medicines",
+         "already_seen": "already seen", "complete": "treatment complete", "better": "feeling better", "refuses": "not coming", "cost_distance": "cost or distance",
+         "unhappy": "not satisfied", "elsewhere": "treated elsewhere", "asked_stop": "asked not to call", "wrong_number": "wrong number", "problem": "has a problem",
+         "other": "something else", "unclear": "call not clear", "again": "talk not clear, call again"}
+_FRACT = re.compile(r"fract|#|\bfx\b|\bfr\b|disloc|\bpop\b|\bcast\b|\bplaster|\bk-?wire|\bnail|\bplate", re.I)
+_SOFT = ("Degenerative Joint Disease", "Radicular Spine Disease", "Degenerative Spine", "Rheumatology", "Rheumatology / Spine", "Metabolic Bone Disease")
+_KEEP = ("Infection", "Postoperative Care", "Tumor", "Pediatric Orthopedics", "Trauma / Osteoporosis")
+
+
+def _d(v):
+    s = str(v or "").strip()[:10]
+    for f in ("%Y-%m-%d", "%d-%m-%Y", "%d/%m/%Y", "%Y/%m/%d"):
+        try:
+            return _dt.datetime.strptime(s, f).date()
+        except ValueError:
+            continue
+    return None
+
+
+def _ck(v):
+    s = str(v if v is not None else "").strip()
+    return s[:-2] if re.match(r"^\d+\.0$", s) else s
+
+
+def _m10(v):
+    p = re.sub(r"\D", "", str(v or ""))[-10:]
+    return p if len(p) == 10 and p != "1" * 10 else ""
+
+
+def _ro(path):
+    return sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=3)
+
+
+# ---------------------------------------------------------------------------------------------- the list
+_KEPT = {}                          # path -> (stamp, rows): a log never changes, the ledger does
+
+
+def _csv(path, pick):
+    st = os.stat(path)
+    k, stamp = (path, pick.__name__), (st.st_mtime_ns, st.st_size)
+    if k in _KEPT and _KEPT[k][0] == stamp:
+        return _KEPT[k][1]
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as fh:
+        rows = [x for x in (pick(r) for r in csv.DictReader(fh)) if x]
+    _KEPT[k] = (stamp, rows)
+    return rows
+
+
+def _of_log(r):
+    d = _d(r.get("Followup Date"))
+    a = str(r.get("Appointment ID") or "").strip()
+    return (a, _m10(r.get("Mobile No")), str(r.get("Patient Name") or "").strip(), d) if a and d else None
+
+
+def _of_ledger(r):
+    d = _d(r.get("Due_Date"))
+    a = str(r.get("Appointment_ID") or "").strip()
+    return (a, _m10(r.get("FU_Mobile_Clean")), str(r.get("FU_Name_Raw") or "").strip(), d) if a and d else None
+
+
+def appointments(today, fin_db=None, ledger=None, back=BACKLOG_TILL):
+    """{appointment: {"phone", "name", "due", "first"}} of every follow-up due from `back` days ago on. "first" = the day of the first log that holds it (the day
+    it was advised), None when the store begins later than that. Raises when no log can be read -- the caller keeps the old list."""
+    con = _ro(fin_db or FIN_DEFAULT)
+    try:
+        logs = con.execute("SELECT business_date, stored, COALESCE(due_from,''), COALESCE(due_to,'') FROM docterz_export WHERE kind='followup' AND status IN ('current','superseded') "
+                           "AND COALESCE(stored,'')<>'' ORDER BY business_date, id").fetchall()
+    finally:
+        con.close()
+    seen, read = {}, []
+    for bd, path, lo, hi in logs:
+        day = _d(bd)
+        if day is None or not os.path.exists(path):
+            continue
+        try:
+            rows = _csv(path, _of_log)
+        except Exception:                                            # noqa: BLE001 -- one log that cannot be read is not the whole list
+            continue
+        i = len(read)
+        read.append((day, _d(lo), _d(hi)))
+        for a, ph, name, due in rows:
+            x = seen.get(a)
+            if x is None:
+                seen[a] = {"phone": ph, "name": name, "due": due, "first": day, "last": i}
+            else:
+                x.update(phone=ph or x["phone"], name=name or x["name"], due=due, last=i)
+    if not read:
+        raise RuntimeError("no follow-up log could be read")
+    begin, out = read[0][0], {}
+    for a, x in seen.items():
+        gone = any(day < x["due"] and (lo is None or lo <= x["due"]) and (hi is None or x["due"] <= hi) for day, lo, hi in read[x["last"] + 1:])
+        if gone or (today - x["due"]).days > back:
+            continue                                                 # a later log of that span no longer holds it: the date was changed in Docterz
+        out[a] = {"phone": x["phone"], "name": x["name"], "due": x["due"], "first": x["first"] if x["first"] > begin else None}
+    p = ledger or LEDGER
+    if os.path.exists(p):
+        try:
+            for a, ph, name, due in _csv(p, _of_ledger):
+                if a not in seen and due <= today and (today - due).days <= back:
+                    out[a] = {"phone": ph, "name": name, "due": due, "first": None}
+        except Exception:                                            # noqa: BLE001
+            pass
+    return out
+
+
+def label(age):
+    return "Due Today" if age <= 0 else ("Grace Period" if age <= 3 else ("Actionable Missed Follow-Up" if age <= 10 else "Probable Dropout"))
+
+
+def patients(CC, appts, today):
+    """One open row a patient (his mobile and his name, S1426), the latest due date kept; one with a later date ahead is not chased on the old one."""
+    groups, people, later, removed = {}, {}, set(), 0
+    for a in sorted(appts, key=lambda k: (appts[k]["due"], k)):
+        x = appts[a]
+        n, p = CC.fu_name(x["name"]), x["phone"]
+        if p:
+            known = people.setdefault(p, [])
+            i = next((i for i, k in enumerate(known) if CC.fu_same(k, n)), None)
+            if i is None:
+                known.append(n)
+                i = len(known) - 1
+            elif len(n) > len(known[i]):
+                known[i] = n
+            g = "%s/%d" % (p, i)
+        elif n:
+            g = "n:" + " ".join(sorted(n))
+        else:
+            continue
+        if x["due"] > today:
+            later.add(g)
+            continue
+        age = (today - x["due"]).days
+        removed += g in groups
+        groups[g] = {"phone": p, "name": x["name"], "dx": "", "section": label(age), "status": "", "dd": x["due"], "due": x["due"].isoformat(), "first": x["first"], "appt": a}
+    for g in later:
+        removed += groups.pop(g, None) is not None
+    return list(groups.values()), removed
+
+
+def dx_of(fin_db=None):
+    """{clinic ID: (words, group)} from the latest visit with a diagnosis."""
+    out = {}
+    con = _ro(fin_db or FIN_DEFAULT)
+    try:
+        for cid, dx, cat, raw in con.execute("SELECT clinic_id, std_dx, category, diagnosis_raw FROM dx_visit WHERE COALESCE(std_dx,'')<>'' ORDER BY visit_date"):
+            out[_ck(cid)] = (str(dx), dx_group(cat, raw))
+    finally:
+        con.close()
+    return out
+
+
+def dx_group(category, raw):
+    c = str(category or "").strip()
+    if not c:
+        return "none"
+    if c == "Trauma":
+        return "keep" if _FRACT.search(str(raw or "")) else "care"
+    return "soft" if c in _SOFT else ("keep" if c in _KEEP else "care")
+
+
+def slips_today(today, fin_db=None):
+    """The clinic IDs with an OPD slip of today: the patient is here."""
+    try:
+        con = _ro(fin_db or FIN_DEFAULT)
+        try:
+            return {_ck(r[0]) for r in con.execute("SELECT clinic_id FROM slip WHERE day=? AND series='opd' AND state='ok' AND COALESCE(clinic_id,'')<>''", (today.isoformat(),))}
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return set()
+
+
+# ---------------------------------------------------------------------------------------------- its own store
+_SQL = ("CREATE TABLE IF NOT EXISTS answer (jk TEXT PRIMARY KEY, ans TEXT NOT NULL, by_whom TEXT NOT NULL, at TEXT NOT NULL)",
+        "CREATE TABLE IF NOT EXISTS act (id INTEGER PRIMARY KEY, pid TEXT NOT NULL, due TEXT NOT NULL, act TEXT NOT NULL, by_whom TEXT NOT NULL, at TEXT NOT NULL)",
+        "CREATE TABLE IF NOT EXISTS share (day TEXT NOT NULL, band TEXT NOT NULL, pid TEXT NOT NULL, ord INTEGER NOT NULL, PRIMARY KEY (day, band, pid))",
+        "CREATE TABLE IF NOT EXISTS calling (phone TEXT PRIMARY KEY, who TEXT NOT NULL, at TEXT NOT NULL)",
+        "CREATE TABLE IF NOT EXISTS summary (k INTEGER PRIMARY KEY, v TEXT NOT NULL, at TEXT NOT NULL)")
+
+
+def store_path(CC=None):
+    v = ""
+    if CC is not None:
+        v = CC._cfg_path("PORTAL_CALL_RULES_DB", "")
+    return v or os.environ.get("PORTAL_CALL_RULES_DB") or STORE_DEFAULT
+
+
+def _store(path):
+    new = not os.path.exists(path)
+    con = sqlite3.connect(path, timeout=5)
+    for q in _SQL:
+        con.execute(q)
+    con.commit()
+    if new:
+        try:
+            os.chmod(path, 0o600)
+        except OSError:
+            pass
+    return con
+
+
+def marks(path):
+    """({join key: answer}, {patient: [(due, act, at)]})"""
+    if not os.path.exists(path):
+        return {}, {}
+    con = _ro(path)
+    try:
+        ans = {r[0]: r[1] for r in con.execute("SELECT jk, ans FROM answer")}
+        acts = {}
+        for pid, due, act, at in con.execute("SELECT pid, due, act, at FROM act ORDER BY id"):
+            acts.setdefault(pid, []).append((due, act, _dt.datetime.strptime(at[:19], "%Y-%m-%d %H:%M:%S")))
+        return ans, acts
+    except sqlite3.Error:
+        return {}, {}
+    finally:
+        con.close()
+
+
+def put_answer(path, jk, ans, who, now):
+    if ans not in ANSWERS:
+        raise ValueError(ans)
+    con = _store(path)
+    try:
+        con.execute("INSERT OR REPLACE INTO answer VALUES (?,?,?,?)", (jk, ans, who, now.strftime("%Y-%m-%d %H:%M:%S")))
+        con.commit()
+    finally:
+        con.close()
+
+
+def put_act(path, pid, due, act, who, now):
+    if act not in ("keep", "close", "back"):
+        raise ValueError(act)
+    con = _store(path)
+    try:
+        con.execute("INSERT INTO act (pid, due, act, by_whom, at) VALUES (?,?,?,?,?)", (pid, due, act, who, now.strftime("%Y-%m-%d %H:%M:%S")))
+        con.commit()
+    finally:
+        con.close()
+
+
+def mark_calling(path, phone, who, now):
+    con = _store(path)
+    try:
+        con.execute("INSERT OR REPLACE INTO calling VALUES (?,?,?)", (phone, who, now.strftime("%Y-%m-%d %H:%M:%S")))
+        con.commit()
+    finally:
+        con.close()
+
+
+def calling(path, now):
+    """{phone: (who, when)} of the calls placed from the page in the last few minutes."""
+    if not os.path.exists(path):
+        return {}
+    try:
+        con = _ro(path)
+        try:
+            lo = (now - _dt.timedelta(minutes=CALLING_MIN)).strftime("%Y-%m-%d %H:%M:%S")
+            return {p: (w, _dt.datetime.strptime(a, "%Y-%m-%d %H:%M:%S")) for p, w, a in con.execute("SELECT phone, who, at FROM calling WHERE at>=?", (lo,))}
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return {}
+
+
+def share(path, band, rows, today, write=True):
+    """{patient: his place} of the patients of `band` to be called today: the newest and the oldest so many, fixed at the day's first reading so that the share
+    does not refill."""
+    n, o = SHARE[band]
+    rs = sorted(rows, key=lambda r: (-r["dd"].toordinal(), r["pid"]))
+    pick = [r["pid"] for r in rs[:n]] + [r["pid"] for r in rs[max(n, len(rs) - o):]]
+    if not write:
+        return {p: i for i, p in enumerate(pick)}
+    try:
+        con = _store(path)
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            have = [r[0] for r in con.execute("SELECT pid FROM share WHERE day=? AND band=? ORDER BY ord", (today.isoformat(), band))]
+            if not have and pick:
+                con.executemany("INSERT INTO share VALUES (?,?,?,?)", [(today.isoformat(), band, p, i) for i, p in enumerate(pick)])
+                con.execute("DELETE FROM share WHERE day<?", ((today - _dt.timedelta(days=40)).isoformat(),))
+                have = pick
+            con.commit()
+            return {p: i for i, p in enumerate(have)}
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return {p: i for i, p in enumerate(pick)}
+
+
+def facts(jks=None, path=None):
+    p = path or FACTS
+    if not os.path.exists(p):
+        return {}
+    try:
+        con = _ro(p)
+        try:
+            return {r[0]: (r[1], _d(r[2])) for r in con.execute("SELECT jk, next, back_date FROM fact")}
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return {}
+
+
+# ---------------------------------------------------------------------------------------------- one call, one patient
+def outcome(c, fx, ans, now):
+    """(code, the day he named or None) of one ANSWERED call; ('pending', None) while its reading is still on the way; ('', None) = it settles nothing."""
+    jk = c.get("jk") or ""
+    f = FINAL_MAP.get((c.get("final") or "").strip().lower())
+    if f:
+        return f, None
+    a = ANSWERS.get(ans.get(jk) or "", None)
+    if a:
+        return a, None
+    nxt, back = fx.get(jk, ("", None))
+    code = nxt or AI_MAP.get((c.get("ai") or "").strip().lower(), "unclear")
+    if code == "unclear" and nxt and AI_MAP.get((c.get("ai") or "").strip().lower(), "unclear") not in ("unclear", "", "other"):
+        code = AI_MAP[(c.get("ai") or "").strip().lower()]           # one of the two readings understood the call
+    if code == "":
+        end = c.get("end") or c.get("t")
+        if end is not None and (now - end).total_seconds() < PENDING_MIN * 60:
+            return "pending", None
+        code = "unclear"
+    if code == "unclear":
+        code = FILED_MAP.get((c.get("claimed") or "").strip().lower(), "unclear")
+    if code == "unclear" and c.get("direction") == "In":
+        return "", None                                              # his own call about something else: nobody is asked
+    return ("", None) if code == "other" else (code, back)
+
+
+def decide(r, calls, group, fx, ans, acts, now, visited=None, here=False):
+    """Where one patient stands today. r: dd, due, cid, shared . calls: every call of his number since the due day, in order . acts: his marks on this patient.
+    visited: a Docterz visit after the one at which this date was given. -> {"st": list|rest|ask|needs|closed|came, "why", "back", "kind": normal|soft|care, "said", "tries"}"""
+    today, dd = now.date(), r["dd"]
+    age = (today - dd).days
+    out = {"st": "list", "why": "", "back": None, "kind": "normal", "said": "", "tries": 0, "jk": "", "who": "", "on": None}
+
+    def put(st, why="", back=None, **k):
+        out.update(st=st, why=why, back=back, **k)
+        return out
+    if here:
+        return put("came", "slip today")
+    mine = [(a, at) for due, a, at in acts if due == r["due"]]
+    last_act = mine[-1] if mine else None
+    if last_act and last_act[0] == "close":
+        return put("closed", "you closed it")
+    back_at = max((at for a, at in mine if a == "back"), default=None)
+    keep_at = max((at for a, at in mine if a in ("keep", "back")), default=None)
+    calls = [c for c in calls if c.get("ch") != "wa" and c["day"] >= r["due"] and not (
+        r.get("shared") and r.get("cid") and _ck(c.get("v_cid")) not in ("", _ck(r["cid"])))]
+    outs = []
+    for c in calls:
+        if not c["answered"] or (back_at and c["t"] and c["t"] <= back_at):
+            continue
+        code, named = outcome(c, fx, ans, now)
+        if code:
+            outs.append((c, code, named))
+    last = outs[-1] if outs else None
+    since = max((x for x in ((last[0]["t"] if last else None), keep_at) if x is not None), default=None)
+    missed = sorted({c["day"] for c in calls if c["direction"] == "Out" and not c["answered"] and (since is None or (c["t"] and c["t"] > since))})
+    out["tries"] = len(missed)
+    if last is None:
+        if age > 14 and group in ("soft", "care", "none"):
+            out["kind"] = "soft" if group == "soft" else "care"      # a lapsed patient is asked how he is, never why he did not come
+    else:
+        c, code, named = last
+        cd = _d(c["day"])
+        out.update(said=code, jk=c.get("jk") or "", who=c.get("agent_h") or "", on=cd)
+        dxn = len({x[0]["day"] for x in outs if x[1] in BYDX})
+        if code == "pending":
+            return put("rest", "the call is being read", today)
+        if code == "again":
+            out["why"] = "talk not clear"
+        elif code == "unclear":
+            if cd == today and out["jk"]:
+                return put("ask", "call not clear")
+            out["why"] = "call not clear"
+        elif code == "coming":
+            b = max(cd + _dt.timedelta(days=COMING_REST), (named + _dt.timedelta(days=1)) if named else cd)
+            if today < b:
+                return put("rest", "coming", b)
+            out["why"] = "said coming, not come"
+        elif code in REST:
+            b = named if named and named > cd else cd + _dt.timedelta(days=REST[code])
+            if today < b:
+                return put("rest", WORDS[code], b)
+            out["why"] = "said " + WORDS[code]
+        elif code in ("complete", "elsewhere", "asked_stop", "wrong_number"):
+            return put("closed", WORDS[code])
+        elif code in ("cost_distance", "unhappy", "problem"):
+            if not (keep_at and c["t"] and keep_at > c["t"]):
+                return put("needs", WORDS[code])
+            out["why"] = WORDS[code]
+        elif code in BYDX:
+            if code == "already_seen" and visited is not None:
+                return put("came", "already seen", visited)
+            if group == "keep":
+                if code == "refuses" and not (keep_at and c["t"] and keep_at > c["t"]):
+                    return put("needs", "not coming")
+                b = cd + _dt.timedelta(days=KEEP_AFTER)
+                if today < b:
+                    return put("rest", WORDS[code], b)
+                out["why"] = "said " + WORDS[code]
+            else:
+                soft = group == "soft"
+                first = dxn == 1 and not (age > 14 and code == "better" and (cd - dd).days > 14)      # a lapsed patient's first call was the how-are-you call
+                if (code == "better" and not first) or dxn > (2 if soft else 1):
+                    return put("closed", WORDS[code])
+                b = cd + _dt.timedelta(days=SOFT_AFTER if soft else CARE_AFTER)
+                if today < b:
+                    return put("rest", WORDS[code], b, kind="soft" if soft else "care")
+                out.update(why="said " + WORDS[code], kind="soft" if soft else "care")
+    # on the list: the tries since the last word
+    t_days = [x for x in missed if x < today.isoformat()]
+    if out["kind"] != "normal" and len(t_days) >= TRIES_TO_MSG:
+        return put("rest", "no answer on %d days, for the message" % len(t_days), None)
+    if out["kind"] == "normal" and len(t_days) >= TRIES_TO_HIM:
+        return put("needs", "no answer on %d days" % len(t_days))
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- the list, for every page that shows it
+def followup_list(CC, conn, now, fin_db=None, inbox_path=None, share_write=True):
+    """calls_console.followup_list's own shape, from the whole list and his rules, and beside it: needs, ask, rest, closed_call, whole, share. Raises on a fault
+    (the caller then keeps the old list)."""
+    today, fin = now.date(), fin_db or os.environ.get("FINANCE_DB") or FIN_DEFAULT
+    out = {"found": True, "src": "server", "bands": [], "came": [], "today": {}, "who": [], "visits_ok": False, "removed": 0, "open": 0, "wa_ok": True, "fl": {},
+           "advice_ok": False, "advised": 0, "early": 0, "dropped": 0, "needs": [], "ask": [], "rest": [], "closed_call": [], "whole": 0, "share": {}, "new": True, "sc": {"n": 0, "came": 0, "no": 0, "left": 0}}
+    rows, out["removed"] = patients(CC, appointments(today, fin), today)
+    pats = {}
+    for r in conn.execute(CC._PAT_SQL):
+        pats[r[0]] = r
+    phones = {r["phone"] for r in rows if r["phone"]}
+    family = CC.fu_family(fin, phones)
+    n_on = {}
+    for r in rows:
+        p = pats.get(r["phone"]) if r["phone"] else None
+        r["cid"] = ((p[5] or "").strip() if p else "")
+        n_on[r["phone"]] = n_on.get(r["phone"], 0) + 1
+        fm = family.get(r["phone"]) or []
+        r["known"] = CC.fu_who(r["name"], fm, r["cid"])
+        if r["known"] and r["known"] != _ck(r["cid"]):
+            r["cid"], r["not_p"] = r["known"], True
+        r["others"] = {c for c, w, _s in fm if r["known"] and c != r["known"] and w and not CC.fu_same(w, CC.fu_name(r["name"]))}
+    for r in rows:
+        r["shared"] = bool(r["phone"]) and n_on[r["phone"]] > 1
+        p = pats.get(r["phone"]) if r["phone"] else None
+        if r["shared"] and not r["known"] and p and not CC.fu_same(CC.fu_name(p[1]), CC.fu_name(r["name"])):
+            r["cid"], r["not_p"] = "", True
+    oldest = min([r["dd"] for r in rows] or [today])
+    R = CC._ro()
+    adv = CC.fu_advice(fin, oldest, today)
+    visits = R.visits_since((oldest - _dt.timedelta(days=120)).isoformat(), today, fin)
+    out["visits_ok"], out["advice_ok"] = bool(visits.get("ok")), True
+    if not out["visits_ok"]:
+        raise RuntimeError("the visits could not be read")
+    ids_n = {}
+    for k, v in (visits.get("by_id") or {}).items():
+        ids_n.setdefault(_ck(k), []).extend(v)
+    fps, keepers = {}, []
+    for r in rows:                                                   # who came back, before any call is read
+        ds_id = sorted(ids_n.get(_ck(r["cid"]), ())) if r["cid"] else []
+        presc = adv["by"].get((_ck(r["cid"]), r["dd"])) if (r["cid"] and adv.get("ok")) else None
+        if presc is None and r["first"] is not None:
+            presc = max((d for d in ds_id if d <= r["first"] and d < r["dd"]), default=None)
+        r["advised"] = (r["dd"] - presc).days if presc is not None else None
+        out["advised"] += presc is not None
+        ds_fp = []
+        if r["phone"]:
+            if r["phone"] not in fps:
+                try:
+                    fps[r["phone"]] = R._mobile_fp(r["phone"])
+                except Exception:                                    # noqa: BLE001
+                    fps[r["phone"]] = ""
+            if fps[r["phone"]]:
+                ds_fp = [d for d, c in visits["by_fp"].get(fps[r["phone"]], ()) if _ck(c) not in r["others"]]
+            else:
+                out["visits_ok"] = False
+        r["visit"] = CC.fu_return_day(r["dd"], ds_id, ds_fp, presc, None)
+        r["any_visit"] = max((d for d in ds_id if presc is not None and d > presc), default=None)
+        r["age"] = (today - r["dd"]).days
+        if r["visit"] is not None and r["visit"] < today - _dt.timedelta(days=6):
+            continue                                                 # came back long ago
+        keepers.append(r)
+    rows = keepers
+    phones = {r["phone"] for r in rows if r["phone"]}
+    lo = min([r["dd"] for r in rows] + [today - _dt.timedelta(days=BACK_DAYS)])
+    has_ca = CC._table_exists(conn, "call_agent")
+    sql = CC._CALLS_SQL if has_ca else CC._CALLS_SQL.replace("LEFT JOIN call_agent ca ON ca.join_key=c.join_key AND c.join_key<>''",
+                                                             "LEFT JOIN (SELECT '' AS join_key, '' AS agent WHERE 0) ca ON 0")
+    by = {}
+    for row in conn.execute(sql, (lo.isoformat(), today.isoformat())):
+        if CC.phone_of(row) in phones:
+            it = CC.call_item(row, pats, now)
+            by.setdefault(it["phone"], []).append(it)
+    wa, out["wa_ok"] = CC.wa_items(inbox_path, (today - _dt.timedelta(days=BACK_DAYS)).isoformat(), today.isoformat(), phones)
+    for w in wa:
+        by.setdefault(w["phone"], []).append(w)
+    for v in by.values():
+        v.sort(key=lambda x: (x["t"] or _dt.datetime.min, str(x["id"])))
+    fx, dxs, here = facts(), dx_of(fin), slips_today(today, fin)
+    path = store_path(CC)
+    ans, acts = marks(path)
+    away = CC.s870_away_days(fin, lo.isoformat(), today.isoformat())
+    bands, who, t_closed = {k: [] for k, _t, _s in CC.FU_BANDS}, {}, []
+    for r in rows:
+        p = pats.get(r["phone"]) if r["phone"] else None
+        dxw, r["group"] = dxs.get(_ck(r["cid"]), ("", "none")) if r["cid"] else ("", "none")
+        r["pid"] = _ck(r["cid"]) or (r["phone"] + "/" + " ".join(sorted(CC.fu_name(r["name"]))))
+        r["name"] = r["name"] or ((p[1] or "").strip() if p else "")
+        r["dx"] = dxw or ((p[2] or "").strip() if (p and not r.get("not_p")) else "")
+        r["away"] = r["due"] in away
+        r["phone_h"], r["due_h"], r["due_wd"] = CC.fmt_num(r["phone"]), r["dd"].strftime("%-d %b"), r["dd"].strftime("%a %-d %b")
+        hist = by.get(r["phone"], []) if r["phone"] else []
+        tries = [t for t in hist if t["day"] and t["day"] >= r["due"]]
+        CC.fu_row_state(r, tries, r["visit"], today, strict=(r["age"] > 0), hist=hist)
+        r["hist"] = [t for t in hist if t["day"] and t["day"] >= (r["dd"] - _dt.timedelta(days=3)).isoformat()]
+        s = {"st": "came", "why": "visit", "back": r["visit"], "kind": "normal", "said": "", "tries": 0, "jk": "", "who": "", "on": None} if r["visit"] is not None else \
+            decide(r, tries, r["group"], fx, ans, acts.get(r["pid"], ()), now, visited=r["any_visit"], here=bool(r["cid"]) and _ck(r["cid"]) in here)
+        r["st"] = s
+        r["closed"], r["closed_day"] = ("came", r["visit"] or s["back"] or today) if s["st"] == "came" else ("", None)
+        if s["st"] != "came" and r["age"] > BACK_DAYS and (r["due"] < BACKLOG_FROM or any(t["direction"] == "Out" for t in tries if t.get("ch") != "wa")):
+            continue                                                 # past 60 days; the backlog stays until it has been called once
+        week = (today - _dt.timedelta(days=6)).isoformat()
+        told = [t for t in tries if t.get("ch") != "wa" and t["answered"] and t["day"] >= week and outcome(t, fx, ans, now)[0] == "coming"]
+        if told:                                                     # said coming in the last 7 days: did he?
+            out["sc"]["n"] += 1
+            out["sc"]["came" if s["st"] == "came" else ("left" if s["st"] == "rest" and s["said"] == "coming" else "no")] += 1
+        la = next((t for t in reversed(tries) if t.get("ch") != "wa" and t["answered"]), None)
+        r["tries_n"], r["his_n"] = sum(1 for t in tries if t.get("ch") != "wa" and t["direction"] == "Out"), sum(1 for t in tries if t.get("ch") != "wa" and t["direction"] == "In")
+        filed = FILED_MAP.get((la.get("claimed") or "").strip().lower(), "") if la else ""
+        r["differs"] = la["claimed_h"] if (filed and s["said"] and la.get("jk") == s["jk"] and {filed, s["said"]} in ({"coming", "refuses"}, {"coming", "complete"})) else ""
+        for t in tries:
+            if t.get("ch") != "wa" and t["direction"] == "Out" and t["day"] == today.isoformat():
+                who.setdefault(t["agent_h"] or "staff", set()).add(r["phone"])
+        if s["st"] == "came":
+            if r["dd"] == today:
+                t_closed.append(r)
+            if r["closed_day"] >= today - _dt.timedelta(days=6):
+                out["came"].append(r)
+            continue
+        if s["st"] == "closed":
+            if s["on"] is None or s["on"] >= today - _dt.timedelta(days=6):
+                out["closed_call"].append(r)
+            continue
+        out["whole"] += 1
+        if s["st"] in ("needs", "ask", "rest"):
+            out[s["st"]].append(r)
+            r["band"] = CC.fu_band(r["age"])
+            continue
+        bands[CC.fu_band(r["age"])].append(r)
+    order = {"rose": 0, "amber": 1, "green": 2, "grey": 3}
+    on = {}
+    for k, _t, _s in CC.FU_BANDS:
+        for x in bands[k]:
+            x["also"] = ""
+            if x["phone"]:
+                on.setdefault(x["phone"], []).append(x)
+    for g in on.values():
+        for x in g:
+            x["also"] = " · ".join("%s, due %s" % (y["name"] or "another patient", y["due_h"]) for y in g if y is not x)
+    tday = today.isoformat()
+    for k, title, sub in CC.FU_BANDS:
+        sub = {"lapsed": "15–60 days late"}.get(k, sub)
+        lst = sorted(bands[k], key=lambda x: (-x["dd"].toordinal(), order.get(x["tone"], 9), x["name"]))
+        resting = [x for x in out["rest"] + out["needs"] + out["ask"] if x["band"] == k and x["line_today"]]      # reached today and so off the list: still today's work done
+        sh = share(path, k, lst + resting, today, share_write) if k in SHARE else None
+        for x in lst:
+            x["share"] = sh is None or x["pid"] in sh
+            x["old"] = bool(sh) and x["pid"] in sh and sh[x["pid"]] >= SHARE[k][0]      # one of the backlog's eight
+        work = [x for x in lst + resting if sh is None or x["pid"] in sh or x["line_today"]]
+        n = len(lst)
+        ct = sum(1 for x in work if x["line_today"])
+        goal = len(work) if sh is None else max(len(sh), ct)
+        rt = sum(1 for x in work if x["reached_today"])
+        left = sum(1 for x in lst if x["share"] and not x["line_today"])
+        tone = "green" if not left else ("rose" if ct == 0 else "amber")
+        out["bands"].append((k, title, sub, lst, n, sum(1 for x in lst if x["called"]), sum(1 for x in lst if x["reached"]), tone))
+        tl = sorted((t for x in work for t in x["hist"] if t.get("ch") != "wa" and t["day"] == tday), key=lambda t: t["t"] or _dt.datetime.min)
+        out["fl"][k] = {"n": n, "ct": ct, "rt": rt, "goal": goal, "left": left, "coming": sum(1 for x in work if x["reached_today"] and x["st"]["said"] == "coming"),
+                        "na": ct - rt, "ec": sum(1 for x in lst if x["line_before"]), "er": sum(1 for x in lst if x["reached_before"]), "tone": tone, "last": tl[-6:]}
+        out["share"][k] = None if sh is None else len(sh)
+        out["open"] += n
+    out["came"].sort(key=lambda x: (x["closed_day"] or today), reverse=True)
+    t_all = bands["today"] + [x for x in out["rest"] + out["needs"] + out["ask"] + out["closed_call"] if x["dd"] == today] + t_closed
+    out["today"] = {"due": len(t_all), "called": sum(1 for x in t_all if x["called"]), "reached": sum(1 for x in t_all if x["reached"]), "came": len(t_closed)}
+    out["who"] = sorted(((k, len(v)) for k, v in who.items()), key=lambda x: -x[1])
+    for k in ("needs", "ask", "rest", "closed_call"):
+        out[k].sort(key=lambda x: (-(x["st"]["on"] or x["dd"]).toordinal(), x["name"]))
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- the proof: the new list beside the old one
+def _fp(R, phone):
+    try:
+        return R._mobile_fp(phone)
+    except Exception:                                                # noqa: BLE001
+        return ""
+
+
+def compare(CC, conn, now, fin_db=None, inbox_path=None):
+    """Every patient on one list and not on the other, with the reason -- counts only. 'unexplained' must be 0 before the new list is shown to anybody."""
+    old = CC.followup_list(conn, now, fin_db=fin_db, inbox_path=inbox_path) if not getattr(CC, "followup_list_old", None) else CC.followup_list_old(conn, now, fin_db=fin_db, inbox_path=inbox_path)
+    new = followup_list(CC, conn, now, fin_db=fin_db, inbox_path=inbox_path, share_write=False)
+
+    def keyed(lists):
+        o = {}
+        for st, rs in lists:
+            for r in rs:
+                o[(r["phone"], r["due"], CC.fu_name(r["name"]))] = (st, r)
+        return o
+    A = keyed([(b[0], b[3]) for b in old["bands"]])
+    B = keyed([(b[0], b[3]) for b in new["bands"]] + [(k, new[k]) for k in ("needs", "ask", "rest", "closed_call", "came")])
+    raw = {}
+    for a, x in appointments(now.date(), fin_db).items():
+        raw.setdefault(x["phone"], []).append(x)
+    miss, add, unex = {}, {}, []
+
+    def near(k, M):
+        return next((m for m in M if m[0] == k[0] and m[0] and CC.fu_same(m[2], k[2])), None)
+    for k, (st, r) in A.items():
+        m = k if k in B else near(k, B)
+        if m is not None:
+            nst, nr = B[m]
+            if nst in ("today", "grace", "overdue", "lapsed"):
+                w = "on both"
+            elif nst == "came":
+                w = "came: " + nr["st"]["why"]
+            else:
+                w = "%s: %s" % (nst, re.sub(r"\d+", "n", nr["st"]["why"]))
+        else:
+            xs = [x for x in raw.get(k[0], []) if CC.fu_same(CC.fu_name(x["name"]), k[2])]
+            w = "a later date given" if any(x["due"] > now.date() for x in xs) else ("came back by the first-log rule" if xs else "")
+            if not w:
+                unex.append(("old only", st, r["age"]))
+                w = "UNEXPLAINED"
+        miss[w] = miss.get(w, 0) + 1
+    sheet = {}
+    for x in CC._fu_source(conn)[0]:
+        sheet.setdefault((str(x[3])[-10:], str(x[5])[:10]), []).append(CC.fu_name(x[2]))
+    today, R = now.date(), CC._ro()
+    vis = R.visits_since((today - _dt.timedelta(days=BACK_DAYS)).isoformat(), today, fin_db or FIN_DEFAULT)
+    old_came = keyed([("came", old["came"])])
+    for k, (st, r) in B.items():
+        if st not in ("today", "grace", "overdue", "lapsed") or k in A or near(k, A):
+            continue
+        if not any(CC.fu_same(n, k[2]) for n in sheet.get((k[0], k[1]), ())):
+            w = "never on the sheet (cut at 120)" if r["age"] > 3 else "not on the sheet, %d days late" % r["age"]
+        elif k in old_came or near(k, old_came):
+            w = "closed before by the Not coming button"
+        elif r["nc_filed"]:
+            w = "closed before by the Not coming button"
+        elif any(d >= r["dd"] - _dt.timedelta(days=30) and _ck(c) != _ck(r["cid"]) for d, c in (vis.get("by_fp") or {}).get(_fp(R, k[0]), ())):
+            w = "closed before by a relative's visit on the same number"
+        elif any(p == k[0] and due > today.isoformat() and any(CC.fu_same(n, k[2]) for n in ns) for (p, due), ns in sheet.items()):
+            w = "the old sheet holds a later date than Docterz"
+        else:
+            w = "UNEXPLAINED"
+            unex.append(("new only", st, r["age"]))
+        add[w] = add.get(w, 0) + 1
+    cnt = lambda rs, f: {k: sum(1 for r in rs if f(r) == k) for k in sorted({f(r) for r in rs})}      # noqa: E731
+    return {"ok": True, "visits_ok": bool(old["visits_ok"] and new["visits_ok"]), "found": bool(old["found"]), "kit": KIT, "at": now.strftime("%Y-%m-%d %H:%M"), "old": {b[0]: b[4] for b in old["bands"]}, "new": {b[0]: b[4] for b in new["bands"]},
+            "whole": new["whole"], "needs": cnt(new["needs"], lambda r: re.sub(r"\d+", "n", r["st"]["why"])), "ask": len(new["ask"]),
+            "rest": cnt(new["rest"], lambda r: re.sub(r"\d+", "n", r["st"]["why"])), "closed_call": cnt(new["closed_call"], lambda r: r["st"]["why"]),
+            "came": cnt(new["came"], lambda r: r["st"]["why"]), "old_patients": miss, "new_patients": add, "unexplained": unex[:40], "facts": len(facts()),
+            "groups": cnt([r for b in new["bands"] for r in b[3]], lambda r: r["group"]), "lines": {k: {x: y for x, y in v.items() if x != "last"} for k, v in new["fl"].items()}}
+
+
+_LAST = [None, None, None]          # (the connection, when, the list): the pages of one request ask for it two or three times
+
+
+def forget():
+    _LAST[0] = None
+    _SAID[0] = None                                                  # his tap reaches the command console at the next look, not a minute later
+
+
+_SAID = [None]
+
+
+def keep_summary(path, d, now):
+    """S1451: the list's own counts, once a minute, for his command console (finance/owner_console.py reads them): the one line,
+    and (S1453) the patients who need him, for its own 'Needs you'. The store is the owner's alone (600)."""
+    if _SAID[0] is not None and 0 <= (now - _SAID[0]).total_seconds() < 60:
+        return
+    _SAID[0] = now
+    L = d["fl"].values()
+    v = {"whole": d["whole"], "goal": sum(x["goal"] for x in L), "called": sum(x["ct"] for x in L), "reached": sum(x["rt"] for x in L), "needs": len(d["needs"]),
+         "who": [[r["name"], str(r["cid"] or ""), r["phone"], r["st"]["why"], r["st"]["on"].isoformat() if r["st"]["on"] else ""] for r in d["needs"][:40]]}
+    con = _store(path)
+    try:
+        con.execute("INSERT OR REPLACE INTO summary VALUES (1,?,?)", (json.dumps(v), now.strftime("%Y-%m-%d %H:%M")))
+        con.commit()
+    finally:
+        con.close()
+
+
+def go_live(CC):
+    """The new list in the old one's place, for every page. A fault, or the file OFF, gives the old list back, page by page."""
+    if getattr(CC, "followup_list_old", None):
+        return
+    old = CC.followup_list
+
+    def followup_list_live(conn, now, fin_db=None, inbox_path=None):
+        if os.path.exists(OFF):
+            return old(conn, now, fin_db=fin_db, inbox_path=inbox_path)
+        if _LAST[0] is conn and abs((now - _LAST[1]).total_seconds()) < 3:
+            return _LAST[2]
+        try:
+            d = followup_list(CC, conn, now, fin_db=fin_db, inbox_path=inbox_path)
+        except Exception as ex:                                      # noqa: BLE001
+            print("S1448 the new call list failed, the old one is shown: %s" % type(ex).__name__, file=sys.stderr)
+            return old(conn, now, fin_db=fin_db, inbox_path=inbox_path)
+        _LAST[:] = [conn, now, d]
+        try:
+            keep_summary(store_path(CC), d, now)
+        except Exception as ex:                                      # noqa: BLE001 -- the console's line alone waits
+            print("S1451 summary: %s" % type(ex).__name__, file=sys.stderr)
+        return d
+    CC.followup_list_old, CC.followup_list = old, followup_list_live
+
+
+def mount(app, gate, CC):
+    """One door, his login only: the comparison, counts only. No page shows it."""
+    from flask import jsonify
+
+    @app.route("/portal/console/api/newlist", endpoint="s1447_newlist")
+    @gate
+    def _newlist():
+        conn = CC._H["console_conn"]() if CC._H.get("console_conn") else None
+        if conn is None:
+            return jsonify({"ok": False, "error": "no_console"}), 503
+        try:
+            t = _dt.datetime.now()
+            d = compare(CC, conn, CC.now_ist(None), fin_db=CC._cfg_path("FINANCE_DB_PATH", None), inbox_path=CC._cfg_path("PORTAL_INBOX_DB", CC.INBOX_DB_DEFAULT))
+            d["ms"] = int((_dt.datetime.now() - t).total_seconds() * 1000)
+        except Exception as ex:                                      # noqa: BLE001
+            tb = ex.__traceback__
+            while tb.tb_next:
+                tb = tb.tb_next
+            d = {"ok": False, "error": type(ex).__name__, "line": tb.tb_lineno, "file": os.path.basename(tb.tb_frame.f_code.co_filename)}
+        finally:
+            conn.close()
+        resp = jsonify(d)
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+
+
+if __name__ == "__main__":
+    # --compare: the proof, from the server's own line, read-only. Exit 0 = every patient who differs has his reason.
+    if sys.argv[1:2] != ["--compare"]:
+        sys.exit("by hand: call_rules.py --compare")
+    sys.path.insert(0, os.environ.get("PORTAL_DIR", "/root/portal"))
+    import calls_console as _cc
+    _c = _ro(os.environ.get("CC_CONSOLE_DB", "/root/wa/console.db"))
+    _c.row_factory = sqlite3.Row
+    _d = compare(_cc, _c, _cc.now_ist(None), fin_db=os.environ.get("FINANCE_DB") or FIN_DEFAULT, inbox_path=_cc.INBOX_DB_DEFAULT)
+    print("COMPARE S1448 old %d, new %d, not back %d, unexplained %d%s" % (sum(_d["old"].values()), sum(_d["new"].values()), _d["whole"], len(_d["unexplained"]),
+                                                                         "" if (_d["visits_ok"] and _d["found"]) else ", NOT A PROOF (the visits or the old list could not be read)"))
+    for _k in ("old_patients", "new_patients", "unexplained"):
+        print("   %s: %s" % (_k, _d[_k]))
+    sys.exit(0 if (not _d["unexplained"] and _d["visits_ok"] and _d["found"]) else 1)
