@@ -4,7 +4,7 @@ ff53461f382c9a26bd6bb12b65514147  README.md
 993b43e15002ea0b5b6d068ec2f988e6  agent/lab_agent.py
 d807f71762be1bdce7bf0034932b72cc  day_look.py
 2aceeebfe5723425f3da24dd706cce76  install_S1469_LAB_RIGHT_TEST.sh
-4af88d56331d65f92770079f992b05f7  live_look.py
+dfd31b2eeb32cbf55e077f47eb6abac1  live_look.py
 0f2192a2bd1c1885b3ce622d3eab450d  log_look.py
 c6359d0bfa5bfb9de4a8505759b623e2  made/lm_rows.json
 0b96f43474c832257bd7809cd04fdce1  made/masters_sources.json

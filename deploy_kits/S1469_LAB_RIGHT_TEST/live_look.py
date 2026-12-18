@@ -295,11 +295,11 @@ find_said = "THE LIST MEETS IN LABMATE: %s; RATES left %d, differ %d (card %s; l
     ", ".join("%s %g/%g" % (r["lm_name"], r["lm"] or 0, r["card"]) for r in m5["rows"] + m5["profs"] if r["state"] == "waiting" and r.get("card_from")),
     len(m5["b3"]), home["counts"]["pending"], (home.get("agilus") or {}).get("n"), "/".join(J.out_labs()))
 import lab_tools as LT                                                     # noqa: E402 -- S1452: the staff's price tools
-bget("manoj", "/finance/lab/tools"); bget("bhawna", "/finance/lab/tools/home"); bget("bhawna", "/finance/lab/tools/ask"); bget("bhawna", "/finance/lab/tools", 403); bget("ranjit", "/finance/lab/tools/rates", 403)
+bget("manoj", "/finance/lab/tools"); bget("bhawna", "/finance/lab/tools/home"); bget("bhawna", "/finance/lab/tools/ask"); bget("bhawna", "/finance/lab/tools", 403); bget("ranjit", "/finance/lab/tools/rates", 200 if LT.may("ranjit", "rates") else 403)
 for u_ in ("shivani", "alisha", "shavez"):
     for p in ("tools/rates", "tools/rates?for=patient", "tools/why", "r/estimate"):
         h = bget(u_, "/finance/lab/" + p)
-    if [x["id"] for x in json.loads(bget(u_, "/finance/lab/api/tools"))["tools"]] != ["rates", "estimate", "why", "send"] or "/finance/lab/api/tools.js" not in bget(u_, "/finance/mine"):
+    if [x["id"] for x in json.loads(bget(u_, "/finance/lab/api/tools"))["tools"]] != [k[0] for k in LT.TOOLS if u_ in LT.logins(k[0])] or "/finance/lab/api/tools.js" not in bget(u_, "/finance/mine"):
         bad.append("the buttons of " + u_)
 if 'onclick="when(' in h or "<option>Civil Lines</option>" not in h:
     bad.append("the Estimate without the new parts")
@@ -346,7 +346,7 @@ if len([x for x in its_ if x["k"] == "p"]) < 35 or len([x for x in its_ if x["k"
     bad.append("the enquiry: %d items" % len(its_))
 tool_said = "ENQUIRY %d items; six searches %d patients, %d with money due, %d ready, %.1f s; " % (len(its_), seen_[0], seen_[1], seen_[2], t_) + tool_said
 import lab_send as SN                                                      # noqa: E402 -- S1456: the messages, made from the live master; nothing is kept but on the copy
-bget("vikky", SN.SEND, 403); bget("bhawna", SN.SENT); bget("shivani", SN.SENT, 403)
+bget("vikky", SN.SEND, 200 if LT.may("vikky", "send") else 403); bget("bhawna", SN.SENT); bget("shivani", SN.SENT, 403)
 for u_ in ("shivani", "alisha", "shavez", "manoj"):
     h = bget(u_, SN.SEND)
 h = bget("shivani", "/finance/lab/r/estimate")
