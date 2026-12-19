@@ -445,3 +445,6 @@ _scratch/
 !deploy_kits/S1478_LAB_LIST_EXACT/made/masters_sources.json
 !deploy_kits/S1480_LAB_FIX_PAYMENT/made/lm_rows.json
 !deploy_kits/S1480_LAB_FIX_PAYMENT/made/masters_sources.json
+# S1482 (NK Pathology S740): the same two lists as S1480's, for its walks' made-up database. Exact paths.
+!deploy_kits/S1482_LAB_SLIP_PHOTO/made/lm_rows.json
+!deploy_kits/S1482_LAB_SLIP_PHOTO/made/masters_sources.json
