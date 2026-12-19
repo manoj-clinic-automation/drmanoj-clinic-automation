@@ -289,7 +289,7 @@ def money(c, d):
         return M
     owe = J.bal_of(c, d["bkey"]) if d["bkey"] else None
     M["bal"] = r["bal"] if owe is None or (owe["state"] != "open" and r["why"]) else owe["due"] if owe["state"] == "open" else 0.0
-    if owe and owe["state"] == "letgo":
+    if owe and (owe["state"] == "letgo" or (owe["state"] == "closed" and (owe.get("bk") or {}).get("kind") == "bk_waive" and owe["due"] > J.BAL_MIN)):
         M["off"], M["bal"] = owe["due"], 0.0
     ours = round(sum(x[0] + x[1] for x in M["rows"]), 2)
     M["paid"] = max(ours, round(net - M["bal"] - M["off"], 2)) if b else ours

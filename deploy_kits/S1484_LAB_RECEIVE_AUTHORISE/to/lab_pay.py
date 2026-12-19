@@ -263,6 +263,11 @@ def _twice(c, b, taken, got):
     return v
 
 
+def waived(r):
+    """An old balance he or Dr Bhawna said is not to be taken: the line is closed and nothing was paid for it."""
+    return bool(r and r["state"] == "closed" and (r.get("bk") or {}).get("kind") == "bk_waive" and r["due"] > J.BAL_MIN)
+
+
 def pay_chip(c, d):
     """Never 'Paid' where nothing was paid; what our own system holds is said where it is more than Labmate's bill."""
     h = _chip(c, d)
@@ -271,6 +276,8 @@ def pay_chip(c, d):
     try:
         r = J.bal_of(c, d["bkey"])
         if r and r["state"] == "closed":
+            if waived(r):
+                return LK.chip("बैलेंस नहीं लेना", "N")
             ours = had(c, d)
             if ours > r["net"] + 0.5:
                 return LK.chip("Paid %s" % inr(ours), "G")

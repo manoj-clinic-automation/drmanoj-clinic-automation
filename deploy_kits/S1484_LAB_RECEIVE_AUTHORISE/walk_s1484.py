@@ -548,6 +548,16 @@ def e1():
     return "Made Up Back Lab No. 79 · %s ₹700 bill ₹700 paid ₹0 still due" % J.dm(iso(1)) in pg and t1 == t and b1.startswith("₹700 Full discount") and t2[0] == t[0] + 700, (pg[:400], t, t1, b1, t2)
 
 
+def w1():
+    """an old balance he said is not to be taken: nowhere 'Paid'; the one the page of old balances says was received is 'Paid'"""
+    out = []
+    for n_, kind in ((82, "bk_waive"), (83, "bk_paid")):
+        k = new(1, "11:17", n_, "MADE UP OLD BAL%d" % n_, (CRE,), net=600, bal=600, receipt=0)
+        c = J.con(); c.execute("INSERT INTO lab_bal (bkey, kind, who, at) VALUES (?,?,'manoj',?)", (k, kind, J.stamp())); c.commit(); c.close()
+        out += [chip(k), box(k)]
+    return out[0] == "बैलेंस नहीं लेना" and out[1].startswith("₹600 Written off ₹600") and "Paid ₹" not in out[1] and out[2] == "Paid ₹600" and out[3].startswith("₹600 Paid ₹600"), out
+
+
 def e2():
     """Labmate's own tables were only read by our pages"""
     s0 = lm_md5(); raw("shivani", PAY); raw("shivani", "/finance/lab/r"); raw("bhawna", "/finance/lab/b/you"); raw("shivani", "/finance/lab/statement")
@@ -555,7 +565,7 @@ def e2():
     return lm_md5() == s0, "changed"
 
 
-for nm_, fn_ in (("P1", p1), ("P2", p2), ("P3", p3), ("P4", p4), ("P5", p5), ("D1", d1), ("D2", d2), ("E1", e1), ("E2", e2)):
+for nm_, fn_ in (("P1", p1), ("P2", p2), ("P3", p3), ("P4", p4), ("P5", p5), ("D1", d1), ("D2", d2), ("E1", e1), ("W1", w1), ("E2", e2)):
     safe(nm_, fn_)
 if OUT and P:
     z_ = q("SELECT 'labpc|'||refno FROM bills WHERE name LIKE '%ZERO%'")[0][0]; o_ = new(1, "11:20", 80, "MADE UP ROHAN", (CRE,), net=900, bal=900, receipt=0)

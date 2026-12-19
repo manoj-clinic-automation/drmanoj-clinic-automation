@@ -11,7 +11,7 @@ LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; SYSTEMCTL="${SYSTEMCTL:-sy
 NEWF="lab_pay.py"; FILES="lab_card.py lab_bhawna_pages.py lab_payfix.py lab_owner.py lab_door.py"; PORTAL="${PORTAL:-${PD:-/root/portal}/portal.py}"; FRAME="${FRAME:-/root/portal/home_frame.py}"
 at() { echo "$FIN/$1"; }
 from_of() { case "$1" in lab_card.py) echo 556772f4;; lab_bhawna_pages.py) echo 57d9dd8f;; lab_payfix.py) echo ffc706c0;; lab_owner.py) echo b2001e76;; lab_door.py) echo 8976da5c;; esac; }
-WALK_MIN="${WALK_MIN:-9}"
+WALK_MIN="${WALK_MIN:-10}"
 STAMP="$(date +%Y%m%d_%H%M%S)"; SCR="${TMPW:-/tmp}/s1484_inst_$STAMP"; TOOK_LOCK=0; PLACING=0; T0=$(date +%s)
 m5() { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
 to_of() { awk -v f="$1" '$2==f{print $1}' "$KDIR/TO_PINS.md5"; }
@@ -80,7 +80,7 @@ for RW in $EARLIER; do
   [ "$GOOD" = 1 ] || { echo "$RO" | grep -E "^RED|times" | head -6 | cut -c1-260; stop "!! [3/5] the earlier walk $RW on the new files: $(echo "$RR" | cut -c1-160) - nothing installed"; }; done
 say "      the $(echo $EARLIER | wc -w) earlier lab walks on the new files: all green"
 L1=$(look "$SCR/live")
-case "$L1" in "LOOK ok;"*) ;; *) stop "!! [3/5] the new files on a copy of the live data: $(echo "$L1" | cut -c1-300) - nothing installed";; esac
+case "$L1" in "LOOK ok;"*) ;; *) stop "!! [3/5] the new files on a copy of the live data: $(echo "$L1" | cut -c1-700) - nothing installed";; esac
 say "      on a copy of the live lab.db:${L1#LOOK ok;}"
 rm -rf "$SCR/copy"; mkdir -p "$SCR/copy" && chmod 700 "$SCR/copy"
 DL=$( (cd /tmp && PYTHONPYCACHEPREFIX="$SCR/pyc" TZ=Asia/Kolkata timeout 400 "$FPY" -W ignore -B "$KDIR/day_look.py" "$SCR/was_live" "$SCR/live" "$FIN" "$LAB" "$SCR/copy" 2>&1) | tail -1); rm -rf "${SCR:?}/copy"

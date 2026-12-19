@@ -1,10 +1,10 @@
 1235b1ebe25ab33d0dcc975d09bca34a  KIT_ID.txt
-de928e5e7467dc2983e11f9361e69358  README.md
-3a5287e18e2320660d352cce85be6e25  TO_PINS.md5
+2795b2dfe78720b594a3b1a6aafa50dd  README.md
+5ab52f46a64426e75f8b094d996d0443  TO_PINS.md5
 993b43e15002ea0b5b6d068ec2f988e6  agent/lab_agent.py
 d807f71762be1bdce7bf0034932b72cc  day_look.py
-3792fb77b367f5eebf7c01aee0a30ba4  install_S1484_LAB_RECEIVE_AUTHORISE.sh
-0ea24e32fabd71ca81d51f2c45e9935c  live_look.py
+65097bcfcb0e6290f14fc847fe8e8d60  install_S1484_LAB_RECEIVE_AUTHORISE.sh
+c606e9c8a53802e0329ac3e0b61daafd  live_look.py
 0f2192a2bd1c1885b3ce622d3eab450d  log_look.py
 c6359d0bfa5bfb9de4a8505759b623e2  made/lm_rows.json
 0b96f43474c832257bd7809cd04fdce1  made/masters_sources.json
@@ -13,10 +13,10 @@ c77acc6fe8822c75de631d22c535e24c  seed_s1421.py
 7dbbc8e5d8d92e90aeaab23dde47b4f8  seed_s1422.py
 db2afac5b534dad0e0d5b68c029699b5  seed_s1425.py
 7c3d590fcda56eacfc9ed6cee9f0eb40  to/lab_bhawna_pages.py
-acd21c890f553bb19c79dce9f34574b4  to/lab_card.py
+048536f6250aa602e2af6ee87dcdec60  to/lab_card.py
 bd23cc3c2e556a4be5950b19f0069a26  to/lab_door.py
 80f9a8b34829a98e3abf8e3f7fafd1df  to/lab_owner.py
-824f9795260c8b97a2d49642b85d92e7  to/lab_pay.py
+e4e23b0ec47a8a7a4486d4d0b693b9cb  to/lab_pay.py
 0239ab24c26d039e495d65c91dc1b1b7  to/lab_payfix.py
 a4fc2f2377f111692408dc35dbca3baf  undo_s1484.sh
 60d7071d7e336a52479793ea78a168f7  walk_s1291.py
@@ -61,7 +61,7 @@ fbee491cdc37cd9cfba8d90d02965633  walk_s1478.py
 ff20b3e164b9d71c8f5ac5ab96edd5f9  walk_s1480.py
 46861fd6a45639648ee6ddc1dcc69bc2  walk_s1482.py
 3e3dd516ccc07354ec1f9c13128494b6  walk_s1483.py
-e12124d07da0611f354f05263fdc6ef0  walk_s1484.py
+db2a0448833d293b35652c75c88e5a71  walk_s1484.py
 57d9dd8f79be2c97e81c567fcdd98ed5  was/lab_bhawna_pages.py
 556772f4fd309e58cd33b86c5773b178  was/lab_card.py
 8976da5c10af69635d3131807d91b01f  was/lab_door.py

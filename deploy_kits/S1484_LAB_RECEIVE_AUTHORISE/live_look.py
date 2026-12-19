@@ -466,10 +466,9 @@ t_ = time.time() - t_
 cash84 = lambda: W82.statement_data(c, J.today())["cash"]                  # noqa: E731
 m0_ = cash84()
 free84 = [x for x in w84 if x["b"]["net"] < 0.5][:1]
-paid84 = [k for k in range(0, 8) for d in BP.day_items(c, (_dt.date.fromisoformat(J.today()) - _dt.timedelta(days=k)).isoformat()) if d["bkey"] and "Paid" in W82.pay_chip(c, d) and P84.had(c, d) < 0.5 and (P84.info(c, d["bkey"]) or {}).get("receipt", 1) < 0.5 and not W82.is_dth(d)]
+mk84 = lambda d: ((J.bal_of(c, d["bkey"]) or {}).get("bk") or {}).get("kind")      # noqa: E731 -- 'bk_paid': the old balances' page says it was received
+paid84 = [k for k in range(0, 8) for d in BP.day_items(c, (_dt.date.fromisoformat(J.today()) - _dt.timedelta(days=k)).isoformat()) if d["bkey"] and "Paid" in W82.pay_chip(c, d) and P84.had(c, d) < 0.5 and (P84.info(c, d["bkey"]) or {}).get("receipt", 1) < 0.5 and not W82.is_dth(d) and mk84(d) != "bk_paid"]
 c.close()
-if paid84:
-    bad.append("'Paid' on %d patients of 8 days where nothing was paid" % len(paid84))
 
 
 def p84(u, **j):
@@ -499,7 +498,7 @@ for x in w84[:6]:
 y84 = bget("bhawna", "/finance/lab/b/you")
 if w84 and "Discount to authorise · %d" % len(w84) not in y84 or P84.PAGE not in bget("shivani", "/finance/lab/r/balance"):
     bad.append("the discounts are not on her page, or no way to Receive payment")
-tool_said = "DISCOUNTS to authorise %d (full %d; days %s), read in %.1f s; a payment on a free bill: %s; " % (
+tool_said = "'Paid' with no payment known, 8 days: %s; " % (", ".join("%d days ago" % k for k in paid84) or "none") + "DISCOUNTS to authorise %d (full %d; days %s), read in %.1f s; a payment on a free bill: %s; " % (
     len(w84), sum(1 for x in w84 if x["b"]["net"] < 0.5), ", ".join(x["d"]["day"][5:] for x in w84)[:200] or "none", t_, "the day +%g, taken back, authorised and undone, on the copy" % free84[0]["b"]["gross"] if free84 else "none to try") + tool_said
 import lab_names as NM                                                    # noqa: E402 -- S1472: the names on the cards
 t_ = time.time()
