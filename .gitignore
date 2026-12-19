@@ -452,3 +452,5 @@ _scratch/
 !deploy_kits/S1483_LAB_PATIENT_CARD/made/masters_sources.json
 !deploy_kits/S1484_LAB_RECEIVE_AUTHORISE/made/lm_rows.json
 !deploy_kits/S1484_LAB_RECEIVE_AUTHORISE/made/masters_sources.json
+!deploy_kits/S1485_LAB_CORRECT_LABMATE/made/lm_rows.json
+!deploy_kits/S1485_LAB_CORRECT_LABMATE/made/masters_sources.json
