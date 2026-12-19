@@ -431,13 +431,17 @@ import lab_journey_web as W82                                             # noqa
 for p_, d_, k_ in (("", J.today(), False), ("?din=kal", YDAY, False), ("?k=dth", J.today(), True)):
     h = bget("shivani", "/finance/lab/r" + p_)
     c = J.con()
-    want_ = len(W82._rec_list(c, d_, k_))
+    L82 = W82._rec_list(c, d_, k_)
+    want_ = sum(1 for x in L82 if not SL.of(c, x))                         # S1498: a patient whose slip is there shows 'Slip ✓' in its place
     c.close()
     n82.append(want_)
     if h.count(">Add slip<") - 1 < want_:                                  # one of them stands in the entry form
-        bad.append("Add slip is on %d of %d cards of reception%s" % (h.count(">Add slip<") - 1, want_, p_))
+        bad.append("Add slip is on %d of %d cards without a slip, of reception%s" % (h.count(">Add slip<") - 1, want_, p_))
 c = J.con()
-s82 = [x["id"] for x in J.samples(c, since=YDAY)][-1:]
+m82 = SL.live(c)
+s82 = [x["id"] for x in J.samples(c, since=YDAY) if not m82.get(x["id"])][-1:]
+kept82 = lambda: int((re.search(r"Kept now · (\d+)", text(bget("manoj", SL.PAGE))) or [0, -1])[1])      # noqa: E731
+had82 = kept82()
 c.close()
 WHO["user"] = "shivani"
 if s82:
@@ -445,7 +449,7 @@ if s82:
     i82 = (r.get_json(silent=True) or {}).get("id")
     if r.status_code != 200 or cl.get(SL.IMG + "?id=%s" % i82).status_code != 200 or not SL.DIR.startswith(TMP):
         bad.append("the slip: %s" % r.status_code)
-    if "Kept now · 1" not in text(bget("manoj", SL.PAGE)) or "cr slc" not in bget("bhawna", "/finance/lab/b/patient?s=%d" % s82[0]):
+    if kept82() != had82 + 1 or "cr slc" not in bget("bhawna", "/finance/lab/b/patient?s=%d" % s82[0]):
         bad.append("the slip is not on his page or on the patient's card")
     bget("ranjit", SL.IMG + "?id=%s" % i82, 403)
 bget("bhawna", SL.PAGE); bget("shivani", SL.PAGE, 403)
