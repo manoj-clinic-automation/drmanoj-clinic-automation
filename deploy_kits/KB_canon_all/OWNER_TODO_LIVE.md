@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S737 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S739 close** (the NK Pathology chat, Opus 5.5, EOS-light), 19-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S737 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S736 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S734 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S735 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -499,13 +500,13 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S737 close (18-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S739 close (19-Dec, early morning)
 
-1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
+1. **Now:** the publish of this close — `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it; not between 7:30 and 8:05 on 19-Dec).
 2. **Labmate's support:** download the NEW Excel file and send it with the message — `https://followup.dr-manoj.in/finance/lab/tools/labmate`
 3. **Ten tests have no report time:** type the days — `https://followup.dr-manoj.in/finance/lab/tests`
-4. **PS in hand at the DTH lab:** write it once — `https://followup.dr-manoj.in/finance/lab/b/ps`
-5. **The website:** the address of its login page (never the password in chat).
+4. **PS in hand:** the lab's count stands at minus 23, since the number given was never written; the DTH lab's is not written either. Write both once — `https://followup.dr-manoj.in/finance/lab/b/ps`
+5. **The website:** the address of its admin page (never the password in chat). It still sells Screen 4 at ₹2,500.
 6. **Dr Bhawna** to read the three preparation notes before patients get them.
 7. **Tests without a rate** — `https://followup.dr-manoj.in/finance/lab/tests`
 8. **Your real figures for salaries and internet** — `https://followup.dr-manoj.in/finance/lab/tests/expenses`
@@ -513,9 +514,14 @@
 10. **When convenient:** log in as Ranjit, then Sukhveer, in the assistant's browser, for the read-back of their screens.
 11. **Parked by you:** the lab phone and WhatsApp, until the errors are gone. **On hold by you:** the patients' page with QR.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S737 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S739 close
 
-Session 739: what real use shows first; then the website, once its login page is known → changing a test's lab on screen → Dr Bhawna's report texts (drawn first) → machine repairs into Monthly expenses → the DTH laptop's update.
+Session 740, from the final drawing: the patient's card with the call buttons → reception's payments, discounts authorised, the slip photo → "Correct in Labmate" for the lab staff → the typed values. Then the website, once its admin address is known → changing a test's lab on screen → Dr Bhawna's report texts (drawn first) → machine repairs into Monthly expenses → the DTH laptop's update.
+
+## ✅ DONE AT THE S739 CLOSE — 19-Dec-2026 (the NK Pathology project)
+
+- **The patient's card, payments, discounts and Labmate's corrections** drawn with you, final.
+- **The typed values** (CRP, vitamins, HbA1c, thyroid) found in Labmate and tested on the July copy.
 
 ## ✅ DONE AT THE S737 CLOSE — 18-Dec-2026 (the NK Pathology project)
 
