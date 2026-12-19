@@ -4,7 +4,7 @@ fa9ee4d26654bde0321fb8b971b7c51a  TO_PINS.md5
 993b43e15002ea0b5b6d068ec2f988e6  agent/lab_agent.py
 d807f71762be1bdce7bf0034932b72cc  day_look.py
 4649f62abad46efeeba793ae65cea8d0  install_S1487_LAB_TYPED_VALUES.sh
-d9f0f6dc642a857cd6573d5c99b6cb5c  live_look.py
+74ffd69261377a35989e45d40e11fe55  live_look.py
 0f2192a2bd1c1885b3ce622d3eab450d  log_look.py
 c6359d0bfa5bfb9de4a8505759b623e2  made/lm_rows.json
 0b96f43474c832257bd7809cd04fdce1  made/masters_sources.json

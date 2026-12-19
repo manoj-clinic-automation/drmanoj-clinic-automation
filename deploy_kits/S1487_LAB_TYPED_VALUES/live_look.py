@@ -548,10 +548,13 @@ if p85:
     LC85.keep(c)
 c.close()
 h85 = bget("ranjit", "/finance/lab/pending")
-if h85.count("<div class='fxc'") != len(x85) or LC85.ERR["last"] or (x85 and "Correct in Labmate" not in bget("sukhveer", "/finance/lab/subah")):
-    bad.append("the lab's page has %d of %d lines (%s)" % (h85.count("<div class='fxc'"), len(x85), LC85.ERR["last"]))
+c = J.con()
+l85 = LC85.for_lab(c)                                                      # without those the lab has sent to reception ('Labmate is right')
+c.close()
+if h85.count("<div class='fxc'") != len(l85) or LC85.ERR["last"] or (l85 and "Correct in Labmate" not in bget("sukhveer", "/finance/lab/subah")):
+    bad.append("the lab's page has %d of %d lines (%s)" % (h85.count("<div class='fxc'"), len(l85), LC85.ERR["last"]))
 bget("shivani", "/finance/lab/r"); bget("bhawna", "/finance/lab/b/you"); bget("bhawna", "/finance/lab/b/check?d=" + YDAY); bget("bhawna", "/finance/lab/desk")
-tool_said = "TO CORRECT IN LABMATE %d (%s; days %s), worked out in %.1f s, a slip put right on the copy: %s; " % (len(x85), tally(LC85.WHAT[x["kind"]] for x in x85), ", ".join(sorted(set(x["day"][5:] for x in x85))) or "none", t85, gone85) + tool_said
+tool_said = "SENT TO RECEPTION AS RIGHT %d; " % (len(x85) - len(l85)) + "TO CORRECT IN LABMATE %d (%s; days %s), worked out in %.1f s, a slip put right on the copy: %s; " % (len(x85), tally(LC85.WHAT[x["kind"]] for x in x85), ", ".join(sorted(set(x["day"][5:] for x in x85))) or "none", t85, gone85) + tool_said
 import lab_names as NM                                                    # noqa: E402 -- S1472: the names on the cards
 t_ = time.time()
 h72 = bget("manoj", NM.PAGE)
