@@ -494,6 +494,9 @@ said9 = "none to try"
 if w9a:
     WHO["user"] = "bhawna"
     k9, st9 = w9a[0]["bkey"], w9a[0]["st"]
+    c = J.con()
+    move9 = any(x["bkey"] == k9 and x["why"].endswith("(counted)") for x in W82.day_money(c, J.today())["rows"])      # S1498: reception's payment differs from Labmate's: approved, the day counts reception's
+    c.close()
     r9 = cl.post(D91.DO, json=dict(a="mark", bk=k9, amt=st9["pend"], open=st9["pend"] + st9["bal"]))
     c = J.con()
     n9, l9, d9 = len(D91.waiting(c)), J.ledger(c)["total"], W82.statement_data(c, J.today())["cash"]
@@ -503,7 +506,7 @@ if w9a:
     n9b = len(D91.waiting(c))
     c.close()
     said9 = "one marked and undone on the copy"
-    if r9.status_code != 200 or u9.status_code != 200 or n9 != len(w9a) - 1 or n9b != len(w9a) or abs(l9 - l9a) > 0.5 or abs(d9 - d9a) > 0.5:
+    if r9.status_code != 200 or u9.status_code != 200 or n9 != len(w9a) - 1 or n9b != len(w9a) or abs(l9 - l9a) > 0.5 or (abs(d9 - d9a) > 0.5 and not move9):
         bad.append("marking a discount: %s %s, waiting %d %d %d, dues %g %g, the day %g %g" % (r9.status_code, u9.status_code, len(w9a), n9, n9b, l9a, l9, d9a, d9))
 tool_said = "DISCOUNTS: %s; " % said9 + tool_said
 os.environ["LAB_DISC_SINCE"] = "off"                                       # the next part is S1484's own, as it was

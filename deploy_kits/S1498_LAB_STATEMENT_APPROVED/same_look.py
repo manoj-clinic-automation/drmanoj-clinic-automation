@@ -85,6 +85,8 @@ for k_ in ("model", "again", "third"):
     res[k_] = one()
     ems.append(round((time.time() - t0) * 1000))
 res["ems"] = [ems[0], ems[2]]
+c.close()
+c = J.con()                                                               # S1498: the copy, open to write: the day's own matcher may have an entry to meet with its bill
 L_ = J.ledger(c)
 res["money"] = [L_["total"], L_["n"], W.statement_data(c, J.today())["cash"], len(J.part_waits(c))]
 c.close()

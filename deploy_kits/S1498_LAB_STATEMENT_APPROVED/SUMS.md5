@@ -4,11 +4,11 @@ f27b46cd42e39b1f1e266f548bcc849e  README.md
 993b43e15002ea0b5b6d068ec2f988e6  agent/lab_agent.py
 07a284d906173b0b836398963d856055  day_look.py
 c3b667d7a050f7377482788032ce5ec2  install_S1498_LAB_STATEMENT_APPROVED.sh
-9c951187c12091dd7f52295547afdf58  live_look.py
+985eb79bf5897813eb058bde8e914cc5  live_look.py
 0f2192a2bd1c1885b3ce622d3eab450d  log_look.py
 c6359d0bfa5bfb9de4a8505759b623e2  made/lm_rows.json
 0b96f43474c832257bd7809cd04fdce1  made/masters_sources.json
-5d4a14dbb39188e703d24969dfb876f1  same_look.py
+d2d418f126bf1708e75505078091eb4e  same_look.py
 c77acc6fe8822c75de631d22c535e24c  seed_s1421.py
 7dbbc8e5d8d92e90aeaab23dde47b4f8  seed_s1422.py
 db2afac5b534dad0e0d5b68c029699b5  seed_s1425.py
