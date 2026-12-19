@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S739 close** (the NK Pathology chat, Opus 5.5, EOS-light), 19-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S738 close** (the parent, Opus 5.5, full EOS), 19-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S739 close** (the NK Pathology chat, Opus 5.5, EOS-light), 19-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S737 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S736 close** (the parent, Opus 5.5, full EOS), 18-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S734 close** (the NK Pathology chat, Opus 5.5, full EOS), 18-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -1111,7 +1112,7 @@ Session 740, from the final drawing: the patient's card with the call buttons �
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S736 close (18-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S738 close (19-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1131,9 +1132,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a120 · THE NEXT CLINIC SESSION (738) — TOMORROW AFTER 1 PM: OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It reads the morning's recording of the server and plans how the background jobs start one after the other. Then the salary Month-end flow, when you say 'start salary'.
+**1a120 · THE NEXT CLINIC SESSION (741): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It is the attendance and salary work: the Month-end flow, live by 28 December, and the month's no-punch days on each staff member's attendance card (a mock-up comes to you first). On 20-Dec evening it also brings the stall's before and after.
 
-**1a130 · TELL DARPAN ONCE.** His home is new; the old tiles are under 'Saare tiles'. Waiting for him there: 17-Dec's cash (₹14,560 expected) and the HARD COLLAR box check.
+**1a130 · DARPAN: 17-DEC'S CASH.** ₹14,560 expected; not shown as handed over on the morning of 19-Dec. And the HARD COLLAR box check, if not done yet.
 
 **1a127 · THE REPORTS UNDER 'WHOSE REPORT IS IT?' — ONE TAP EACH, BY ANYONE.** You, reception or the lab: `https://followup.dr-manoj.in/finance/slips/deskplace?desk=pending`
 
@@ -1482,6 +1483,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S738 CLOSE — 19-Dec-2026 (the parent, Opus 5.5)
+
+- **The Scooty and Bike card** for Shivani and Shavez; 'no petrol' is recorded.
+- **The ten-minute stall:** the server's jobs no longer start together.
+- **Your notices' code tidied; telecallers out of two counts.**
+- **A night's maintenance cut short** runs again by itself.
 
 ## ✅ DONE AT THE S736 CLOSE — 18-Dec-2026 (the parent, Opus 5.5)
 

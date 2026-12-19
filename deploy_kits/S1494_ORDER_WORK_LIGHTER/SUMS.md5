@@ -1,0 +1,15 @@
+6693440c2671e2fb2fb5570316f9fe31  KIT_ID.txt
+306357b216771af333dde6fd54c665b0  README.md
+5d2221956a10a293fadb1cbead59ca64  FROM_PINS.md5
+09cc98e3871687642f60b53885d641e0  TO_PINS.md5
+f03085a14223546f313926ce71f60e86  install_S1494_ORDER_WORK_LIGHTER.sh
+a75382d8fd2679091c0aadf2485bfd4d  undo_s1494.sh
+daa318a5469305cc0333889d218c389a  walk_s1494.py
+0b7d40a2624e400654fb07044c3abbba  mutate_s1494.py
+48ab69beeb8f0e48e475eef26e6ba164  to/darpan_book.py
+e25d6543e472e0646c351c9891c28d4b  to/med_names.py
+25b219ae5810d9cb1e80d6e5fd9be316  to/order_flow_due.py
+f3756258e01894389c2cd9eeb3471a5c  to/order_sheet.py
+e996662a42ccf16b8f0e1f6aa586b0ed  to/order_short.py
+3929c70a712ac260fd1108ab845a0e4f  to/shelf_figure.py
+fd3eb90fc856f73f07388297f7c02df9  to/work_seen.py
