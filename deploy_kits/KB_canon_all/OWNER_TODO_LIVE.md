@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S740 close** (the NK Pathology chat, Opus 5.5, full EOS), 20-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S724 close** (the Scan App chat), 20-Dec-2026, early morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S740 close** (the NK Pathology chat, Opus 5.5, full EOS), 20-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S741 close** (the parent, Opus 5.5, full EOS), 19-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S718 close** (the Sanjeevni chat), 19-Dec-2026, night — the Sanjeevni sections refreshed here (kit 6 next, session 742 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S738 close** (the parent, Opus 5.5, full EOS), 19-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -752,22 +753,27 @@ Session 744: the alerts for Dr Bhawna with the one Urgent button, on your word �
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S713 close (16-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S724 close (20-Dec, early morning)
 
-- **The arms licence** — renewal due 26-12-2026.
-- **Set your defaults per procedure, once** — 0 of 32 set; one cast first, then 'Copy from another procedure'. `https://followup.dr-manoj.in/scanapp/procroom/defaults`
-- **Out of stock in the Procedure room** — Gauze than, Betadine lotion, Betadine scrub, Savlon: order, or correct the count. `https://followup.dr-manoj.in/scanapp/procroom`
-- **BioMérieux's tax invoice** for the Mini VIDAS AMC (Rs 33,099, paid) — scan it under NK Pathology and tell me, so it is not counted twice.
+- **Your Command console card now carries the Scan App's plan** — F-2237 on 27-Dec, eight tidy-ups 28–31 Dec. Nothing to press; *Do first* on F-2237 brings it earlier.
+- **The arms licence** — renewal due 26-12-2026 (carried).
+- **Set your defaults per procedure, once** — one cast first, then 'Copy from another procedure' (carried). `https://followup.dr-manoj.in/scanapp/procroom/defaults`
+- **Out of stock in the Procedure room** — Gauze than, Betadine lotion, Betadine scrub, Savlon: order, or correct the count (carried). `https://followup.dr-manoj.in/scanapp/procroom`
+- **BioMérieux's tax invoice** for the Mini VIDAS AMC (Rs 33,099, paid) — scan it under NK Pathology and tell me; the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager · the packs page: the 25 card shops; the card and ICICI passwords (carried).
 
-*Detail: `S713_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_724.md` (the review of the Scan App, on Fable).*
+*Detail: `S724_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_745.md` (Opus: F-2237, then the tidy-ups).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S713 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S724 close
 
-- **724 (reserved)** — the review of the whole Scan App (c1, Fable, reading only); then the clean-up installs from 28-Dec (c2, Opus).
-- The AMC form finds a machine whose name the paper writes as one word (F-2237).
-- The 'Add a paper' page fits a phone without a sideways scroll.
-- The 17-Dec bundle's pins (procroom · asset_machine · rm). F-2106 · F-1956 · F-2011.
+- **745 (reserved, Opus)** — F-2237 as its own small kit (card `f2237`, 27-Dec or on his *Do first*); then the eight tidy-ups `c2`–`c2h` (28–31 Dec, two a day, after the parent's), each from `S724_CLEANUP_BUILD_PLANS.md`.
+- Beside the tidy-ups, their own small kits: F-1956 (rm), F-2011 (the reading step), F-2106 (asset_machine, renewals_one).
+- The 'Add a paper' page fits a phone without a sideways scroll; a machine's AMC reminder on the phone — when he raises them.
+
+## ✅ DONE AT THE S724 CLOSE — 20-Dec-2026 (the Scan App project)
+
+- **The technical review of the whole scan app** (reading only): sound and fast, every page under 0.4 s; the layering measured; the build plans written for Opus.
+- **The plan on your Command console card:** F-2237 27-Dec; eight tidy-ups 28–31 Dec.
 
 ## ✅ DONE AT THE S713 CLOSE — 16-Dec-2026 (the Scan App project)
 
