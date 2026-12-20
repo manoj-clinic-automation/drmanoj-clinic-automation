@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- task_staff.html . kit S1519_TASKS_REFINED (the parent, S743, 20-Dec-2026; the owner's FINAL 19:41). THE STAFF'S 'Dr Manoj ke kaam' (Roman Hinglish): one compact line
+     for each job and message, as many as the phone can show; touching a line opens its other answers. This page is the list alone; the script s1519staff is also what Aaj ka kaam
+     draws at its top (/finance/tasks/api/staff.js), and s1519bar is the one line on every staff home while something waits (/finance/tasks/api/bar.js).
+     Two fonts, as on the owner's page: Poppins = headings and buttons, Hind = what was written. textContent only; every answer is one POST to /finance/tasks/api/answer. -->
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Dr Manoj ke kaam</title>
+<style>body{margin:0;background:#E6EEF7;color:#12181F;font:16px/1.35 Hind,"Segoe UI",system-ui,sans-serif}main{max-width:560px;margin:0 auto;padding:10px 10px 24px}#hm{display:inline-block;color:#0F4C81;font-weight:600;text-decoration:none;padding:8px 2px}</style>
+</head><body><main><a id="hm" href="/portal">&lsaquo; Home</a><div id="s1519"></div></main>
+<script id="s1519staff">
+(function(){
+"use strict";
+var B=document.getElementById('s1519');if(!B)return;
+var AS=new URLSearchParams(location.search).get('as')||'',Q=AS?'?as='+encodeURIComponent(AS):'',D=null,O='',F='',V='',P='',busy=false,told=false,SH=false;
+var u='/finance/tasks/api/font?f=',ff='',dv=';unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+25CC';
+[['Hind','hind',[400,500,600]],['Poppins','poppins',[600]]].forEach(function(x){x[2].forEach(function(w){['latin','devanagari'].forEach(function(s){ff+='@font-face{font-family:'+x[0]+';font-weight:'+w+';font-display:swap;src:url('+u+x[1]+'-'+s+'-'+w+') format("woff2")'+(s==='latin'?'':dv)+'}'})})});
+var st=document.createElement('style');st.textContent=ff+
+'.tk{font:16px/1.3 Hind,"Segoe UI",system-ui,sans-serif;color:#12181F}.tk *{box-sizing:border-box}.tk button{font:inherit;color:inherit;cursor:pointer}'+
+'.tk button:focus-visible,.tk textarea:focus-visible{outline:3px solid #FFB300;outline-offset:1px}'+
+'.tk .th{display:flex;align-items:center;margin:2px 2px 6px;font:600 15px/1.3 Poppins,"Segoe UI",sans-serif}.tk .th span{margin-left:auto;color:#4A5560;font-size:14px}'+
+'.tk ul{list-style:none;margin:0 0 13px;padding:0;display:flex;flex-direction:column;gap:6px}.tk li{background:var(--l);border-left:5px solid var(--k);border-radius:9px;box-shadow:0 1px 3px rgba(18,24,31,.14);margin:0}.tk li.o{background:#fff}'+
+'.tk .r{display:flex;align-items:center;gap:8px;padding:6px 8px 5px 10px}.tk .m{flex:1 1 0;min-width:0;background:none;border:0;padding:0;text-align:left;display:block}'+
+'.tk .t{display:block;font-size:16px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.tk .o .t{color:var(--k);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}'+
+'.tk .d{display:block;font-size:13.5px;line-height:1.3;color:#4A5560;margin-top:1px;font-style:italic}.tk .d b{color:var(--k);font-weight:600}'+
+'.tk .b{font:600 13px/1.2 Poppins,"Segoe UI",sans-serif;min-height:38px;border-radius:10px;white-space:nowrap;padding:0 8px;background:#fff;color:#0F4C81;border:1.5px solid #8FAAC2;flex:1 1 auto}.tk .b.y{background:#1F7A43;color:#fff;border-color:#1F7A43;flex:none;min-width:86px}.tk .b.n{color:#B3261E;border-color:#DDA39E}.tk .b.i{flex:none;width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}.tk .b.on{background:#C0281C;color:#fff;border-color:#C0281C}'+
+'.tk .b:disabled{opacity:.5}.tk .a{display:flex;gap:6px;padding:1px 8px 8px 10px;flex-wrap:wrap}.tk .w{font-size:14.5px;padding:4px 9px 3px;margin:0 8px 6px 10px;border-radius:8px;background:#EEF2F5;overflow-wrap:anywhere}.tk .w.h{background:#DCE8F4}.tk .w i{font-style:italic}'+
+'.tk textarea{font:inherit;display:block;width:100%;min-height:44px;border:1.5px solid #9FB0BE;border-radius:10px;padding:9px 11px 6px;background:#fff;color:inherit;resize:none;overflow:hidden}.tk .f{flex:1 1 100%;display:flex;gap:6px}.tk .f textarea{flex:1 1 0;min-width:0}'+
+'.tk img{display:block;max-width:200px;max-height:160px;border-radius:8px}.tk .p{padding:0 8px 8px 10px;display:block}'+
+'.tk .z{display:block;width:100%;text-align:left;background:#E1F0E7;color:#17603A;border:0;border-radius:9px;padding:9px 12px 7px;font-weight:600;font-size:14.5px;margin:0 0 12px}.tk .e{background:#FDECE9;color:#8E1F14;border-radius:9px;padding:8px 12px 6px;margin:0 0 8px;font-weight:600}.tk .q{background:#E1F0E7;color:#17603A}'+
+'.tk [hidden]{display:none!important}';document.head.appendChild(st);B.className='tk';
+var K={r:['#B3261E','#FDECE9'],a:['#8F4B00','#FFF3DA'],b:['#0F4C81','#EAF2FB'],t:['#0B655F','#E4F4F2'],n:['#4A5661','#F3F5F7'],m:['#0B6B57','#E9F6F0'],g:['#17603A','#EEF7F1']};
+var I={mic:'<rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><line x1="12" y1="18" x2="12" y2="21"></line>',cam:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle>'};
+function h(t,c,x,fn){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined&&x!==null)e.textContent=x;if(t==='button')e.type='button';if(fn)e.addEventListener('click',fn);return e}
+function ico(k,lab,fn){var b=h('button','b i',null,fn);b.setAttribute('aria-label',lab);b.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';return b}
+var msg=h('div','e');msg.setAttribute('role','status');msg.hidden=true;
+function say(t,good){msg.textContent=t;msg.className='e'+(good?' q':'');msg.hidden=!t;clearTimeout(say.t);if(t)say.t=setTimeout(function(){msg.hidden=true},good?3000:6000)}
+function ask(url,body){var o={credentials:'same-origin',cache:'no-store',headers:{}};if(body){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(body)}
+ return fetch(url,o).then(function(r){if((r.headers.get('Content-Type')||'').indexOf('json')<0)throw new Error((r.redirected||r.status===401)?'Pehle Clinic app par login kijiye.':'Server se jawab nahin aaya. Dobara kijiye.');return r.json().then(function(j){if(!j.ok)throw new Error(j.error||'Yeh nahin ho paaya. Dobara kijiye.');return j})},function(){throw new Error('Internet nahin hai. Dobara kijiye.')})}
+function send(body,words){if(busy)return;if(D.view_as){say('Preview only: answers are off here.');return}busy=true;ask('/finance/tasks/api/answer',body).then(function(j){busy=false;D=j;O='';F='';V='';P='';draw();if(words)say(words,true);ring()},function(e){busy=false;say(e.message)})}
+function ring(){try{window.dispatchEvent(new CustomEvent('s1519',{detail:{open:D.jobs.length}}))}catch(e){}}
+function pic(id){var a=h('a','p');a.href='/finance/tasks/api/photo?id='+id;a.target='_blank';a.rel='noopener';var i=h('img');i.src=a.href;i.alt='Photo';a.appendChild(i);return a}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
+function speak(b,box){if(!SR){box.focus();say('Keyboard ka mic dabaiye.');return}if(rec){rec.stop();return}var r=new SR(),was=box.value.trim();rec=r;r.lang='hi-IN';r.interimResults=true;b.classList.add('on');
+ r.onresult=function(e){var t='',i;for(i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;box.value=V=(was?was+' ':'')+t.trim();fit(box)};r.onerror=function(e){if(e.error==='not-allowed')say('Mic ki ijaazat nahin hai. Keyboard ka mic dabaiye.')};r.onend=function(){rec=null;b.classList.remove('on')};try{r.start()}catch(x){rec=null}}
+function fit(t){t.style.height='auto';t.style.height=Math.max(44,t.scrollHeight+3)+'px'}
+function shot(done){var f=h('input');f.type='file';f.accept='image/*';f.hidden=true;document.body.appendChild(f);f.onchange=function(){var x=f.files&&f.files[0];f.remove();if(!x)return;say('Photo ja rahi hai\u2026',true);var i=new Image(),o=URL.createObjectURL(x);i.onerror=function(){say('Yeh photo nahin khuli.')};
+ i.onload=function(){var k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(o);ask('/finance/tasks/api/photo',{data:c.toDataURL('image/jpeg',.68)}).then(function(j){done(j.id)},function(e){say(e.message)})};i.src=o};f.click()}
+function box(ph,go,mic){var w=h('div','f'),t=h('textarea');t.rows=1;t.placeholder=ph;t.setAttribute('aria-label',ph);t.value=V;t.oninput=function(){V=t.value;fit(t)};w.appendChild(t);var m=ico('mic','Boliye',function(){speak(m,t)});w.appendChild(m);
+ var s=h('button','b y','Bhejiye',function(){go(V.trim())});w.appendChild(s);setTimeout(function(){fit(t);t.focus();if(mic)speak(m,t)},0);return w}
+function line(id,k,title,bold,rest,yes,onyes,more){var li=h('li',O===id?'o':'');li.style.cssText='--k:'+K[k][0]+';--l:'+K[k][1];var r=h('div','r'),m=h('button','m',null,function(){O=O===id?'':id;F='';V='';P='';draw()});m.setAttribute('aria-expanded',O===id?'true':'false');
+ m.appendChild(h('span','t',title));var d=h('span','d');if(bold)d.appendChild(h('b',null,bold));if(rest)d.appendChild(document.createTextNode((bold?' ':'')+rest));m.appendChild(d);r.appendChild(m);if(yes){var y=h('button','b y',yes,onyes);y.disabled=!!D.view_as;r.appendChild(y)}li.appendChild(r);if(O===id)more(li);return li}
+function words(li,L){(L||[]).forEach(function(s){var id=/\[photo:([0-9a-f]+)\]/.exec(s.note||s.text||''),w=h('div','w'+(s.his||s.mine?' h':'')),t=String(s.note||s.text||'').replace(/\s*\[photo:[0-9a-f]+\]/,'');w.appendChild(h('b',null,s.by+': '));if(t)w.appendChild(h('i',null,t));if(id||s.photo)w.appendChild(pic(id?id[1]:s.photo));li.appendChild(w)})}
+function job(j){return line('j'+j.id,j.tone,j.text,j.ask?j.ask+' ka poochha hai':j.day,[j.who,j.by].filter(Boolean).join(' \u00b7 ')+(j.says.some(function(s){return s.his})?' \u00b7 jawab aaya':''),'Ho gaya \u2713',function(){send({task:j.id,act:'done'},'Likh liya \u2713')},function(li){
+  words(li,j.says);if(j.photo)li.appendChild(pic(j.photo));var a=h('div','a');
+  if(P)a.appendChild(pic(P));
+  if(F==='cant')a.appendChild(box('Kyon? Likhiye ya boliye',function(v){send({task:j.id,act:'cant',note:v,photo:P},'Dr Manoj ko bata diya')}));
+  else if(F==='note'||F==='mic')a.appendChild(box('Dr Manoj ko likhiye',function(v){if(!v&&!P){say('Pehle likhiye ya boliye.');return}send({task:j.id,act:'note',note:v,photo:P},'Bhej diya \u2713')},F==='mic'));
+  else{if(!j.ask)a.appendChild(h('button','b','Kal karunga',function(){send({task:j.id,act:'ask'},'Dr Manoj ko bata diya')}));a.appendChild(h('button','b n','Nahin ho paaya',function(){F='cant';V='';draw()}));
+   a.appendChild(ico('cam','Photo bhejiye',function(){shot(function(id){P=id;F='note';draw()})}));a.appendChild(ico('mic','Boliye',function(){F='mic';V='';draw()}))}li.appendChild(a)})}
+function mess(m){var id='m'+m.id,t=m.at.slice(0,10)===D.today?m.at.slice(11,16):Number(m.at.slice(8,10))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(m.at.slice(5,7))-1],own=m.says.filter(function(s){return s.mine}).length;
+ return line(id,'m',m.text,own?'Dr Manoj ka jawab':(m.ask?'Aapse poochha':(m.toall?'Sabke liye':'Aapke liye')),t,m.ask&&!own?'Jawab':'Padh liya',function(){if(m.ask&&!own){O=id;F='r';V='';draw()}else send({msg:m.id,act:'read'})},function(li){
+  words(li,m.says);if(m.photo)li.appendChild(pic(m.photo));var a=h('div','a');if(P)a.appendChild(pic(P));
+  if(F)a.appendChild(box('Jawab likhiye ya boliye',function(v){if(!v&&!P){say('Pehle jawab likhiye ya boliye.');return}send({msg:m.id,act:'reply',note:v,photo:P},'Jawab bhej diya \u2713')},F==='mic'));
+  else{a.appendChild(h('button','b','Jawab likhiye',function(){F='r';V='';draw()}));a.appendChild(ico('cam','Photo bhejiye',function(){shot(function(x){P=x;F='r';draw()})}));a.appendChild(ico('mic','Boliye',function(){F='mic';V='';draw()}))}li.appendChild(a)})}
+function head(t,n){var d=h('div','th',t);d.appendChild(h('span',null,n));return d}
+function draw(){B.textContent='';B.appendChild(msg);var u;
+ if(D.view_as)B.appendChild(h('div','e q','You are seeing '+D.name+'\u2019s list. Answers are off in this view.'));
+ if(D.jobs.length){B.appendChild(head('Dr Manoj ke kaam',D.jobs.length));u=h('ul');D.jobs.forEach(function(j){u.appendChild(job(j))});B.appendChild(u)}
+ if(D.msgs.length){B.appendChild(head('Message',D.msgs.length));u=h('ul');D.msgs.forEach(function(m){u.appendChild(mess(m))});B.appendChild(u)}
+ var n=D.done.length+D.read.length;if(!D.jobs.length&&!D.msgs.length&&document.getElementById('hm'))B.appendChild(h('div','e q','Dr Manoj ka koi kaam baaki nahin \u2713'));
+ if(n){B.appendChild(h('button','z','Aaj ho gaye: '+n+(SH?' \u25be':' \u25b8'),function(){SH=!SH;draw()}));if(SH){u=h('ul');
+  D.done.forEach(function(j){u.appendChild(line('d'+j.id,j.state==='done'?'g':'n',j.text,j.state==='done'?'Ho gaya \u2713':'Nahin ho paaya','','',null,function(li){words(li,j.says);if(j.undo){var a=h('div','a');a.appendChild(h('button','b n','Galti se dabaya, wapas laiye',function(){send({task:j.id,act:'undo'},'Wapas aa gaya')}));li.appendChild(a)}}))});
+  D.read.forEach(function(m){u.appendChild(line('x'+m.id,'g',m.text,'Padh liya \u2713','','',null,function(li){words(li,m.says);var a=h('div','a');if(F)a.appendChild(box('Jawab likhiye ya boliye',function(v){if(v)send({msg:m.id,act:'reply',note:v},'Jawab bhej diya \u2713')}));else a.appendChild(h('button','b','Jawab likhiye',function(){F='r';V='';draw()}));li.appendChild(a)}))});B.appendChild(u)}}}
+function load(){if(F||busy||rec)return;ask('/finance/tasks/api/staff'+Q).then(function(j){if(F||busy)return;D=j;draw();ring();if(!j.view_as&&!document.hidden&&j.jobs.some(function(x){return !x.seen})&&!told){told=true;ask('/finance/tasks/api/answer',{act:'seen'}).then(function(){told=false},function(){told=false})}},function(e){if(document.getElementById('hm')&&!D){B.textContent='';B.appendChild(msg);say(e.message)}})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});setInterval(function(){if(!document.hidden)load()},90000);load();
+var hm=document.getElementById('hm');if(hm&&document.querySelector('#s1353bar,#s1403bar,#s1476bar,#s1332bar,#s1321bar,#s1369bar'))hm.hidden=true;
+})();
+</script>
+<script id="s1519bar" type="text/plain">
+(function(){
+"use strict";
+if(window.__s1519bar)return;window.__s1519bar=1;
+if(new URLSearchParams(location.search).get('as'))return;
+var b=null;
+function put(){fetch('/finance/tasks/api/line',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok&&(r.headers.get('Content-Type')||'').indexOf('json')>=0?r.json():null}).then(function(d){
+ if(!d||!d.ok||d.owner)return;var n=Number(d.jobs||0),m=Number(d.msgs||0),l=Number(d.late||0);
+ if(!n&&!m){if(b)b.style.display='none';return}
+ if(!b){b=document.createElement('a');b.id='s1519bar';b.href='/finance/tasks';b.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:#0F4C81;color:#fff;border-radius:12px;padding:8px 12px;margin:0 0 10px;text-decoration:none;font:600 15px/1.3 system-ui,"Segoe UI",sans-serif;min-height:44px;box-sizing:border-box';
+  var at=document.querySelector('main .hd')||document.getElementById('kaamTile');if(!at){var w=document.querySelector('main,.wrap');if(!w)return;w.insertBefore(b,w.firstChild)}else if(at.id==='kaamTile')at.parentNode.insertBefore(b,at);else at.parentNode.insertBefore(b,at.nextSibling)}
+ b.style.display='flex';b.textContent='';function t(x,c){var s=document.createElement('span');s.textContent=x;if(c)s.style.cssText='background:'+c+';border-radius:999px;padding:1px 10px;font-size:14px';b.appendChild(s);return s}
+ t('Dr Manoj ke kaam');if(l)t(l+' late','#C0281C');if(n-l)t((n-l)+' baaki','#2E6DA4');if(m)t(m+' message','#0B6B57');t('\u203a').style.marginLeft='auto'}).catch(function(){})}
+put();document.addEventListener('visibilitychange',function(){if(!document.hidden)put()});setInterval(function(){if(!document.hidden)put()},120000);
+})();
+</script>
+</body></html>
