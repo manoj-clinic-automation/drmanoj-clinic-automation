@@ -26,7 +26,7 @@ LOGINS = ("manoj", "bhawna", "shivani", "sukhveer", "")
 DOOR = "/finance/lab/b/api/one_sum"
 
 
-def run(folder, fin, lab, out):
+def run(folder, fin, lab, out, fixed):
     tmp = os.path.dirname(out)
     tag = os.path.basename(out)
     db = os.path.join(tmp, tag + ".db")
@@ -54,6 +54,8 @@ def run(folder, fin, lab, out):
     app = Flask("w1510")
     lab_door.init(app, lambda: f)
     import lab_journey as J
+    F = dt.datetime.fromisoformat(fixed)
+    J.now = lambda: F                                                      # one clock for both sides: a page that counts minutes late reads alike
     import lab_disc as LD
     import lab_staff_push as SP
     cl = app.test_client()
@@ -194,9 +196,9 @@ MUTANTS = (
 )
 
 
-def one(folder, fin, lab, tmp, tag):
+def one(folder, fin, lab, tmp, tag, fixed):
     out = os.path.join(tmp, tag)
-    p = subprocess.run([sys.executable, "-W", "ignore", "-B", os.path.abspath(__file__), "--run", folder, fin, lab, out],
+    p = subprocess.run([sys.executable, "-W", "ignore", "-B", os.path.abspath(__file__), "--run", folder, fin, lab, out, fixed],
                        capture_output=True, text=True, timeout=1500, env=dict(os.environ, PYTHONHASHSEED="1510", TZ="Asia/Kolkata"))
     if not os.path.isfile(out):
         print("RED %s did not run: %s" % (tag, (p.stderr or p.stdout).strip()[-400:]))
@@ -225,12 +227,13 @@ def judge(o, n):
 
 def main():
     if sys.argv[1:2] == ["--run"]:
-        return run(*sys.argv[2:6])
+        return run(*sys.argv[2:7])
     NEW, OLD, FIN, LAB, TMP = (os.path.abspath(x) for x in sys.argv[1:6])
     os.makedirs(TMP, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix="w1510_", dir=TMP)
     os.chmod(tmp, 0o700)
-    o, n = one(OLD, FIN, LAB, tmp, "old"), one(NEW, FIN, LAB, tmp, "new")
+    fixed = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).replace(second=0, microsecond=0).isoformat()
+    o, n = one(OLD, FIN, LAB, tmp, "old", fixed), one(NEW, FIN, LAB, tmp, "new", fixed)
     if o is None or n is None:
         print("WALK 0/1")
         return
@@ -248,7 +251,7 @@ def main():
         md = os.path.join(tmp, "dir_" + tag.split()[0])
         shutil.copytree(NEW, md, ignore=shutil.ignore_patterns("__pycache__", "*.db", "*.bak*"))
         open(os.path.join(md, fn), "w", encoding="utf-8").write(src.replace(a, b))
-        m = one(md, FIN, LAB, tmp, tag.split()[0])
+        m = one(md, FIN, LAB, tmp, tag.split()[0], fixed)
         if m is not None and judge(o, m)[0] < cases:
             red += 1
         else:
