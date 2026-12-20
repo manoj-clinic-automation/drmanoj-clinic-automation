@@ -105,7 +105,7 @@ def made(folder, fin, lab, tmp):
     os.makedirs(os.path.join(tmp, "dth"))
     copy_db(os.path.join(lab, "lab.db"), os.path.join(tmp, "lab.db"))
     L = sqlite3.connect(os.path.join(tmp, "lab.db"))
-    for t in ("bills", "bill_tests", "lm_receipt_user", "lab_sample", "lab_event", "lab_match", "lab_bal", "staff_balance", "lm_activity", "admissions", "lab_home_visit", "lab_booking"):
+    for t in ("bills", "bill_tests", "lm_receipt_user", "lab_sample", "lab_event", "lab_match", "lab_bal", "staff_balance", "lm_activity", "admissions", "lab_home_visit", "lab_booking", "lab_month_line"):
         if L.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (t,)).fetchone():
             L.execute("DELETE FROM %s" % t)
     cols = [r[1] for r in L.execute("PRAGMA table_info(bills)")]

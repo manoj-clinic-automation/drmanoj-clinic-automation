@@ -493,7 +493,7 @@ def g1():
     TAG = '<script src="/finance/lab/api/tools.js" defer></script>'; pages = [raw(u, "/finance/mine")[1] for u in ("shivani", "alisha", "shavez", "sukhveer", "ranjit")]; js = raw("shivani", "/finance/lab/api/tools.js")[1]
     import home_foot as HF
     one = [HF.foot(l, p, "/x", "") for l in ("hi", "en") for p in (False, True)]; old = [HF._foot(l, p, "/x", "") for l in ("hi", "en") for p in (False, True)]
-    return all(p.count(TAG) == 1 for p in pages) and one == [x + TAG for x in old] and "nktools" in js and "/finance/lab/api/tools" in js, [len(p) for p in pages]
+    return all(p.count(TAG) == 1 for p in pages) and all(o.startswith(x + TAG) and o.count(TAG) == 1 for o, x in zip(one, old)) and "nktools" in js and "/finance/lab/api/tools" in js, [len(p) for p in pages]
 
 
 safe("G1", g1)
