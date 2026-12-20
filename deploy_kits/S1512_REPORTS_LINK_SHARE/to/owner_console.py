@@ -330,6 +330,11 @@ def init(app, db_getter, require_fn, unit="packs"):
             _s1264_esc.init(app, db_getter, require_fn, unit)
     except Exception as e:                                           # noqa: BLE001
         print("S1264 act door NOT mounted: %r" % (e,), file=sys.stderr)
+    try:                                                               # S1509: who is in, the counts and the lab's day on the home's tile
+        import console_tile as _s1509_ct                               # noqa: PLC0415 -- beside this file
+        _s1509_ct.init(app, _gate, db_getter, _read_snapshot, sys.modules[__name__])
+    except Exception as e:                                           # noqa: BLE001 -- the tile shows dashes for them
+        print("S1509 console_tile NOT mounted: %r" % (e,), file=sys.stderr)
     try:                                                               # was S1273: the revenue tile's door
         def s1273_revenue_tile():
             _u, err = _require("checker", unit=_unit)

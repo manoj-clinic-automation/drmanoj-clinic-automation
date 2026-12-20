@@ -10,7 +10,7 @@
 # =============================================================================
 KIT="S1512_REPORTS_LINK_SHARE"; FILES="marg_flows.py owner_console.py"; WALK="walk_s1512.py"; MUTATE="mutate_s1512.py"
 CONTROL_RED_MIN="${CONTROL_RED_MIN:-4}"; VPY="${VPY:-/root/wa/venv/bin/python3}"
-declare -A FROMS=([marg_flows.py]=cc68a1af [owner_console.py]=1c5be371)
+declare -A FROMS=([marg_flows.py]=cc68a1af [owner_console.py]=6c9b2570)
 set -u
 KDIR="$(cd "$(dirname "$0")" && pwd)"
 APY="${APY:-$VPY}"
