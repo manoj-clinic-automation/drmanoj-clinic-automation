@@ -1,0 +1,13 @@
+37d6d6b36bc04eeb8209a58d8d255273  KIT_ID.txt
+df39c80438b89b6a5c7df4c72c1d6b92  README.md
+05ae4cfedc0e27b17eccb7ddd9b09e0b  FROM_PINS.md5
+3445cdcf04beb23fc5ad1a20c5d09df8  TO_PINS.md5
+bfafa8ad2e27f03f9b4ee678fc2f13e6  install_S1505_DARPAN_LOOK_FIRST.sh
+9e830a64309acf20fe18ce591eabc128  undo_s1505.sh
+fe0d6eed855f01623ec4aa7d9ab35ec3  walk_s1505.py
+215641eee77226653accc5802113f715  mutate_s1505.py
+469d0dfb0b1e4e1ba1ad93e2ea4e50f9  to/darpan_book.py
+caccf7581c5ee7fe60b3aac25117944d  to/darpan_kal.py
+0a81966139e75a530a8264d430a906d5  to/look_first.py
+c90e85d92a26dd2794dc898fc2ece1f2  to/order_d1053.py
+79bacdcd683f86c556e0b9e6f8691653  to/darpan_kal.html
