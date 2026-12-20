@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 
+AGE = re.compile(r'"age_s":\s*\d+')
 STAMP = re.compile(r"\b\d{2}-\d{2}-\d{4}(?: \d{2}:\d{2})?\b|\b\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2}(?::\d{2})?)?\b|\b\d{1,2}:\d{2}(?::\d{2})?(?: ?[ap]m)?\b")
 PAGES = ("/finance/lab/r", "/finance/lab/r/pay", "/finance/lab/statement", "/finance/lab/b/balances", "/finance/lab/b", "/finance/lab/b/api/home",
          "/finance/lab/pending", "/finance/lab/api/staff_home", "/finance/lab/api/reception_card", "/finance/lab/balances")
@@ -66,7 +67,7 @@ def run(folder, fin, lab, out, fixed):
     def dig(r):
         body = r.get_data()
         if (r.mimetype or "").startswith(("text/", "application/json")):
-            body = STAMP.sub("~", body.decode("utf-8", "replace")).encode("utf-8")
+            body = AGE.sub('"age_s": ~', STAMP.sub("~", body.decode("utf-8", "replace"))).encode("utf-8")     # the reception card says how old its 60-second cache is
         return "%s %s" % (r.status_code, hashlib.md5(body).hexdigest()[:12])
 
     def pages(when):
@@ -123,10 +124,10 @@ def run(folder, fin, lab, out, fixed):
         fx = set()
         for x in LC.rows(c):
             amt = [sum(float(v.replace(",", "")) for v in re.findall(r"₹([\d,]+(?:\.\d+)?)", str(x[k] or ""))) for k in ("ours", "lab")]
-            if x["kind"] == "pay" and not x["gone_at"] and x["day"] >= since and abs(amt[0] - amt[1]) > 0.5:      # cash beside UPI alone: no amount changes
-                r_ = c.execute("SELECT srlno FROM bills WHERE source||'|'||refno=?", (x["bkey"],)).fetchone()
-                if r_:
-                    fx.add((x["day"][:10], J.norm_num(r_[0])))
+            if x["kind"] == "pay" and not x["gone_at"] and abs(amt[0] - amt[1]) > 0.5:      # cash beside UPI alone: no amount changes
+                r_ = c.execute("SELECT srlno, bill_date FROM bills WHERE source||'|'||refno=? AND source=? AND cancelled=0", (x["bkey"], J.MACHINE)).fetchone()
+                if r_ and (r_[1] or "")[:10] >= since:                     # the door goes by the bill's day; the correction's own day is its last payment's
+                    fx.add(((r_[1] or "")[:10], J.norm_num(r_[0])))
     finally:
         c.close()
     have = set((d["day"], r["lab_no"]) for d in j.get("days") or [] for r in d.get("rows") or [])
