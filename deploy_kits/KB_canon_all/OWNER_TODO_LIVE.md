@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S744 close** (the NK Pathology chat, Fable 5.1 then Opus 5.5, full EOS), 20-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S746 close** (the NK Pathology chat, Opus 5.5, full EOS), 20-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S744 close** (the NK Pathology chat, Fable 5.1 then Opus 5.5, full EOS), 20-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S724 close** (the Scan App chat), 20-Dec-2026, early morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S740 close** (the NK Pathology chat, Opus 5.5, full EOS), 20-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S741 close** (the parent, Opus 5.5, full EOS), 19-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -506,24 +507,31 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S744 close (20-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S746 close (20-Dec, evening)
 
 1. **Now:** the publish of this close — in Termius: `publish` (nothing follows it). By hand: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`
-2. **Two discounts of 19-Dec still wait:** Lab No. 10, ₹450, and Lab No. 8, ₹200 (reception has not entered its ₹1,000) — `https://followup.dr-manoj.in/finance/lab/b/balances`
-3. **The alerts on Dr Bhawna's iPhone:** on hold by you (20-Dec). Say "build the alerts" when you want them.
-4. **Labmate's support, Monday:** the new sheet, one page a package — `D:\Downloads\NK_Labmate_packages_step_by_step.pdf`
-5. **Dr Bhawna:** PS in hand for both labs, and one spoilt PS to approve — `https://followup.dr-manoj.in/finance/lab/b/ps` · the FNAC of 19-Dec (Lab No. 8): the day, or "Report ready".
-6. **Two old differences:** 18-Dec Lab No. 7 (reception ₹600, Labmate ₹550) — `https://followup.dr-manoj.in/finance/lab/b/you` · 27-Oct Lab No. 9, ₹800: Shavez says not to take.
-7. **The website:** the address of its admin page (never the password in chat). Screen 4 still shows ₹2,500 there.
-8. **Two rates to settle,** FSH and LH — `https://followup.dr-manoj.in/finance/lab/masters` · ten tests have no report time — `https://followup.dr-manoj.in/finance/lab/tests`
-9. **Dr Bhawna** to read the three preparation notes before patients get them · your real figures for salaries and internet — `https://followup.dr-manoj.in/finance/lab/tests/expenses`
-10. **Someone at DTH** to open Google Drive on the DTH laptop.
-11. **In the last days of December:** the list of bills whose amount would change under the one sum, then your yes for 1 January.
+2. **Tomorrow:** the NK receipt book numbers from April (for the receipt screens).
+3. **The 35 November DTH receipt numbers** on Sukhveer's morning list: say "drop them" and they go.
+4. **The DTH laptop:** someone at DTH to restart it once (its Google Drive stopped on 15-Dec; the laptop itself is online).
+5. **Your two voice notes** of today (₹12,197 · glass · ₹400 · thousand): type what you meant.
+6. **The one sum, last days of December:** the list of bills whose amount would change (4 today), then your yes for 1 January — `https://followup.dr-manoj.in/finance/lab/b/balances`
+7. **Two discounts of 19-Dec still wait:** Lab No. 10, ₹450, and Lab No. 8, ₹200 — `https://followup.dr-manoj.in/finance/lab/b/balances`
+8. **Labmate's support, Monday:** the new sheet, one page a package — `D:\Downloads\NK_Labmate_packages_step_by_step.pdf`
+9. **Dr Bhawna:** PS in hand for both labs, one spoilt PS to approve — `https://followup.dr-manoj.in/finance/lab/b/ps`
+10. **The website:** the address of its admin page (never the password in chat).
+11. **Two rates to settle,** FSH and LH · ten tests have no report time · your salaries and internet figures — `https://followup.dr-manoj.in/finance/lab/tests`
 12. **Parked by you:** the lab phone and WhatsApp. **On hold by you:** the patients' page with QR; the iPhone alerts.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S744 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S746 close
 
-Session 746: read that Labmate's copies still come in after today's tidy-ups → the last tidy-up, the masters page (S1507) → on your word, the iPhone alerts → the one sum beside the old till 31-Dec, the list to you, live on 1 January after your yes → the website, once its address is known → changing a test's lab on screen → Dr Bhawna's report texts (drawn first) → machine repairs into Monthly expenses.
+Session 747: the monthly accounting you settled today (mock-up v7) — first the sheets filled from your real data since 1 April, shown to you before anything is installed; then the reports, your edits and settings, the staff screens, the DTH phone, one install at a time → the receipt books → the one-sum list and your yes for 1 January → on your word, the iPhone alerts → the website.
+
+## ✅ DONE AT THE S746 CLOSE — 20-Dec-2026 (the NK Pathology project)
+
+- **The last tidy-up installed:** the masters page (11:12). The lab's clean-up is finished.
+- **The one sum beside the old:** every bill since 1-Dec checked (4 would change), and reception's reminder at 7 pm when money in Labmate is not entered (12:50).
+- **Sukhveer's discharge check shows test names, no Labmate codes** (13:3x); Dr Bhawna's admission page shows short names.
+- **The monthly accounting designed with you and made final:** month report, accounting sheet for the accountants, doctor-wise rebate statements and A4 prints, C/O, My revenue with DTH and TDS, receivables, the year sheet, the staff screens.
 
 ## ✅ DONE AT THE S744 CLOSE — 20-Dec-2026 (the NK Pathology project)
 

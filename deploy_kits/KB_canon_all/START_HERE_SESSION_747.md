@@ -1,0 +1,23 @@
+# START HERE — SESSION 747 — written at the S746 close (the NK Pathology chat), 20-Dec-2026, evening
+
+**Project: NK PATHOLOGY (the lab's chat).** Open in a fresh chat in this project, linked to manojz. **Model: Opus.**
+
+1. **The open:** the CURRENT `OPEN_ROUTINE` — connections; **session 747 is RESERVED for the NK Pathology chat** (a pinned write on `board/_numbers` as the first act). First line of every reply: **NK PATHOLOGY chat · S747**. Never run `git` in the device shell. Read the day page.
+2. **First read (nothing to build):** the day page of 21-Dec: `lab_masters_page.py` 3952da61 · `lab_disc.py` 53b937ce · `lab_staff_push.py` 4d6b6bb4 · `lab_staff.py` e750b91a · `lab_bhawna_more.py` 1c9db1bd CONFIRMED by the 21-Dec bundle (DECLARED-PENDING at this close). `lab_reader.py` stays BLIND till the parent mends F-2345.
+3. **What he, Dr Bhawna or the staff found in using it comes first.** His receipt book numbers (promised 21-Dec) and "drop them" for the 35 November DTH receipts, if given.
+4. **The specification:** the Design canvas mock-up **v7** `https://claude.ai/artifact/WC9XutaECNFNJLRaNab8jn` (every board; made-up figures except the old-pendency totals) and **`S746_MONTH_REPORT_PLAN.md` §1 – §8** in project knowledge — every ruling with its time. Book **v24**; the Runbook §2N. **Before any change, read whole** the files a kit touches from the 21-Dec bundle (`lab_staff.py`, `lab_collect.py`, `lab_journey_web.py`, `lab_bhawna_pages.py` drift 14, `lab_discharge.py`, `lab_centre.py`).
+
+## The work, in order (D1577, D1578)
+
+**A · The prefill dry run (read only, first).** On a copy of the live data, from 1-Apr-2026 to the day: per month the lab bills by source (Dr Manoj's own, each referring doctor, C/O, self, other doctors) with amount / discount / net / cash / UPI / due; the rebate per doctor (50 % of the MRP less discount; MRP = the rate list; tests without a rate shown as "no MRP"); DTH work done by kind and sugar counts; the discharge Excel's receivables, this year and older; UPI against the lab MPR from 09-Jun only. Counts and totals only, no names; shown to him before any install. Then take kit numbers as each is built.
+
+**B · Kits, one at a time:** (a) the reports, read only — month report, My revenue, the year sheet, receivables, doctor-wise statements, their summary and the A4 prints (owner login only) · (b) his edits and settings — the accounting sheet (edit / remove cash-no-receipt lines; UPI and receipt lines fixed; every change kept and undoable; Labmate never written), rebate % per doctor (default 50), DTH share and sugar rate, share-with-Dr-Bhawna (off) · (c) staff screens — C/O at reception (staff list in settings) with Dr Bhawna's approval, report given to with every staff member, receipts issue + back-fill from 1-Apr, DTH payments from the scanned statement (scan app or a file) and the one-time check of the 375 unpaid in the Excel (search by IPD, part of the name or UHID; every match a card) · (d) the DTH phone — sample (IPD, photo optional, offline-safe), discharge photos, reception's "DTH से आ रहे". Each: walk old beside new on a copy of the live lab.db with a control, fold_look, the earlier walks; `publish S####`.
+
+**C · Then:** the one-sum list in the last days of December and his yes for 1-Jan (D1568 step 3) · on his word the iPhone alerts · Labmate's support · the website.
+
+5. **Waiting on people:** his receipt books · the DTH laptop restarted (F-2263) · his two voice notes · Labmate's support · Dr Bhawna (PS) · the parent: F-2345, F-2346.
+6. **Settled, not to be raised again unasked:** "outsourced" means only what NK sends to other labs · the doctors' and C/O rebate is on every patient · TDS belongs to DTH's payment, not the work done · no percentages on the top sheets · the doctor's A4 carries only the doctor's name and the month.
+7. **Rules:** Labmate never written; no patient-bearing file through the cloud workspace; a mock-up carries made-up names only (F-2350); no name in the repository; a staff login is used to READ only; staff screens Hindi, his English; nothing on the parent's files without a PLANNED line; no `alert()` / `confirm()`; a walk across two processes freezes the clock (F-2348); a cross-check uses the other module's own key (F-2349); chat short; no technical questions to him. One kit at a time: `publish S####` in Termius; or `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`, then `cd /root/deploy/repo && git pull --ff-only && bash deploy_kits/<KIT>/install_<KIT>.sh`.
+8. **An install stopped?** Read its log first (F-2342): `grep -E '^!!|^\[|RED' /root/deploy/S####_install.log | cut -c1-700`
+
+*Written at the S746 close, 20-Dec-2026, 18:2x IST.*
