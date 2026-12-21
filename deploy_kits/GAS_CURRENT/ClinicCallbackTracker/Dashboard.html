@@ -959,7 +959,7 @@
         IN_PAT[inId] = e.patient ? {name:e.patient.name||'',uid:e.patient.uid||'',last:e.patient.last||'',dx:e.patient.dx||''} : {};
         return '<div class="row'+(e.priority?' prio':'')+'">'+
                  '<div class="info">'+
-                   '<div class="num-big"><a href="tel:'+tel(e.number)+'">'+esc(e.number)+'</a></div>'+
+                   '<div class="num-big"><a href="#" onclick="placeCall(dget(\''+dref(e.number)+'\'));return false;">'+esc(e.number)+'</a></div>'+
                    '<div class="when">'+when+'</div>'+
                    triedLine+
                    patientLine(e.patient)+ waLine(e.wa)+
@@ -992,7 +992,7 @@
           : '';
         return '<div class="row done">'+
                  '<div class="info">'+
-                   '<div class="num-big"><a href="tel:'+tel(e.number)+'">'+esc(e.number)+'</a></div>'+
+                   '<div class="num-big"><a href="#" onclick="placeCall(dget(\''+dref(e.number)+'\'));return false;">'+esc(e.number)+'</a></div>'+
                    '<div class="when">'+when+'</div>'+
                    patientLine(e.patient)+
                    kInSlotR(e)+
@@ -2033,7 +2033,7 @@
       var lbl=OL_IN_LABELS[L.code]||L.code;
       return '<div class="row">'+
                '<div class="info">'+
-                 '<div class="num-big"><a href="tel:'+tel(L.number)+'">'+esc(L.number)+'</a>'+(L.name?(' \u00b7 '+esc(L.name)):'')+'</div>'+
+                 '<div class="num-big"><a href="#" onclick="placeCall(dget(\''+dref(L.number)+'\'));return false;">'+esc(L.number)+'</a>'+(L.name?(' \u00b7 '+esc(L.name)):'')+'</div>'+
                  '<div class="lead-when">'+esc(lbl)+' \u00b7 '+esc(L.when||'')+' \u00b7 '+esc(age)+' \u2014 abhi tak aaye nahi</div>'+
                  (L.detail?('<div class="lead-note">'+esc(L.detail)+'</div>'):'')+
                  '<div id="kinhost_'+esc(rid)+'">'+kInHtml(rid)+'</div>'+
@@ -2854,7 +2854,7 @@
     var acPh = String(c.id||'').split('_')[0];
     var acUnk = !c.clinicId && (!c.name || c.name==='Unknown');
     var name = (acUnk && acPh.length===10)
-      ? '<a href="tel:'+tel(acPh)+'">'+esc(acPh)+'</a>'
+      ? '<a href="#" onclick="placeCall(dget(\''+dref(acPh)+'\'));return false;">'+esc(acPh)+'</a>'
       : esc(c.name || 'Unknown');
     var cid  = c.clinicId ? ('<span class="ac-cid">ID '+esc(c.clinicId)+'</span>') : '';
     var dx   = c.diagnosis ? ('<div class="dx">'+esc(c.diagnosis)+'</div>') : '';
