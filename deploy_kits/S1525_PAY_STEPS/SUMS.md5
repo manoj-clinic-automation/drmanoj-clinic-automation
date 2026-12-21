@@ -1,0 +1,10 @@
+a5153bce6b9ea0f155c307ba1b881abd  KIT_ID.txt
+2d2c82967f6257f4d48bd45dcf358139  README.md
+65250ee60a2340cfe8f74b3cee863817  FROM_PINS.md5
+b78af17e8ce361b0881bed27e50b96d7  TO_PINS.md5
+e52b13450a794f09a2453ea860e50910  install_S1525_PAY_STEPS.sh
+7f92814e6b7a71d791faf149f9053fa5  undo_s1525.sh
+39c3f43044efd1c3e088ddf5ecbc1c00  walk_s1525.py
+9fad2e44e2b75493afb16e0d0342363e  mutate_s1525.py
+616079990e4fb5ec5297c850bc24439d  to/purchase_app.py
+b5bf79d8349add2e7459ead731c2a673  to/sanjeevni_approvals.py
