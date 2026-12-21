@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S747 close** (the NK Pathology chat, Opus 5.5, full EOS), 21-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S749 close** (the Sanjeevni chat), 21-Dec-2026, morning — the Sanjeevni sections refreshed here (vendor payments live; 6b's switch Wednesday 23-Dec, session 751 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S747 close** (the NK Pathology chat, Opus 5.5, full EOS), 21-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S743 close** (the parent, Opus 5.5, full EOS), 21-Dec-2026, early morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S742 close** (the Sanjeevni chat), 21-Dec-2026, early morning — the Sanjeevni sections refreshed here (6b's switch Wednesday 23-Dec, session 749 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S746 close** (the NK Pathology chat, Opus 5.5, full EOS), 20-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -2811,28 +2812,34 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S742 close (21-Dec, 04:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S749 close (21-Dec, 10:3x)
 
-1. **Wednesday 23-Dec:** open a new chat in this project on **Opus** and type `START`. It reads three nights, then gives you one Termius line to switch on kit 6b.
+1. **Wednesday 23-Dec:** open a new chat in this project on **Opus** and type `START`. It reads the nights, then gives you one Termius line to switch on kit 6b.
 2. **Publish the records** when convenient. In Termius on your phone:
 ```
 publish
 ```
-3. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
-4. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
-5. **Purchase returns** waiting for your OK (7 when last read).
-6. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531); after his fix, export November again. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
-7. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
-8. **System orders stay on hold.** You will be asked only for the restart.
+3. **Close the Claude app on manojz once** (its storage file is 97 % full; the nightly clears it with the app closed).
+4. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
+5. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
+6. **Purchase returns** waiting for your OK.
+7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531); after his fix, export November again.
+8. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
+9. **System orders stay on hold.** You will be asked only for the restart.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S742 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S749 close
 
-1. Wednesday: the three nights read; kit 6b switched on by your one line; old beside new checked the next morning.
+1. Wednesday: the nights read; kit 6b switched on by your one line; checked the next morning.
 2. Darpan's first live look list read back on the next Marg sheet.
-3. Vendor payments: lock first, then cheque details and bank papers; the bank message matched by itself.
-4. Kit 9; the system order's restart on your word; the clean rewrite (step 5).
-5. Small: a bill line that says "Agrees" with another quantity; "Purchase return" as the one name.
-6. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+3. Kit 9 with the delivery settle: a mock-up of Darpan's question first, your wording (OLMETIME H 20's 44 strips).
+4. The system order's restart on your word; the clean rewrite (step 5) — the bill's MRP against Marg's among it.
+5. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S749 CLOSE — 21-Dec-2026 (the Sanjeevni project)
+
+- Vendor payments: five steps at the top, the Lock button there; letter, cheque and Excel only after the lock; the bank SMS checked again at the lock.
+- "Purchase return" is the one name on the returns page.
+- A bill line with another quantity no longer says "Agrees".
 
 ## ✅ DONE AT THE S742 CLOSE — 21-Dec-2026 (the Sanjeevni project)
 

@@ -12,12 +12,16 @@ Prints counts only; never a row."""
 import datetime as _dtm, hashlib, json, os, shutil, sqlite3, subprocess, sys, tempfile
 if sys.argv[1] == "--compare":
     OLD, NEW, FD, DBF, SC = sys.argv[2:7]
+    SNAP = os.path.join(SC, "w1527_snap.db")                            # ONE copy for both sides: the live database moves while the clinic works
+    _a, _b = sqlite3.connect("file:%s?mode=ro" % DBF, uri=True), sqlite3.connect(SNAP)
+    _a.backup(_b); _b.close(); _a.close()
     outs = []
     for side in (OLD, NEW):
         o = os.path.join(SC, "w1527_%d.json" % len(outs))
-        r = subprocess.run([sys.executable, "-W", "ignore", "-B", os.path.abspath(__file__), side, FD, DBF, o], capture_output=True, text=True, timeout=900)
+        r = subprocess.run([sys.executable, "-W", "ignore", "-B", os.path.abspath(__file__), side, FD, SNAP, o], capture_output=True, text=True, timeout=900)
         print("   %s: %s" % ("old" if side == OLD else "new", (r.stdout.strip().splitlines() or ["(nothing) " + r.stderr[-200:]])[-1][:140]))
         outs.append(open(o).read() if os.path.exists(o) else "missing")
+    os.remove(SNAP)
     if outs[0] == outs[1] and outs[0] != "missing":
         print("RESULT S1527 EQUAL")
     else:
