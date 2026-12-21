@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S746 close** (the NK Pathology chat, Opus 5.5, full EOS), 20-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S743 close** (the parent, Opus 5.5, full EOS), 21-Dec-2026, early morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S742 close** (the Sanjeevni chat), 21-Dec-2026, early morning — the Sanjeevni sections refreshed here (6b's switch Wednesday 23-Dec, session 749 on Opus); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S746 close** (the NK Pathology chat, Opus 5.5, full EOS), 20-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S744 close** (the NK Pathology chat, Fable 5.1 then Opus 5.5, full EOS), 20-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S724 close** (the Scan App chat), 20-Dec-2026, early morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S740 close** (the NK Pathology chat, Opus 5.5, full EOS), 20-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -1142,7 +1144,7 @@ Session 747: the monthly accounting you settled today (mock-up v7) — first the
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S741 close (19-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S743 close (21-Dec, early morning)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1162,7 +1164,11 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a120 · THE NEXT CLINIC SESSION (743): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** From the evening of 20-Dec: it brings the stall's before and after over a full clinic day, then goes on with the clean-up.
+**1a120 · THE NEXT CLINIC SESSION (748): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It reads the week's slowness and goes on with the clean-up (p10 next).
+
+**1a133 · KEEP THE SLOWNESS RECORDER RUNNING THIS WEEK — one server line in Termius (given in the chat of 21-Dec).** Each evening 21 – 27 Dec your PC reads the day; you hear only if a day is worse than Sunday 20-Dec.
+
+**1a134 · GIVE ONE REAL JOB FROM THE TASKS PAGE — when convenient.** To one staff member; you will see when it is seen and done, and your phone rings if they cannot do it or ask for another day: `https://followup.dr-manoj.in/finance/tasks`. The login "Arjundev" is on the staff list: hide it in Settings if it is not staff.
 
 **1a131 · ONE TRIAL OF THE ADVANCE REQUEST — when convenient.** A staff member opens Meri attendance and asks for a small advance; it comes to your Command console; press Reject. The New advance page: `https://followup.dr-manoj.in/register/salary/advances`
 
@@ -1517,6 +1523,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S743 CLOSE — 21-Dec-2026 (the parent, Opus 5.5)
+
+- **The Command console on one screen, with its tile on your portal home;** amounts hidden till you tap the eye, counts beside them; checked on the Fold and laptop.
+- **Tasks and messages:** your own lists, jobs to staff, messages with answers; your phone rings when it matters.
+- **The clean-up:** the patient record page and the X-ray pages tidied; nothing you see changed. **The slowness:** Sunday's clinic hours far better; watched to 27-Dec.
 
 ## ✅ DONE AT THE S741 CLOSE — 19-Dec-2026 (the parent, Opus 5.5)
 
@@ -2789,9 +2801,9 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S718 close (19-Dec, 21:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S742 close (21-Dec, 04:5x)
 
-1. **Next session (Sunday 20-Dec):** open a new chat in this project on **Opus** and type `START`. It builds kit 6.
+1. **Wednesday 23-Dec:** open a new chat in this project on **Opus** and type `START`. It reads three nights, then gives you one Termius line to switch on kit 6b.
 2. **Publish the records** when convenient. In Termius on your phone:
 ```
 publish
@@ -2799,21 +2811,25 @@ publish
 3. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
 4. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
 5. **Purchase returns** waiting for your OK (7 when last read).
-6. **Tell the staff** (Darpan, Alisha, Shivani, Shavez), if not done: no refund without a printed slip from the Vaapsi Desk.
-7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531); after his fix, export November again. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
-8. **Look when convenient:** the 17 "unsure" counter sales from the settle (Sanjeevni approvals).
-9. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
-10. **System orders stay on hold.** You will be asked only for the restart.
+6. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531); after his fix, export November again. Do not tap "Accept the dealer's figure" on Daanshi or Bass.
+7. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
+8. **System orders stay on hold.** You will be asked only for the restart.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S718 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S742 close
 
-1. The 20-Dec checks; then kit 6, switched on from 22-Dec after seven clean nights.
-2. Darpan answers the medicines that need a look before his OK.
+1. Wednesday: the three nights read; kit 6b switched on by your one line; old beside new checked the next morning.
+2. Darpan's first live look list read back on the next Marg sheet.
 3. Vendor payments: lock first, then cheque details and bank papers; the bank message matched by itself.
 4. Kit 9; the system order's restart on your word; the clean rewrite (step 5).
 5. Small: a bill line that says "Agrees" with another quantity; "Purchase return" as the one name.
-6. **Parked until step 5:** "wrong period" on Amir's visit page for an export of the next morning; the repeat request for a purchase report that has already arrived.
-7. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+6. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S742 CLOSE — 21-Dec-2026 (the Sanjeevni project)
+
+- A bill dated just before the order counts for that order (kit 6a).
+- The order book can write the order lines itself; switched off until Wednesday (kit 6b).
+- Darpan looks first, then OK.
+- "All Marg reports" on your console, shareable on WhatsApp.
 
 ## ✅ DONE AT THE S718 CLOSE — 19-Dec-2026 (the Sanjeevni project)
 

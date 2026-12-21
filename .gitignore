@@ -488,3 +488,5 @@ _scratch/
 !deploy_kits/S1520_LAB_TICK_ALL/made/masters_sources.json
 !deploy_kits/S1521_LAB_DTH_PAYMENTS/made/lm_rows.json
 !deploy_kits/S1521_LAB_DTH_PAYMENTS/made/masters_sources.json
+!deploy_kits/S1522_LAB_DTHPAY_MONTH/made/lm_rows.json
+!deploy_kits/S1522_LAB_DTHPAY_MONTH/made/masters_sources.json
