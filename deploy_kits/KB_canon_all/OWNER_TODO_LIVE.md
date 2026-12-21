@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S743 close** (the parent, Opus 5.5, full EOS), 21-Dec-2026, early morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S747 close** (the NK Pathology chat, Opus 5.5, full EOS), 21-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S743 close** (the parent, Opus 5.5, full EOS), 21-Dec-2026, early morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S742 close** (the Sanjeevni chat), 21-Dec-2026, early morning — the Sanjeevni sections refreshed here (6b's switch Wednesday 23-Dec, session 749 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S746 close** (the NK Pathology chat, Opus 5.5, full EOS), 20-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S744 close** (the NK Pathology chat, Fable 5.1 then Opus 5.5, full EOS), 20-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -509,24 +510,33 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S746 close (20-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S747 close (21-Dec, morning)
 
 1. **Now:** the publish of this close — in Termius: `publish` (nothing follows it). By hand: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`
-2. **Tomorrow:** the NK receipt book numbers from April (for the receipt screens).
-3. **The 35 November DTH receipt numbers** on Sukhveer's morning list: say "drop them" and they go.
-4. **The DTH laptop:** someone at DTH to restart it once (its Google Drive stopped on 15-Dec; the laptop itself is online).
-5. **Your two voice notes** of today (₹12,197 · glass · ₹400 · thousand): type what you meant.
-6. **The one sum, last days of December:** the list of bills whose amount would change (4 today), then your yes for 1 January — `https://followup.dr-manoj.in/finance/lab/b/balances`
-7. **Two discounts of 19-Dec still wait:** Lab No. 10, ₹450, and Lab No. 8, ₹200 — `https://followup.dr-manoj.in/finance/lab/b/balances`
-8. **Labmate's support, Monday:** the new sheet, one page a package — `D:\Downloads\NK_Labmate_packages_step_by_step.pdf`
-9. **Dr Bhawna:** PS in hand for both labs, one spoilt PS to approve — `https://followup.dr-manoj.in/finance/lab/b/ps`
-10. **The website:** the address of its admin page (never the password in chat).
-11. **Two rates to settle,** FSH and LH · ten tests have no report time · your salaries and internet figures — `https://followup.dr-manoj.in/finance/lab/tests`
-12. **Parked by you:** the lab phone and WhatsApp. **On hold by you:** the patients' page with QR; the iPhone alerts.
+2. **DTH's statement:** does it show the full bill or only our 60 %? (You are checking.)
+3. **The staff scan DTH's Ayushman and TPA statements** they have, and keep the files; the next session builds their upload and reading. One month first, to test.
+4. **The four centres' names** for their statements — Monthly accounts → Settings — `https://followup.dr-manoj.in/finance/lab/month/settings`
+5. **Tick where the centres' samples were collected,** April first — `https://followup.dr-manoj.in/finance/lab/month/charge?m=2026-04&c=*`
+6. **The "What if" page:** your yes or changes on the drawing.
+7. **Your receipt book numbers** from April (for the receipt screens).
+8. **Ask your CA or lawyer** whether a written collection-service agreement with the four centres is right; and tell me whether the centres do any work for their patients who come to our lab.
+9. **April to June UPI** from the bank's website (you said you would add them).
+10. **The 35 November DTH receipt numbers** on Sukhveer's morning list: say "drop them" and they go.
+11. **The DTH laptop:** someone at DTH to restart it once (its Google Drive stopped on 15-Dec).
+12. **The one sum, last days of December:** the list of bills whose amount would change, then your yes for 1 January — `https://followup.dr-manoj.in/finance/lab/b/balances`
+13. **Parked by you:** the lab phone and WhatsApp. **On hold by you:** the patients' page with QR; the iPhone alerts.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S746 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S747 close
 
-Session 747: the monthly accounting you settled today (mock-up v7) — first the sheets filled from your real data since 1 April, shown to you before anything is installed; then the reports, your edits and settings, the staff screens, the DTH phone, one install at a time → the receipt books → the one-sum list and your yes for 1 January → on your word, the iPhone alerts → the website.
+Session 750: DTH's statements read from their scans (upload, read, check, confirm, match; month and kind alone; a test month first) → the "What if" page on your yes → the receipt screens with your book numbers → the one-sum list and your yes for 1 January → the staff screens left (C/O at reception, report given to) → the DTH phone.
+
+## ✅ DONE AT THE S747 CLOSE — 21-Dec-2026 (the NK Pathology project)
+
+- **The month's figures from your real data since 1 April**, shown to you before anything was installed.
+- **Monthly accounts live:** my revenue, the year, the month's work, patients, DTH receivable, settings — your login only.
+- **Collection charges live:** centres and staff, only on samples the centre collected; tick all for the 661 waiting.
+- **DTH payments live:** Shavez and you enter, Dr Bhawna sees; a statement by its month and kind.
+- **The lab's nightly backup** keeps every NK table now.
 
 ## ✅ DONE AT THE S746 CLOSE — 20-Dec-2026 (the NK Pathology project)
 

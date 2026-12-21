@@ -1,0 +1,22 @@
+# START HERE — SESSION 750 — written at the S747 close (the NK Pathology chat), 21-Dec-2026, morning
+
+**Project: NK PATHOLOGY (the lab's chat).** Open in a fresh chat in this project, linked to manojz. **Model: Opus.**
+
+1. **The open:** the CURRENT `OPEN_ROUTINE` — connections; **session 750 is RESERVED for the NK Pathology chat** (a pinned write on `board/_numbers` as the first act). First line of every reply: **NK PATHOLOGY chat · S750**. Never run `git` in the device shell. Read the day page.
+2. **First read (nothing to build):** the day page: `lab_owner.py` 72df006f CONFIRMED by the 21-Dec bundle; `lab_month.py` c9a23030 · `lab_door.py` bf72352b · `lab_discharge.py` b5f8acd0 · `lab_dthpay.py` aeb3bf4b by the 22-Dec bundle (DECLARED-PENDING at this close). **F-2361's proof:** `/root/labdata/state/lab_state.db` of 22-Dec 01:40 holds `lab_sample`, `lab_bal`, `staff_balance`, `lab_month_line`, `dthpay_*` (its `_export` counts, read through the day page or a job; counts only).
+3. **What he, Dr Bhawna or Shavez found in using it comes first.** His answer: DTH's statement shows the full bill or our 60 %.
+
+## The work (D1590, F-2362) — his words 21-Dec 06:37
+
+**DTH's statements read from their scans, the most user-friendly way.** The staff scan whatever Ayushman and TPA statements they have and upload them, once or as they get used to it. A statement is known by its **month, year and kind (Ayushman / TPA)** alone. Its lines — IPD, name, amount — are **read by the Scan App's reader or by Claude**, then shown to the staff to **check or correct, and confirm**; then they are **matched against our cases and ticked**. The total is shown as a check, **never a stop**. No date, cheque / bank, TDS or bank amount on the staff's form. **A test month first**, with him.
+
+**How (Claude's call, state it in one line):** read whole first — the 22-Dec bundle's `lab_dthpay.py` aeb3bf4b; `/root/shared/sarvam_ocr.py` and how `/root/assetapp/` calls it (the Scan App's files: read only, or a PLANNED line on the board before touching). Upload many files at once (several months); each scan's lines read on the server; a page per statement with the scan beside its read lines, each line editable, its match shown (found · other kind · not with us · two found), one "confirm" per statement; then the match as today (`dthpay_line`). Scans stay in lab.db (`dthpay_file`, in the nightly) — never Drive, the repo or the cloud workspace. A mock-up first with made-up names; his word; then the kit, walked on a copy of the live data with a control, fold_look, the earlier walks; `publish S####`.
+
+**Then:** the "What if" page on his yes (drawing shown 20-Dec 20:2x) · receipts with his book numbers · the one-sum list and his yes for 1-Jan (D1568 step 3) · C/O at reception, report given to · the DTH phone.
+
+4. **The papers:** `S747_PREFILL_DRY_RUN.md` (every ruling of S747 with its time), `S746_MONTH_REPORT_PLAN.md` §1 – §8, Book **v25**, the Runbook §2N.
+5. **Settled, not to be raised again unasked:** the share goes to the clinic, centre, hospital or staff as a collection charge, only on samples the centre collected, never to a referring doctor · a centre's counter patients stand in its list without a charge · the price the patient was booked at counts · sugar ₹10 and DTH's 40 % are dated settings · Shavez and he enter DTH payments, Dr Bhawna sees · the IPD first, name or UHID the backup · Ayushman and TPA are separate statements · the "What if" sheet is their own scenario study, never the accounts.
+6. **Rules:** Labmate never written; no patient-bearing file through the cloud workspace; a mock-up carries made-up names only; no name in the repository; a staff login is used to READ only; staff screens Hindi, his English; nothing on others' files without a PLANNED line; no `alert()` / `confirm()`; an earlier walk checks NK's own part of a shared page (F-2359); the rehearsal root holds every table a kit reads (F-2360); a staff form asks only what the staff hold (F-2362); chat short; no technical questions to him. One kit at a time: `publish S####` in Termius; or `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`, then `cd /root/deploy/repo && git pull --ff-only && bash deploy_kits/<KIT>/install_<KIT>.sh`.
+7. **An install stopped?** Read its log first (F-2342): `grep -E '^!!|^\[|RED' /root/deploy/S####_install.log | cut -c1-700`
+
+*Written at the S747 close, 21-Dec-2026, 06:4x IST.*
