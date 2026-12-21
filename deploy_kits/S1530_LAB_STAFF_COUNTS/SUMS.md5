@@ -1,0 +1,17 @@
+b247eda3609ec6b31aca82f1f05962f5  KIT_ID.txt
+9c15eba1cfbfb11841c726551918d564  README.md
+b087a18bf64469bf950f7b754666c2a5  TO_PINS.md5
+bfc065ac0d62cc0b71aef2dbcea94b00  install_S1530_LAB_STAFF_COUNTS.sh
+0f2192a2bd1c1885b3ce622d3eab450d  log_look.py
+c6359d0bfa5bfb9de4a8505759b623e2  made/lm_rows.json
+0b96f43474c832257bd7809cd04fdce1  made/masters_sources.json
+b552f4313dc4ca1c5b32ddd9d20feb52  to/lab_owner.py
+cc445b962d39d89aa1b460a81a0b91d9  undo_s1530.sh
+28a2086e125e7429c6adba51862cee19  walk_s1458.py
+b5e69b3c9c7dc910423909c64756290e  walk_s1459.py
+076064144416a00fd913d8cb717895d0  walk_s1461.py
+1f30d1e9a213aac6d03582f338605c89  walk_s1470.py
+46861fd6a45639648ee6ddc1dcc69bc2  walk_s1482.py
+3649406bc147acce9c7f034fdc0acc8c  walk_s1530.py
+72df006f91c3fed8670e0e40a7eb45b8  was/lab_owner.py
+e47c417272910429d81f7eadf205a641  watch_look.py
