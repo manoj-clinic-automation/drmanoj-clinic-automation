@@ -209,6 +209,7 @@ setv("lab.desk.logins", "bhawna")
 setv("lab.reception.logins", "shivani,shavez")
 setv("lab.backlog.logins", "shavez")
 setv("lab.backlog.cut", TODAY)
+setv("lab.backlog.until", "2099-12-31")                 # S1531: the backlog window closed on 21-Dec (lab.backlog.until); the walk keeps it open
 setv("lab.journey.since", day_ago(5))
 M0 = lm_md5()
 
