@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S757 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S756 close** (the NK Pathology chat, Opus 5.6, full EOS), 22-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S757 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S755 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S753 close** (the NK Pathology chat, Opus, full EOS), 22-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S754 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, midday — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -516,18 +517,26 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S753 close (22-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S756 close (22-Dec, night)
 
 1. **Now:** the publish of this close — in Termius: `publish` (nothing follows it). By hand: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`
-2. **The DTH backlog: sit with the 74 cases** (19 need your ticks; for 8 we hold no test — add their slips) — `https://followup.dr-manoj.in/finance/lab/register`
-3. **The lab PC's LAB login:** tell me whether the DTH backlog icon shows on its desktop (over RDP).
-4. **For session 756 (the lab mobile number):** the lab phone in hand; MacroDroid on it if it is not already; its number goes into the settings file on your PC, never into the chat.
-5. **Carried from S747:** DTH's statement — full bill or our 60 %? · the four centres' names (Monthly accounts → Settings) · your yes on the "What if" drawing · your receipt book numbers · your CA or lawyer on a collection-service agreement · April to June UPI · the 35 November DTH receipt numbers ("drop them" or not) · the DTH laptop restarted once · the one-sum list in the last days of December, your yes for 1 January.
-6. **On hold by you:** the patients' page with QR; the iPhone alerts.
+2. **Before reception starts on 23-Dec:** the Hindi message to them about the mobile number (it is in the S756 chat).
+3. **The lab mobile stays at reception, on its charger, on the internet.** Callers are told that calls may be recorded.
+4. **After the first patients and calls:** say "check" in the NK chat.
+5. **The DTH backlog: the 74 cases** (19 need your ticks; for 8 we hold no test) — `https://followup.dr-manoj.in/finance/lab/register`
+6. **ICICI:** do they send an instant alert to the lab mobile for each UPI payment?
+7. **Carried from S747 and S753:** whether the backlog icon shows on the lab PC's LAB login · DTH's statement — full bill or our 60 %? · the four centres' names · your yes on the "What if" drawing · your receipt book numbers · your CA or lawyer on a collection-service agreement · April to June UPI · the 35 November DTH receipt numbers ("drop them" or not) · the DTH laptop restarted once · the one-sum list in the last days of December, your yes for 1 January.
+8. **On hold by you:** the patients' page with QR; the iPhone alerts.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S753 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S756 close
 
-Session 756: the lab mobile number as reception's (MacroDroid money messages into the lab's payments; the WhatsApp messages through it; a plan inline first, for your look) → what you and the staff found in the backlog cards → the server's Drive reader (December's statement, the staff's discharge file, daily) → Ranjit's morning list of yesterday's DTH samples (carried forward; the discharge booking slip's number, photo, IPD) → cash cases from 1-Dec → the current Excel monitored → S747's list (statements from their scans, the "What if" page, receipts, the one sum on 1-Jan, the staff screens left).
+Session 759: the lab mobile's first days checked and repaired → the repeat-test list for your look (HbA1c, thyroid, vitamin D, B12) → what you and the staff found in the backlog cards → the server's Drive reader and Ranjit's morning list of yesterday's DTH samples → the discharge booking slip, cash cases from 1-Dec → a daily check message on the lab mobile → S747's list.
+
+## ✅ DONE AT THE S756 CLOSE — 22-Dec-2026 (the NK Pathology project)
+
+- **The lab mobile live:** the patient's number at reception, *sample received* and *report ready* on WhatsApp, your own patients' short results to you (S1554); messages on since 23:32.
+- **Its calls** recorded, written out and summarised, for you alone; **its set-up copied every night** (S1556; first copy 23:15).
+- The reception mobile was not touched.
 
 ## ✅ DONE AT THE S753 CLOSE — 22-Dec-2026 (the NK Pathology project)
 
