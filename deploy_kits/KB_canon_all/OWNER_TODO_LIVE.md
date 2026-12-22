@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S754 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, midday — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S753 close** (the NK Pathology chat, Opus, full EOS), 22-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S754 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, midday — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S748 close** (the parent, Opus 5.5, full EOS), 21-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S749 close** (the Sanjeevni chat), 21-Dec-2026, morning — the Sanjeevni sections refreshed here (vendor payments live; 6b's switch Wednesday 23-Dec, session 751 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S747 close** (the NK Pathology chat, Opus 5.5, full EOS), 21-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -513,25 +514,25 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S747 close (21-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S753 close (22-Dec, evening)
 
 1. **Now:** the publish of this close — in Termius: `publish` (nothing follows it). By hand: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`
-2. **DTH's statement:** does it show the full bill or only our 60 %? (You are checking.)
-3. **The staff scan DTH's Ayushman and TPA statements** they have, and keep the files; the next session builds their upload and reading. One month first, to test.
-4. **The four centres' names** for their statements — Monthly accounts → Settings — `https://followup.dr-manoj.in/finance/lab/month/settings`
-5. **Tick where the centres' samples were collected,** April first — `https://followup.dr-manoj.in/finance/lab/month/charge?m=2026-04&c=*`
-6. **The "What if" page:** your yes or changes on the drawing.
-7. **Your receipt book numbers** from April (for the receipt screens).
-8. **Ask your CA or lawyer** whether a written collection-service agreement with the four centres is right; and tell me whether the centres do any work for their patients who come to our lab.
-9. **April to June UPI** from the bank's website (you said you would add them).
-10. **The 35 November DTH receipt numbers** on Sukhveer's morning list: say "drop them" and they go.
-11. **The DTH laptop:** someone at DTH to restart it once (its Google Drive stopped on 15-Dec).
-12. **The one sum, last days of December:** the list of bills whose amount would change, then your yes for 1 January — `https://followup.dr-manoj.in/finance/lab/b/balances`
-13. **Parked by you:** the lab phone and WhatsApp. **On hold by you:** the patients' page with QR; the iPhone alerts.
+2. **The DTH backlog: sit with the 74 cases** (19 need your ticks; for 8 we hold no test — add their slips) — `https://followup.dr-manoj.in/finance/lab/register`
+3. **The lab PC's LAB login:** tell me whether the DTH backlog icon shows on its desktop (over RDP).
+4. **For session 756 (the lab mobile number):** the lab phone in hand; MacroDroid on it if it is not already; its number goes into the settings file on your PC, never into the chat.
+5. **Carried from S747:** DTH's statement — full bill or our 60 %? · the four centres' names (Monthly accounts → Settings) · your yes on the "What if" drawing · your receipt book numbers · your CA or lawyer on a collection-service agreement · April to June UPI · the 35 November DTH receipt numbers ("drop them" or not) · the DTH laptop restarted once · the one-sum list in the last days of December, your yes for 1 January.
+6. **On hold by you:** the patients' page with QR; the iPhone alerts.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S747 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S753 close
 
-Session 750: DTH's statements read from their scans (upload, read, check, confirm, match; month and kind alone; a test month first) → the "What if" page on your yes → the receipt screens with your book numbers → the one-sum list and your yes for 1 January → the staff screens left (C/O at reception, report given to) → the DTH phone.
+Session 756: the lab mobile number as reception's (MacroDroid money messages into the lab's payments; the WhatsApp messages through it; a plan inline first, for your look) → what you and the staff found in the backlog cards → the server's Drive reader (December's statement, the staff's discharge file, daily) → Ranjit's morning list of yesterday's DTH samples (carried forward; the discharge booking slip's number, photo, IPD) → cash cases from 1-Dec → the current Excel monitored → S747's list (statements from their scans, the "What if" page, receipts, the one sum on 1-Jan, the staff screens left).
+
+## ✅ DONE AT THE S753 CLOSE — 22-Dec-2026 (the NK Pathology project)
+
+- **The DTH backlog page live:** 299 old cases settled by the records; 74 to do from the hospital's slips, one card each with every test we hold.
+- **DTH's monthly statements** loaded, April 2023 to November 2026, and used first.
+- **The slip is final:** tick, correct, add, save; any case found by name or IPD; another patient's test under one IPD never counted.
+- **Drive:** the statements folder and the staff's discharge file shared view only with the server.
 
 ## ✅ DONE AT THE S747 CLOSE — 21-Dec-2026 (the NK Pathology project)
 
