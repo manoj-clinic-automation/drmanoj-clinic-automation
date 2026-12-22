@@ -228,6 +228,12 @@ def run():
     ok(mput(a2["id"], m4a(30), "2").get_json()["ok"] and mput(a2["id"], m4a(30), "2").get_json().get("had"), "it arrives, once")
     f2 = F("Next One", "12:57"); ok(tick("/storage/emulated/0/Recordings/Call/" + f2).get_json().get("way") == "take-2", "the way that worked is kept; a full path is read too")
     ok(tick(F("Dr Manoj", "12:58")).get_json() == {} and tick(F("Bhawna", "12:59")).get_json() == {}, "his and Dr Bhawna's are never asked for")
+    G = lambda who, t: "Call %s_261222_%s02.m4a" % (who, t.replace(":", ""))       # the phone's own shape, his photo 08:20
+    n0 = o.get("/portal/phone/rec/day?d=" + DAY, base_url=B).get_json()["left"]
+    ok(tick(G("My Opreator Dr M. k. cli Ic", "12:50")).get_json() == {} and tick(G("MyOperator", "12:51")).get_json() == {} and put(G("My Operator", "12:52"), b1).get_json().get("left"), "MyOperator's own calls: left alone")
+    ok(o.get("/portal/phone/rec/day?d=" + DAY, base_url=B).get_json()["left"] == n0, "and not counted as his list's")
+    ok(tick(G("Dr Manoj Agarwal", "12:53")).get_json() == {} and Q.parse(G("Dr Manoj Agarwal", "12:53"))[1] == "Dr Manoj Agarwal" and Q.parse(G(NUM[3:], "12:54"))[1:] == (NUM[3:], NUM[3:]), "the phone's own way of naming is read right")
+    ok(not Q.why_left([], "Myra Kapoor", "") and not Q.why_left([], "Mr Cooper", ""), "other names are other names")
     ok(mput(K(F("Dr Manoj", "12:58")), b1).status_code == 400 and mput(K("made up"), b1).status_code == 400, "nor taken when not asked for")
     own2({"act": "skip", "name": "Next One"}); c = Q.con(); c.execute("UPDATE seen SET handed=0"); c.close(); ok(tick().get_json() == {}, "put on the list meanwhile: not asked for")
     ok(tick("Call recording Old_261221_100000.m4a").get_json() == {} and tick("x.tmp").get_json() == {}, "old ones and other files: nothing")

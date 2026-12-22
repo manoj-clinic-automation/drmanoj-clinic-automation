@@ -12,6 +12,7 @@ FPORT="${FPORT:-8106}"; FSVC="${FSVC:-clinic-finance}"; FD="${FD:-$ROOT/finance}
 GPORT="${GPORT:-8044}"; GSVC="${GSVC:-staff-register}"
 FILES="$PD/phone_rec.py:879b9d01 $PD/phone_desk.py:dd31cdf0"
 FIRST="$KDIR/../S1536_PHONE_RECORDINGS/install_S1536_PHONE_RECORDINGS.sh"
+[ -f "$FIRST" ] || FIRST="${REPO_KITS:-$ROOT/deploy/repo/deploy_kits}/S1536_PHONE_RECORDINGS/install_S1536_PHONE_RECORDINGS.sh"   # `publish` runs a kit from a copy of its folder alone
 SCR="$(mktemp -d "${TMPROOT:-/tmp}/s1537_inst.XXXXXX")"; chmod 700 "$SCR"; TOOK_LOCK=0; CHANGED=0; FINISHED=0; T0="$(date +%s)"
 pin() { awk -v f="$(basename "$1")" '$2==f{print $1}' "$KDIR/TO_PINS.md5"; }
 m5() { if [ -f "$1" ]; then md5sum "$1" | awk '{print $1}'; else echo ABSENT; fi; }

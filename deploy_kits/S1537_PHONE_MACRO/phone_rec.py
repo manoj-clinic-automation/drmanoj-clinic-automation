@@ -5,6 +5,7 @@ THE CALLS MADE OUTSIDE MYOPERATOR: Samsung's own recorder keeps them on the rece
 
   the phone (rec.js, on that phone's pages alone): reads the names in Recordings/Call, sends what is new since START and not to be left alone. The folder
         was chosen once (S1535); when Chrome wants the leave again, one line asks for one tap. Older recordings stay on the phone.
+  MyOperator's own calls ring this phone too and Samsung records them: left alone, they are on the Call Console already.
   left alone: his own calls, Dr Bhawna's, and any name or number he adds -- decided ON THE PHONE by the file's name, before anything is sent; only the
         count comes here. A name that merely looks like theirs (PAT) is left alone too and shown to him, so he can say 'check these'.
   work():  every three minutes (cron): the length, Sarvam's transcript (call_transcription.py's own functions), then one reading by the model that reads the
@@ -47,6 +48,7 @@ STAMP = re.compile(r"^(.*)[ _](\d{6})_(\d{6})(?:\D.*)?$")
 PREFIX = re.compile(r"^\s*(call recording|recording|call)\s+", re.I)
 PAT = r"(^| )(bhawna|bhavna|bhawana)( |$)|(^| )manoj( |$)|^(sir|dr sir|doctor sir|dr sahab|doctor sahab|dr saab)$"
 NOT_PAT = r"(^| )(bhati|bharti|physio)( |$)"
+MYOP = r"(^| )my ?op[a-z]*r( |$)"   # MyOperator's own calls, as the line is saved on that phone ('My Opreator Dr M. k. ...', his photo 08:20): already recorded and read by MyOperator's own way
 KINDS = {"patient": "Patient", "supplier": "Supplier", "staff": "Staff", "lab": "Lab", "personal": "Personal", "other": "Other", "unclear": "Not clear"}
 
 
@@ -78,6 +80,7 @@ def init():
                   "CREATE INDEX IF NOT EXISTS rec_at ON rec(at)",
                   "CREATE TABLE IF NOT EXISTS leftout (key TEXT PRIMARY KEY, at TEXT NOT NULL)",
                   "CREATE TABLE IF NOT EXISTS name (norm TEXT PRIMARY KEY, label TEXT NOT NULL, num TEXT NOT NULL DEFAULT '', mode TEXT NOT NULL, at TEXT NOT NULL)",   # mode: skip (his word) . looks (looks like theirs) . check (his word)
+                  "CREATE TABLE IF NOT EXISTS leftmy (key TEXT PRIMARY KEY)",
                   "CREATE TABLE IF NOT EXISTS seen (key TEXT PRIMARY KEY, fname TEXT NOT NULL, at TEXT NOT NULL, tries INTEGER NOT NULL DEFAULT 0, handed INTEGER NOT NULL DEFAULT 0)",
                   "CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)"):
             c.execute(q)
@@ -121,14 +124,22 @@ def parse(fname):
     return t, who[:80], num
 
 
-def left_alone(names, who, num):
-    """True: this call is not to be taken. names: the rows of `name`."""
+def why_left(names, who, num):
+    """Why this call is not to be taken: 'list' (his word) . 'myop' (a MyOperator call) . 'looks' (the name looks like his or Dr Bhawna's); '': take it. names: the rows of `name`."""
     n = norm(who)
     if any(r["mode"] == "check" and r["norm"] == n for r in names):
-        return False
+        return ""
     if any(r["mode"] == "skip" and (r["norm"] == n or (r["num"] and num and r["num"] == num)) for r in names):
-        return True
-    return bool(re.search(PAT, n)) and not re.search(NOT_PAT, n)
+        return "list"
+    if re.search(MYOP, n):
+        return "myop"
+    return "looks" if re.search(PAT, n) and not re.search(NOT_PAT, n) else ""
+
+
+def leave(c, key, at, why):
+    c.execute("INSERT OR IGNORE INTO leftout VALUES (?,?)", (key, at))
+    if why == "myop":
+        c.execute("INSERT OR IGNORE INTO leftmy VALUES (?)", (key,))
 
 
 def seconds(path):
@@ -337,7 +348,7 @@ def day(d):
             rows.append(dict(k=r["key"], t=r["at"][11:16].lstrip("0"), who=r["who"] or "No name", secs=r["secs"], by=D.PEOPLE[lg]["name"] if lg else "", st=r["st"], ai=a,
                              kind=KINDS[a["kind"]] if a else "", text=r["text"], audio=os.path.exists(path_of(r["key"]))))
         n = day_counts(c, d)
-        return dict(rows=rows, n=n["n"], complaints=n["complaints"], mo=n["mo"], wa=n["wa"], left=c.execute("SELECT COUNT(*) n FROM leftout WHERE at LIKE ?", (d + "%",)).fetchone()["n"],
+        return dict(rows=rows, n=n["n"], complaints=n["complaints"], mo=n["mo"], wa=n["wa"], left=c.execute("SELECT COUNT(*) n FROM leftout WHERE key NOT IN (SELECT key FROM leftmy) AND at LIKE ?", (d + "%",)).fetchone()["n"],
                     start=kv(c, "start")[:10], seen=kv(c, "seen"), stuck=kv(c, "stuck"), on=on(),
                     tell_complaint=kv(c, "tell_complaint", "1") == "1", tell_day=kv(c, "tell_day", "1") == "1", tell_phone=kv(c, "tell_phone", "1") == "1", phone=health(c, now()),
                     names=[dict(r) for r in c.execute("SELECT norm, label, num, mode FROM name ORDER BY mode='looks' DESC, label")])
@@ -352,7 +363,7 @@ def forget(c, who, num):
         if (norm(who) and norm(r["who"]) == norm(who)) or (num and r["num"] == num):
             if os.path.exists(path_of(r["key"])):
                 os.remove(path_of(r["key"]))
-            c.execute("INSERT OR IGNORE INTO leftout VALUES (?,?)", (r["key"], r["at"]))
+            leave(c, r["key"], r["at"], "list")
             c.execute("DELETE FROM rec WHERE key=?", (r["key"],))
             n += 1
     return n
@@ -432,7 +443,7 @@ def install(app, on_phone, admin):
             since = max(kv(c, "start"), (now() - dt.timedelta(days=14)).strftime(FMT))
             have = [r[0] for r in c.execute("SELECT key FROM rec WHERE at>=? UNION SELECT key FROM leftout WHERE at>=?", (since, since))]
             names = [dict(n=r["norm"], p=r["num"], m=r["mode"]) for r in c.execute("SELECT * FROM name")]
-            return nostore(dict(on=True, since=re.sub(r"\D", "", since)[2:], have=have, names=names, pat=PAT, notpat=NOT_PAT))
+            return nostore(dict(on=True, since=re.sub(r"\D", "", since)[2:], have=have, names=names, pat=PAT, notpat=NOT_PAT, myop=MYOP))
         finally:
             c.close()
 
@@ -448,9 +459,9 @@ def install(app, on_phone, admin):
         try:
             c.execute("BEGIN IMMEDIATE")
             for x in (b.get("left") or [])[:500]:
-                if isinstance(x, list) and len(x) == 2 and re.fullmatch(r"[0-9a-f]{64}", str(x[0])) and re.fullmatch(r"\d{12}", str(x[1])):
+                if isinstance(x, list) and len(x) in (2, 3) and re.fullmatch(r"[0-9a-f]{64}", str(x[0])) and re.fullmatch(r"\d{12}", str(x[1])):
                     try:
-                        c.execute("INSERT OR IGNORE INTO leftout VALUES (?,?)", (x[0], dt.datetime.strptime(x[1], "%y%m%d%H%M%S").strftime(FMT)))
+                        leave(c, x[0], dt.datetime.strptime(x[1], "%y%m%d%H%M%S").strftime(FMT), "myop" if x[2:] == ["myop"] else "")
                     except ValueError:
                         pass
             for x in (b.get("looks") or [])[:30]:
@@ -479,8 +490,9 @@ def install(app, on_phone, admin):
         try:
             if at < kv(c, "start"):
                 return nostore(dict(ok=False, error="old"), 400)
-            if left_alone(c.execute("SELECT * FROM name").fetchall(), who, num):   # the phone's own rule, asked once more here
-                c.execute("INSERT OR IGNORE INTO leftout VALUES (?,?)", (key, at))
+            left = why_left(c.execute("SELECT * FROM name").fetchall(), who, num)
+            if left:                                  # the phone's own rule, asked once more here
+                leave(c, key, at, left)
                 return nostore(dict(ok=True, left=True))
             if c.execute("SELECT 1 FROM rec WHERE key=?", (key,)).fetchone():
                 return nostore(dict(ok=True, had=True))
@@ -529,9 +541,10 @@ def install(app, on_phone, admin):
                 put_kv(c, "md_file", t)
                 key, when = hashlib.sha256(name.encode("utf-8")).hexdigest(), p[0].strftime(FMT)
                 if when >= kv(c, "start") and p[0] <= at + dt.timedelta(hours=1):
-                    if left_alone(c.execute("SELECT * FROM name").fetchall(), p[1], p[2]):
-                        c.execute("INSERT OR IGNORE INTO leftout VALUES (?,?)", (key, when))
-                        if re.search(PAT, norm(p[1])):
+                    left = why_left(c.execute("SELECT * FROM name").fetchall(), p[1], p[2])
+                    if left:
+                        leave(c, key, when, left)
+                        if left == "looks":
                             c.execute("INSERT OR IGNORE INTO name VALUES (?,?,?,'looks',?)", (norm(p[1]), p[1][:60], p[2], t))
                     else:
                         c.execute("INSERT OR IGNORE INTO seen (key, fname, at) VALUES (?,?,?)", (key, name, when))
@@ -539,8 +552,9 @@ def install(app, on_phone, admin):
             for r in c.execute("SELECT * FROM seen WHERE tries<? AND handed<? AND key NOT IN (SELECT key FROM rec) AND key NOT IN (SELECT key FROM leftout) ORDER BY tries, at DESC LIMIT 5",
                                (MD_TRIES, sec - 100)).fetchall():
                 q = parse(r["fname"])
-                if left_alone(c.execute("SELECT * FROM name").fetchall(), q[1], q[2]):      # put on his list since
-                    c.execute("INSERT OR IGNORE INTO leftout VALUES (?,?)", (r["key"], r["at"]))
+                left = why_left(c.execute("SELECT * FROM name").fetchall(), q[1], q[2])
+                if left:                             # put on his list since
+                    leave(c, r["key"], r["at"], left)
                     continue
                 way = kv(c, "md_way") or "take-%d" % (r["tries"] % 2 + 1)                    # two ways to name a file to MacroDroid; the one that worked is kept
                 c.execute("UPDATE seen SET tries=tries+1, handed=? WHERE key=?", (sec, r["key"]))
@@ -653,9 +667,9 @@ async function hex(s){var b=new Uint8Array(await crypto.subtle.digest('SHA-256',
 function norm(s){return s.toLowerCase().replace(/_/g,' ').replace(/[^\p{L}\p{N}\p{M}]+/gu,' ').trim();}
 function parse(n){var m=/^(.*)[ _](\d{6})_(\d{6})(?:\D.*)?$/.exec(n.replace(/\.[^.]*$/,''));if(!m)return null;var w=m[1].replace(/^\s*(call recording|recording|call)\s+/i,'').replace(/^[ _]+|[ _]+$/g,'');
 var d=/^[+\d][\d ()\-]{8,}$/.test(w)?w.replace(/\D/g,''):'';return {t:m[2]+m[3],who:w,num:d.length>=10?d.slice(-10):''};}
-/* 0: take it . 1: leave it alone, his word . 2: leave it alone, the name looks like theirs */
+/* 0: take it . 1: leave it alone, his word . 2: leave it alone, the name looks like theirs . 3: a MyOperator call */
 function alone(W,p){var n=norm(p.who),i,x;for(i=0;i<W.names.length;i++){x=W.names[i];if(x.m==='check'&&x.n===n)return 0;}for(i=0;i<W.names.length;i++){x=W.names[i];if(x.m==='skip'&&(x.n===n||(x.p&&x.p===p.num)))return 1;}
-return new RegExp(W.pat).test(n)&&!new RegExp(W.notpat).test(n)?2:0;}
+if(W.myop&&new RegExp(W.myop).test(n))return 3;return new RegExp(W.pat).test(n)&&!new RegExp(W.notpat).test(n)?2:0;}
 function note(o){return fetch('/portal/phone/rec/note',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).catch(function(){});}
 function want(){return fetch('/portal/phone/rec/want',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
 async function scan(now){if(busy||document.hidden)return;var last=0;try{last=Number(localStorage.getItem('s1536at')||0);}catch(e){}if(!now&&Date.now()-last<GAP&&Date.now()>=last)return;busy=1;
@@ -664,7 +678,7 @@ if(!h){note({stuck:1});return;}
 if(await h.queryPermission({mode:'read'})!=='granted'){note({stuck:1});return;}
 try{localStorage.setItem('s1536at',String(Date.now()));}catch(e){}
 var have=new Set(W.have),left=[],looks={},todo=[];for await(var e of h.values()){if(e.kind!=='file')continue;var p=parse(e.name);if(!p||p.t<W.since)continue;var k=await hex(e.name);if(have.has(k))continue;
-var a=alone(W,p);if(a){left.push([k,p.t]);if(a===2)looks[p.who]=1;}else todo.push([p.t,k,e]);}
+var a=alone(W,p);if(a){left.push(a===3?[k,p.t,'myop']:[k,p.t]);if(a===2)looks[p.who]=1;}else todo.push([p.t,k,e]);}
 await note({seen:1,left:left,looks:Object.keys(looks)});todo.sort(function(x,y){return x[0]<y[0]?1:-1;});
 for(var i=0;i<todo.length;i++){var f=await todo[i][2].getFile();if(Date.now()-f.lastModified<20000||!f.size||f.size>83886080)continue;   /* still being recorded: the next time */
 var r=await fetch('/portal/phone/rec/put?k='+todo[i][1],{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/octet-stream','X-Name':encodeURIComponent(f.name),'X-Size':String(f.size)},body:f});if(r.status===403||r.status>=500)break;}
