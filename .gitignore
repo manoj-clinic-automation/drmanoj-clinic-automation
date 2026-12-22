@@ -509,3 +509,6 @@ _scratch/
 !deploy_kits/S1547_LAB_BACKLOG_OTHER_NAMES/made/lm_rows.json
 !deploy_kits/S1547_LAB_BACKLOG_OTHER_NAMES/made/masters_sources.json
 !deploy_kits/S1548_DAY_NAMES/aaj_duties.json
+!deploy_kits/S1554_LAB_MESSAGES/made/lm_rows.json
+!deploy_kits/S1554_LAB_MESSAGES/made/masters_sources.json
+!deploy_kits/S1554_LAB_MESSAGES/to/lab_msg_macro.json
