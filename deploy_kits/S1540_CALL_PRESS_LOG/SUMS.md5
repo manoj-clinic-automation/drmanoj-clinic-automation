@@ -1,0 +1,15 @@
+b34dc39c21230ba25f57b1a0505c3386  KIT_ID.txt
+5fef21a52c895bd5bd661fd49791c34e  README.md
+0110515551bad198e9e02178dfca4631  TO_PINS.md5
+59dc97c03ff283f9c8bb90bb0e37afdc  install_S1540_CALL_PRESS_LOG.sh
+332e7df57d1fffd8c762fcc54f44429c  after_s1540.py
+3b8e33c5c144e7f7edb44e30fe2ecd94  call_press.py
+a6a1ce853648e8411da373606c86db96  calls_console.py
+70298e9dcc9075e39af6396eb0b1ca89  calls_fresh.py
+f9c504fa0db99e9b91c9d03e15bf7c7e  calls_staff.py
+6c7c5a6cc04ff4c00e8159b0670c7c38  make_call_api.py
+3d1c31a554f169a741b991541f19ed4c  phone_rec.py
+b1d389ce89fbd6e47b2340e6037c5411  trace_s1540.py
+fdfc23400c08c2d2cf783628060d2dba  walk_s1540.py
+47d4f942f2f0785e089faf8b9f2d546e  walk_s948.py
+dcad97e0e3cd2e3f71e3682bed31cb6c  walk_s951.py
