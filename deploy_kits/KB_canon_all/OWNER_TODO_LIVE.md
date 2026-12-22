@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S755 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S757 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S755 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S753 close** (the NK Pathology chat, Opus, full EOS), 22-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S754 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, midday — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S748 close** (the parent, Opus 5.5, full EOS), 21-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -1159,7 +1160,7 @@ Session 756: the lab mobile number as reception's (MacroDroid money messages int
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S755 close (22-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S757 close (22-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1179,11 +1180,13 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (757): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** Send with it a photo from the reception mobile: WhatsApp Business → Settings → Chats → Chat backup, numbers and names covered. It builds the phone set-ups that keep themselves current, then RustDesk on your PCs.
+**1a138 · THE NEXT CLINIC SESSION (758): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It moves unused files to the archive; you will see no change.
+
+**1a140 · THE WINDOWS PASSWORD OF YOUR PC (set around 20 August) — no hurry.** With it, your PC opens on the Fold. If it cannot be found, name a morning and it is replaced from a ready list; please do not reset it yourself.
+
+**1a141 · CHECKED TODAY, ON THE TWO PHONE CARDS — when the phone is in your hand.** Five lines for the Fold, three for the reception mobile: `https://followup.dr-manoj.in/finance/pcs`
 
 **1a139 · THE LAB MOBILE: IN THE NK PATHOLOGY CHAT.** Its handover is written. Never use a code from your Reception phone page on another phone: the reception mobile would be signed out.
-
-**1a136 · TELL RECEPTION ONCE: A TAPPED NUMBER IN THE CALLBACK TRACKER NOW CALLS THROUGH MYOPERATOR,** exactly as the Call button (their phone rings first, then the patient's). Never dial from the phone's own keypad for a patient.
 
 **1a133 · KEEP THE SLOWNESS RECORDER RUNNING THIS WEEK — one server line in Termius (given in the chat of 21-Dec).** Each evening 21 – 27 Dec your PC reads the day; you hear only if a day is worse than Sunday 20-Dec.
 
@@ -1542,6 +1545,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S757 CLOSE — 22-Dec-2026 (the parent, Opus 5.6)
+
+- **Both phones save their own set-ups to the server every night,** and a changed macro is told to you in one line: `https://followup.dr-manoj.in/finance/pcs`.
+- **Two macros of your Fold that were saved nowhere** (Bank SMS for cards, GST SMS) are saved.
+- **RustDesk dropped,** installed nowhere. Your PC takes Remote Desktop through Tailscale alone.
+- **The Callback Tracker is retired** (your word): its line to reception is off this list.
 
 ## ✅ DONE AT THE S755 CLOSE — 22-Dec-2026 (the parent, Opus 5.6)
 
