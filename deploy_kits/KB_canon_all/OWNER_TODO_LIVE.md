@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S748 close** (the parent, Opus 5.5, full EOS), 21-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S754 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, midday — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S748 close** (the parent, Opus 5.5, full EOS), 21-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S749 close** (the Sanjeevni chat), 21-Dec-2026, morning — the Sanjeevni sections refreshed here (vendor payments live; 6b's switch Wednesday 23-Dec, session 751 on Opus); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S747 close** (the NK Pathology chat, Opus 5.5, full EOS), 21-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S743 close** (the parent, Opus 5.5, full EOS), 21-Dec-2026, early morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -1156,7 +1157,7 @@ Session 750: DTH's statements read from their scans (upload, read, check, confir
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S748 close (21-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S754 close (22-Dec, midday)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1176,7 +1177,7 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a135 · THE NEXT CLINIC SESSION (754): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It draws the reception phone's name-and-PIN sign-in screen for your look first; nothing is built before your OK.
+**1a137 · THE NEXT CLINIC SESSION (755): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It builds the screens for work passing on when someone is absent. Look at the four screens once before then and say Final, or what to change: `https://claude.ai/artifact/XGpwJsuyyVWEJPmMAigoeM`
 
 **1a136 · TELL RECEPTION ONCE: A TAPPED NUMBER IN THE CALLBACK TRACKER NOW CALLS THROUGH MYOPERATOR,** exactly as the Call button (their phone rings first, then the patient's). Never dial from the phone's own keypad for a patient.
 
@@ -1537,6 +1538,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S754 CLOSE — 22-Dec-2026 (the parent, Opus 5.6)
+
+- **The reception phone:** it knows from the punches who has it; its outside calls come in, are written out and read; it speaks loud alerts in Hindi; every switch is on `https://followup.dr-manoj.in/portal/phone/owner`.
+- **Every press of a Call button is kept,** and a call dialled straight from that phone clears the waiting caller.
+- **Decided:** who covers whom in an absence; Shivani also does the Marg sale report and closing stock when Shavez is absent. Not yet built.
 
 ## ✅ DONE AT THE S748 CLOSE — 21-Dec-2026 (the parent, Opus 5.5)
 
