@@ -1,0 +1,12 @@
+8b6be5eaf4a7912d2f5c432d1918d3c8  KIT_ID.txt
+2f2e624e3fb822c6d78d6558f7666ef6  README.md
+6368eb7b06cec1799025f2bdea32575b  TO_PINS.md5
+bd5c3a4b446e210c34829b19ad1a119a  install_S1579_CASEPACK_PREOP_DISCHARGE.sh
+0d2daca1459944f4e5ccf73b2fb5037c  make_s1579.py
+b0df2de02de4f301ad8e94637540d738  block_casepack_s1579.html
+57c5517aa9f7eb1bef8400f6ef5264c9  walk_s1579.py
+f48a267e11ddbd18f2483b892633efaf  walk_s1579_browser.py
+39e29066d92bea5ec1c55d0be2a4a5b9  srv_s1579.py
+d421155bd56cb3871eb3a2e109d56543  shots_fallback_s1579.py
+97a1ce7951faab5b48a539da52c1549c  rehearse_s1579.sh
+8dfb1edeec2a3ce2ca3ed9400f6d18b7  to/casepack_page.html
