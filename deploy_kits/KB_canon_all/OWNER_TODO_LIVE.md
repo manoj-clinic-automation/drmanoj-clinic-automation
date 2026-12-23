@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S758 close** (the parent, Opus 5.5, full EOS), 23-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S764 close** (the parent, Opus 5.5, EOS-light), 23-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S758 close** (the parent, Opus 5.5, full EOS), 23-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S745 close** (the Scan App chat), 23-Dec-2026, afternoon — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S760 close** (the Sanjeevni chat), 23-Dec-2026, afternoon — the Sanjeevni sections refreshed here (plan v2.1 and the restart plan written; nothing built; kit A next on Opus, session 762); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S759 close** (the NK Pathology chat, Opus 5.5, full EOS), 23-Dec-2026, afternoon — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -1186,7 +1187,7 @@ Session 761: the first DTH slip photos and the repeat list read → after your O
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S758 close (23-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S764 close (23-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1206,9 +1207,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (764): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It builds the OT order-set library, mock-ups first, in step with the Scan App's OT store.
+**1a138 · THE NEXT CLINIC SESSION (765): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It builds step 1 of the OT library: the library and your edit page.
 
-**1a142 · THE OT LIBRARY PAGE — edit the four kits and the discharge sets when you have a moment (optional); they save as you type:** `https://claude.ai/artifact/AxH86VNpjhuxsmhrMbvjG4`
+**1a142 · THE OT LIBRARY'S SCREENS (agreed) — check the Hindi lines of the discharge sets when you have a moment; corrections go in on the library page once it is built:** `https://claude.ai/artifact/6oNfSN16hUVECUYHP9M7cM`
 
 **1a140 · THE WINDOWS PASSWORD OF YOUR PC (set around 20 August) — no hurry.** With it, your PC opens on the Fold. If it cannot be found, name a morning and it is replaced from a ready list; please do not reset it yourself.
 
@@ -1573,6 +1574,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S764 CLOSE — 23-Dec-2026 (the parent, Opus 5.5)
+
+- **The OT library's screens are agreed,** phone and laptop; the build is planned in three steps.
+- **The Scan App has your emergency-drum and wire sheets** and your answers (Steinmann pins, 6.5 mm), and knows what the library will give its OT store.
+- **The OPD refusal form is designed and parked.**
+- **The assistant's disk on your PC is cleared** after your restart (97 % → 1 %).
 
 ## ✅ DONE AT THE S758 CLOSE — 23-Dec-2026 (the parent, Opus 5.5)
 
