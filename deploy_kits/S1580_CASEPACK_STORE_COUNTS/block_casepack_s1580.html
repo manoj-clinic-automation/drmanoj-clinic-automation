@@ -1,0 +1,41 @@
+<script id="s1580-store">
+/* S1580_CASEPACK_STORE_COUNTS (the parent, S765, 23-Dec-2026; step 4 of the order agreed with the Scan App on the board). The OT list tab shows,
+   for each line linked to his OT library, what our OT store holds now (the Scan App's door /scanapp/ot/store/api/counts, read only) and what must
+   come from the DTH pharmacy. Package and Ayushman: the WhatsApp text and the print add the DTH pharmacy list. A line the store has not linked
+   yet shows nothing (never a guess). If the counts cannot be read, a line says so and the list is as before. */
+(function(){
+ if(window.s1580)return; window.s1580=1;
+ var C=null, HAVE={}, ERR='';
+ function E(s){return escapeHtml(String(s==null?'':s));}
+ function st(){ try{ return otState; }catch(_e){ return null; } }
+ function need(){ var o=st(), n={}; if(!o||!o.rows) return n; o.rows.forEach(function(r){ if(r.id && r.q>0) n[r.id]=(n[r.id]||0)+r.q; }); return n; }
+ function short(){ var n=need(), out=[]; Object.keys(n).forEach(function(id){ var h=HAVE[id]; if(!h) return; var m=n[id]-(h.have||0); if(m>0) out.push({id:id,name:h.name,m:m,unit:h.unit,have:h.have||0}); }); return out; }
+ function dth(){ var o=st(); return !!o && (o.tier==='pkg' || o.tier==='ayush'); }
+ var line=document.getElementById('ot_libnote'), sn=document.getElementById('ot_storenote');
+ if(line && !sn){ sn=document.createElement('div'); sn.id='ot_storenote'; sn.className='casehint'; sn.textContent='Reading the OT store\u2026'; line.parentNode.insertBefore(sn,line.nextSibling); }
+ function summary(){ if(!sn) return; if(ERR){ sn.textContent='The OT store counts could not be read ('+ERR+'): the list is as before.'; return; } if(!C) return;
+   var n=need(), ids=Object.keys(n), linked=ids.filter(function(i){return HAVE[i];}), s=short();
+   sn.textContent='Our OT store now: '+(linked.length-s.length)+' of the lines covered'+(s.length?(' \u00b7 '+s.length+' short (from the DTH pharmacy)'):'')+(ids.length-linked.length?(' \u00b7 '+(ids.length-linked.length)+' not yet linked by the store'):'')+'.'; }
+ function decorate(){ var o=st(), box=document.getElementById('otRows'); if(!o||!box||!C) { summary(); return; }
+   var n=need(), used={}, rows=box.querySelectorAll('.otrow');
+   o.rows.forEach(function(r,i){ var el=rows[i]; if(!el||!r.id||!HAVE[r.id]) return; var h=HAVE[r.id], sp=el.querySelector('.in'); if(!sp||sp.querySelector('.s1580')) return;
+     var left=Math.max(0,(h.have||0)-(used[r.id]||0)), take=Math.min(left,r.q||0); used[r.id]=(used[r.id]||0)+take; var miss=(r.q||0)-take;
+     var t=document.createElement('span'); t.className='opt s1580'; t.style.fontSize='12px';
+     if(!(r.q>0)){ t.style.color='var(--muted)'; t.textContent=' store has '+(h.have||0); }
+     else if(miss<=0){ t.style.color='var(--green)'; t.textContent=' in our OT store ('+(h.have||0)+')'; }
+     else { t.style.color='var(--low)'; t.textContent=' store has '+left+' \u00b7 '+miss+' from DTH pharmacy'; }
+     if(h.nearest_expiry) t.textContent+=' \u00b7 exp '+h.nearest_expiry;
+     sp.appendChild(t); });
+   summary(); }
+ var prevPaint=otPaint; otPaint=function(){ prevPaint.apply(this,arguments); try{ decorate(); }catch(_e){} };
+ var prevText=otText; otText=function(){ var t=prevText.apply(this,arguments); try{ var s=short(); if(C && dth() && s.length){ t+='\u2014\nFrom the DTH pharmacy (not enough in our OT store):\n'+s.map(function(x){return '\u2022 '+x.name+' \u00d7'+x.m;}).join('\n')+'\n'; } }catch(_e){} return t; };
+ var prevPD=printDoc; printDoc=function(html,docType){ try{ var s=short(); if(docType==='OT-List' && C && dth() && s.length && /<\/div>\s*$/.test(html)){
+     html=html.replace(/<\/div>\s*$/,'<div style="margin-top:10px;font-size:13px"><b>From the DTH pharmacy</b> (not enough in our OT store): '+E(s.map(function(x){return x.name+' \u00d7'+x.m;}).join(', '))+'</div></div>'); } }catch(_e){}
+   return prevPD.apply(this,[html,docType]); };
+ function load(){ fetch('/scanapp/ot/store/api/counts',{credentials:'same-origin',cache:'no-store'}).then(function(r){ return r.ok? r.json() : Promise.reject('answer '+r.status); })
+   .then(function(j){ if(!j||!j.ok||!j.items) throw 'no counts'; C=j; ERR=''; HAVE={}; j.items.forEach(function(i){ HAVE[i.item_id]=i; }); try{ otPaint(); }catch(_e){} })
+   .catch(function(e){ ERR=String(e).slice(0,40); C=null; summary(); }); }
+ load();
+ var cm=document.getElementById('caseModal'); if(cm) new MutationObserver(function(){ if(cm.classList.contains('open')) load(); }).observe(cm,{attributes:true,attributeFilter:['class']});
+})();
+</script>
