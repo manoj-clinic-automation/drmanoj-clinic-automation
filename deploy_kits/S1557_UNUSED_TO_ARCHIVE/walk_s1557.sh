@@ -27,6 +27,8 @@ fresh; o="$(FORCE_RED_AT=4 run)"; echo "$o" | grep -q "forced red" && [ "$(cnt_l
 fresh; o="$(FORCE_RED_AT=5 run)"; echo "$o" | grep -q "forced red" && [ "$(cnt_live)" = 35 ]; ok $? "forced red at [5/5]: all back"
 fresh; o="$(HEALTH_CMD="echo 502" ROOT="$W/t/root" ETC="$W/t/etc" ULB="$W/t/ulb" LOCK="$W/t/deploy/.lock" TMPROOT="$W" CRON_CMD="cat $W/t/cron" PS_CMD="echo bash" PLAN_CMD="echo p" bash "$K/install_S1557_UNUSED_TO_ARCHIVE.sh")"; echo "$o" | grep -q "RED (\[5/5\] health" && [ "$(cnt_live)" = 35 ]; ok $? "health red: all back"
 fresh; cp -a "$K" "$W/kk"; echo x >> "$W/kk/MOVE_LIST.md5"; ( K2="$W/kk"; ROOT="$W/t/root" LOCK="$W/t/deploy/.lock" TMPROOT="$W" bash "$K2/install_S1557_UNUSED_TO_ARCHIVE.sh" ) | grep -q "\[1/5\] SUMS"; ok $? "control: a corrupt kit -> stop"
+fresh; mkdir -p "$W/t/root/_retired/S243/finance"; echo "import finance_identity" > "$W/t/root/_retired/S243/finance/x.py"; echo "# patch_portal_vaapsi_tile" > "$W/t/root/portal/patch_portal_users_entry_s222.py"; echo "import anomaly_baseline" > "$W/t/root/portal/portal_BACKUP_S999.py"; o="$(run)"; echo "$o" | grep -q "INSTALLED" && echo "$o" | grep -q "2 mention(s)"; ok $? "the box's screen of 06:54: _retired, an old patcher, a backup copy -> not users, installs"
+fresh; echo "import finance_identity" > "$W/t/root/finance/patch_live.py"; run | grep -q "\[3/5\] something"; ok $? "control: a live file named patch_ without a session mark -> still stops"
 fresh; DRY=1 run | grep -q "DRY ok" && [ "$(cnt_live)" = 35 ]; ok $? "DRY: nothing moved"
 [ -z "$(ls -A "$W/t/deploy")" ]; ok $? "the lock released"
 rm -rf "$W"; echo "WALK $pass green, $fail red"; [ $fail = 0 ]

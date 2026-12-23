@@ -67,15 +67,19 @@ say "   [2/5] the ground: all 35 at their md5"
 # [3/5] nothing on the box may name them: code under $ROOT, the crontab, systemd, cron.d, /usr/local/bin, running processes
 awk '{print $2}' "$LIST" | sed "s|^/root|$ROOT|" > "$SCR/self"
 grep -rIowF -f "$KDIR/STEMS.txt" --include='*.py' --include='*.sh' --include='*.service' --include='*.timer' --include='*.conf' --include='*.html' --include='*.js' \
-  --exclude='*.bak*' --exclude-dir=deploy --exclude-dir=_archive --exclude-dir=venv --exclude-dir=__pycache__ --exclude-dir=recordings-archive --exclude-dir=wa_logs \
+  --exclude='*.bak*' --exclude-dir=deploy --exclude-dir=_archive --exclude-dir=_retired --exclude-dir='_to_delete*' --exclude-dir=venv --exclude-dir=__pycache__ --exclude-dir=recordings-archive --exclude-dir=wa_logs \
   "$ROOT" "$ETC/systemd/system" "$ETC/cron.d" "$ULB" 2>/dev/null | sort -u > "$SCR/hits_all"
-grep -rIlF "wa/staff_ledger" --include='*.py' --include='*.sh' --include='*.service' --exclude='*.bak*' --exclude-dir=deploy --exclude-dir=_archive --exclude-dir=venv \
+grep -rIlF "wa/staff_ledger" --include='*.py' --include='*.sh' --include='*.service' --exclude='*.bak*' --exclude-dir=deploy --exclude-dir=_archive --exclude-dir=_retired --exclude-dir='_to_delete*' --exclude-dir=venv \
   "$ROOT" "$ETC/systemd/system" 2>/dev/null | sed 's|$|:wa/staff_ledger|' >> "$SCR/hits_all"
-: > "$SCR/hits"; while IFS= read -r x; do f="${x%%:*}"; grep -qxF "$f" "$SCR/self" || echo "$x" >> "$SCR/hits"; done < "$SCR/hits_all"
+: > "$SCR/hits"; OLD=0
+while IFS= read -r x; do f="${x%%:*}"; grep -qxF "$f" "$SCR/self" && continue
+  case "$(basename "$f")" in   # v2 (his 06:54 screen): an old one-time patcher or a dated backup copy naming another old file is not a user
+    patch_*_s[0-9]*.py|*BACKUP*) OLD=$((OLD+1)); continue;; esac
+  echo "$x" >> "$SCR/hits"; done < "$SCR/hits_all"
 $CRON_CMD 2>/dev/null | grep -owF -f "$KDIR/STEMS.txt" | sed 's|^|crontab:|' >> "$SCR/hits"
 $PS_CMD 2>/dev/null | grep -v "s1557\|S1557" | grep -owF -f "$KDIR/STEMS.txt" | sed 's|^|running:|' >> "$SCR/hits"
-if [ -s "$SCR/hits" ]; then say "!! [3/5] something on the box still names these files - nothing changed. Tell Claude:"; head -8 "$SCR/hits" | sed 's|^|     |'; release; exit 1; fi
-say "   [3/5] the box re-checked: nothing names them (code, crontab, systemd, cron.d, running)"
+if [ -s "$SCR/hits" ]; then say "!! [3/5] something on the box still names these files - nothing changed. Tell Claude:"; head -40 "$SCR/hits" | sed 's|^|     |'; release; exit 1; fi
+say "   [3/5] the box re-checked: nothing names them (code, crontab, systemd, cron.d, running; $OLD mention(s) in old patchers or backup copies, not users)"
 [ "${DRY:-0}" = 1 ] && { say "$KIT: DRY ok - nothing changed"; exit 0; }
 
 take_lock "[4/5]" install

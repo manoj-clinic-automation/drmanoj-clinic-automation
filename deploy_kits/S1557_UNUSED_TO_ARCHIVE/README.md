@@ -13,8 +13,8 @@ nothing he sees changes.
   The full list with md5: MOVE_LIST.md5.
 - What stays (hand and restore tools): RUN_AT_TIME.py, NEGATIVE_CONTROL.py, portal/portal_setup.py, portal/ring_setup.py,
   portal/ring_agents_build.py. Not touched: /root/assetapp (the Scan App's), /root/finance/spine (Sanjeevni's).
-- The box is re-checked at [3/5] before anything moves; one name found anywhere = nothing moves.
+- The box is re-checked at [3/5] before anything moves; one name found in live code = nothing moves. Not counted as users (v2, after the 06:52 stop): /root/_retired, /root/_to_delete*, old one-time patchers (patch_*_sNNN.py) and dated backup copies (*BACKUP*).
 - A second copy of the 35 files: the 23-Dec code bundle, and
   D:\Downloads\ClaudeCowork\03_WORKING_PAPERS\S758\S1557_archived_files.tar.gz (on his PC, not in the repository).
-- Proof: walk_s1557.sh on the 23-Dec bundle's whole tree (live shape): install, again, undo, re-install; controls red:
+- Proof: walk_s1557.sh (23 green) on the 23-Dec bundle's whole tree (live shape): install, again, undo, re-install; controls red:
   a cron line naming one, a script importing one, a changed file, a half run, forced red at [4/5] and [5/5].
