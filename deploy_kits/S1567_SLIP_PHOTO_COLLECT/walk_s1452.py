@@ -501,6 +501,7 @@ safe("G1", g1)
 
 def p1():
     s = open(PORTAL, encoding="utf-8").read(); i = s.index("S1452_TAG = "); k = s.index('if __name__ == "__main__":', i); from flask import request as rq
+    k = min(k, s.find("\n# =====", i) if s.find("\n# =====", i) > 0 else k)      # S1567 (F at S759): S1452's own block alone -- a later block of the portal (S1533, S1563) is not this walk's
     a2 = Flask("p"); exec(compile(s[i:k], "portal", "exec"), {"app": a2, "request": rq})
     a2.add_url_rule("/portal", "p", lambda: "<html><body>tiles</body></html>"); a2.add_url_rule("/portal/login", "l", lambda: "<html><body>in</body></html>"); a2.add_url_rule("/portal/x", "x", lambda: ("no", 200, {"Content-Type": "application/json"}))
     g_ = [a2.test_client().get(u).get_data(as_text=True) for u in ("/portal", "/portal/login", "/portal/x")]
