@@ -1,0 +1,14 @@
+9bea7f67c6c014dd4246ef1d90e7b3e1  KIT_ID.txt
+9cec195b230162d837bc177a3830f3b8  README.md
+d31f0eaa7d05d5f3a2a118c954a5e368  TO_PINS.md5
+4a9ec076539ade66f0d4a40a3dcd9633  install_S1575_OT_LIBRARY.sh
+bf8f96978a5f75c4de166aa34b4cebe5  make_s1575.py
+33b26979d013f15de0ac4b416a93f01c  block_aaj_s1575.py
+8d4a4ec88bd61dff662c4bbe5a6584bb  block_portal_s1575.py
+6c2ffa3de8e52fd537789a40e3fbf509  walk_s1575.py
+70eeef94d865faa56f46c7279e09d7be  walk_s1575p.py
+113cf7ea4f2004a8b2d068fa99a0b37c  rehearse_s1575.sh
+16dd9657c2d719c51bab5f15ce52b945  to/ot_library.py
+8c8da60edb292112c851cc9ca48e9b3c  to/ot_library_seed.py
+039f81059b9e9592672164819a037f31  to/aaj_kaam.py
+5eb6d8349e770d6550f9ddf52e85c7f8  to/portal.py
