@@ -1,0 +1,119 @@
+<style id="s1579-css">
+#s1579pre{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+#s1579pre h5,#pane_discharge h5{margin:10px 0 4px;font-size:13px;color:var(--muted);text-transform:none}
+.s1579l{display:flex;gap:6px;align-items:flex-start;border-top:1px solid var(--line);padding:5px 0;font-size:14px}
+.s1579l b{min-width:120px;font-weight:600}.s1579l textarea,.s1579l input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}
+.s1579chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.s1579chips button{padding:6px 10px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:13px;cursor:pointer}
+.s1579chips button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.s1579m{border-top:1px solid var(--line);padding:6px 0}.s1579m .r1{display:flex;gap:6px;align-items:center}.s1579m .r1 input{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;background:var(--bg);color:var(--ink);min-width:0}
+.s1579m .nm{flex:1}.s1579m .fq{width:84px}.s1579m .qt{width:56px}.s1579m .hi{width:100%;margin-top:4px;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+.s1579m .del{color:var(--low);cursor:pointer;font-weight:800;padding:0 6px}.s1579tag{font-size:12px;color:var(--accent);font-weight:700}
+#pane_discharge .row2{display:flex;gap:8px;align-items:center;margin:8px 0}#pane_discharge .row2 input{width:70px;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+#dis_adv{width:100%;min-height:60px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;background:var(--bg);color:var(--ink);box-sizing:border-box}
+</style>
+<script id="s1579-otlib2">
+/* S1579_CASEPACK_PREOP_DISCHARGE (the parent, S765, 23-Dec-2026; D1636, kit 3 of 3). From his OT library (/finance/ot, kit S1575):
+   PRE-OP -- above the pre-op sheet, the investigations and the pre-op orders for the kind chosen on the OT list tab (TPA . Paying . Package .
+   Ayushman), the THR planning checklist for a THR; every line editable for this patient; WhatsApp, Copy, Print, and 'Put into the pre-op sheet'.
+   S1582: a line's own brand (the library's line brand) is what the set prints; the medicine box offers every brand.
+   DISCHARGE -- a new tab: his discharge sets, each medicine with its Hindi line, days and advice; every line editable for this patient only (the
+   library is changed on his library page); WhatsApp to the patient and Print. A Hindi line he has not ticked in the library says so.
+   The pre-op sheet, the post-op sheet and everything else on the page are as before. If the library cannot be read, a line says so. */
+(function(){
+ if(window.s1579)return; window.s1579=1;
+ var LIB=null, ITEM={}, SET={}, KN={tpa:0,pay:1,pkg:2,ayush:3}, TN={tpa:'TPA',pay:'Paying',pkg:'Package',ayush:'Ayushman'};
+ var PRE={tier:null,proc:null,lines:[]}, DIS={set:null,lines:[],days:'',adv:''};
+ function E(s){return escapeHtml(String(s==null?'':s));}
+ function ots(){ try{ return otState; }catch(_e){ return null; } }
+ function tier(){ var o=ots(); return (o&&o.tier)||'pay'; }
+ function isTHR(){ var o=ots(), p=(o&&o.proc)||''; return p==='thr' || /thr/i.test(p); }
+ function col(l,c){ var q=l.q||[]; var v=String(q[c]||'').trim(); if(/^(as tpa|same)$/i.test(v)) v=String(q[0]||'').trim(); return v; }
+ /* ---------------- pre-op ---------------- */
+ var pane=document.getElementById('pane_preop');
+ if(pane && !document.getElementById('s1579pre')){ var d=document.createElement('div'); d.id='s1579pre';
+   d.innerHTML='<div class="casehint" id="pre_note">Reading the OT library\u2026</div><div id="pre_body"></div>'+
+   '<div style="margin-top:8px"><button class="cbtn" id="pre_put">Put into the pre-op sheet</button><button class="cbtn" id="pre_wa">WhatsApp</button><button class="cbtn" id="pre_cp">Copy</button><button class="cbtn ghost" id="pre_pr">Print</button></div>';
+   pane.insertBefore(d,pane.firstChild); }
+ function preBuild(){
+   var c=KN[tier()]; if(c==null) c=1; var out=[];
+   [['invest','Investigations'],['preop','Pre-op orders']].forEach(function(p){ var s=SET[p[0]]; if(!s) return;
+     s.lines.forEach(function(l){ var v=col(l,c); if(!v||v==='\u2014'||v==='-') return; out.push({g:p[1],k:l.note,v:v}); }); });
+   if(isTHR() && SET['check_thr']) SET['check_thr'].lines.forEach(function(l){ if(l.note) out.push({g:'THR planning checklist',k:'',v:l.note}); });
+   PRE={tier:tier(),proc:(ots()||{}).proc||'',lines:out}; }
+ function prePaint(){
+   var b=document.getElementById('pre_body'); if(!b) return; var h='', g='';
+   PRE.lines.forEach(function(l,i){ if(l.g!==g){ g=l.g; h+='<h5>'+E(g)+'</h5>'; }
+     h+='<div class="s1579l">'+(l.k?'<b>'+E(l.k)+'</b>':'')+'<textarea rows="1" data-i="'+i+'">'+E(l.v)+'</textarea></div>'; });
+   b.innerHTML=h; [].forEach.call(b.querySelectorAll('textarea'),function(t){ grow(t); t.oninput=function(){ PRE.lines[+t.dataset.i].v=t.value; grow(t); }; });
+   var n=document.getElementById('pre_note'); if(n) n.textContent='From your OT library \u00b7 '+TN[PRE.tier]+(isTHR()?' \u00b7 THR':'')+' (the kind is taken from the OT list tab). Edit any line for this patient.'; }
+ function grow(t){ t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; }
+ function preText(){ var c=caseHeader(); var t='Before surgery \u2014 Dr. Manoj Agarwal\n'+TN[PRE.tier]+'\n'; if(c.name) t+='Patient: '+c.name+(c.age?(' \u00b7 '+c.age+'y'):'')+'\n';
+   var bits=[c.side,c.part,c.bone].filter(Boolean).join(' '); if(bits) t+=bits+'\n'; var g='';
+   PRE.lines.forEach(function(l){ if(l.g!==g){ g=l.g; t+='\n'+g+'\n'; } t+='\u2022 '+(l.k?l.k+': ':'')+l.v+'\n'; }); return t; }
+ function preShow(){ if(!LIB) return; if(PRE.tier!==tier() || PRE.proc!==((ots()||{}).proc||'') || !PRE.lines.length){ preBuild(); } prePaint(); }
+ function on(id,f){ var x=document.getElementById(id); if(x) x.onclick=f; }
+ on('pre_wa',function(){ if(LIB) waShare(preText()); });
+ on('pre_cp',function(){ if(LIB) copyText(preText()); });
+ on('pre_pr',function(){ if(!LIB) return; var t=preText(); printDoc('<div class="docprint"><h2>Before surgery</h2><div style="white-space:pre-wrap;font-size:13.5px;line-height:1.5">'+E(t.split('\n').slice(1).join('\n'))+'</div></div>','PreOp-Library'); });
+ on('pre_put',function(){ if(!LIB) return; var x=document.getElementById('preop_tx'); if(!x) return; var add=preText().split('\n').slice(1).join('\n').trim();
+   var mark='\u2014 from the OT library \u2014'; var cur=x.value||''; var i=cur.indexOf(mark); if(i>=0) cur=cur.slice(0,i).replace(/\s+$/,'');
+   x.value=(cur?cur+'\n\n':'')+mark+'\n'+add+'\n'; x.dispatchEvent(new Event('input',{bubbles:true})); toast('Put into the pre-op sheet'); });
+ /* ---------------- discharge ---------------- */
+ var sub=document.getElementById('caseSub'), po=document.getElementById('pane_postop');
+ if(sub && po && !document.getElementById('pane_discharge')){
+   var bt=document.createElement('button'); bt.setAttribute('data-s','discharge'); bt.textContent='Discharge';
+   var after=sub.querySelector('button[data-s="postop"]'); sub.insertBefore(bt, after?after.nextSibling:null);
+   var p=document.createElement('div'); p.className='casepane'; p.id='pane_discharge';
+   p.innerHTML='<div class="casehint" id="dis_note">Reading the OT library\u2026</div><div class="s1579chips" id="dis_sets"></div><div id="dis_rows"></div>'+
+     '<datalist id="dis_cat"></datalist><div style="margin:6px 0"><button class="cbtn ghost" id="dis_add">+ Add a medicine</button></div>'+
+     '<div class="row2"><span>For</span><input id="dis_days" inputmode="numeric"><span>days</span></div>'+
+     '<h5>Advice (printed under the medicines)</h5><textarea id="dis_adv"></textarea>'+
+     '<div class="casehint">The Hindi line comes from the library with the medicine; a change here is for this patient only.</div>'+
+     '<div style="margin-top:8px"><button class="cbtn" id="dis_wa">WhatsApp to patient</button><button class="cbtn" id="dis_cp">Copy</button><button class="cbtn ghost" id="dis_pr">Print / PDF</button></div>';
+   po.parentNode.insertBefore(p, po.nextSibling);
+   sub.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var me=(b.dataset.s==='discharge');
+     p.classList.toggle('on',me); if(me){ disShow(); } if(b.dataset.s==='preop'){ preShow(); } });
+ }
+ function pname(it){ if(!it) return ''; var t=tier(); return (t==='tpa'||t==='pay')?(it.brand_tpa||it.name):(it.brand_package||it.brand_tpa||it.name); }
+ function dSets(){ return LIB? LIB.sets.filter(function(s){return s.kind==='discharge';}) : []; }
+ function disPick(id){ var s=SET[id]; if(!s) return; DIS={set:id,days:s.days||'',adv:s.advice||'',lines:s.lines.map(function(l){ var it=ITEM[l.item_id];
+     var nm=l.brand?((/^inj\b/i.test(l.note||'') && it && it.form==='injection')?('Inj '+l.brand):l.brand):((l.note && /^inj\b/i.test(l.note))?l.note:pname(it)); return {n:nm,f:l.freq||'',q:l.qty||'',h:l.hindi||'',ok:!!l.hindi_ok,x:(l.note && !/^inj\b/i.test(l.note))?l.note:''}; })};
+   disPaint(); }
+ function disPaint(){
+   var ch=document.getElementById('dis_sets'); if(ch) ch.innerHTML=dSets().map(function(s){ return '<button data-id="'+E(s.id)+'" class="'+(s.id===DIS.set?'on':'')+'">'+E(s.name)+'</button>'; }).join('');
+   var b=document.getElementById('dis_rows'); if(!b) return;
+   b.innerHTML=DIS.lines.map(function(l,i){ return '<div class="s1579m" data-i="'+i+'"><div class="r1"><input class="nm" list="dis_cat" data-k="n" value="'+E(l.n)+'"><input class="fq" data-k="f" placeholder="freq" value="'+E(l.f)+'"><input class="qt" data-k="q" placeholder="qty" value="'+E(l.q)+'"><span class="del" title="Remove">\u00d7</span></div>'+
+     (l.x?'<div class="s1579tag" style="color:var(--muted)">'+E(l.x)+'</div>':'')+'<input class="hi" data-k="h" placeholder="Hindi line for the patient" value="'+E(l.h)+'">'+(l.ok?'':'<div class="s1579tag">'+(l.h?'Hindi line not yet checked in your library':'no Hindi line yet')+'</div>')+'</div>'; }).join('');
+   [].forEach.call(b.querySelectorAll('.s1579m'),function(r){ var i=+r.dataset.i;
+     [].forEach.call(r.querySelectorAll('input[data-k]'),function(x){ x.oninput=function(){ DIS.lines[i][x.dataset.k]=x.value; }; });
+     r.querySelector('.del').onclick=function(){ DIS.lines.splice(i,1); disPaint(); }; });
+   var dd=document.getElementById('dis_days'); if(dd) dd.value=DIS.days; var da=document.getElementById('dis_adv'); if(da) da.value=DIS.adv; }
+ function disShow(){ if(!LIB) return; if(!DIS.set){ var s=SET['dis_injury']||dSets()[0]; if(s) disPick(s.id); return; } disPaint(); }
+ function disText(){ var c=caseHeader(); var t='Dr. Manoj Agarwal \u2014 \u0926\u0935\u093e\u0907\u092f\u093e\u0901 (Medicines)\n';
+   if(c.name) t+='\u092e\u0930\u0940\u091c: '+c.name+(c.age?(' \u00b7 '+c.age+'y'):'')+'\n'; t+='\n'; var n=0;
+   DIS.lines.forEach(function(l){ if(!String(l.n).trim()) return; n++; t+=n+'. '+l.n+(l.f?(' \u2014 '+l.f):'')+(l.q?(' \u00d7'+l.q):'')+'\n'+(l.h?('   '+l.h+'\n'):''); });
+   if(DIS.days) t+='\n'+DIS.days+' \u0926\u093f\u0928 \u0924\u0915 (for '+DIS.days+' days)\n'; if(DIS.adv) t+='\n'+DIS.adv+'\n'; return t; }
+ document.addEventListener('click',function(e){ var b=e.target.closest('#dis_sets button'); if(b){ disPick(b.dataset.id); } });
+ on('dis_add',function(){ DIS.lines.push({n:'',f:'',q:'',h:'',ok:false,x:''}); disPaint(); var ins=document.querySelectorAll('#dis_rows .nm'); if(ins.length) ins[ins.length-1].focus(); });
+ var dd0=document.getElementById('dis_days'); if(dd0) dd0.oninput=function(e){ DIS.days=e.target.value; };
+ var da0=document.getElementById('dis_adv'); if(da0) da0.oninput=function(e){ DIS.adv=e.target.value; };
+ on('dis_wa',function(){ if(LIB) waShare(disText()); });
+ on('dis_cp',function(){ if(LIB) copyText(disText()); });
+ on('dis_pr',function(){ if(!LIB) return; var c=caseHeader(), rows='', n=0;
+   DIS.lines.forEach(function(l){ if(!String(l.n).trim()) return; n++; rows+='<tr><td class="r" style="vertical-align:top">'+n+'</td><td><b>'+E(l.n)+'</b>'+(l.f?(' \u2014 '+E(l.f)):'')+(l.q?(' \u00d7'+E(l.q)):'')+(l.h?('<div style="font-size:15px">'+E(l.h)+'</div>'):'')+'</td></tr>'; });
+   printDoc('<div class="docprint"><h2>\u0926\u0935\u093e\u0907\u092f\u093e\u0901 (Medicines)</h2><div style="text-align:center;font-size:12px;margin-bottom:8px">Dr. Manoj Agarwal \u00b7 Dhanwantari Tomer Hospital, Bareilly</div>'+
+     (c.name?('<div style="font-size:13px;margin-bottom:6px">\u092e\u0930\u0940\u091c: <b>'+E(c.name)+'</b>'+(c.age?(' ('+E(c.age)+'y)'):'')+'</div>'):'')+
+     '<table><tbody>'+rows+'</tbody></table>'+(DIS.days?('<div style="margin-top:8px;font-size:14px">'+E(DIS.days)+' \u0926\u093f\u0928 \u0924\u0915 (for '+E(DIS.days)+' days)</div>'):'')+
+     (DIS.adv?('<div style="margin-top:6px;font-size:14px">'+E(DIS.adv)+'</div>'):'')+'</div>','Discharge'); });
+ /* ---------------- the library ---------------- */
+ fetch('/finance/ot/api/state',{credentials:'same-origin',cache:'no-store'}).then(function(r){ return r.ok? r.json() : Promise.reject('answer '+r.status); })
+   .then(function(j){ if(!j||!j.ok||!j.sets) throw 'no lists'; LIB=j; j.items.forEach(function(i){ITEM[i.id]=i;}); j.sets.forEach(function(s){SET[s.id]=s;});
+     var cat=document.getElementById('dis_cat'); if(cat){ var seen={}, o=[]; j.items.filter(function(i){return i.active && (i.form==='tablet'||i.form==='spray'||i.form==='injection');}).forEach(function(i){ ((i.brands&&i.brands.length)?i.brands:[i.brand_tpa||i.name]).forEach(function(b){ if(b && !seen[b]){ seen[b]=1; o.push('<option value="'+E(b)+'">'); } }); }); cat.innerHTML=o.join(''); }
+     var dn=document.getElementById('dis_note'); if(dn) dn.textContent='Your discharge sets (version '+j.version+'). Pick a set; edit any line for this patient.';
+     preBuild(); prePaint();
+     var pd=document.getElementById('pane_discharge'); if(pd && pd.classList.contains('on')) disShow(); })
+   .catch(function(e){ var m='The OT library could not be read ('+String(e).slice(0,40)+').';
+     var a=document.getElementById('pre_note'); if(a) a.textContent=m+' The pre-op sheet below works as before.';
+     var b=document.getElementById('dis_note'); if(b) b.textContent=m+' Write the discharge medicines in the post-op sheet as before.'; });
+})();
+</script>

@@ -1,0 +1,181 @@
+<style id="s1578-css">#otRows .otrow .in{min-width:0}.s1582p{display:flex;flex-wrap:wrap;gap:6px}.s1582p select{font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;max-width:100%;min-width:0}#ot_vitems label{text-transform:none;font-weight:400;letter-spacing:0}#ot_vbox select,#ot_vname{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px;width:100%}#ot_vbox input[type=checkbox],#ot_kits{accent-color:var(--green)}#otRows .opt{font-size:12px}#pane_ot .otadd input{min-width:0}#pane_ot .otadd .cbtn{flex:none}#ot_vbox select,#ot_vbox input{max-width:100%;box-sizing:border-box}</style>
+<script id="s1578-otlib">
+/* S1578_CASEPACK_OT_LIBRARY (the parent, S765, 23-Dec-2026; D1636, kit 2 of 3). THE OT LIST TAB READS THE OT LIBRARY (/finance/ot, kit S1575):
+   four kinds -- TPA . Paying . Package . Ayushman -- each line's count for the kind chosen ('opt' = on the list at 0, one tap adds it), the operation's
+   own lines, GA / viral when ticked, the infiltration pack for THR only, the brands as written in the library, the OT kit's items marked and not
+   counted twice (Package always, Ayushman when he ticks it), and the vendor set chosen with the operation. If the library cannot be read, the
+   built-in list as it was, and a line says so. Nothing is written anywhere but the case, as before. */
+/* S1582 (24-Dec, his 03:34-03:39): one medicine, many brands and sizes -- a line of an item with more than one gets a picker (the line's own brand,
+   else the usual one for the kind); a line with "or" (DNS or RL) picks the medicine; antibiotic slot 1 lists every brand of its medicines. */
+(function(){
+ if(window.s1578)return; window.s1578=1;
+ var LIB=null, ITEM={}, SET={}, PROCS=null;
+ var oldBuild=otBuild, COL={tpa:0,pay:1,pkg:2,ayush:3}, TNAME={tpa:'TPA',pay:'Paying',pkg:'Package',ayush:'Ayushman'};
+ var OPKEY={op_lowerlimb:'lowerlimb',op_upperlimb:'upperlimb',op_clavicle:'clavicle',op_thr:'thr',op_tkr:'tkr',op_acl:'acl',op_implant:'implantrem'};
+ function E(s){return escapeHtml(String(s==null?'':s));}
+ try{ OT_TIER.pkg={name:'Package',add:[],drop:[]}; OT_GLOVE.pkg=OT_GLOVE.pay; }catch(_e){}
+ /* the Package button, and the four names as in the library */
+ var seg=document.getElementById('otTier');
+ if(seg){
+   if(!seg.querySelector('button[data-t="pkg"]')){ var pb=document.createElement('button'); pb.setAttribute('data-t','pkg'); pb.textContent='Package';
+     seg.insertBefore(pb, seg.querySelector('button[data-t="tpa"]')); }
+   [].forEach.call(seg.querySelectorAll('button'),function(b){ if(TNAME[b.dataset.t]) b.textContent=TNAME[b.dataset.t]; b.classList.toggle('on',b.dataset.t===otState.tier); });
+ }
+ /* the kits tick, the library line, the vendor box */
+ var opts=document.querySelector('#pane_ot .otopts');
+ if(opts && !document.getElementById('ot_kits')){ var kl=document.createElement('label'); kl.id='ot_kitsl';
+   kl.innerHTML='<input type="checkbox" id="ot_kits"> Use the four kits'; opts.appendChild(kl);
+   document.getElementById('ot_kits').onchange=function(e){ otState.kits=e.target.checked; otRebuild(); }; }
+ var rowsBox=document.getElementById('otRows');
+ if(rowsBox && !document.getElementById('ot_libnote')){ var n=document.createElement('div'); n.id='ot_libnote'; n.className='casehint'; n.textContent='Reading the OT library\u2026';
+   rowsBox.parentNode.insertBefore(n,rowsBox); }
+ var prep=document.getElementById('ot_prep');
+ if(prep && !document.getElementById('ot_vbox')){ var vb=document.createElement('div'); vb.id='ot_vbox'; vb.className='writein';
+   vb.innerHTML='<label>Vendor set (what the vendor sends for this operation)</label><select id="ot_vset" class="full"><option value="">None</option></select>'+
+     '<div id="ot_vitems"></div><input id="ot_vname" placeholder="Vendor (optional)" style="width:100%;margin-top:6px">'+
+     '<button class="cbtn" id="ot_vwa" style="margin-top:8px">Send the set to the vendor (WhatsApp)</button>';
+   prep.parentNode.parentNode.insertBefore(vb, prep.parentNode.nextSibling);
+   document.getElementById('ot_vset').onchange=function(e){ otState.vset=e.target.value; otState.vskip={}; vPaint(true); };
+   document.getElementById('ot_vwa').onclick=function(){ var t=vText(); if(!t){toast('Choose a vendor set first');return;} waShare(t); }; }
+ function kitsOn(){ return otState.tier==='pkg' || (otState.tier==='ayush' && !!otState.kits); }
+ function syncKitTick(){ var k=document.getElementById('ot_kits'), l=document.getElementById('ot_kitsl'); if(!k)return;
+   l.style.display=(otState.tier==='pkg'||otState.tier==='ayush')?'':'none'; k.checked=kitsOn(); k.disabled=(otState.tier==='pkg'); }
+ function isTHR(){ var p=curProc(); return !!(p && (p.k==='thr' || /THR|hip replacement/i.test(p.n))); }
+ function syncInfil(){ var b=document.getElementById('ot_infil'); if(!b)return; var lab=b.closest('label'); var ok=!LIB||isTHR();
+   if(lab) lab.style.display=ok?'':'none'; if(!ok && otState.infil){ otState.infil=false; b.checked=false; } }
+ function curProc(){ var P=PROCS||[]; for(var i=0;i<P.length;i++){ if(P[i].k===otState.proc) return P[i]; } return null; }
+ function printName(it){ if(!it) return ''; if(otState.tier==='tpa'||otState.tier==='pay') return it.brand_tpa||it.name;
+   return it.brand_package||it.brand_tpa||it.name; }
+ function nrm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/g$/,''); }
+ function brandsOf(it,extra){ if(!it) return []; var b=(it.brands||[]).slice(); if(extra && b.indexOf(extra)<0) b.push(extra); return b.length>1? b : []; }
+ function slotChoices(nm){ var it=null; for(var k in ITEM){ if(ITEM[k].name===nm){it=ITEM[k];break;} } if(!it) return [];
+   var out=[]; function add(x){ x=String(x||'').trim(); if(x && !out.some(function(o){return nrm(o)===nrm(x);})) out.push(x); }
+   var own=(it.brands&&it.brands.length)? it.brands : String([it.brand_tpa,it.brand_package].join(' \u00b7 ')).split(/\s*[\u00b7,]\s*|\s+or\s+/);
+   own.forEach(function(x){ add(x); for(var k in ITEM){ var o=ITEM[k]; if(o.id!==it.id && o.active && (o.brands||[]).some(function(b){return nrm(b)===nrm(x);})) (o.brands||[]).forEach(add); } });
+   return out; }
+ function fillSel(id,list,cur){ var s=document.getElementById(id); if(!s) return cur; s.innerHTML=''; list.forEach(function(v){ var o=document.createElement('option'); o.value=v; o.textContent=v; s.appendChild(o); });
+   if(list.indexOf(cur)<0) cur=list[0]||cur; s.value=cur; return cur; }
+ function abxDefault(slot){ var it=null; for(var k in ITEM){ if(ITEM[k].name===slot){it=ITEM[k];break;} } if(!it) return '';
+   return String(printName(it)).split(/\s*[\u00b7,]\s*|\s+or\s+/)[0].trim(); }
+ function opName(){ var p=curProc(); if(!p||!p.sid) return ''; var s=SET[p.sid]; return String((s&&(s.operation||s.name))||'').toLowerCase().trim(); }
+ function hipKnee(){ var p=curProc(); return !!(p && (p.k==='thr'||p.k==='tkr'||/hip|knee|THR|TKR/i.test(p.n))); }
+ function linesOf(sid,src,rows){ var s=SET[sid]; if(!s) return; var c=COL[otState.tier]; if(c==null) c=1; var on=opName();
+   s.lines.forEach(function(l){
+     if(!l.item_id) return;
+     var v=String((l.q||[])[c]||'').trim(); if(!v || v==='\u2014' || v==='-') return;
+     var note=l.note||'', lo=note.toLowerCase();
+     if(lo.indexOf('hip or knee')>=0 && !hipKnee()) return;
+     if(lo.indexOf('ordinary case')>=0 && hipKnee()) return;
+     var nm=lo.match(/not ([^;]+)$/); if(nm && on){ var no=nm[1].split(',').map(function(x){return x.trim();}); if(no.indexOf(on)>=0) return; }
+     var opt=(v.toLowerCase()==='opt'), m=v.match(/^(\d+)/), q=opt?0:(m?parseInt(m[1],10):0), hint=(!opt && (!m || v!==m[1]))?v:'';
+     var ov=note.match(/^([A-Za-z ]+):\s*(\d+)$/); if(ov && on && on.indexOf(ov[1].toLowerCase().trim())===0){ q=parseInt(ov[2],10); hint=''; }
+     var it=ITEM[l.item_id], name=l.brand||printName(it);
+     if(it && it.name==='Antibiotic slot 1') name=otState.abx1||name;
+     if(it && it.name==='Antibiotic slot 2') name=otState.abx2||name;
+     var bl=brandsOf(it,l.brand), alts=(l.alt_ids||[]).filter(function(a){return ITEM[a];});
+     rows.push({i:name,q:q,opt:opt,id:l.item_id,src:src,hint:hint,tq:parseInt(String((l.q||[])[0]||'1'),10)||1,bl:bl,alts:alts.length?[l.item_id].concat(alts):null});
+   }); }
+ otBuild=function(){
+   if(!LIB) return oldBuild();
+   otState.edited=false;
+   var rows=[], p=curProc();
+   linesOf('base','base',rows);
+   if(p && p.sid) linesOf(p.sid,'op',rows);
+   if(otState.infil && isTHR()) linesOf('infil','infil',rows);
+   if(otState.ga) linesOf('ga','ga',rows);
+   if(otState.viral) linesOf('viral','viral',rows);
+   /* S1582: the same medicine, same brand, from two lists (e.g. the base and the operation): one line, the counts added */
+   var seen={}, one=[]; rows.forEach(function(r){ var k=(r.id||'')+'|'+r.i; if(r.id && !r.opt && r.q>0 && !r.alts && seen[k]!=null){ var o=one[seen[k]]; o.q+=r.q; o.hint=o.hint||r.hint; return; }
+     if(r.id && !r.opt && r.q>0 && !r.alts) seen[k]=one.length; one.push(r); }); rows=one;
+   if(kitsOn()){ var kit=SET['kit_ot']; var left={}; if(kit) kit.lines.forEach(function(l){ if(l.item_id) left[l.item_id]=(left[l.item_id]||0)+(parseInt(l.qty,10)||1); });
+     rows.forEach(function(r){ var k=left[r.id]||0; if(k>0 && r.q>0){ var t=Math.min(k,r.q); r.kit=t; r.q-=t; left[r.id]-=t; } }); }
+   return rows; };
+ otPaint=function(){
+   var box=document.getElementById('otRows'); if(!box) return; box.innerHTML='';
+   otState.rows.forEach(function(r,idx){
+     var d=document.createElement('div'); d.className='otrow'; if(r.opt && !r.q) d.style.opacity='.62';
+     var tags=(r.opt?' <span class="opt">'+(r.q?'optional':'optional \u00b7 tap + to add')+'</span>':'')+(r.kit?' <span class="opt" style="color:var(--green)">+ '+r.kit+' in the OT kit</span>':'')+(r.hint?' <span class="opt">'+E(r.hint)+'</span>':'');
+     if(r.kit && !r.q){ d.style.opacity='.62'; tags=' <span class="opt" style="color:var(--green)">all from the OT kit (\u00d7'+r.kit+')</span>'; }
+     var pick='';
+     if(r.alts && r.alts.length>1) pick+='<select class="s1582m">'+r.alts.map(function(a){ var n=ITEM[a].name; return '<option value="'+E(a)+'"'+(a===r.id?' selected':'')+'>'+E(n)+'</option>'; }).join('')+'</select>';
+     if(r.bl && r.bl.length>1) pick+='<select class="s1582b">'+r.bl.map(function(b){ return '<option'+(b===r.i?' selected':'')+'>'+E(b)+'</option>'; }).join('')+(r.bl.indexOf(r.i)<0?'<option selected>'+E(r.i)+'</option>':'')+'</select>';
+     d.innerHTML='<span class="in">'+(pick?'<span class="s1582p">'+pick+'</span>':E(r.i))+tags+'</span>'+(r.opt && !r.q?'<span class="del s1578add" title="Add" style="color:var(--green);font-size:18px">+</span>':'')+((r.kit && !r.q)?'':'<input class="q" type="number" value="'+(r.q||0)+'">')+'<span class="del">\u00d7</span>';
+     var sm=d.querySelector('select.s1582m'); if(sm) sm.onchange=function(e){ var it=ITEM[e.target.value]; if(!it) return; r.id=it.id; r.i=printName(it); r.bl=brandsOf(it,''); otState.edited=true; otPaint(); };
+     var sb=d.querySelector('select.s1582b'); if(sb) sb.onchange=function(e){ r.i=e.target.value; otState.edited=true; otPaint(); };
+     var qi=d.querySelector('input.q'); if(qi) qi.oninput=function(e){ otState.rows[idx].q=parseInt(e.target.value,10)||0; otState.edited=true; };
+     var ad=d.querySelector('.s1578add'); if(ad) ad.onclick=function(){ otState.rows[idx].q=r.tq||1; otState.edited=true; otPaint(); };
+     d.querySelectorAll('.del')[d.querySelectorAll('.del').length-1].onclick=function(){ otState.rows.splice(idx,1); otState.edited=true; otPaint(); };
+     box.appendChild(d);
+   });
+   syncKitTick(); syncInfil(); };
+ function kitLines(){ var kit=SET['kit_ot']; if(!kit||!kitsOn()) return []; return kit.lines.filter(function(l){return l.item_id;}).map(function(l){ return {i:(l.brand||printName(ITEM[l.item_id]))+(ITEM[l.item_id]&&ITEM[l.item_id].name==='Antibiotic slot 1'?'':''),q:l.qty||'1'}; }); }
+ function shown(){ return otState.rows.filter(function(r){ return (r.q>0) || (r.hint && !r.opt); }); }
+ function head(){ var p=curProc(); var pn=p?p.n:(OT_PROCS.find(function(x){return x.k===otState.proc;})||{n:''}).n;
+   return (TNAME[otState.tier]||otState.tier)+' \u00b7 '+pn+(otState.ga?' \u00b7 GA':'')+(otState.viral?' \u00b7 Viral+':'')+(otState.infil?' \u00b7 Infiltration pack':'')+(kitsOn()?' \u00b7 the four kits':''); }
+ var oldText=otText, oldPrint=otPrint;
+ otText=function(){
+   if(!LIB) return oldText();
+   var c=caseHeader(); var t='Dr. Manoj Agarwal \u2014 OT Medicine List\n'+head()+'\n';
+   if(c.name) t+='Patient: '+c.name+(c.age?(' \u00b7 '+c.age+'y'):'')+'\n';
+   var bits=[c.side,c.part,c.bone].filter(Boolean).join(' '); if(bits) t+=bits+'\n';
+   t+='Antibiotics: '+otState.abx1+' + '+otState.abx2+'\n';
+   var kl=kitLines(); if(kl.length){ t+='\u2014\nOT kit (ready in the OT store): '+kl.map(function(x){return x.i+(x.q!=='1'?(' \u00d7'+x.q):'');}).join(', ')+'\n'; }
+   t+='\u2014\n'; var n=0; shown().forEach(function(r){ n++; t+=n+'. '+r.i+' \u2014 '+(r.q>0?r.q:r.hint)+'\n'; });
+   var impl=gv('ot_impl'), pr=gv('ot_prep'); if(impl) t+='\u2014\nImplants: '+impl+'\n'; if(pr) t+='OT prep: '+pr+'\n';
+   return t; };
+ otPrint=function(){
+   if(!LIB) return oldPrint();
+   var c=caseHeader(), rows='', n=0; shown().forEach(function(r){ n++; rows+='<tr><td class="r">'+n+'</td><td>'+E(r.i)+'</td><td class="r">'+E(r.q>0?r.q:r.hint)+'</td></tr>'; });
+   var kl=kitLines(), impl=gv('ot_impl'), pr=gv('ot_prep'), bits=[c.side,c.part,c.bone].filter(Boolean).join(' ');
+   printDoc('<div class="docprint"><h2>OT Medicine List</h2>'+
+    '<div style="text-align:center;font-size:12px;margin-bottom:8px">Dr. Manoj Agarwal \u00b7 Dhanwantari Tomer Hospital, Bareilly</div>'+
+    '<div style="font-size:13px;margin-bottom:4px"><b>'+E(head())+'</b>'+(c.name?(' &nbsp;|&nbsp; <b>'+E(c.name)+'</b>'+(c.age?(' ('+E(c.age)+'y)'):'')):'')+'</div>'+
+    (bits?('<div style="font-size:13px;margin-bottom:4px">'+E(bits)+'</div>'):'')+
+    '<div style="font-size:13px;margin-bottom:6px">Antibiotics: <b>'+E(otState.abx1)+' + '+E(otState.abx2)+'</b></div>'+
+    (kl.length?('<div style="font-size:13px;margin-bottom:6px"><b>OT kit</b> (ready in the OT store): '+E(kl.map(function(x){return x.i+(x.q!=='1'?(' \u00d7'+x.q):'');}).join(', '))+'</div>'):'')+
+    '<table><thead><tr><th class="r" style="width:34px">#</th><th>Item</th><th class="r" style="width:90px">Qty</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    (impl?('<div style="margin-top:10px;font-size:13px"><b>Implants:</b> '+E(impl)+'</div>'):'')+(pr?('<div style="font-size:13px"><b>OT prep:</b> '+E(pr)+'</div>'):'')+
+    '</div>','OT-List'); };
+ /* the vendor set */
+ function vSets(){ return LIB? LIB.sets.filter(function(s){return s.kind==='vendor';}) : []; }
+ function vPaint(fresh){ var sel=document.getElementById('ot_vset'), box=document.getElementById('ot_vitems'); if(!sel||!box) return;
+   var s=SET[otState.vset||'']; box.innerHTML=''; if(!s){ return; }
+   if(fresh){ var vn=document.getElementById('ot_vname'); if(vn) vn.value=s.vendor||''; }
+   otState.vskip=otState.vskip||{};
+   s.lines.forEach(function(l,ix){ if(!l.note) return; var d=document.createElement('label'); d.style.cssText='display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-top:1px solid var(--line)';
+     d.innerHTML='<input type="checkbox"'+(otState.vskip[ix]?'':' checked')+'> '+E(l.note); d.querySelector('input').onchange=function(e){ otState.vskip[ix]=!e.target.checked; };
+     box.appendChild(d); }); }
+ function vText(){ var s=SET[otState.vset||'']; if(!s) return ''; var c=caseHeader();
+   var t='Dr. Manoj Agarwal \u2014 vendor set: '+(s.operation||s.name)+'\n'; var vn=gv('ot_vname'); if(vn) t+='To: '+vn+'\n';
+   if(c.name) t+='Patient: '+c.name+(c.age?(' \u00b7 '+c.age+'y'):'')+'\n'; var bits=[c.side,c.part,c.bone].filter(Boolean).join(' '); if(bits) t+=bits+'\n';
+   t+='\u2014\n'; var n=0; s.lines.forEach(function(l,ix){ if(l.note && !(otState.vskip||{})[ix]){ n++; t+=n+'. '+l.note+'\n'; } }); return n? t : ''; }
+ function vGuess(){ if(otState.vset) return; var c=caseHeader(); var hay=[c.part,c.bone,gv('ot_impl')].join(' ').toLowerCase();
+   vSets().forEach(function(s){ var op=String(s.operation||s.name).toLowerCase(); if(op && hay.indexOf(op)>=0 && !otState.vset){ otState.vset=s.id; } });
+   var sel=document.getElementById('ot_vset'); if(sel) sel.value=otState.vset||''; vPaint(true); }
+ /* read the library */
+ function ready(j){
+   LIB=j; ITEM={}; SET={}; j.items.forEach(function(i){ITEM[i.id]=i;}); j.sets.forEach(function(s){SET[s.id]=s;});
+   PROCS=[{k:'generic',n:'Generic ortho (base only)',sid:''}].concat(j.sets.filter(function(s){return s.kind==='op';}).map(function(s){ return {k:OPKEY[s.id]||s.id,n:s.name,sid:s.id}; }));
+   var psel=document.getElementById('ot_proc'); if(psel){ var cur=otState.proc; psel.innerHTML=''; PROCS.forEach(function(p){ var o=document.createElement('option'); o.value=p.k; o.textContent=p.n; psel.appendChild(o); });
+     if(!curProc()) otState.proc='generic'; psel.value=otState.proc; }
+   var a1=slotChoices('Antibiotic slot 1'), a2=slotChoices('Antibiotic slot 2');
+   if(a1.length) otState.abx1=fillSel('ot_abx1',a1,(a1.indexOf(otState.abx1)>=0)?otState.abx1:abxDefault('Antibiotic slot 1'));
+   if(a2.length) otState.abx2=fillSel('ot_abx2',a2,(a2.indexOf(otState.abx2)>=0)?otState.abx2:abxDefault('Antibiotic slot 2'));
+   var cat=document.getElementById('ot_cat'); if(cat){ var seen={}; [].forEach.call(cat.options,function(o){seen[o.value]=1;});
+     j.items.forEach(function(i){ [i.brand_tpa,i.name].forEach(function(nm){ if(nm && !seen[nm]){ seen[nm]=1; var o=document.createElement('option'); o.value=nm; cat.appendChild(o); } }); }); }
+   var vs=document.getElementById('ot_vset'); if(vs){ vSets().forEach(function(s){ var o=document.createElement('option'); o.value=s.id; o.textContent=s.operation||s.name; vs.appendChild(o); }); }
+   var note=document.getElementById('ot_libnote'); if(note) note.textContent='From your OT library (version '+j.version+'). Optional lines sit at 0: tap + to add one.';
+   [].forEach.call(document.querySelectorAll('#pane_ot > .casehint'),function(h){ if(h.id!=='ot_libnote') h.style.display='none'; });
+   if(seg) [].forEach.call(seg.querySelectorAll('button'),function(b){ b.classList.toggle('on',b.dataset.t===otState.tier); });
+   var before=JSON.stringify((otState.rows||[]).map(function(r){return [r.i,r.q];})), was=JSON.stringify(oldBuild().map(function(r){return [r.i,r.q];}));
+   if(!otState.rows || !otState.rows.length || before===was) otRebuild(); else otPaint();
+   vGuess(); }
+ function fail(why){ var note=document.getElementById('ot_libnote'); if(note) note.textContent='The OT library could not be read ('+why+'): this is the built-in list as before.'; syncInfil(); syncKitTick(); }
+ fetch('/finance/ot/api/state',{credentials:'same-origin',cache:'no-store'}).then(function(r){ return r.ok? r.json() : Promise.reject('answer '+r.status); })
+   .then(function(j){ if(!j||!j.ok||!j.sets) throw 'no lists'; ready(j); }).catch(function(e){ fail(String(e).slice(0,60)); });
+ /* the tier, the operation: keep the kits tick and the infiltration box right */
+ if(seg) seg.addEventListener('click',function(){ setTimeout(function(){ if(LIB){ var a=slotChoices('Antibiotic slot 1'); var a2=slotChoices('Antibiotic slot 2'); if(!otState.edited && a.length){ otState.abx1=fillSel('ot_abx1',a,abxDefault('Antibiotic slot 1')); if(a2.length) otState.abx2=fillSel('ot_abx2',a2,abxDefault('Antibiotic slot 2')); otRebuild(); } } syncKitTick(); },0); });
+ var cm=document.getElementById('caseModal'); if(cm) new MutationObserver(function(){ if(cm.classList.contains('open') && LIB) vGuess(); }).observe(cm,{attributes:true,attributeFilter:['class']});
+ syncKitTick();
+})();
+</script>
