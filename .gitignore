@@ -521,3 +521,6 @@ _scratch/
 !deploy_kits/S1567_SLIP_PHOTO_COLLECT/made/masters_sources.json
 !deploy_kits/S1569_DTH_SLIP_KEEP/made/lm_rows.json
 !deploy_kits/S1569_DTH_SLIP_KEEP/made/masters_sources.json
+# S1573 (NK Pathology S761): the same two lists as S1478's (no patient, no number, no secret; in SUMS.md5), for its walk's made-up database. Exact paths.
+!deploy_kits/S1573_LABMATE_NEW_PACKAGE/made/lm_rows.json
+!deploy_kits/S1573_LABMATE_NEW_PACKAGE/made/masters_sources.json
