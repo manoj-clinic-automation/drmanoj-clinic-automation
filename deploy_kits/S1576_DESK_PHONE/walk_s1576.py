@@ -45,15 +45,46 @@ con = sqlite3.connect(db_path); con.row_factory = sqlite3.Row
 if "page_of" not in [r_[1] for r_ in con.execute("PRAGMA table_info(bills)")]:
     con.execute("ALTER TABLE bills ADD COLUMN page_of INTEGER"); con.commit()
 def made_pdf(path, pages):
+    """A plain PDF written by hand (no PIL needed): each page 600 x 850 points with one black bar."""
     try:
-        from PIL import Image, ImageDraw
-        ims = []
+        objs = ["<< /Type /Catalog /Pages 2 0 R >>", None]
+        kids = []
         for i in range(pages):
-            im = Image.new("RGB", (600, 850), "white"); ImageDraw.Draw(im).rectangle((40, 40, 300, 90), fill="black"); ims.append(im)
-        ims[0].save(path, "PDF", resolution=100, save_all=True, append_images=ims[1:])
+            pn = 3 + 2 * i
+            kids.append("%d 0 R" % pn)
+            body = b"0 0 0 rg 40 760 260 50 re f"
+            objs.append("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 850] /Contents %d 0 R >>" % (pn + 1))
+            objs.append("<< /Length %d >>\nstream\n%s\nendstream" % (len(body), body.decode()))
+        objs[1] = "<< /Type /Pages /Kids [%s] /Count %d >>" % (" ".join(kids), pages)
+        out = b"%PDF-1.4\n"
+        offs = []
+        for n, o in enumerate(objs, 1):
+            offs.append(len(out))
+            out += ("%d 0 obj\n%s\nendobj\n" % (n, o)).encode()
+        x = len(out)
+        out += ("xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1)).encode()
+        for o in offs:
+            out += ("%010d 00000 n \n" % o).encode()
+        out += ("trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, x)).encode()
+        open(path, "wb").write(out)
         return True
     except Exception:                                        # noqa: BLE001
         return False
+def jpeg_size(b):
+    """(width, height) from a JPEG's frame header; no PIL needed."""
+    i = 2
+    while i + 9 < len(b):
+        if b[i] != 0xFF:
+            i += 1
+            continue
+        m = b[i + 1]
+        if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            return (b[i + 7] << 8 | b[i + 8], b[i + 5] << 8 | b[i + 6])
+        if m in (0xD8, 0x01) or 0xD0 <= m <= 0xD7:
+            i += 2
+            continue
+        i += 2 + (b[i + 2] << 8 | b[i + 3])
+    raise ValueError("no frame header")
 def add(stamp, f, subgroup=None, by="Shavez", lane="clinic"):
     bid = con.execute("INSERT INTO bills(kind, source_stored) VALUES('Consumable', ?)", (f,)).lastrowid
     con.execute("UPDATE bills SET stamp_no=?, lane=?, status='draft', subgroup=?, submitted_by=? WHERE id=?", (stamp, lane, subgroup, by, bid))
@@ -84,26 +115,23 @@ if have_pdf:
     r = get("owner", "/desk/m/page/%d/2" % b1); ok("page 2 is a JPEG picture", r.status_code == 200 and r.data[:2] == b"\xff\xd8")
     ok("page 3 of two: 404", get("owner", "/desk/m/page/%d/3" % b1).status_code == 404)
     try:
-        from PIL import Image
         if p1[:2] != b"\xff\xd8":
             raise ValueError("no page picture")
-        w0, h0 = Image.open(io.BytesIO(p1)).size
+        w0, h0 = jpeg_size(p1)
         r = get("owner", "/desk/m/page/%d/1?rot=90" % b1)
         if subprocess.run(["convert", "-version"], capture_output=True).returncode == 0 and b"ImageMagick" in subprocess.run(["convert", "-version"], capture_output=True).stdout:
-            w1, h1 = Image.open(io.BytesIO(r.data)).size
+            w1, h1 = jpeg_size(r.data)
             ok("Turn: the picture comes turned (width and height swap)", (w1, h1) == (h0, w0), ((w0, h0), (w1, h1)))
         else:
             ok("Turn: a picture still comes (no ImageMagick here)", r.status_code == 200 and r.data[:2] == b"\xff\xd8")
         ok("a page is about 1400 px on its long side", max(w0, h0) >= 1300, (w0, h0))
-    except ImportError:
-        ok("PIL to measure", False)
     except ValueError:
         ok("Turn and size: no page picture to measure", False)
     ok("manager: a Personal paper's page 403", get("manager", "/desk/m/page/%d/1" % b2).status_code == 403)
     ok("owner: a Personal paper's page 200", get("owner", "/desk/m/page/%d/1" % b2).status_code == 200)
     ok("reception: a paper it did not scan 403", get("reception", "/desk/m/pages/%d" % b1).status_code == 403)
 else:
-    ok("made-up PDF (PIL)", False)
+    ok("made-up PDF written", False)
 ok("a missing scan file 404", get("owner", "/desk/m/pages/%d" % b3).status_code == 404)
 ok("an unknown paper 404", get("owner", "/desk/m/pages/99999").status_code == 404)
 WHO["u"] = None
