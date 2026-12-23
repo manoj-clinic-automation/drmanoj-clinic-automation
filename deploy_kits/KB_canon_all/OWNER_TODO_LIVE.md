@@ -1,4 +1,8 @@
-# OWNER TO-DO — LIVE · refreshed at the **S751 close** (the Sanjeevni chat), 23-Dec-2026, noon — the Sanjeevni sections refreshed here (6b on; kit 9's settle live; the system order previewed; the restart plan next on Fable, session 760); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S758 close** (the parent, Opus 5.5, full EOS), 23-Dec-2026, afternoon — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S745 close** (the Scan App chat), 23-Dec-2026, afternoon — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S760 close** (the Sanjeevni chat), 23-Dec-2026, afternoon — the Sanjeevni sections refreshed here (plan v2.1 and the restart plan written; nothing built; kit A next on Opus, session 762); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S759 close** (the NK Pathology chat, Opus 5.5, full EOS), 23-Dec-2026, afternoon — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S751 close** (the Sanjeevni chat), 23-Dec-2026, noon — the Sanjeevni sections refreshed here (6b on; kit 9's settle live; the system order previewed; the restart plan next on Fable, session 760); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S756 close** (the NK Pathology chat, Opus 5.6, full EOS), 22-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S757 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S755 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -518,20 +522,26 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S756 close (22-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S759 close (23-Dec, afternoon)
 
-1. **Now:** the publish of this close — in Termius: `publish` (nothing follows it). By hand: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`
-2. **Before reception starts on 23-Dec:** the Hindi message to them about the mobile number (it is in the S756 chat).
-3. **The lab mobile stays at reception, on its charger, on the internet.** Callers are told that calls may be recorded.
-4. **After the first patients and calls:** say "check" in the NK chat.
-5. **The DTH backlog: the 74 cases** (19 need your ticks; for 8 we hold no test) — `https://followup.dr-manoj.in/finance/lab/register`
-6. **ICICI:** do they send an instant alert to the lab mobile for each UPI payment?
-7. **Carried from S747 and S753:** whether the backlog icon shows on the lab PC's LAB login · DTH's statement — full bill or our 60 %? · the four centres' names · your yes on the "What if" drawing · your receipt book numbers · your CA or lawyer on a collection-service agreement · April to June UPI · the 35 November DTH receipt numbers ("drop them" or not) · the DTH laptop restarted once · the one-sum list in the last days of December, your yes for 1 January.
-8. **On hold by you:** the patients' page with QR; the iPhone alerts.
+1. **Now:** the publish of this close — on manojz: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
+2. **Your OK on mock-up v2** (the full check-up after 12 months, the settings card): `https://claude.ai/artifact/SRfbkWijjsstyWTGFqVPuD`
+3. **Labmate support:** send them `NK_Labmate_packages_step_by_step_v2.xlsx` with the For-Labmate message.
+4. **Tell the DTH staff:** both papers in one photo before Save (Ayushman / TPA: slip with the IPD file; paid IPD: its slip; OPD: booking slip with the DTH receipt).
+5. **Sandeep and Surendra's morning list:** held — say when.
+6. **Carried from S756:** the Hindi message to reception about the mobile number · callers told calls may be recorded · ICICI's answer on instant UPI alerts · the DTH backlog's 74 cases (`https://followup.dr-manoj.in/finance/lab/register`) · S747's items (full bill or 60 %, the four centres' names, the "What if" drawing, receipt book numbers, the collection-service agreement, April to June UPI).
+7. **On hold by you:** the patients' page with QR; the iPhone alerts.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S756 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S759 close
 
-Session 759: the lab mobile's first days checked and repaired → the repeat-test list for your look (HbA1c, thyroid, vitamin D, B12) → what you and the staff found in the backlog cards → the server's Drive reader and Ranjit's morning list of yesterday's DTH samples → the discharge booking slip, cash cases from 1-Dec → a daily check message on the lab mobile → S747's list.
+Session 761: the first DTH slip photos and the repeat list read → after your OK, mock-up v2 built (check-up 12 months, each test's period, the periods as settings, B12 both codes) → the lab mobile's first real message and call → the packages read again after Labmate support → the daily DTH records → S747's list.
+
+## ✅ DONE AT THE S759 CLOSE — 23-Dec-2026 (the NK Pathology project)
+
+- **Repeat tests due** live (S1558): `https://followup.dr-manoj.in/finance/lab/repeat`
+- **Sandeep and Surendra:** DTH-only home (S1566).
+- **Slip photo at every DTH, centre and home entry** (S1567); **DTH photos kept until DTH has paid** (S1569).
+- Screen 3 / 4 checked in Labmate: booked test by test, already in the list. Labmate packages file corrected (v2).
 
 ## ✅ DONE AT THE S756 CLOSE — 22-Dec-2026 (the NK Pathology project)
 
@@ -796,22 +806,28 @@ Session 759: the lab mobile's first days checked and repaired → the repeat-tes
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S724 close (20-Dec, early morning)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S745 close (23-Dec, afternoon)
 
-- **Your Command console card now carries the Scan App's plan** — F-2237 on 27-Dec, eight tidy-ups 28–31 Dec. Nothing to press; *Do first* on F-2237 brings it earlier.
+- **Your two OT tiles on the portal home** — they go back to Go to only at the next session (your 12-Dec rule); say *keep* if you want them.
+- **The drum and pack photos** — yours, on the drums page, when you have them. `https://followup.dr-manoj.in/scanapp/ot/drums/admin`
+- **Minimum levels for the OT store** (and the K-wires) on your page, so 'below minimum' can flag. `https://followup.dr-manoj.in/scanapp/ot/store/admin`
 - **The arms licence** — renewal due 26-12-2026 (carried).
-- **Set your defaults per procedure, once** — one cast first, then 'Copy from another procedure' (carried). `https://followup.dr-manoj.in/scanapp/procroom/defaults`
-- **Out of stock in the Procedure room** — Gauze than, Betadine lotion, Betadine scrub, Savlon: order, or correct the count (carried). `https://followup.dr-manoj.in/scanapp/procroom`
-- **BioMérieux's tax invoice** for the Mini VIDAS AMC (Rs 33,099, paid) — scan it under NK Pathology and tell me; the same money as B-0448 (carried).
+- **Set your defaults per procedure, once** (carried). `https://followup.dr-manoj.in/scanapp/procroom/defaults`
+- **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager · the packs page: the 25 card shops; the card and ICICI passwords (carried).
 
-*Detail: `S724_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_745.md` (Opus: F-2237, then the tidy-ups).*
+*Detail: `S745_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_763.md` (Opus: Round 2 of the OT store).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S724 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S745 close
 
-- **745 (reserved, Opus)** — F-2237 as its own small kit (card `f2237`, 27-Dec or on his *Do first*); then the eight tidy-ups `c2`–`c2h` (28–31 Dec, two a day, after the parent's), each from `S724_CLEANUP_BUILD_PLANS.md`.
-- Beside the tidy-ups, their own small kits: F-1956 (rm), F-2011 (the reading step), F-2106 (asset_machine, renewals_one).
-- The 'Add a paper' page fits a phone without a sideways scroll; a machine's AMC reminder on the phone — when he raises them.
+- **763 (reserved, Opus)** — the card written from his login; F-2405 (his own two tiles off); Round 2 from mock-up v5 FINAL (a case on 'used' and on a kit given, TPA / Paying / Package / Ayushman, added by clinic ID; the DTH pharmacy borrow record and its open list); the drum pack lists and the K-wire stock checked against his sheets (the parent's 15:15 note).
+- Then `f2237` (27-Dec) and the tidy-ups `c2`–`c2h` (28–31 Dec) as S724 planned.
+- When the parent says the master OT medicines list is live: the store reads it.
+
+## ✅ DONE AT THE S745 CLOSE — 23-Dec-2026 (the Scan App project)
+
+- **OT drums** (S1562), **OT store and kits** (S1564), **the two OT tiles** (S1563, the parent's portal), **OT links on Shavez's home** (S1568) — installed, both team switches ON.
+- **Round 2 screens FINAL** (mock-up v5) with the clinic-ID patient.
 
 ## ✅ DONE AT THE S724 CLOSE — 20-Dec-2026 (the Scan App project)
 
@@ -1170,7 +1186,7 @@ Session 759: the lab mobile's first days checked and repaired → the repeat-tes
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S757 close (22-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S758 close (23-Dec, afternoon)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1190,7 +1206,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (758): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It moves unused files to the archive; you will see no change.
+**1a138 · THE NEXT CLINIC SESSION (764): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It builds the OT order-set library, mock-ups first, in step with the Scan App's OT store.
+
+**1a142 · THE OT LIBRARY PAGE — edit the four kits and the discharge sets when you have a moment (optional); they save as you type:** `https://claude.ai/artifact/AxH86VNpjhuxsmhrMbvjG4`
 
 **1a140 · THE WINDOWS PASSWORD OF YOUR PC (set around 20 August) — no hurry.** With it, your PC opens on the Fold. If it cannot be found, name a morning and it is replaced from a ready list; please do not reset it yourself.
 
@@ -1555,6 +1573,14 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S758 CLOSE — 23-Dec-2026 (the parent, Opus 5.5)
+
+- **The day page's red of 23-Dec is mended** (a file written during the 03:35 backup was counted wrongly; nothing lost).
+- **35 unused program files moved to an archive on the server** (p11); one line puts them back.
+- **The health mail watches the DTH laptop and the lab's journey tick** (p13): 55 checks, all green.
+- **A Monday asks for Saturday's Docterz export,** since Sunday patients are entered on Monday.
+- **The OT order-set library is settled with you on one page** (not built); drum pick lists and K-wire stock handed to the Scan App.
 
 ## ✅ DONE AT THE S757 CLOSE — 22-Dec-2026 (the parent, Opus 5.6)
 
@@ -2859,28 +2885,34 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S751 close (23-Dec, 12:1x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S760 close (23-Dec, 14:5x)
 
 1. **Publish the records** when convenient. In Termius on your phone:
 ```
 publish
 ```
-2. **Next session:** open a new chat in this project on **Fable** and type `START` — the restart plan for your OK (nothing built on Fable).
+2. **Next session (24-Dec):** open a new chat in this project on **Opus** and type `START` — 6b's first night read, then kit A (one medicine, several packs). Nothing to do before then.
 3. **Darpan, today:** remove ONKET DT from Ess Kay's card (it came as ONKET DT 15T); answer the three questions on his order tab (DFO 4X GEL, DFO MR, PANSPED L).
 4. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
 5. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
 6. **Purchase returns** waiting for your OK.
 7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills; after his fix, export November again.
 8. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
-9. **System orders stay on hold** until the plan and its build; you see them meanwhile at `https://followup.dr-manoj.in/finance/porders/system-preview`.
+9. **System orders stay on hold** until kit E (after the engine and your section are written clean); you see them meanwhile at `https://followup.dr-manoj.in/finance/porders/system-preview`.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S751 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S760 close
 
-1. Tomorrow morning: the first night with the order book as the only writer, read beside the old figures; Darpan's first answers.
-2. The restart plan on Fable (your OK): the variant repair first (LINVIZ 600, POWERGESIC 200, ONKET DT 15T), then the system order back on both roads with "Marg stock" and quantities you change on the page.
-3. Kit 9's tidy-up (the two wrong "Waiting" lines; the old time-limits cut to three).
-4. The restart build on Opus; kit 10; the clean rewrite (step 5) — the bill's MRP against Marg's among it.
+1. 24-Dec morning (Opus): the first night with the order book as the only writer, read beside the old figures; Darpan's first answers.
+2. Kit A — the system learns "one medicine, several packs" (the four families today) and orders only the pack bought now; a doubtful pair asked of you and Amir. Kit B — the order book reads the same.
+3. Kit 9's tidy-up; kit 10; step 4 closed on the clean nights.
+4. Kit C — the ordering engine written clean (step 5's first file); kit D — your order section written clean, mock-up for your look first; then the restart on your word.
 5. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S760 CLOSE — 23-Dec-2026 (the Sanjeevni project)
+
+- The restart build judged against plan V2 (partly not aligned) and, on your word, placed under it: plan v2.1 and the restart plan written.
+- The root of the preview's wrong lines found: four medicines under two Marg names (pack changes) unknown to the ordering engine.
+- Nothing built; nothing on your screens changed.
 
 ## ✅ DONE AT THE S751 CLOSE — 23-Dec-2026 (the Sanjeevni project)
 
