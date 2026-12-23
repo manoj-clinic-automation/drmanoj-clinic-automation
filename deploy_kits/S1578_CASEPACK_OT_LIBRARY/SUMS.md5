@@ -1,0 +1,12 @@
+0680580d628d3c57c61bd0d80f09525f  KIT_ID.txt
+65faff6010b7344c8b5b62e675af2bca  README.md
+732e221db17f5667e2be95f4e15e946c  TO_PINS.md5
+3387b9f9eb1d40912628d94af67cb27a  install_S1578_CASEPACK_OT_LIBRARY.sh
+faecb3a5a959092bfdfe22609dbaff59  make_s1578.py
+05f7c985bc9ac59b42e4a649fdc7df6d  block_casepack_s1578.html
+504d4a7dc78a87bcb2c00f0716890bf3  walk_s1578.py
+747af2d2b5a830b60455a7d5549bea0c  walk_s1578_browser.py
+39e29066d92bea5ec1c55d0be2a4a5b9  srv_s1578.py
+07d8e22554b5af72f82fab8aef4eefb0  fallback_s1578.py
+1174136efb43d595a26b7b7645fd8553  rehearse_s1578.sh
+c91fcc7c34c23db2b623c4cf614762c6  to/casepack_page.html
