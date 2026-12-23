@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S756 close** (the NK Pathology chat, Opus 5.6, full EOS), 22-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S751 close** (the Sanjeevni chat), 23-Dec-2026, noon — the Sanjeevni sections refreshed here (6b on; kit 9's settle live; the system order previewed; the restart plan next on Fable, session 760); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S756 close** (the NK Pathology chat, Opus 5.6, full EOS), 22-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S757 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S755 close** (the parent, Opus 5.6, full EOS), 22-Dec-2026, evening — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S753 close** (the NK Pathology chat, Opus, full EOS), 22-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -2858,28 +2859,34 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S749 close (21-Dec, 10:3x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S751 close (23-Dec, 12:1x)
 
-1. **Wednesday 23-Dec:** open a new chat in this project on **Opus** and type `START`. It reads the nights, then gives you one Termius line to switch on kit 6b.
-2. **Publish the records** when convenient. In Termius on your phone:
+1. **Publish the records** when convenient. In Termius on your phone:
 ```
 publish
 ```
-3. **Close the Claude app on manojz once** (its storage file is 97 % full; the nightly clears it with the app closed).
+2. **Next session:** open a new chat in this project on **Fable** and type `START` — the restart plan for your OK (nothing built on Fable).
+3. **Darpan, today:** remove ONKET DT from Ess Kay's card (it came as ONKET DT 15T); answer the three questions on his order tab (DFO 4X GEL, DFO MR, PANSPED L).
 4. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
 5. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
 6. **Purchase returns** waiting for your OK.
-7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills (Daanshi 243, Bass 8037, Gunina 94390, 94531); after his fix, export November again.
+7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills; after his fix, export November again.
 8. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
-9. **System orders stay on hold.** You will be asked only for the restart.
+9. **System orders stay on hold** until the plan and its build; you see them meanwhile at `https://followup.dr-manoj.in/finance/porders/system-preview`.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S749 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S751 close
 
-1. Wednesday: the nights read; kit 6b switched on by your one line; checked the next morning.
-2. Darpan's first live look list read back on the next Marg sheet.
-3. Kit 9 with the delivery settle: a mock-up of Darpan's question first, your wording (OLMETIME H 20's 44 strips).
-4. The system order's restart on your word; the clean rewrite (step 5) — the bill's MRP against Marg's among it.
+1. Tomorrow morning: the first night with the order book as the only writer, read beside the old figures; Darpan's first answers.
+2. The restart plan on Fable (your OK): the variant repair first (LINVIZ 600, POWERGESIC 200, ONKET DT 15T), then the system order back on both roads with "Marg stock" and quantities you change on the page.
+3. Kit 9's tidy-up (the two wrong "Waiting" lines; the old time-limits cut to three).
+4. The restart build on Opus; kit 10; the clean rewrite (step 5) — the bill's MRP against Marg's among it.
 5. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S751 CLOSE — 23-Dec-2026 (the Sanjeevni project)
+
+- Kit 6b switched on: the order book alone decides an order line's state.
+- Short and missed supplies settle themselves; Darpan asked only when a dealer misses twice running, in Devanagari; your page "Short and missed supplies"; the Old orders wording corrected.
+- The system's own order of the day previewed for you while it stays held.
 
 ## ✅ DONE AT THE S749 CLOSE — 21-Dec-2026 (the Sanjeevni project)
 
