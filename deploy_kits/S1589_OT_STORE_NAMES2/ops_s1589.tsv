@@ -1,0 +1,24 @@
+# S1589: op	id	name now (exact)	new name	master id	into / like
+rename	3	Qmol 1000 mg	Qmol IV (paracetamol) 1000 mg	i0008	
+rename	5	Neurof 20 ml	Neurof (propofol) 20 ml	i0025	
+rename	8	Primacort 1000 mg	Primacort 100 mg	i0028	
+rename	9	Zole IV 40 mg	Zole IV (pantoprazole) 40 mg	i0009	
+rename	12	Medzole	Medzole (midazolam) 5 ml	i0023	
+rename	17	Mikarol 5 mg	Mikarol (midazolam) 5 ml	i0023	
+rename	19	Raninz 2 ml / Patopan	Raninz (ranitidine) 2 ml	i0010	
+rename	28	Trama Rod injection	Tramarod (tramadol) injection	i0017	
+rename	34	Betadine lotion 500 ml	Betadine lotion 100 ml	i0049	
+rename	35	Betadine scrub 500 ml	Betadine scrub 50 ml	i0048	
+rename	33	Distilled water 5 ml	Distilled water 5 ml ampoule	i0024	
+rename	46	Gloves ortho (D 500)	Gloves ortho No.7	i0059	
+rename	53	Nipro cath	IV cannula (Nipro)	i0040	
+rename	54	Fixo set	Canofix (cannula fixator)	i0041	
+rename	14	Nickcin 500 mg	Nickcin (amikacin) 500 mg	i0012	
+rename	15	Mikka Bee 500 mg	Mikka Bee (amikacin) 500 mg	i0012	
+rename	16	Kitapill	Kitapill (ketamine) vial		
+fold	21	Betadine			34
+fold	22	Betadine scrub			35
+fold	32	Distilled water			33
+fold	100	Catgut Chromic SFN4259 (1)			93
+add			Patopan (pantoprazole) injection	i0009	19
+add			Gloves ortho No.7.5		46
