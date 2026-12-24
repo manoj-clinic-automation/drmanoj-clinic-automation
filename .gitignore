@@ -543,3 +543,6 @@ _scratch/
 # S1591 (NK Pathology S761): the same two lists as S1478's (no patient, no number, no secret; in SUMS.md5), for its walk's made-up database. Exact paths.
 !deploy_kits/S1591_LAB_SCREEN_KFT/made/lm_rows.json
 !deploy_kits/S1591_LAB_SCREEN_KFT/made/masters_sources.json
+# S1595 (NK Pathology S766): the same two lists as S1591's (no patient, no number, no secret; in SUMS.md5), for its walk's made-up database. Exact paths.
+!deploy_kits/S1595_LAB_REPORT_NOTES/made/lm_rows.json
+!deploy_kits/S1595_LAB_REPORT_NOTES/made/masters_sources.json
