@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S765 close** (the parent, Opus 5.5, full EOS), 24-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S762 close** (the Sanjeevni chat), 24-Dec-2026, evening — the Sanjeevni sections refreshed here (kits A and B and S1599 live; step 4 waits on clean nights; kit C next on Opus, session 769); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S765 close** (the parent, Opus 5.5, full EOS), 24-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S763 close** (the Scan App chat), 24-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S761 close** (the NK Pathology chat, Opus 5.5, full EOS), 24-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S764 close** (the parent, Opus 5.5, EOS-light), 23-Dec-2026, night — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -2915,28 +2916,34 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S760 close (23-Dec, 14:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S762 close (24-Dec, 18:5x)
 
 1. **Publish the records** when convenient. In Termius on your phone:
 ```
 publish
 ```
-2. **Next session (24-Dec):** open a new chat in this project on **Opus** and type `START` — 6b's first night read, then kit A (one medicine, several packs). Nothing to do before then.
-3. **Darpan, today:** remove ONKET DT from Ess Kay's card (it came as ONKET DT 15T); answer the three questions on his order tab (DFO 4X GEL, DFO MR, PANSPED L).
+2. **Next session:** open a new chat in this project on **Opus** and type `START` — the ordering engine written clean (kit C). Nothing to do before then.
+3. **A new-pack question** may appear in your *Names to confirm* box when Amir makes a new pack in Marg: tap Yes or No.
 4. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
 5. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
 6. **Purchase returns** waiting for your OK.
 7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills; after his fix, export November again.
 8. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
-9. **System orders stay on hold** until kit E (after the engine and your section are written clean); you see them meanwhile at `https://followup.dr-manoj.in/finance/porders/system-preview`.
+9. **System orders stay on hold** until kit E; you see them meanwhile at `https://followup.dr-manoj.in/finance/porders/system-preview`.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S760 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S762 close
 
-1. 24-Dec morning (Opus): the first night with the order book as the only writer, read beside the old figures; Darpan's first answers.
-2. Kit A — the system learns "one medicine, several packs" (the four families today) and orders only the pack bought now; a doubtful pair asked of you and Amir. Kit B — the order book reads the same.
-3. Kit 9's tidy-up; kit 10; step 4 closed on the clean nights.
-4. Kit C — the ordering engine written clean (step 5's first file); kit D — your order section written clean, mock-up for your look first; then the restart on your word.
-5. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+1. Every morning to ~31-Dec: the night check read (ORDER_AGREE, FALSE_CARRY, MATCH_AGREE 0 red; FAMILY_ORDER amber while held) — step 4 CLOSED on the clean nights.
+2. Kit C — the ordering engine written clean: one medicine counted across its packs, the order on the pack bought now; the old window settings retired.
+3. Kit D — your order section written clean, mock-up for your look first; then the restart on your word (kit E).
+4. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S762 CLOSE — 24-Dec-2026 (the Sanjeevni project)
+
+- The order book's first night as the only writer read clean.
+- One medicine under several Marg packs known to the system; a new pack asked on your Names to confirm.
+- The order book reads a new pack as a delivery (ONKET DT of 12-Dec, came as 15T).
+- Your short-supply page names your own "never came".
 
 ## ✅ DONE AT THE S760 CLOSE — 23-Dec-2026 (the Sanjeevni project)
 

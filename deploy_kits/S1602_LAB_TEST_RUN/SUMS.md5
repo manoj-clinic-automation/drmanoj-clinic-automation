@@ -1,0 +1,15 @@
+143dac1d8bb223ce2df1a94542eb2a96  ./KIT_ID.txt
+e262cc02c72484726f12d6444b60520d  ./README.md
+973efc93c68e83462aa5e89a23d09e10  ./TO_PINS.md5
+e12807e0df4833dad186d07dfc84c475  ./install_S1602_LAB_TEST_RUN.sh
+0f2192a2bd1c1885b3ce622d3eab450d  ./log_look.py
+c6359d0bfa5bfb9de4a8505759b623e2  ./made/lm_rows.json
+0b96f43474c832257bd7809cd04fdce1  ./made/masters_sources.json
+d3c018aa5acabd320366c0772403d20b  ./mut_s1602.py
+528dfa952e41193b0134dd8190064320  ./to/lab_door.py
+64eaf6a6d9fcb5942ff5c2426ff326b3  ./to/lab_report_check.py
+e262978ce65c4c6e772408be477c4323  ./to/lab_test_run.py
+561a32eefb15cbdd38e175ed4786e080  ./undo_s1602.sh
+0466e61ead43993795f34a0457afb65c  ./walk_s1602.py
+70e8161684377272f7156a1b070570d0  ./was/lab_door.py
+f6f4a3d0a68974e35252bc9ef5f0f7f8  ./was/lab_report_check.py
