@@ -1,0 +1,3 @@
+# S1592: op	id	name now (exact)	new name	master id	into / like
+rename	45	Epidural catheter	Epidural catheter (mini pack)		
+fold	47	Epidural mini pack			45

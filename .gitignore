@@ -535,3 +535,5 @@ _scratch/
 # S1589 (the Scan App S763): its two name lists (no patient, no number, no secret; in SUMS.md5). Exact paths.
 !deploy_kits/S1589_OT_STORE_NAMES2/ops_s1589.tsv
 !deploy_kits/S1589_OT_STORE_NAMES2/names_s1588.tsv
+# S1592 (the Scan App S763): its one-line ops list (no patient, no number, no secret; in SUMS.md5). Exact path.
+!deploy_kits/S1592_OT_LINK_AUTO/ops_s1592.tsv
