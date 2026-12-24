@@ -1,0 +1,9 @@
+d9b2d9bdaebee497c8686631712a2412  KIT_ID.txt
+d38adafa65aa176291bbbe3415653390  README.md
+bbd649cd117936c0e00cfdb0e59de940  FROM_PINS.md5
+48f1266c59d2eb4d8b4ef4fe23b19bc4  TO_PINS.md5
+f771f76d81a7f46b36488ced85f9c90c  install_S1599_SHORT_PAGE_WORDS.sh
+93fa7f5a69a8c23d614d7d738ced41da  undo_s1599.sh
+a1fd8f8a7c3c91d4a3699b1f04fd94e9  walk_s1599.py
+ccd0c5d3a10e656be0d75eb9f82b3a26  mutate_s1599.py
+89bf8bbf811f46e417fecfd4c535ae3c  to/order_short.py
