@@ -1,0 +1,93 @@
+# S1588: id	old name (as now, exact)	new name	master id (blank = not linked here)
+86	Ethibond W4846 (5)	Ethibond W4846 (5)	i0057
+87	Vicryl 2352 (1)	Vicryl VP2352 (1)	i0055
+89	Ethilon 3336 (2)	Ethilon 3336 (2)	i0052
+1	CRX 1GM	CRX 1 g	i0039
+2	QBACT 1.5 GM	Qbact 1.5 g	i0014
+3	QMOL 1000 GM	Qmol 1000 mg	
+4	THEMICAINE AD 30ML	Themicaine ADR 30 ml	i0019
+5	NEUROF 20ML	Neurof 20 ml	
+6	VINTAZ P 4.5GM	Vintaz P 4.5 g	i0123
+7	VIMVECTUM DS 1.5GM	Vinbactum DS 1.5 g	i0014
+8	PREMACORT 1000MG	Primacort 1000 mg	
+9	ZOLE IV 40MG	Zole IV 40 mg	
+10	ANAWIN 0.5MG	Anawin 0.5% (plain)	i0020
+11	MIZOLAM 5MG	Mizolam 5 mg	i0023
+12	MEDZOLE	Medzole	
+13	TARMIN BO MG	Termin	i0030
+14	NICKCIN 500MG	Nickcin 500 mg	
+15	MIKKA BEE 500MG	Mikka Bee 500 mg	
+16	KITAPILL	Kitapill	
+17	MIKAROL 5MG	Mikarol 5 mg	
+18	DINREST AQUA/lonac INJ	Dynarest Aqua / Lonac injection	i0011
+19	RANINZ 2ML/patopan	Raninz 2 ml / Patopan	
+20	ANAWIN HAVY INJ	Anawin Heavy	i0021
+23	SCEPTRE	Sceptre	
+24	VOMIKIND INJ	Vomikind injection	i0016
+25	AVIL INJ	Avil injection	i0029
+26	DYNAPAR INJ	Dynapar injection	i0011
+27	TRAMAZAK INJ	Tramazac injection	i0017
+28	TRAMA ROD INJ	Trama Rod injection	
+29	PAUSE INJ	Pause injection	i0031
+30	BUTRUM INJ	Butrum 2 mg injection	i0018
+55	VINMERO S	Vinmero S	
+56	PYROLATE	Pyrolate	i0026
+57	TROPIN	Tropin	i0027
+60	VINTOB 80	Vintob 80	i0013
+61	PERINORM	Perinorm	
+69	CLONEON INJ	Clonion injection	i0032
+70	DEPOCEF S	Depocef S	
+83	LOX ADR	Lox 2% ADR	i0019
+131	Butrum (box)	Butrum (box)	i0018
+134	Dynapar (box)	Dynapar (box)	i0011
+137	Mezolam (box)	Mizolam (box)	i0023
+139	Ondem (box)	Ondem (box)	i0016
+21	BITADINE	Betadine	
+22	BITADINE SCARVE	Betadine scrub	i0048
+31	N S 1000ML	NS 1 L	i0001
+32	DISTIL WATER	Distilled water	
+33	DISTIL WATER 5 ML	Distilled water 5 ml	i0024
+34	BETADINE 500ML	Betadine lotion 500 ml	i0049
+35	BETADINE SCRUB 500ML	Betadine scrub 500 ml	i0048
+36	STERILIUM	Sterilium	i0065
+37	MASK	Mask	
+38	EXAMINATION GLOVES	Examination gloves	
+39	SURGICAL CAP	Surgical cap	
+40	NEEDLE 18 NO	Needle 18 G	
+42	DNS 500 ML	DNS 500 ml	
+43	N S 500ML	NS 500 ml	
+45	EPIDURAL CATHETAR	Epidural catheter	
+46	GLOVES OR D 500 ORTHO	Gloves ortho (D 500)	
+47	EPIDURAL MINI PACK	Epidural mini pack	
+48	STAPLER ETHICON	Skin stapler (Ethicon)	i0078
+49	GLOVES 7 NO WHITE	Gloves No.7 (white)	
+50	SURGICAL MARKER	Surgical marker	
+41	SYRINGE 3ML	Syringe 3 ml	i0046
+44	SYRINGE 10ML	Syringe 10 ml	i0044
+51	IV SET	IV set	i0042
+52	IO DRAPE LARGE	IO drape large	i0060
+53	NIPRO CATH	Nipro cath	
+54	FIXO SET	Fixo set	
+58	RL 1000	RL 1 L	i0003
+59	DNS1000	DNS 1 L	i0126
+62	CATH 18	IV cannula 18	i0040
+63	CATH 20	IV cannula 20	i0040
+64	CATH 22	IV cannula 22	i0040
+65	FIBER CAST 4"	Fibrecast 4 inch	
+66	FIBER CAST 5"	Fibrecast 5 inch	
+67	FIBER CAST 3"	Fibrecast 3 inch	
+68	FIBER CAST2"	Fibrecast 2 inch	
+71	ROMOVAC SET	Romovac set	i0058
+72	PLAIN SHEET LARGE SURGICARE	Large plain sheet (Surgicare)	i0062
+73	GYPSONA 6"	Gypsona 6 inch	
+74	GYPSONA 4"	Gypsona 4 inch	
+75	GYPSONA 3"	Gypsona 3 inch	
+76	PRIME FIXO 6"	Prime Fixo 6 inch	
+77	PRIME FIXO PAD3"	Prime Fixo pad 3 inch	
+78	CAUTERY ELECTRA	Cautery pencil (Electra)	i0081
+79	SPONGE	Sponges	i0079
+80	VACCUSUCTION ROMSONS	Vaccu suction (Romsons)	i0087
+81	CLING DROPE	Cling drape	i0061
+82	GLOVES 7.5 NO WHITE	Gloves No.7.5 (white)	
+84	TRANSPORE 2INCH	Transpore 2 inch	i0051
+85	BANDAGE 6 INCH	Bandage 6 inch	i0050

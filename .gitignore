@@ -527,3 +527,8 @@ _scratch/
 # S1574 (NK Pathology S761): the same two lists as S1478's (no patient, no number, no secret; in SUMS.md5), for its walk's made-up database. Exact paths.
 !deploy_kits/S1574_LABMATE_READ_NOW/made/lm_rows.json
 !deploy_kits/S1574_LABMATE_READ_NOW/made/masters_sources.json
+# S1588 (the Scan App S763): the OT store's item names, old and new (no patient, no number, no secret; in SUMS.md5). Exact path.
+!deploy_kits/S1588_OT_STORE_NAMES/names_s1588.tsv
+# S1587 (NK Pathology S761): the same two lists as S1478's (no patient, no number, no secret; in SUMS.md5), for its walk's made-up database. Exact paths.
+!deploy_kits/S1587_LAB_CODES/made/lm_rows.json
+!deploy_kits/S1587_LAB_CODES/made/masters_sources.json

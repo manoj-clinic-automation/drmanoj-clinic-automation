@@ -1,0 +1,17 @@
+b73cf36240273944ddb58f1abc00a857  ./KIT_ID.txt
+a6393cca5e1f41912b9035b5e12d1c8f  ./README.md
+58540b200177351b4682bb21c4b463aa  ./TO_PINS.md5
+c715864c39c561609af99610a2c40946  ./codes_look.py
+08796128eec9cfb79782418631710b47  ./install_S1587_LAB_CODES.sh
+0f2192a2bd1c1885b3ce622d3eab450d  ./log_look.py
+c6359d0bfa5bfb9de4a8505759b623e2  ./made/lm_rows.json
+0b96f43474c832257bd7809cd04fdce1  ./made/masters_sources.json
+306eb1b188c8e48def650e856ba29ea1  ./make_s1587.py
+5d84aec3b78b44a461114a74ded02460  ./mut_s1587.py
+63c97403722ab651543e5151fc32f47b  ./to/lab_codes.py
+9690b4f73d176001c175d10b608cef2a  ./to/lab_labmate.py
+1ed53304f1b94541a964a6e0a6638125  ./to/lab_masters_now.py
+2c6679afa973e55ccf6c6505174308a5  ./undo_s1587.sh
+dfb134a8bb9fd2a62fe8ecb6d57e2883  ./walk_s1587.py
+04237abb73f22ac10baf2fba7af1baf4  ./was/lab_labmate.py
+1903cf7a0b441f0a78a5a6b5ce2a0c18  ./was/lab_masters_now.py
