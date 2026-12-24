@@ -549,3 +549,6 @@ _scratch/
 # S1598 (NK Pathology S766): the same two lists as S1595's, for its walk's made-up database. Exact paths.
 !deploy_kits/S1598_LAB_NOTINUSE_DONE/made/lm_rows.json
 !deploy_kits/S1598_LAB_NOTINUSE_DONE/made/masters_sources.json
+# S1601 (NK Pathology S766): the same two lists as S1598's, for its walk's made-up database. Exact paths.
+!deploy_kits/S1601_LAB_NOBOOKING_DONE/made/lm_rows.json
+!deploy_kits/S1601_LAB_NOBOOKING_DONE/made/masters_sources.json
