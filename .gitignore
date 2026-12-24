@@ -537,3 +537,6 @@ _scratch/
 !deploy_kits/S1589_OT_STORE_NAMES2/names_s1588.tsv
 # S1592 (the Scan App S763): its one-line ops list (no patient, no number, no secret; in SUMS.md5). Exact path.
 !deploy_kits/S1592_OT_LINK_AUTO/ops_s1592.tsv
+# S1590 (NK Pathology S761): the same two lists as S1478's (no patient, no number, no secret; in SUMS.md5), for its walk's made-up database. Exact paths.
+!deploy_kits/S1590_LAB_CODES_STEPS/made/lm_rows.json
+!deploy_kits/S1590_LAB_CODES_STEPS/made/masters_sources.json
