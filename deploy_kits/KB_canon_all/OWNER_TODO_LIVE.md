@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S772 close** (the parent, Fable 5.1, EOS-light), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S773 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S772 close** (the parent, Fable 5.1, EOS-light), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S767 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S770 close** (the NK Pathology chat, Opus 5.5, full EOS), 25-Dec-2026, afternoon — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S766 close** (the NK Pathology chat, Opus 5.5, full EOS), 24-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -1220,7 +1221,7 @@ Session 771 (Fable): the lab 500s → 'patients' / Shavez / the 8401 book → th
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S772 close (25-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S773 close (25-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1240,7 +1241,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (773): OPEN A NEW CHAT AND TYPE start.** On Fable it draws the Doctor card's mock-up for your FINAL; on Opus it builds the cause reader (the server's error log read into the errors page). Builds wait on your word.
+**1a138 · THE NEXT CLINIC SESSION (774): OPEN A NEW CHAT ON FABLE AND TYPE start.** It writes the one standard for all the checks (D4) and plans the slip-book fix (D3b). After it, Opus builds the Doctor card on your console.
+
+**1a145 · DONE 25-Dec** — both publishes (the cause reader 17:04; the lab busy answer 17:22).
 
 **1a143 · DONE 25-Dec** — the three CA zips added; Returns reads Filed for 2025-26.
 
@@ -1615,6 +1618,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S773 CLOSE — 25-Dec-2026 (the parent, Opus 5.5)
+
+- **Your errors page says why:** the place in the code where a page broke, and for a refused save the app's own words (designed) or crash; the alert says which.
+- **The two lab errors found and answered:** the lab's database was held by another job for more than 20 seconds. The lab pages now answer "busy, press again" instead of crashing; nothing is lost.
+- **Held on purpose:** the slip-book check, until it is planned properly (next session, Fable).
 
 ## ✅ DONE AT THE S772 CLOSE — 25-Dec-2026 (the parent, Fable 5.1)
 
