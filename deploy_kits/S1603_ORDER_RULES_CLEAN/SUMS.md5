@@ -1,0 +1,13 @@
+ae210bc203d73c2007e232945fc9f805  KIT_ID.txt
+54c03a1d5b7023654f8bd51caadb8aac  README.md
+0e83708645aa5b4f317135ebebd83120  FROM_PINS.md5
+595d0cc2fec2bfd347440e0eef8eed7a  TO_PINS.md5
+27c8ac7556d75c5e7ca1cc368b7b4275  install_S1603_ORDER_RULES_CLEAN.sh
+d8e2870af8c474e2fffaa58b28a537e9  undo_s1603.sh
+b657611c8124f9a5230fd9ffaab72ad5  walk_s1603.py
+43dee40f7f83153243edbf11ed40f517  probe.py
+0a86954af7793baa940cf05477295aa2  cmp.py
+174f19dc08d4845d5b27c851e56e0ac2  mut.py
+088fa5aca3dd377e2c3979bf87108e2f  mutants_s1603.txt
+a133b7533ad5eaba2b83256a1daa343b  mk_clean_s1603.py
+477f4193aff16831eb98d8a3afe750e1  to/order_rules.py

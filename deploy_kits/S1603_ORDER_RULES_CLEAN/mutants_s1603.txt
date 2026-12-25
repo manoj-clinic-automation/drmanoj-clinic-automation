@@ -1,0 +1,98 @@
+{
+ "M1_no_collapse": [
+  [
+   "    if groups:\n        _s1603_collapse(",
+   "    if False:\n        _s1603_collapse("
+  ]
+ ],
+ "M2_retired_paced": [
+  [
+   "        if k in retired:\n            continue",
+   "        if False:\n            continue"
+  ]
+ ],
+ "M3_first_buy_newest": [
+  [
+   "pc[\"first_buy\"] = min(fb) if fb else",
+   "pc[\"first_buy\"] = max(fb) if fb else"
+  ]
+ ],
+ "M4_no_lot_fallback": [
+  [
+   "            if not pc.get(\"lot\"):\n",
+   "            if False:\n"
+  ]
+ ],
+ "M5_stock_current_only": [
+  [
+   "new[\"qty\"] = sum(int(r[\"qty\"] or 0) for r in rows)",
+   "new[\"qty\"] = int(cur[\"qty\"] or 0)"
+  ]
+ ],
+ "M6_nth_not_set": [
+  [
+   "        _S994.nth = int(opts.get(\"nth\") or 1)\n",
+   "        _S994.nth = 1\n"
+  ]
+ ],
+ "M7_cap_row": [
+  [
+   "cap_days(con, r, today) if learnt else int(r.get(\"cover_cap_days\") or 45))",
+   "int(r.get(\"cover_cap_days\") or 45) if learnt else int(r.get(\"cover_cap_days\") or 45))"
+  ]
+ ],
+ "M8_no_noround": [
+  [
+   "    q = _S644NoRound(pa) if line.get(\"lot_based\") else pa\n",
+   "    q = pa\n"
+  ]
+ ],
+ "M9_no_sell_days": [
+  [
+   "        out[\"sell_days\"] = (p or {}).get(\"sell_days\")",
+   "        out[\"sell_days\"] = None"
+  ]
+ ],
+ "M10_no_doctor_holds": [
+  [
+   "    if getattr(_S994, \"plan\", False):\n        if not isinstance",
+   "    if False:\n        if not isinstance"
+  ]
+ ],
+ "M12_no_s997_prepare": [
+  [
+   "        return _s997_prepare(con, today)\n    except",
+   "        return _prepare_plain(con, today, who)\n    except"
+  ]
+ ],
+ "M13_no_keep_note": [
+  [
+   "    _s704_keep_note(con, today)\n    try:\n        if _s644_on(con) and _s1040_on(con):",
+   "    try:\n        if _s644_on(con) and _s1040_on(con):"
+  ]
+ ],
+ "M15_no_way": [
+  [
+   "    return s1157_on_order(con)",
+   "    return {}"
+  ]
+ ],
+ "M16_hook_bypassed": [
+  [
+   "    _s644_shape_before_s994(con, s, it, p, lp, r, line, cov, dead_after, cost_unit)\n    opts",
+   "    _s644_levels_shape(con, s, it, p, lp, r, line, cov, dead_after, cost_unit)\n    opts"
+  ]
+ ],
+ "M17_new_pack_not_joined": [
+  [
+   "            if ck not in master:\n                continue",
+   "            if True:\n                continue"
+  ]
+ ],
+ "M18_family_why_gone": [
+  [
+   "            if u or w:\n                why.append(",
+   "            if False:\n                why.append("
+  ]
+ ]
+}
