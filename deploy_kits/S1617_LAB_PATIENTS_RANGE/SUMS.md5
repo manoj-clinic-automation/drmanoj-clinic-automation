@@ -1,0 +1,15 @@
+8dcefaebaaf28fc0aab52bf6ecffe06a  KIT_ID.txt
+e7902819269aa80d41e843c10f69cbbc  README.md
+068384838ea155f01e09492365cd3192  TO_PINS.md5
+24e5aac4a8d999966d339d240cd1fa0e  book_since_s1617.py
+27ab68b1e5c7bdbcfdda4d620cd7d6a4  install_S1617_LAB_PATIENTS_RANGE.sh
+0f2192a2bd1c1885b3ce622d3eab450d  log_look.py
+c6359d0bfa5bfb9de4a8505759b623e2  made/lm_rows.json
+0b96f43474c832257bd7809cd04fdce1  made/masters_sources.json
+6b15407f449736eed1b0fe8d0808842b  mut_s1617.py
+59c0cbacea9fa71d2bdc187bfc5bd25d  to/lab_critical.py
+1e441825d82b697c5c375acff7202831  to/lab_day_report.py
+5e52bb9885d301e3240297012c586b1c  undo_s1617.sh
+9a5952964c3ea9ecfb8022d927a50fb9  walk_s1617.py
+d1dd6c1fcde2cc0c19ed2653bd8f7b83  was/lab_critical.py
+11c71f7b75d534cd85c38fd1f56dd2bf  was/lab_day_report.py

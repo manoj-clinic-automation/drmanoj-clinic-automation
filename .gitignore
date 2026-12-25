@@ -576,3 +576,6 @@ _scratch/
 # S1614 (NK Pathology S770): the same two lists as S1612's, for its walk's made-up database. Exact paths.
 !deploy_kits/S1614_LAB_NEW_BOOK/made/lm_rows.json
 !deploy_kits/S1614_LAB_NEW_BOOK/made/masters_sources.json
+# S1617 (NK Pathology S771): the same two lists as S1614's, for its walk's made-up database. Exact paths.
+!deploy_kits/S1617_LAB_PATIENTS_RANGE/made/lm_rows.json
+!deploy_kits/S1617_LAB_PATIENTS_RANGE/made/masters_sources.json

@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S767 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S772 close** (the parent, Fable 5.1, EOS-light), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S767 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S770 close** (the NK Pathology chat, Opus 5.5, full EOS), 25-Dec-2026, afternoon — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S766 close** (the NK Pathology chat, Opus 5.5, full EOS), 24-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S762 close** (the Sanjeevni chat), 24-Dec-2026, evening — the Sanjeevni sections refreshed here (kits A and B and S1599 live; step 4 waits on clean nights; kit C next on Opus, session 769); the other projects' sections as their closes left them.
@@ -1219,7 +1220,7 @@ Session 771 (Fable): the lab 500s → 'patients' / Shavez / the 8401 book → th
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S767 close (25-Dec)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S772 close (25-Dec, afternoon)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1239,7 +1240,11 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (772): OPEN A NEW CHAT, SWITCH IT TO FABLE, AND TYPE start.** It tells the other projects that the clinic doctor is done here, gives you one copy block for their chats, and reviews every system. It builds nothing.
+**1a138 · THE NEXT CLINIC SESSION (773): OPEN A NEW CHAT AND TYPE start.** On Fable it draws the Doctor card's mock-up for your FINAL; on Opus it builds the cause reader (the server's error log read into the errors page). Builds wait on your word.
+
+**1a143 · DONE 25-Dec** — the three CA zips added; Returns reads Filed for 2025-26.
+
+**1a144 · DONE 25-Dec** — your three GST portal photos are in the guide (GSTIN and IP blacked out).
 
 **1a143 · THE CA'S THREE ZIPS — ONE PICK EACH.** From `D:\Downloads\Accounts\Tax_papers`, on the Income tax page's Tax files card: `https://followup.dr-manoj.in/finance/packs/tax`
 
@@ -1610,6 +1615,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S772 CLOSE — 25-Dec-2026 (the parent, Fable 5.1)
+
+- **The other projects told** that the clinic doctor is this project's work; your copy block for their chats given.
+- **The whole estate reviewed, read-only:** eleven watchers found, none joined; three of them read by nobody; the cause of the lab errors never read. Everything answered today.
+- **The plan written:** one findings list and one Doctor card over the watchers you have, then the blind spots, then the deep reviews — fourteen dated steps, each marked Fable or Opus.
+- **Nothing built.**
 
 ## ✅ DONE AT THE S767 CLOSE — 25-Dec-2026 (the parent, Opus 5.5)
 
