@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S762 close** (the Sanjeevni chat), 24-Dec-2026, evening — the Sanjeevni sections refreshed here (kits A and B and S1599 live; step 4 waits on clean nights; kit C next on Opus, session 769); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S766 close** (the NK Pathology chat, Opus 5.5, full EOS), 24-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S762 close** (the Sanjeevni chat), 24-Dec-2026, evening — the Sanjeevni sections refreshed here (kits A and B and S1599 live; step 4 waits on clean nights; kit C next on Opus, session 769); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S765 close** (the parent, Opus 5.5, full EOS), 24-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S763 close** (the Scan App chat), 24-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S761 close** (the NK Pathology chat, Opus 5.5, full EOS), 24-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -527,17 +528,24 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S761 close (24-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S766 close (24-Dec, night)
 
 1. **Now:** the publish of this close — on manojz: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Labmate support:** copy the message and download the Excel from `https://followup.dr-manoj.in/finance/lab/tools/labmate` and send both (Step 1, Step 2, the kidney blocks, PP3, the ferritin rate).
-3. **After support has finished:** the staff print each package once on the TEST patient (the sample values come with session 766).
-4. **Carried from S759:** your OK on mock-up v2 (`https://claude.ai/artifact/SRfbkWijjsstyWTGFqVPuD`) · DTH staff told: both papers in one photo · Sandeep and Surendra's morning list (held) · the Hindi message to reception about the mobile · callers told calls may be recorded · ICICI's answer · the DTH backlog's cases · S747's items.
-5. **On hold by you:** the patients' page with QR; the iPhone alerts.
+2. **The first TEST run:** the staff open the kidney package's sheet (`https://followup.dr-manoj.in/finance/lab/tools/labmate/report/testrun/sheet?p=G00S02T13`), book it on a patient named exactly TEST, type the values and print.
+3. **Dr Bhawna:** her OK on the 17 note wordings on Report fixes (`https://followup.dr-manoj.in/finance/lab/tools/labmate/report`) — the HIV method, the RA / CRP cut-offs and the Vitamin D toxicity line are hers to decide.
+4. **Watch:** the HbA1c note in Labmate (your correction not yet taken).
+5. **Carried from S759 / S761:** your OK on mock-up v2 (`https://claude.ai/artifact/SRfbkWijjsstyWTGFqVPuD`) · DTH staff told: both papers in one photo · Sandeep and Surendra's morning list (held) · the Hindi message to reception about the mobile · callers told calls may be recorded · ICICI's answer · the DTH backlog's cases · S747's items.
+6. **On hold by you:** the patients' page with QR; the iPhone alerts.
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S761 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S766 close
 
-Session 766 (Opus): the automatic report check (D1640) — sample values, the lab PC road for TEST prints, text + AI checks, Report fixes on the For Labmate page → our own list's three tests tied by code → the lab PC job's result read → S759's carried list.
+Session 770 (Opus): what the first TEST run finds → kit 3 (TEST-named PDFs from the lab PC, the print checks) → our own list's three tests tied by code → S759's carried list.
+
+## ✅ DONE AT THE S766 CLOSE — 24-Dec-2026 (the NK Pathology project)
+
+- **Report fixes:** Labmate's notes on our packages' tests checked, 17 wordings proposed; the order of the tests against the agreed order (S1595, S1598).
+- **For Labmate page:** a code ticked not in use or set to Booking No counts as done (S1598, S1601).
+- **The TEST patient run:** the staff sheet per package and the check of the TEST bill's lines (S1602).
 
 ## ✅ DONE AT THE S761 CLOSE — 24-Dec-2026 (the NK Pathology project)
 
