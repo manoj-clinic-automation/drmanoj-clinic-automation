@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S776 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S768 close** (the Scan App chat), 25-Dec-2026, night — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S776 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S775 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S774 close** (the parent, Fable 5.1, EOS — documents only), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S773 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -837,24 +838,30 @@ Session 771 (Fable): the lab 500s → 'patients' / Shavez / the 8401 book → th
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S763 close (24-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S768 close (25-Dec, night)
 
-- **Sceptre** — what is it? The one OT store line left unnamed.
-- **Turn ON for the team when ready** (the Switches card on the scan app): the one-time count (`ots.count1`), Round 2 cases (`ots.case`), the desk on phone (`desk.mobile`). `https://followup.dr-manoj.in/scanapp/ot/store/count`
-- **Your two OT tiles on the portal home** — they come off at 768 (your 12-Dec rule); say *keep* if you want them.
-- **Minimum levels for the OT store** (and the K-wires) on your page, so 'below minimum' can flag. `https://followup.dr-manoj.in/scanapp/ot/store/admin`
-- **The drum and pack photos** — when you have them. `https://followup.dr-manoj.in/scanapp/ot/drums/admin`
-- **The arms licence** — renewal due 26-12-2026 (carried).
+- **The NK receipt book** — issue it from your Stationery page when a book goes to the Lab, or NK's staff note each receipt number? One word. `https://followup.dr-manoj.in/scanapp/stationery`
+- **Your two OT tiles on the portal home** — off, or keep? (asked at S768's open)
+- **Turn ON for the team when ready** (the Switches card on the scan app): the one-time count (`ots.count1`), Round 2 cases (`ots.case`), the desk on phone (`desk.mobile`).
+- **Sceptre** — what is it? The one OT store line left unnamed (carried).
+- **Minimum levels for the OT store** (and the K-wires) on your page (carried). `https://followup.dr-manoj.in/scanapp/ot/store/admin`
+- **The drum and pack photos** — when you have them (carried).
 - **Set your defaults per procedure, once** (carried). `https://followup.dr-manoj.in/scanapp/procroom/defaults`
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
-- Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager · the packs page: the 25 card shops; the card and ICICI passwords (carried).
+- Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S763_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_768.md` (Opus).*
+*Detail: `S768_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_778.md` (Opus).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S763 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S768 close
 
-- **768 (reserved, Opus)** — F-2405 (his own two tiles off); Sceptre when he names it; the drum pack lists and the K-wire stock against his sheets (the parent's 15:15 note); the S1577 label (F-2418, cosmetic).
+- **778 (reserved, Opus)** — the stationery item history (tap a row → its whole movement), a mock-up first; then the NK receipt book by his word (F-2439); F-2405 by his word; Sceptre, the drum pack lists and the K-wire stock (carried).
 - Then `f2237` (27-Dec) and the tidy-ups `c2`–`c2h` (28–31 Dec) as S724 planned.
+
+## ✅ DONE AT THE S768 CLOSE — 25-Dec-2026 (the Scan App project)
+
+- **The OT count line's split by expiry** (S1596) — the parent's case pack still reads the nearest expiry.
+- **Stationery numbers asked on a challan** (S1625 · S1626 · S1628) — B-0484's receipt books (10301–10800 + 10901–11400) and booking slips (8601–8800) saved by you.
+- **The books that last came** (S1629) · **the Booking slip's books left read from NK's records** (S1630): 3 books left.
 
 ## ✅ DONE AT THE S763 CLOSE — 24-Dec-2026 (the Scan App project)
 
