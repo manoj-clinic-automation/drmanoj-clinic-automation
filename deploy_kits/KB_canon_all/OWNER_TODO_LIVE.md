@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S775 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S776 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S775 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S774 close** (the parent, Fable 5.1, EOS — documents only), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S773 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S772 close** (the parent, Fable 5.1, EOS-light), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -1223,7 +1224,7 @@ Session 771 (Fable): the lab 500s → 'patients' / Shavez / the 8401 book → th
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S775 close (25-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S776 close (25-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1243,9 +1244,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (776): OPEN A NEW CHAT ON OPUS AND TYPE start.** It makes the jobs' heartbeats honest (D8a), so the doctor can see a job that did not run — and then re-run it by itself.
+**1a138 · THE NEXT CLINIC SESSION (777): OPEN A NEW CHAT ON OPUS AND TYPE start.** It fixes the certificate warning on www.drmanojagarwal.com (if it needs a GoDaddy record, it gives you that one line) and puts the server's settings files into the nightly backup.
 
-**1a146 · DONE 25-Dec (session 775)** — the Doctor card is on your Command console (System box); every page is checked every night at 05:40; your phone is told once when something urgent appears (never 22:00–06:30). Nothing for you to do; correct any wording on the card as you see it.
+**1a146 · DONE 25-Dec (sessions 775 and 776)** — the Doctor card on your Command console now watches every scheduled job (missed work is redone once by itself from 26-Dec afternoon), the health page's machines, the lab mobile, every clinic site and the code's self-tests; every page is checked at 05:40; your phone is told once when something urgent appears (never 22:00–06:30). Nothing for you to do.
 
 **1a145 · DONE 25-Dec** — both publishes (the cause reader 17:04; the lab busy answer 17:22).
 
@@ -1622,6 +1623,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S776 CLOSE — 25-Dec-2026 (the parent, Opus 5.5)
+
+- **Every scheduled job leaves a 'ran / failed' mark**; the Doctor card shows a job that missed its time or failed. A missed backup, nightly check or day report is run once more by itself, starting after one full night (26-Dec afternoon).
+- **On the Doctor card now:** the health page's machines (reception, medical and lab PCs, manojz, backups, Marg), the lab mobile, every clinic site each hour, the code's self-tests each night (the staff ledger's 342 checks pass again).
+- **Found:** the www address of your website shows visitors a certificate warning — the next session's first work.
 
 ## ✅ DONE AT THE S775 CLOSE — 25-Dec-2026 (the parent, Opus 5.5)
 
