@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S766 close** (the NK Pathology chat, Opus 5.5, full EOS), 24-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S767 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S770 close** (the NK Pathology chat, Opus 5.5, full EOS), 25-Dec-2026, afternoon — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S766 close** (the NK Pathology chat, Opus 5.5, full EOS), 24-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S762 close** (the Sanjeevni chat), 24-Dec-2026, evening — the Sanjeevni sections refreshed here (kits A and B and S1599 live; step 4 waits on clean nights; kit C next on Opus, session 769); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S765 close** (the parent, Opus 5.5, full EOS), 24-Dec-2026, morning — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S763 close** (the Scan App chat), 24-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -528,18 +530,25 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S766 close (24-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S770 close (25-Dec, afternoon)
 
 1. **Now:** the publish of this close — on manojz: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **The first TEST run:** the staff open the kidney package's sheet (`https://followup.dr-manoj.in/finance/lab/tools/labmate/report/testrun/sheet?p=G00S02T13`), book it on a patient named exactly TEST, type the values and print.
-3. **Dr Bhawna:** her OK on the 17 note wordings on Report fixes (`https://followup.dr-manoj.in/finance/lab/tools/labmate/report`) — the HIV method, the RA / CRP cut-offs and the Vitamin D toxicity line are hers to decide.
-4. **Watch:** the HbA1c note in Labmate (your correction not yet taken).
-5. **Carried from S759 / S761:** your OK on mock-up v2 (`https://claude.ai/artifact/SRfbkWijjsstyWTGFqVPuD`) · DTH staff told: both papers in one photo · Sandeep and Surendra's morning list (held) · the Hindi message to reception about the mobile · callers told calls may be recorded · ICICI's answer · the DTH backlog's cases · S747's items.
-6. **On hold by you:** the patients' page with QR; the iPhone alerts.
+2. **Next NK session on FABLE** (session 771).
+3. **Dr Bhawna:** the 1121 fasting sugar (waiting since 23-Dec); her OK on the 17 note wordings.
+4. **Reception:** the PS issue entry; Surendra's slip photo for IPD …6185; the 5 reports waiting (oldest 15 days, ₹950 due on lab no 2); the ₹800 old balance — let go?
+5. **The first TEST run** (kidney package first).
+6. **Carried:** mock-up v2 OK (`https://claude.ai/artifact/SRfbkWijjsstyWTGFqVPuD`) · the Hindi message to reception about the mobile · Sandeep and Surendra's morning list (held).
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S766 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S770 close
 
-Session 770 (Opus): what the first TEST run finds → kit 3 (TEST-named PDFs from the lab PC, the print checks) → our own list's three tests tied by code → S759's carried list.
+Session 771 (Fable): the lab 500s → 'patients' / Shavez / the 8401 book → the NK map → read-only checkers → the code read (`S770_NK_REVIEW_PLAN.md`). The clinic doctor: NK's Stage 2 once the parent's Stage 1 lands.
+
+## ✅ DONE AT THE S770 CLOSE — 25-Dec-2026 (the NK Pathology project)
+
+- **Missed reception entry** flagged on the day check, card, statement (S1604).
+- **Yesterday's working** — the morning report, on the phone, Send to staff (S1605, S1609, S1611, S1612).
+- **Sugar critical 300** (S1608) · **a new slip book by pick** (S1614).
+- **The clinic doctor** proposed to every project.
 
 ## ✅ DONE AT THE S766 CLOSE — 24-Dec-2026 (the NK Pathology project)
 
@@ -1210,7 +1219,7 @@ Session 770 (Opus): what the first TEST run finds → kit 3 (TEST-named PDFs fro
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S765 close (24-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S767 close (25-Dec)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1230,7 +1239,11 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (767): OPEN A NEW CHAT, ON OPUS, AND TYPE start.** It takes up what is still open on the OT library (Betadine's sizes, Sceptre, the case pack's saved edits).
+**1a138 · THE NEXT CLINIC SESSION (772): OPEN A NEW CHAT, SWITCH IT TO FABLE, AND TYPE start.** It tells the other projects that the clinic doctor is done here, gives you one copy block for their chats, and reviews every system. It builds nothing.
+
+**1a143 · THE CA'S THREE ZIPS — ONE PICK EACH.** From `D:\Downloads\Accounts\Tax_papers`, on the Income tax page's Tax files card: `https://followup.dr-manoj.in/finance/packs/tax`
+
+**1a144 · YOUR THREE GST PORTAL PHOTOS — say yes or no.** If yes, they go into the guide's steps with the GSTIN and IP cropped.
 
 **1a142 · THE OT LIBRARY — LIVE. Tick the Hindi lines marked 'to check' in the discharge sets; add Betadine lotion's and scrub's two sizes with 'Add a brand or a size'; tap Sceptre on 'From the OT store' when you know it:** `https://followup.dr-manoj.in/finance/ot`
 
@@ -1597,6 +1610,15 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S767 CLOSE — 25-Dec-2026 (the parent, Opus 5.5)
+
+- **GST:** the quarterly CMP-08 draft from Marg's sales and the step-by-step portal guide (login, E-Payment challan, net banking, CIN); Hemant is told the amount.
+- **Income tax:** June and September advance tax marked for all three; the CA's zips in one go; the ITR reminder (due 31 August).
+- **The petrol page fixed** (staff got 'Method Not Allowed' from 19-Dec); your two fills of 20-Dec and 23-Dec put in.
+- **The errors page:** every morning it looks for pages that refused or failed a save.
+- **The board trimmed**, with a full copy kept.
+- **Decided:** one clinic doctor for every system, run from this project alone.
 
 ## ✅ DONE AT THE S765 CLOSE — 24-Dec-2026 (the parent, Opus 5.5)
 
