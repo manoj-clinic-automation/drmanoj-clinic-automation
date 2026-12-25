@@ -1,0 +1,14 @@
+dc48ec309051417d46a12cc87ae79590  KIT_ID.txt
+3d860a8aada356824032a666de776fca  README.md
+9718768b504fbdddc0cfeea912f82b37  TO_PINS.md5
+c311ffddfaa7c056070bdfad9461292a  install_S1611_LAB_REPORT_PHONE.sh
+0f2192a2bd1c1885b3ce622d3eab450d  log_look.py
+c6359d0bfa5bfb9de4a8505759b623e2  made/lm_rows.json
+0b96f43474c832257bd7809cd04fdce1  made/masters_sources.json
+0270b7cf6a59ed9d6e14a5ed7178eadb  mut_s1611.py
+581a6e9bf544e6ff60f6237ef75272f5  to/lab_day_report.py
+9a057ba7d51fd23e27c9ab2f339927aa  to/lab_staff_push.py
+09ee7b25349398844d3a1a6ec9468642  undo_s1611.sh
+afa7ab4f074a2134b95f4e1e560d3023  walk_s1611.py
+ae04e381250e6dc818bc217fe34454eb  was/lab_day_report.py
+561f9df88471cbdb8593b1e1b644315f  was/lab_staff_push.py
