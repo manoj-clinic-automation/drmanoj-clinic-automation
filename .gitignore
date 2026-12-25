@@ -561,3 +561,6 @@ _scratch/
 # S1605 (NK Pathology S770): the same two lists as S1604's, for its walk's made-up database. Exact paths.
 !deploy_kits/S1605_LAB_DAY_REPORT/made/lm_rows.json
 !deploy_kits/S1605_LAB_DAY_REPORT/made/masters_sources.json
+# S1608 (NK Pathology S770): the same two lists as S1605's, for its walk's made-up database. Exact paths.
+!deploy_kits/S1608_LAB_SUGAR_SLIPS/made/lm_rows.json
+!deploy_kits/S1608_LAB_SUGAR_SLIPS/made/masters_sources.json
