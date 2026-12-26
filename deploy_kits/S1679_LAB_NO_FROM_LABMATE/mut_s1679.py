@@ -23,6 +23,9 @@ MUT = (
     ("lab_missed_tap.py", "no box today", 'bx = box(c) if request.args.get("din") == "kal" else box(c, J.today())', 'bx = box(c) if request.args.get("din") == "kal" else ""'),
     ("lab_missed_tap.py", "collector money ignored", '            if kind == "lab" and own:', '            if False:'),
 )
+import shutil                                                              # noqa: E402
+if not shutil.which("node"):                                               # its only witness is L18, run where node is (the PC)
+    MUT = tuple(m for m in MUT if m[1] != "never fills the box")
 caught = 0
 for fname, name, a, b in MUT:
     d = tempfile.mkdtemp(prefix="m1666_")

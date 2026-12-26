@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S792 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S794 close** (the Scan App chat), 26-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S792 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S793 close** (the Scan App chat), 26-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S789 close** (the Scan App chat), 26-Dec-2026, afternoon — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S791 close** (the parent, Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -864,7 +865,7 @@ Session 790 (Opus): anything reported about the urine flow; the first TEST run a
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S793 close (26-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S794 close (26-Dec, evening)
 
 - **Variety's monthly statement** — never made (21 lines since 24-Aug unbilled, 14 without a rate). When you say: one tap makes November's on your Stationery page; the rates you or Shavez fill. `https://followup.dr-manoj.in/scanapp/stationery`
 - **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first (carried).
@@ -876,11 +877,16 @@ Session 790 (Opus): anything reported about the urine flow; the first TEST run a
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S793_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_794.md` (Opus).*
+*Detail: `S794_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_796.md` (Opus).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S793 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S794 close
 
-- **794 (reserved, Opus)** — `c2c` (Procedure room written once) by the S789 method; `c2d`–`c2h` after it, one project's clean-up install at a time. Then the parent's popups note (the browser's own confirm boxes on the scan app's pages, his login). F-2106(b) beside `c2g`; the scanner_widget.js jsdom walk with its next change.
+- **796 (reserved, Opus)** — `c2d` (Licences written once) + `c2h` (the archive folder), on the 27-Dec bundle; then `c2g`, `c2e` (Sanjeevni told first), `c2f` — two clean-up installs a day at most. F-2106(b) beside `c2g`; the scanner_widget.js jsdom walk with its next change.
+
+## ✅ DONE AT THE S794 CLOSE — 26-Dec-2026 (the Scan App project)
+
+- **Tidy-up 3 of 8, the Procedure room** (S1677, 18:49): written once inside; every page and form proven byte for byte as before.
+- **His scan-app pages answer the browser's yes/no boxes inside the page** (S1680, 19:03): the parent's dialogs, his login only; off with /root/finance/_off/S1661.
 
 ## ✅ DONE AT THE S793 CLOSE — 26-Dec-2026 (the Scan App project)
 

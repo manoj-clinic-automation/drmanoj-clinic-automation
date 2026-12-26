@@ -9,6 +9,8 @@
 #  Proof at [3/5]: walk_s1679 18/18 (the 26-Dec shape), control (S1679's files) red, mut_s1679 10/10; walk_s1679 24/24 and walk_s1643
 #  30/30 on the new files; walk_s1619 the same on the new files as on the old (N27 red on both since S1666, by design) ('the box is not on yesterday's own page': it is there now, his 14:24); yesterday's list read
 #  once on a COPY of today's lab.db.
+#  No node on the server (S1669's lesson): the page script's run (walk L18) and its mutant are proven on the PC before placing; here
+#  L18 says so and the mutants are 9/9.
 # =============================================================================
 set -u
 KIT="S1679_LAB_NO_FROM_LABMATE"
@@ -74,7 +76,7 @@ for _try in 1 2 3; do
   WC=$(wk walk_s1619.py "$KDIR/to"); C1=$(echo "$WC" | grep "^WALK" | tail -1); CR=$(echo "$WC" | grep "^RED" | awk '{print $2}' | tr '\n' ' ')
   WO=$(wk walk_s1619.py "$KDIR/was"); C0=$(echo "$WO" | grep "^WALK" | tail -1); CO=$(echo "$WO" | grep "^RED" | awk '{print $2}' | tr '\n' ' ')
   CX=$(echo "$CR" | tr ' ' '\n' | grep -v '^N27$' | grep . | tr '\n' ' '); CY=$(echo "$CO" | tr ' ' '\n' | grep -v '^N27$' | grep . | tr '\n' ' '); GOOD=0
-  case "$R1" in "WALK "*) a=${R1#WALK }; [ "${a%/*}" = "${a#*/}" ] && [ "${a%/*}" -ge 18 ] && [ "$R0" -ge 14 ] && [ "$M1" = "MUTANTS 10/10" ] \
+  case "$R1" in "WALK "*) a=${R1#WALK }; [ "${a%/*}" = "${a#*/}" ] && [ "${a%/*}" -ge 18 ] && [ "$R0" -ge 14 ] && { [ "$M1" = "MUTANTS 10/10" ] || [ "$M1" = "MUTANTS 9/9" ]; } \
     && [ "$U1" = "WALK 30/30" ] && [ "$V1" = "WALK 24/24" ] && [[ " $CR" == *" N27 "* ]] && [ "$CX" = "$CY" ] && [ "${C0#WALK }" != "" ] && GOOD=1;; esac
   [ "$GOOD" = 1 ] && break; sleep "${NAP:-5}"; done
 [ "$GOOD" = 1 ] || { echo "$W1" | grep -E "^RED|WALK" | head -8 | cut -c1-260; echo "$WM" | grep -E "ALIVE|BROKEN|MUTANTS" | head -9

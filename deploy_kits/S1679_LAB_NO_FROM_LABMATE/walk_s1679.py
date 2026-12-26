@@ -332,6 +332,10 @@ setTimeout(function(){
 
 
 def l18():                                                                 # the page's script, run: fills Labmate's No.; never over a typed one
+    import shutil                                                          # noqa: PLC0415
+    if not shutil.which("node"):                                           # the server has no node: proven on the PC before placing
+        print("     L18 skipped here: no node on this machine (the page script was run in node before the kit was placed)")
+        return True, ""
     h = raw("shivani", "/finance/lab/r")[1]
     js = h.split("/*s1679*/", 1)[1].split("</script>", 1)[0]
     import subprocess                                                      # noqa: PLC0415
