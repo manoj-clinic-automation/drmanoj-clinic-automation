@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S781 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S784 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S781 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S782 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S771 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S780 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -851,7 +852,7 @@ Session 783 (Opus): the DTH later-urine flow (`S771_DTH_URINE_LATER_PLAN.md`); t
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S782 close (26-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S784 close (26-Dec, morning)
 
 - **Variety's monthly statement** — never made (21 lines since 24-Aug unbilled, 14 without a rate). When you say: one tap makes November's on your Stationery page; the rates you or Shavez fill. `https://followup.dr-manoj.in/scanapp/stationery`
 - **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first (carried).
@@ -863,12 +864,17 @@ Session 783 (Opus): the DTH later-urine flow (`S771_DTH_URINE_LATER_PLAN.md`); t
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S782_BUILD_BRIEF.md` and `S780_STATIONERY_REVIEW.md` part 1; the next chat's entry is `START_HERE_SESSION_784.md` (Opus).*
+*Detail: `S784_BUILD_BRIEF.md` and `S780_STATIONERY_REVIEW.md` part 1; the next chat's entry is `START_HERE_SESSION_786.md` (Opus).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S782 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S784 close
 
-- **784 (reserved, Opus)** — kit 2, the numbers right (F-2447 with the parent's slip book key F-2370, F-2451, F-2452; `stk_numbers.py` consolidated; the clinic receipt book retired) · kit 3, sets and words (F-2449, F-2453).
-- Then: the first NK receipt book given when he switches ON; Sceptre, the drum pack lists and the K-wire stock (carried); `f2237`; the tidy-ups `c2`–`c2h` (S724's plan, in their slot).
+- **786 (reserved, Opus)** — the review's three small items (C9 envelope use, C11 one 30-day window, C12 the envelope history); then the first NK receipt book given when he switches ON; Sceptre, the drum pack lists and the K-wire stock; `f2237`; the Hinglish left in `batteries.py` and `rm.py`; the tidy-ups `c2`–`c2h` (S724's plan, in their slot).
+
+## ✅ DONE AT THE S784 CLOSE — 26-Dec-2026 (the Scan App project)
+
+- **The slip numbers right** (S1646, installed 08:43): OPD shows No. 18526 in use and 18402–18800 as the book in use (it said 20400); a voided slip never counts; a re-saved challan keeps its numbers; a voided print asks again; the lab's books in the order counts; an Undo for 'No numbers on these'; 'Receipt book — Clinic' retired.
+- **The monthly sets right** (S1648, installed 09:02): a set for months ahead counts in its own month; the set's void says when the count stands; 'not counted yet' instead of 'stock nil'.
+- **Simple English on every stationery screen** (S1649, installed 09:20): Shavez's and reception's screens; the full answer after Save with new products named; a Variety challan never joined into another paper.
 
 ## ✅ DONE AT THE S782 CLOSE — 26-Dec-2026 (the Scan App project)
 
