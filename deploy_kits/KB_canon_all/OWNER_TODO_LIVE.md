@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S799 close** (the parent, Opus 5.5 then Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S798 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S799 close** (the parent, Opus 5.5 then Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S795 close** (the parent, Fable 5.1, EOS — documents only), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S769 close** (the Sanjeevni chat), 26-Dec-2026, evening — the Sanjeevni sections refreshed here (S1663, S1664 live; kit C placed, its line after the third clean night; kit D's mock-up next on Fable, session 797); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S790 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -557,18 +558,24 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S790 close (26-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S798 close (26-Dec, night)
 
 1. **Now:** the publish of this close — on manojz: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Tell reception (Shivani, Alisha, Shavez):** every patient not entered has its own "एंट्री करें" button; the form fills the Lab No. from Labmate; DTH samples are entered every day.
+2. **Tell reception:** Lab No. 11 of 26-Dec (slip 7904) — take the slip photo again with "Add slip"; the slip box now shows the next NK number, type over it for a centre's slip; IPD …6327's Lab Nos. 12 and 13 — one entered twice?
 3. **In a few days:** whether one reception person may remove another's entry still waiting for Labmate.
 4. **Dr Bhawna:** her OK on the 17 note wordings.
 5. **The first TEST run** (kidney package first).
-6. **Carried:** Alisha and Shivani at Dr Anju's use the collector screen · the Hindi message to reception about the mobile · Sandeep and Surendra's morning list (held).
+6. **Any time:** `D:\dr-manoj-git\drmanoj-clinic-automation\_to_delete_S798\` may be deleted (compiled bytes and an empty folder; `WHY_SAFE.txt` inside).
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S790 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S798 close
 
-Session 798 (Opus): anything reported about reception's entries; the cross-login delete asked; the first TEST run and kit 3 of the report check; the carried list. No doctor work (D1659).
+Session 801 (Opus): anything reported about the slip photo and the filled slip number; IPD …6327 read; the cross-login delete asked; the first TEST run and kit 3 of the report check; the carried list. No doctor work (D1659). No next-slip for centres or DTH without his word.
+
+## ✅ DONE AT THE S798 CLOSE — 26-Dec-2026 (the NK Pathology project)
+
+- **A centre slip's photo kept with an 'on its way' Save** (S1683, live 21:15).
+- **The next NK counter slip filled on reception's form** (S1685, live 22:10).
+- **The slip number question answered** — counter yes, centres and DTH not now (your word).
 
 ## ✅ DONE AT THE S790 CLOSE — 26-Dec-2026 (the NK Pathology project)
 
