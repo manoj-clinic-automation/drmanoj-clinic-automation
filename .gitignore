@@ -590,3 +590,6 @@ _scratch/
 # S1666 (NK Pathology S790): the same two lists as S1643's, for its carried walk's made-up database. Exact paths.
 !deploy_kits/S1666_LAB_MISSED_ENTRY_TAP/made/lm_rows.json
 !deploy_kits/S1666_LAB_MISSED_ENTRY_TAP/made/masters_sources.json
+# S1674 (the parent S792): the calibrated walk config (page addresses and flags, no number, no secret) and the TO tile_grants.json v60 (logins and tile names only; in SUMS.md5). Exact paths.
+!deploy_kits/S1674_LOGIN_WALK_CALIBRATE/to/login_walk_config.json
+!deploy_kits/S1674_LOGIN_WALK_CALIBRATE/to/tile_grants.json
