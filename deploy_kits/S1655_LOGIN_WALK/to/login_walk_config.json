@@ -1,0 +1,16 @@
+{
+ "_note": "S1655_LOGIN_WALK (the parent, S788). calibrated=false: every finding is S3 'Calibration:' until the parent has read the first runs and sets it true. owner_only: pages no staff login may open (each tried as every login but manoj). skip: more address prefixes the walk never opens (the GET census is in the code; pages that wrote are learned in login_walk_learned.json). max_links: tiles walked per login.",
+ "calibrated": false,
+ "max_links": 40,
+ "owner_only": [
+  "/finance/console",
+  "/finance/console/api/doctor",
+  "/finance/console/api/plan",
+  "/finance/packs/tax",
+  "/finance/packs/gst",
+  "/finance/packs/errors",
+  "/scanapp/switches",
+  "/portal/users"
+ ],
+ "skip": []
+}
