@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S783 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, afternoon — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S788 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S783 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, afternoon — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S786 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S787 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S784 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -1277,7 +1278,7 @@ Session 790 (Opus): anything reported about the urine flow; the first TEST run a
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S787 close (26-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S788 close (26-Dec, midday)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1297,9 +1298,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (788): OPEN A NEW CHAT ON OPUS AND TYPE start.** It brings S785's plans into the records by their bytes, checks the pages each staff login sees (after making sure the check marks nothing as seen), and the lab's remaining small fixes.
+**1a138 · THE NEXT CLINIC SESSION (791): OPEN A NEW CHAT ON FABLE AND TYPE start.** It reads the first night of the staff-login check and reviews the whole Sanjeevni system the way the lab was reviewed this morning (a plan, no build). The Help centre is off the list, as you said.
 
-**1a146 · DONE 25–26-Dec (sessions 775–787)** — the Doctor card on your Command console watches every scheduled job, the machines, the lab mobile, the sites, the self-tests, the report mails, your PC's nightly, the reception phone's messages, the slip books, the money-file copy, the lab's urine-later list, how long the lab database stays locked, the centre samples on the way and saves sent twice; the lab's 'busy' is repaired; a money save is written once. Nothing for you to do.
+**1a146 · DONE 25–26-Dec (sessions 775–788)** — the Doctor card watches every scheduled job, the machines, the lab mobile, the sites, the self-tests, the report mails, your PC's nightly, the reception phone's messages, the slip books, the money-file copy, the lab's urine-later list, the lab database's lock, the centre samples on the way, saves sent twice, and now each staff login's pages every night; the lab's 'busy' is repaired; a money save is written once; the pop-ups on your pages work in your Claude app. Nothing for you to do.
 
 **1a145 · DONE 25-Dec** — both publishes (the cause reader 17:04; the lab busy answer 17:22).
 
@@ -1676,6 +1677,15 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S788 CLOSE — 26-Dec-2026 (the parent, Opus 5.5)
+
+- **The pop-ups on your pages work** — on your login a yes/no or type-a-word box appears as a yellow bar at the foot; the same button tapped again also goes ahead. Finance, portal, register, ledger. Staff screens unchanged.
+- **The Call Console's Call button** — two taps, no pop-up.
+- **No morning phone ring for the bank match** — its normal 'waiting for the bank statement' would have looked urgent from 28-Dec.
+- **Each staff login's pages checked every night (05:45)** — nothing marked seen; findings on the Doctor card, low priority while calibrated.
+- **The staff ledger** — its nightly self-check current again; the 'corrected entries' note for every staff member.
+- **Sanjeevni and NK can make their money pages save once** — told on the board.
 
 ## ✅ DONE AT THE S787 CLOSE — 26-Dec-2026 (the parent, Opus 5.5)
 
