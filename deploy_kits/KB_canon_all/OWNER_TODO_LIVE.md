@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S782 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S781 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S782 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S771 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S780 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S779 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -1257,7 +1258,7 @@ Session 783 (Opus): the DTH later-urine flow (`S771_DTH_URINE_LATER_PLAN.md`); t
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S779 close (26-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S781 close (26-Dec, morning)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1277,9 +1278,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (781): OPEN A NEW CHAT ON OPUS AND TYPE start.** In one publish: the two small job errors now on the Doctor card looked into, a check that every live money file has a copy in the repository, and the slip-book gap check fixed (D3b).
+**1a138 · THE NEXT CLINIC SESSION (785): OPEN A NEW CHAT ON FABLE AND TYPE start.** It writes three plans and builds nothing: a refused staff save that goes through once and never twice, a check of the pages each staff login sees, and the NK Pathology deep review. The Opus session after it builds them, with the lab PC's night rule.
 
-**1a146 · DONE 25–26-Dec (sessions 775–779)** — the Doctor card on your Command console now watches every scheduled job, the health page's machines, the lab mobile, every clinic site, the code's self-tests, the three daily report mails, your PC's nightly and the reception phone's messages; www.drmanojagarwal.com opens without a warning; Shivani and Alisha get the reception messages on their own phones while at the clinic. Nothing for you to do.
+**1a146 · DONE 25–26-Dec (sessions 775–781)** — the Doctor card on your Command console now watches every scheduled job (and says why one failed), the health page's machines, the lab mobile, every clinic site, the code's self-tests, the three daily report mails, your PC's nightly, the reception phone's messages, the slip books, the nightly money-file copy and the lab's urine-later list; the slips are keyed by their book; the Sheets backup no longer freezes on a small tab. Nothing for you to do.
 
 **1a145 · DONE 25-Dec** — both publishes (the cause reader 17:04; the lab busy answer 17:22).
 
@@ -1656,6 +1657,14 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S781 CLOSE — 26-Dec-2026 (the parent, Opus 5.5)
+
+- **The two job errors fixed** — the health page's Drive copy runs again; the Sheets backup of the call tracker, held since 28-Nov over two rows of a small tab, takes tonight's copy; a failed job now shows its reason on the card.
+- **Every slip belongs to its book** — a new book that restarts an old number range can no longer clash with the old one; the missing-slip list counts each book on its own. The database was copied whole first.
+- **A readable copy of the money files** goes to your Google Drive each night beside the code backup.
+- **Three more checks on the Doctor card** — the slip books, that nightly copy, and the lab's urine-later list (21 checks).
+- **The lab PC off at night is normal** — noted; the card stops flagging it in the next build session.
 
 ## ✅ DONE AT THE S779 CLOSE — 26-Dec-2026 (the parent, Opus 5.5)
 
