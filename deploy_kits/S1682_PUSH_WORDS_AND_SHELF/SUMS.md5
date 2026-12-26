@@ -1,0 +1,9 @@
+008c70ef98e33104990a254c9004dda0  KIT_ID.txt
+c783129c3f8a06cf8e463dacea4f7203  README.md
+853230f3784980ec5a4b0b4694524a82  TO_PINS.md5
+f725b91eba991e6d354bc0bc1409d8d1  install_S1682_PUSH_WORDS_AND_SHELF.sh
+eddbcb0c8385574ed7325256b70afd96  walk_s1682.py
+5bd6fb04230faae83b0d619305fae4ef  to/callback_clock.py
+ed78bfd5f00db7f14a30b64978d1d5b3  to/evening_check.py
+9422453bd92ca925404abe9a7e69a6be  to/register_push.py
+6599f07faf9b184e18580f5e6709532e  to/tile_grants.json
