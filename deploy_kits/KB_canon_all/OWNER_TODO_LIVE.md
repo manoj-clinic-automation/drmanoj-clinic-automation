@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S777 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S779 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S778 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S777 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S768 close** (the Scan App chat), 25-Dec-2026, night — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S776 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S775 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -839,10 +841,9 @@ Session 771 (Fable): the lab 500s → 'patients' / Shavez / the 8401 book → th
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S768 close (25-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S778 close (26-Dec, morning)
 
-- **The NK receipt book** — issue it from your Stationery page when a book goes to the Lab, or NK's staff note each receipt number? One word. `https://followup.dr-manoj.in/scanapp/stationery`
-- **Your two OT tiles on the portal home** — off, or keep? (asked at S768's open)
+- **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first. `https://followup.dr-manoj.in/scanapp/stationery`
 - **Turn ON for the team when ready** (the Switches card on the scan app): the one-time count (`ots.count1`), Round 2 cases (`ots.case`), the desk on phone (`desk.mobile`).
 - **Sceptre** — what is it? The one OT store line left unnamed (carried).
 - **Minimum levels for the OT store** (and the K-wires) on your page (carried). `https://followup.dr-manoj.in/scanapp/ot/store/admin`
@@ -851,12 +852,18 @@ Session 771 (Fable): the lab 500s → 'patients' / Shavez / the 8401 book → th
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S768_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_778.md` (Opus).*
+*Detail: `S778_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_780.md` (Opus).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S768 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S778 close
 
-- **778 (reserved, Opus)** — the stationery item history (tap a row → its whole movement), a mock-up first; then the NK receipt book by his word (F-2439); F-2405 by his word; Sceptre, the drum pack lists and the K-wire stock (carried).
-- Then `f2237` (27-Dec) and the tidy-ups `c2`–`c2h` (28–31 Dec) as S724 planned.
+- **780 (reserved, Opus)** — when he switches giving ON, read the first book given from his login; Sceptre, the drum pack lists and the K-wire stock (carried).
+- Then `f2237` (27-Dec) and the tidy-ups `c2`–`c2h` (28–31 Dec) as S724 planned; `stk_numbers.py` read whole and consolidated first (6 patches).
+
+## ✅ DONE AT THE S778 CLOSE — 26-Dec-2026 (the Scan App project)
+
+- **An item's whole history from its name** on Stationery and Stationery diya (S1633) — Shavez sees it too, in English, with rates (S1634).
+- **The NK receipt book given book by book** (S1634 · S1635) — built and installed, OFF until your switch; starts at 10301, the older books counted as used.
+- **Your OT tiles** — kept, as you said (F-2405 closed).
 
 ## ✅ DONE AT THE S768 CLOSE — 25-Dec-2026 (the Scan App project)
 
@@ -1232,7 +1239,7 @@ Session 771 (Fable): the lab 500s → 'patients' / Shavez / the 8401 book → th
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S777 close (25-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S779 close (26-Dec, morning)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1252,9 +1259,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (779): OPEN A NEW CHAT ON OPUS AND TYPE start.** It builds the last check of this series: your PC's nightly run reported to the server, so a missed night shows on the Doctor card. It also reads whether Shivani's and Alisha's phones got the evening export messages.
+**1a138 · THE NEXT CLINIC SESSION (781): OPEN A NEW CHAT ON OPUS AND TYPE start.** In one publish: the two small job errors now on the Doctor card looked into, a check that every live money file has a copy in the repository, and the slip-book gap check fixed (D3b).
 
-**1a146 · DONE 25-Dec (sessions 775–777)** — the Doctor card on your Command console now watches every scheduled job, the health page's machines, the lab mobile, every clinic site, the code's self-tests and the three daily report mails; www.drmanojagarwal.com opens without a warning; Shivani and Alisha get the reception messages on their own phones while at the clinic. Nothing for you to do.
+**1a146 · DONE 25–26-Dec (sessions 775–779)** — the Doctor card on your Command console now watches every scheduled job, the health page's machines, the lab mobile, every clinic site, the code's self-tests, the three daily report mails, your PC's nightly and the reception phone's messages; www.drmanojagarwal.com opens without a warning; Shivani and Alisha get the reception messages on their own phones while at the clinic. Nothing for you to do.
 
 **1a145 · DONE 25-Dec** — both publishes (the cause reader 17:04; the lab busy answer 17:22).
 
@@ -1631,6 +1638,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S779 CLOSE — 26-Dec-2026 (the parent, Opus 5.5)
+
+- **Your PC's nightly is on the Doctor card** — a night that did not run while the PC was on, or a report that failed, shows from 09:00; a PC asleep is said quietly. The first report came at 03:43 on 26-Dec.
+- **The reception phone's messages are watched** — a message taken and never reported, one that failed five times, or messages waiting over two hours show on the card; the doctor never sends one again by itself (a payment notice could reach a supplier twice).
+- **Every file changed on 24–25 Dec is confirmed in the 26-Dec server backup.**
 
 ## ✅ DONE AT THE S777 CLOSE — 25-Dec-2026 (the parent, Opus 5.5)
 
