@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S787 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S786 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S787 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S784 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S781 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S782 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -853,7 +854,7 @@ Session 783 (Opus): the DTH later-urine flow (`S771_DTH_URINE_LATER_PLAN.md`); t
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S784 close (26-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S786 close (26-Dec, morning)
 
 - **Variety's monthly statement** — never made (21 lines since 24-Aug unbilled, 14 without a rate). When you say: one tap makes November's on your Stationery page; the rates you or Shavez fill. `https://followup.dr-manoj.in/scanapp/stationery`
 - **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first (carried).
@@ -865,11 +866,17 @@ Session 783 (Opus): the DTH later-urine flow (`S771_DTH_URINE_LATER_PLAN.md`); t
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S784_BUILD_BRIEF.md` and `S780_STATIONERY_REVIEW.md` part 1; the next chat's entry is `START_HERE_SESSION_786.md` (Opus).*
+*Detail: `S786_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_789.md` (Opus, today).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S784 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S786 close
 
-- **786 (reserved, Opus)** — the review's three small items (C9 envelope use, C11 one 30-day window, C12 the envelope history); then the first NK receipt book given when he switches ON; Sceptre, the drum pack lists and the K-wire stock; `f2237`; the Hinglish left in `batteries.py` and `rm.py`; the tidy-ups `c2`–`c2h` (S724's plan, in their slot).
+- **789 (reserved, Opus, today 26-Dec)** — the tidy-ups `c2` (Stationery) and `c2b` (R&M, F-1956's first half beside), each written once inside; then F-2106(a) (the machine page's totals line). The rest of S724's plan (`c2c`–`c2h`) two a day, 27-Dec on; F-2106(b) beside `c2g`, F-2011 beside `c2f`. The first NK receipt book when he switches giving ON.
+
+## ✅ DONE AT THE S786 CLOSE — 26-Dec-2026 (the Scan App project)
+
+- **The X-ray envelopes counted right** (S1651, installed 10:03): each study by its current film size, a study with no size counted small, a free X-ray one small envelope, the count day cut at the count's moment; the envelope history = the page (237 'less 40 X-rays', 376 'less 10'); one 30-day window on every reader.
+- **The AMC form reads a joined machine name** (S1654, installed 10:31): B-0448's 'VIS-MiniVIDAS' picks Lab (NK) — Mini VIDAS.
+- **His words:** the Hinglish on the Batteries and R&M staff screens stays (10:17); tidy-ups 1 and 2 moved up to today (10:38).
 
 ## ✅ DONE AT THE S784 CLOSE — 26-Dec-2026 (the Scan App project)
 
