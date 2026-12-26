@@ -17,7 +17,7 @@ FIN="${FIN:-/root/finance}"; LAB="${LAB:-/root/labdata}"; FPY="${FPY:-/usr/bin/p
 LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; SYSTEMCTL="${SYSTEMCTL:-systemctl}"; SVC="${SVC:-clinic-finance}"
 FILES="lab_door.py lab_missed_tap.py"; NEW="lab_labno.py"
 from_of() { case "$1" in lab_door.py) echo 6c0cc487;; lab_missed_tap.py) echo 5106c90d;; esac; }
-NEEDS="lab_collect.py:6db1d5b8 lab_journey_web.py:3d36bd33 lab_journey.py:3afc44ab lab_staff.py:e750b91a lab_day_report.py:1e441825 lab_urine_later.py:c57d80ce lab_look.py:ad4af587"
+NEEDS="lab_collect.py:6db1d5b8 lab_journey_web.py:3d36bd33 lab_journey.py:3afc44ab lab_staff.py:e750b91a lab_day_report.py:59c28639 lab_urine_later.py:c57d80ce lab_look.py:ad4af587"
 FRAME="${FRAME:-/root/portal/home_frame.py}"
 STAMP="$(date +%Y%m%d_%H%M%S)"; SCR="${TMPW:-/tmp}/s1679_inst_$STAMP"; TOOK_LOCK=0; PLACING=0; T0=$(date +%s)
 m5() { md5sum "$1" 2>/dev/null | awk '{print $1}'; }
@@ -54,7 +54,7 @@ else for _t in $(seq 1 40); do mkdir "$LOCK" 2>/dev/null && { TOOK_LOCK=1; break
   [ "$TOOK_LOCK" = 1 ] || { say "!! [1/5] another build holds the lock $LOCK (owner: $(cat "$LOCK/owner" 2>/dev/null || echo unknown)) - nothing installed. Run it again in five minutes."; exit 3; }
   echo "$KIT $(date '+%Y-%m-%d %H:%M:%S')" > "$LOCK/owner"; say "[1/5] kit gates green; the build lock taken by $KIT"; fi
 for x in $FILES; do [ "$(m5 "$FIN/$x" | cut -c1-8)" = "$(from_of $x)" ] || stop "!! [2/5] $FIN/$x is $(m5 "$FIN/$x" | cut -c1-8), not $(from_of $x) - STOP, nothing installed. Tell Claude."; done
-for n in $NEEDS; do x=${n%%:*}; [ "$(m5 "$FIN/$x" | cut -c1-8)" = "${n#*:}" ] || stop "!! [2/5] $FIN/$x is not ${n#*:} as this kit was built on - STOP, nothing installed. Tell Claude."; done
+for n in $NEEDS; do x=${n%%:*}; [ "$(m5 "$FIN/$x" | cut -c1-8)" = "${n#*:}" ] || stop "!! [2/5] $FIN/$x is not ${n#*:} as this kit was built on (26-Dec, after S1676) - STOP, nothing installed. Tell Claude."; done
 for x in $FILES; do [ "$(m5 "$KDIR/was/$x")" = "$(m5 "$FIN/$x")" ] || stop "!! [2/5] the kit's $x is not the live file - nothing installed"; done
 for x in $NEW; do [ ! -e "$FIN/$x" ] || [ "$(m5 "$FIN/$x")" = "$(to_of $x)" ] || stop "!! [2/5] $FIN/$x is there already and is not this kit's - nothing installed. Tell Claude."; done
 for x in "$FRAME" "$LAB/lab_reader.py" "$LAB/lab.db" "$FIN/finance.db"; do [ -e "$x" ] || stop "!! [2/5] $x is not there - nothing installed"; done
