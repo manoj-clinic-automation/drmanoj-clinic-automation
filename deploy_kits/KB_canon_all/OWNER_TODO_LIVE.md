@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S784 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S787 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S784 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S781 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S782 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S771 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -1264,7 +1265,7 @@ Session 783 (Opus): the DTH later-urine flow (`S771_DTH_URINE_LATER_PLAN.md`); t
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S781 close (26-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S787 close (26-Dec, morning)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1284,9 +1285,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (785): OPEN A NEW CHAT ON FABLE AND TYPE start.** It writes three plans and builds nothing: a refused staff save that goes through once and never twice, a check of the pages each staff login sees, and the NK Pathology deep review. The Opus session after it builds them, with the lab PC's night rule.
+**1a138 · THE NEXT CLINIC SESSION (788): OPEN A NEW CHAT ON OPUS AND TYPE start.** It brings S785's plans into the records by their bytes, checks the pages each staff login sees (after making sure the check marks nothing as seen), and the lab's remaining small fixes.
 
-**1a146 · DONE 25–26-Dec (sessions 775–781)** — the Doctor card on your Command console now watches every scheduled job (and says why one failed), the health page's machines, the lab mobile, every clinic site, the code's self-tests, the three daily report mails, your PC's nightly, the reception phone's messages, the slip books, the nightly money-file copy and the lab's urine-later list; the slips are keyed by their book; the Sheets backup no longer freezes on a small tab. Nothing for you to do.
+**1a146 · DONE 25–26-Dec (sessions 775–787)** — the Doctor card on your Command console watches every scheduled job, the machines, the lab mobile, the sites, the self-tests, the report mails, your PC's nightly, the reception phone's messages, the slip books, the money-file copy, the lab's urine-later list, how long the lab database stays locked, the centre samples on the way and saves sent twice; the lab's 'busy' is repaired; a money save is written once. Nothing for you to do.
 
 **1a145 · DONE 25-Dec** — both publishes (the cause reader 17:04; the lab busy answer 17:22).
 
@@ -1663,6 +1664,14 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S787 CLOSE — 26-Dec-2026 (the parent, Opus 5.5)
+
+- **The lab's "busy, press again" fixed** — the lab's reader locked the lab database about 43 seconds for each Labmate copy (27 a day); now about 4 seconds.
+- **A money save is written once** — petty cash, physio money, the day's money and the slip desk: a double press or a network blip writes one entry.
+- **The Doctor card watches more** — the lab database's lock, centre samples on the way over 2 days, saves sent twice; the lab PC is not flagged before it is switched on in the morning.
+- **The nightly backup carries the lab's program files** (code only).
+- **S785's three plans recorded** — its close had not been made.
 
 ## ✅ DONE AT THE S781 CLOSE — 26-Dec-2026 (the parent, Opus 5.5)
 
