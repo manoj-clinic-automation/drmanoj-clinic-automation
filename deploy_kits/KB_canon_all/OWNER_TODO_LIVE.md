@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S786 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S783 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, afternoon — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S786 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S787 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S784 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S781 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -546,18 +547,22 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S771 close (26-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S783 close (26-Dec, afternoon)
 
 1. **Now:** the publish of this close — on manojz: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Next NK session (783, Opus):** the DTH later-urine build.
-3. **Tell Alisha and Shivani:** at Dr Anju's, enter samples on the collector screen (`https://followup.dr-manoj.in/finance/lab/c`), not reception.
-4. **Dr Bhawna:** her OK on the 17 note wordings.
-5. **The first TEST run** (kidney package first).
-6. **Carried:** the Hindi message to reception about the mobile · Sandeep and Surendra's morning list (held).
+2. **Tell the DTH staff (Sandeep, Surendra):** the IPD tabs now show "यूरिन बाकी" — tap "यूरिन सैंपल लिया" when the urine is sent.
+3. **Dr Bhawna:** her page `https://followup.dr-manoj.in/finance/lab/urine`; her OK on the 17 note wordings.
+4. **The first TEST run** (kidney package first).
+5. **Carried:** Alisha and Shivani at Dr Anju's use the collector screen · the Hindi message to reception about the mobile · Sandeep and Surendra's morning list (held).
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S771 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S783 close
 
-Session 783 (Opus): the DTH later-urine flow (`S771_DTH_URINE_LATER_PLAN.md`); then the carried list. No doctor work (D1659).
+Session 790 (Opus): anything reported about the urine flow; the first TEST run and kit 3 of the report check; the carried list. No doctor work (D1659).
+
+## ✅ DONE AT THE S783 CLOSE — 26-Dec-2026 (the NK Pathology project)
+
+- **DTH indoor urine done on a later Lab No.** — pending, the DTH tap, reception's question, the link, charged twice shown, the reminder (S1643, live 08:04).
+- **The doctor's watch list** and **the D9 answer** sent to the parent.
 
 ## ✅ DONE AT THE S771 CLOSE — 26-Dec-2026 (the NK Pathology project)
 
