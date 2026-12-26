@@ -1,4 +1,7 @@
-# OWNER TO-DO — LIVE · refreshed at the **S794 close** (the Scan App chat), 26-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S795 close** (the parent, Fable 5.1, EOS — documents only), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S769 close** (the Sanjeevni chat), 26-Dec-2026, evening — the Sanjeevni sections refreshed here (S1663, S1664 live; kit C placed, its line after the third clean night; kit D's mock-up next on Fable, session 797); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S790 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S794 close** (the Scan App chat), 26-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S792 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S793 close** (the Scan App chat), 26-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S789 close** (the Scan App chat), 26-Dec-2026, afternoon — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -553,17 +556,25 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S783 close (26-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S790 close (26-Dec, evening)
 
 1. **Now:** the publish of this close — on manojz: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Tell the DTH staff (Sandeep, Surendra):** the IPD tabs now show "यूरिन बाकी" — tap "यूरिन सैंपल लिया" when the urine is sent.
-3. **Dr Bhawna:** her page `https://followup.dr-manoj.in/finance/lab/urine`; her OK on the 17 note wordings.
-4. **The first TEST run** (kidney package first).
-5. **Carried:** Alisha and Shivani at Dr Anju's use the collector screen · the Hindi message to reception about the mobile · Sandeep and Surendra's morning list (held).
+2. **Tell reception (Shivani, Alisha, Shavez):** every patient not entered has its own "एंट्री करें" button; the form fills the Lab No. from Labmate; DTH samples are entered every day.
+3. **In a few days:** whether one reception person may remove another's entry still waiting for Labmate.
+4. **Dr Bhawna:** her OK on the 17 note wordings.
+5. **The first TEST run** (kidney package first).
+6. **Carried:** Alisha and Shivani at Dr Anju's use the collector screen · the Hindi message to reception about the mobile · Sandeep and Surendra's morning list (held).
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S783 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S790 close
 
-Session 790 (Opus): anything reported about the urine flow; the first TEST run and kit 3 of the report check; the carried list. No doctor work (D1659).
+Session 798 (Opus): anything reported about reception's entries; the cross-login delete asked; the first TEST run and kit 3 of the report check; the carried list. No doctor work (D1659).
+
+## ✅ DONE AT THE S790 CLOSE — 26-Dec-2026 (the NK Pathology project)
+
+- **A missed entry's own button** (S1666, live 14:47).
+- **The Lab No. from Labmate, today's not-entered box, a refusal under its button** (S1679, live 19:17).
+- **Lab No. 11 (slip 7532) removed** from your login; Labmate's No. 9 is that patient.
+- **The parent's questions answered.**
 
 ## ✅ DONE AT THE S783 CLOSE — 26-Dec-2026 (the NK Pathology project)
 
@@ -1299,7 +1310,7 @@ Session 790 (Opus): anything reported about the urine flow; the first TEST run a
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S792 close (26-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S795 close (26-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1319,7 +1330,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (795): OPEN A NEW CHAT ON FABLE AND TYPE start.** It reviews this project end to end (slips, the day check, money, the packs, the portal and homes, the phones, the console) — reading only, nothing installed — and ends with the fix list for the Opus session after it. Before it: double-click `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only).
+**1a138 · THE NEXT CLINIC SESSION (799): OPEN A NEW CHAT ON OPUS AND TYPE start.** It builds the five Doctor checks and the two small fixes the clinic review (D12) named — the bank SMS road, a staff phone no longer subscribed, old money flags, a statement that never reached the shelf, a day-check line left open. Before it: double-click `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only).
+
+**1a149 · FOUR ONE-LINE ANSWERS FROM THE CLINIC REVIEW (D12) — whenever.** (a) The morning match's maker / checker tap on `/finance/clinic/match` has not been made for 67 clinic days while the automatic match works every day: retire it, or make it a compulsory morning duty? (b) `push_patient_mirror.py` runs at 08:00 with no key and shows on the Doctor card: place the key, or retire the line? (c) HDFC Business Regalia card statements — November's and December's never reached the shelf (last read 15-Oct): do they still come by mail? (d) The reception PC runs Windows 10 Home with no Windows update since Nov-2025 — noted for you; your call.
 
 **1a147 · TWO MONEY ITEMS FROM TODAY'S PHARMACY REVIEW — on your Sanjeevni hub (Cash and Bank).** (a) **The bank received ₹3,50,000 on 12-Nov and the books show no deposit for it** — record the deposit, or tell me what it was (counter cash banked / a transfer / the HUF), and the row closes. (b) **Three days' counter cash (22, 23, 25-Dec) are not yet logged as received** on your receipt log. One question for Darpan when convenient: was the counter open on Sunday 20-Dec? No sale report ever came for that day.
 
@@ -1702,6 +1715,11 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S795 CLOSE — 26-Dec-2026 (the parent, Fable 5.1)
+
+- **The clinic project's own review (D12) is written** — no urgent fault; five quiet places named for the Doctor card; two small fixes; the four reviews D9–D12 complete.
+- **The System Board tidied** — it had reached its size limit; every removed line is in the records.
 
 ## ✅ DONE AT THE S792 CLOSE — 26-Dec-2026 (the parent, Opus 5.5)
 
@@ -3123,27 +3141,35 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S762 close (24-Dec, 18:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S769 close (26-Dec, 20:xx)
 
-1. **Publish the records** when convenient. In Termius on your phone:
+1. **Tomorrow morning (27-Dec) after 07:10:** if the night check is clean I send you one line — type it in Termius:
 ```
-publish
+publish S1603
 ```
-2. **Next session:** open a new chat in this project on **Opus** and type `START` — the ordering engine written clean (kit C). Nothing to do before then.
-3. **A new-pack question** may appear in your *Names to confirm* box when Amir makes a new pack in Marg: tap Yes or No.
-4. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
-5. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
-6. **Purchase returns** waiting for your OK.
-7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills; after his fix, export November again.
-8. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
-9. **System orders stay on hold** until kit E; you see them meanwhile at `https://followup.dr-manoj.in/finance/porders/system-preview`.
+2. **Publish the records** when convenient — double-click on your PC: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`
+3. **Next session (797):** open a new chat in this project on **Fable** and type `START` — the mock-up of your order section for your look.
+4. **The packs page:** the 25 card shops; the card and ICICI passwords (D713).
+5. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
+6. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
+7. **Purchase returns** waiting for your OK (R-0001 L.K., R-0002 Ess Kay, R-0003 Shivaaz).
+8. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills; after his fix, export November again.
+9. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
+10. **System orders stay on hold** until kit E; you see them meanwhile at `https://followup.dr-manoj.in/finance/porders/system-preview`.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S762 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S769 close
 
-1. Every morning to ~31-Dec: the night check read (ORDER_AGREE, FALSE_CARRY, MATCH_AGREE 0 red; FAMILY_ORDER amber while held) — step 4 CLOSED on the clean nights.
-2. Kit C — the ordering engine written clean: one medicine counted across its packs, the order on the pack bought now; the old window settings retired.
-3. Kit D — your order section written clean, mock-up for your look first; then the restart on your word (kit E).
+1. 27-Dec 07:10: the third night read; your `publish S1603` line if clean — the ordering engine written once; step 4 closed.
+2. Kit D — your order section written clean, mock-up for your look first (session 797, Fable); then the build on your OK.
+3. Kit E — the restart on your word.
 4. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S769 CLOSE — 26-Dec-2026 (the Sanjeevni project)
+
+- The Scan App's five "no supplier" papers read: two L.K. statements (all bills matched, October paid) and our own three return slips — nothing disturbed.
+- The ordering engine written once (kit C) — ready, waiting for the third clean night.
+- Every pharmacy payment button now saves once, even if pressed twice or the network drops (your approvals page too, by the main project's kit).
+- The old Marg comparison job switched off; the pull watchdog on your PC no longer says "unknown" while a pull runs.
 
 ## ✅ DONE AT THE S762 CLOSE — 24-Dec-2026 (the Sanjeevni project)
 

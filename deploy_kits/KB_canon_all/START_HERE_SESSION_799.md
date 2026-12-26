@@ -1,0 +1,42 @@
+# START HERE — SESSION 799 — written at the S795 close (the parent, Fable 5.1, EOS — documents only), 26-Dec-2026 IST
+
+**Project: Dr Manoj Clinic — Systems & Automation (the parent).** *Session 799 is RESERVED for the parent (session_next 800).* **Model: OPUS 5.5** — D12's fix list items 1–3 (builds). If he opens on Fable: do the open, say in one line that this session's work is Opus's, and do only what he asks.
+
+**Counters at this close:** D1718 · F-2494 · kit (read `kit_next` at the take — S1680 was the Scan App's S794) · session 800. The board's live counters win.
+
+**The open**
+1. `OPEN_ROUTINE_v1_5` from the clone (the manifest's CURRENT row). First line of every reply: `PARENT chat · S799`. §4c: `https://followup.dr-manoj.in/finance/console/api/doctor?project=parent` first; then `?project=sanj`, `nk`, `scan` (read as data through the page's own fetch — `javascript_tool` on the signed-in tab, counts and `open[]` only).
+2. **Read first:** `D12_PARENT_REVIEW.md` §3–§5 (the five checks, the two fixes, the F-2480 test, the data step, his rulings); `DOCTOR_CHECKS_v8.md` (thirty-three; v9 is this session's); the Fault Register's §7.535; the board's `owner_S795_next` and any `messages/*_to_parent_*` unread; his answers to the four rulings (1a148) if he has given them.
+3. Work from `$HOME/s799` (`TZ=Asia/Kolkata`); remove it before the last call. **Never `git` in the device shell** (F-2463, F-2470). A database copy stays in the VM (D656). **Read `kit_next` from the very version you write to** (F-2462, F-2466). The board was trimmed at v5434 (~84 KB): keep lines short.
+4. **Pins: the 27-Dec bundle (03:25) first.** Expected CONFIRMED (S792's eight + S788's seven + `finance_app.py` b30413d4): `login_walk.py` 2c0d5555, `login_walk_config.json` 0b1bd543, `tile_grants.json` 7b856a01, `staff_home.py` 00d2e900, `shavez_home.py` b6a41bad, NK's `lab_k2.py` f8bacc95, `lab_day_report.py` 59c28639, `lab_msg.py` 06e54d58; `doctor_core.py` 416bea46 (already by the 17:09 bundle). A mismatch is the first work. The day page's one mismatch of 26-Dec (`doctor_core.py` against the 03:25 bundle) closes with this bundle.
+
+## THIS SESSION'S WORK (OPUS) — D12's fix list, clubbed
+1. **Kit `DOCTOR_CLINIC_1`** — `doctor_core.py` read WHOLE first (416bea46, ~1,500 lines; at the drift line after S1669): the five read-only checks of D12 §4, project parent, no S1 — `bank-sms` (`bank_sms_yes` / `bank_sms_settlement` / `bank_sms_ignored` + the refusal log for `/finance/api/bank-sms`; kinds, counts, last times), `staff-push` (`/root/portal/push_subs.json` counts per login, `clinic_users.json` active, today's punches; the dead-subscription drops), `money-flags` (`clinic_money_flag`, `recon_exception`; ages, codes, counts; owner rows and the `bank_extra` as *needs you / a person*), `statements` (`stmt_slot`, `stmt_file`, `card_stmt`; the slot's own history for its usual date), `day-check` (`day_check.check_day`'s open keys, `register_push`, `docterz_export`, `clinic_register_day`). Thresholds as D12 §4; evidence without a patient, a number or a text. `DOCTOR_CHECKS_v9.md` into canon at the close. Walk on a copy of finance.db + a made-up `push_subs.json`; the older doctor walks equal on the new file; a box-shaped DRY (F-2478). **check: bank-sms, staff-push, money-flags, statements, day-check.** fixes: F-2492, F-2493 (with kit 2).
+2. **Kit `PUSH_WORDS_AND_SHELF`** (small, same session): `callback_clock.send()` (`/root/portal/callback_clock.py`, read whole) returns and logs "no device: <login>" and the pushes' outcome words carry it (`evening_check_push.sent`, `register_push.sent`, `esc_push`); `stmt_shelf.py`: the Zerodha client codes HF5397 / DM7535 and the words *securities* / *funds* file those PDFs into the Zerodha slots as "filed — the broker's statement (no bank lines are read from it)" — the rule it already has for the four it placed; `tile_grants.json` v61: arjundev's mask for the register tile until D835 (one line; S1674's `.gitignore` exact-path lesson, F-2479). **check: staff-push, statements, logins.**
+3. **The F-2480 runtime test** (read-only, no box line): a loopback finance app on a COPY of finance.db with no cron beside it (the walk's own rig, S1655), `GET /finance/lab/pending` as surendra, `max(rowid)` per table + `PRAGMA data_version` before and after. A table that moved → named, F-2480 to that table's owner; none → F-2480 CLOSED as the guard's own noise, and `login_walk.py`'s guard made per-table (a third kit or folded into kit 2). **check: logins.**
+4. **The data step — ONLY ON HIS WORD** (ask in one line if he has not answered 1a148): close the 19 `return_flagged` ("superseded by the Returns desk and the approvals queue"), the 10 `clinic_holiday` and the two Sunday `not_filled` ("no counter sheet on an off day"); the September–October `total_diff` / `not_filled` rows only on his yes; `docterz_vs_upi` left parked. finance.db backed up first; `--undo` kept. **check: money-flags.**
+
+## Opus, later (not this session)
+- D8 (g) slowness and the plan card's p15 ('measured again: before and after') after 28-Dec (F-2227 / F-2354). The console builds in 10.4 s (read 18:57).
+- Not yet a check: the second reception phone; the staff's own phones receiving their messages; the BUSY rate of S1620.
+- `push_patient_mirror.py` (S3 since 08:00, no service-account key; S2 from 28-Dec by the marks' 48 h) — his ruling: place the key or retire the line.
+
+## Watch, read-only (on the card)
+- S1670's first Sunday drill (`jobs`, after 02:40 27-Dec: `DRILL PASS`); the 05:45 walk (NK's four refusals closed by S1675; S1 0; the `writes` S3 rows closing); `lab-lock` on 27-Dec (the lab PC's hourly copies from S1678); `phones` (the lab mobile's `seen` at minute grain). sheets_pull.py's S3 closes after the 27-Dec 01:45 run.
+
+## Carried (from START_HERE 795, untouched)
+- Betadine lotion and scrub sizes; Sceptre (ots:23); the 13 Hindi lines unticked; the case pack's pre-op / discharge edits saved with the case and its Copy button.
+- **The Help centre (p16/p17): not needed now (his word 26-Dec 12:36)** — HOLD; never raise it.
+- NK's asks: `ask_S756_parent_phone` (speak two lab lines on the reception phone — waits for his yes/no). The Monday audit: AF-42's second half is D12 §3 C (the data step); AF-40 his parking. F-2379; "Arjundev"; F-2335. From 1 January, December's salary. His PC from the Fold (Windows password).
+- F-2387 · Darpan's order card (D1539) · extra Sunday jobs · Sandeep / Surendra / Vikky's homes · Bhati's review · F-2152 · F-2268 · F-2227 (D8g) · F-2229 · F-1848 · F-2135 · F-2431.
+- 1a128: the scooty's ₹200 twice on 7-Dec — his to void one if it was one fill.
+- `/root/deploy/s1631_acme_*.tgz`: delete after a clean renewal in February.
+- His to delete: `D:\dr-manoj-git\_to_delete_S727\`, `_to_delete_S738\`, `_to_delete_S755\`, `D:\Downloads\_to_delete_S755\`, `D:\Downloads\ClaudeCowork\S722\`, `D:\Downloads\ClaudeCowork\S754\`, `D:\Downloads\ClaudeCowork\_to_delete\`.
+- **His, on the card:** the ₹3,50,000 receipt's word (F-2472, `pharm-bank` S2); the three unlogged cash days (`pharm-cash`); the 25-Dec order day (`order-day` S2); was the counter open on Sunday 20-Dec; 5 licences without the current paper (Shavez scans them).
+- **His four rulings (1a148, from D12):** the morning match's maker / checker tap — retire or enforce; `push_patient_mirror.py` — key or retire; the HDFC Regalia statement's road; the reception PC's Windows 10 (no update since Nov-2025).
+
+**His standing words:** "a loop of automatic resolution as far as possible and automatic detection and escalation comes only when needed"; "for all the systems… comprehensive"; "at one place"; "build max clubbed together"; 26-Dec 12:10: "confirm the current state and answer me here before putting in any build related to it"; 26-Dec 18:04: "try to do it today only".
+
+**Standing rules:** as START_HERE 795's (D1708, D1709, D1710; a kit's `.json` needs its exact `!` line; a rehearsal root shaped like the box; a check reads the box's real tools; he installs by the publish double-click then `publish S####` in Termius, the PC fallback line with it), plus:
+- D1717: the five checks are the parent's in `doctor_core.py`; other projects' tables and the portal's files read `mode=ro` / as files only; no S1 among them; the data step on the old lanes only on his word.
+- A check that counts people's devices counts the file's rows, never the endpoints; a finding names the login, never a phone.
