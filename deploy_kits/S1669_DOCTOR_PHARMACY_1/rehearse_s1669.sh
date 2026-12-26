@@ -1,5 +1,5 @@
 H=$HOME/s792; KD=$HOME/mnt/Downloads/ClaudeCowork/S792/S1669_DOCTOR_PHARMACY_1; INST=$KD/install_S1669_DOCTOR_PHARMACY_1.sh
-mk() { rm -rf $H/rr; mkdir -p $H/rr/finance $H/rr/assetapp $H/rr/deploy; cp $H/fbase/*.py $H/fbase/pulse_mark.sh $H/rr/finance/ 2>/dev/null; cp $H/old/doctor_core.py $H/rr/finance/; cp $H/fin.db $H/rr/finance/finance.db; }
+mk() { rm -rf $H/rr; mkdir -p $H/rr/finance $H/rr/assetapp $H/rr/deploy $H/rr/state_backup; cp $H/fbase/*.py $H/fbase/pulse_mark.sh $H/rr/finance/ 2>/dev/null; mv $H/rr/finance/code_bundle.py $H/rr/state_backup/; cp $H/old/doctor_core.py $H/rr/finance/; cp $H/fin.db $H/rr/finance/finance.db; }
 run() { ROOT=$H/rr SPY=$(which python3) LOCK=$H/rr/deploy/.lock SYSTEMCTL=true HEALTH_CMD="echo 200" LOG_CMD="echo clean" NAP=0 TMPROOT=$H/rr "$@" bash $INST ${ARG:-} 2>&1; echo "exit=$?"; }
 cat > $H/stub_ok.sh <<'S'
 #!/bin/bash

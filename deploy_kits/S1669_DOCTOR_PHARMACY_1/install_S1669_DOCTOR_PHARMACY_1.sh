@@ -12,7 +12,7 @@
 #   --undo: bash /root/deploy/repo/deploy_kits/S1669_DOCTOR_PHARMACY_1/install_S1669_DOCTOR_PHARMACY_1.sh --undo
 set -u
 KIT="S1669_DOCTOR_PHARMACY_1"; KDIR="$(cd "$(dirname "$0")" && pwd)"
-ROOT="${ROOT:-/root}"; FD="${FD:-$ROOT/finance}"; AD="${AD:-$ROOT/assetapp}"
+ROOT="${ROOT:-/root}"; FD="${FD:-$ROOT/finance}"; AD="${AD:-$ROOT/assetapp}"; SB="${SB:-$ROOT/state_backup}"
 SPY="${SPY:-$ROOT/wa/venv/bin/python3}"; LOCK="${LOCK:-/root/deploy/.claude_code_build.lock}"; SYSTEMCTL="${SYSTEMCTL:-systemctl}"
 FPORT="${FPORT:-8106}"; FSVC="${FSVC:-clinic-finance}"
 NAMES="doctor_core.py"
@@ -78,6 +78,7 @@ for n in $NAMES; do [ "$(m8 "$(path_of "$n")")" = "$(from_of "$n")" ] || stop "!
 say "   [2/6] the ground: doctor_core.py 5fee6703"
 for n in $NAMES; do py -c 'import py_compile,sys; py_compile.compile(sys.argv[1], cfile=sys.argv[2], doraise=True)' "$KDIR/to/$n" "$SCR/c.pyc" >/dev/null || stop "!! [3/6] to/$n does not compile here - nothing installed"; done
 layf "$SCR/fnew"; layf "$SCR/fref"; \cp "$KDIR/to/doctor_core.py" "$SCR/fnew/"
+for d in fnew fref; do \cp -p "$SB/code_bundle.py" "$SCR/$d/" 2>/dev/null || stop "!! [3/6] $SB/code_bundle.py is not there (S1650's walk reads it) - nothing installed"; done
 WS="R52 R50 R47 R45 R37 R36 R32 R27 R23"
 if [ -n "${WALK_CMD:-}" ]; then W="$($WALK_CMD new)"; WC="$($WALK_CMD old)"; X="RESULT x 1/1"
   for v in $WS; do eval "$v=\"\$X\"; ${v}o=\"\$X\""; done; CAL="CAL (rehearsal)"; STEP0="STEP0 (rehearsal)"; else
