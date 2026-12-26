@@ -70,9 +70,10 @@ say "   [2/6] the ground: doctor_core.py $CFROM"
 py -c 'import py_compile,sys; py_compile.compile(sys.argv[1], cfile=sys.argv[2], doraise=True)' "$KDIR/to/doctor_core.py" "$SCR/c.pyc" >/dev/null || stop "!! [3/6] to/doctor_core.py does not compile here - nothing installed"
 layf "$SCR/fnew"; layf "$SCR/fref"; \cp "$KDIR/to/doctor_core.py" "$SCR/fnew/"
 if [ -n "${WALK_CMD:-}" ]; then W="$($WALK_CMD new)"; WC="$($WALK_CMD old)"; R32="RESULT x 1/1"; R32o="$R32"; R36="$R32"; R36o="$R32"; R27="$R32"; R27o="$R32"; R23="$R32"; R23o="$R32"; else
+  K="$KDIR/.."; [ -d "$K/S1636_NIGHTLY_PUSH" ] || K="${KITS:-/root/deploy/repo/deploy_kits}"     # a copy run from /tmp finds the others in the repo
+  for k in S1636_NIGHTLY_PUSH S1632_DOCTOR_MAILS S1627_DOCTOR_WIDE S1623_DOCTOR_RING; do [ -d "$K/$k" ] || stop "!! [3/6] the kit $k is not in $K - nothing installed. Tell Claude."; done
   W="$(py "$KDIR/walk_s1637.py" "$SCR/fnew")"; WC="$(py "$KDIR/walk_s1637.py" "$SCR/fref")"
-  R36="$(py "$KDIR/../S1636_NIGHTLY_PUSH/walk_s1636.py" "$SCR/fnew" - -)"; R36o="$(py "$KDIR/../S1636_NIGHTLY_PUSH/walk_s1636.py" "$SCR/fref" - -)"
-  K="$KDIR/.."
+  R36="$(py "$K/S1636_NIGHTLY_PUSH/walk_s1636.py" "$SCR/fnew" - -)"; R36o="$(py "$K/S1636_NIGHTLY_PUSH/walk_s1636.py" "$SCR/fref" - -)"
   R32="$(py "$K/S1632_DOCTOR_MAILS/walk_s1632.py" "$SCR/fnew")"; R32o="$(py "$K/S1632_DOCTOR_MAILS/walk_s1632.py" "$SCR/fref")"
   R27="$(py "$K/S1627_DOCTOR_WIDE/walk_s1627.py" "$SCR/fnew")"; R27o="$(py "$K/S1627_DOCTOR_WIDE/walk_s1627.py" "$SCR/fref")"
   R23="$(py "$K/S1623_DOCTOR_RING/walk_s1623.py" "$SCR/fnew")"; R23o="$(py "$K/S1623_DOCTOR_RING/walk_s1623.py" "$SCR/fref")"; fi
@@ -80,7 +81,7 @@ allgreen "$W" || { echo "$W" | grep -E "FAIL" | head -6 | cut -c1-200; stop "!! 
 allgreen "$WC" && stop "!! [3/6] the control (walk_s1637 on the live file) did not go red - nothing installed"
 for pr in "S1636:$(passed "$R36"):$(passed "$R36o")" "S1632:$(passed "$R32"):$(passed "$R32o")" "S1627:$(passed "$R27"):$(passed "$R27o")" "S1623:$(passed "$R23"):$(passed "$R23o")"; do
   n="${pr#*:}"; new="${n%%:*}"; old="${n##*:}"
-  [ "$new" -ge "$old" ] && [ "$old" -gt 0 ] || stop "!! [3/6] ${pr%%:*}'s walk passes fewer checks on the new file ($new) than on the live one ($old) - nothing installed"; done
+  [ "${new:-0}" -ge "${old:-0}" ] && [ "${old:-0}" -gt 0 ] || stop "!! [3/6] ${pr%%:*}'s walk passes fewer checks on the new file ($new) than on the live one ($old) - nothing installed"; done
 say "   [3/6] $(echo "$W" | grep '^RESULT' | tail -1) on the new file; control red; S1636 $(passed "$R36") . S1632 $(passed "$R32") . S1627 $(passed "$R27") . S1623 $(passed "$R23") (live: $(passed "$R36o") . $(passed "$R32o") . $(passed "$R27o") . $(passed "$R23o"))"
 [ "${DRY:-0}" = 1 ] && { say "$KIT: DRY ok - nothing changed"; exit 0; }
 
