@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S788 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S791 close** (the parent, Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S788 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S783 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, afternoon — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S786 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S787 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -1278,7 +1279,7 @@ Session 790 (Opus): anything reported about the urine flow; the first TEST run a
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S788 close (26-Dec, midday)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S791 close (26-Dec, afternoon)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1298,9 +1299,13 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (791): OPEN A NEW CHAT ON FABLE AND TYPE start.** It reads the first night of the staff-login check and reviews the whole Sanjeevni system the way the lab was reviewed this morning (a plan, no build). The Help centre is off the list, as you said.
+**1a138 · THE NEXT CLINIC SESSION (792): OPEN A NEW CHAT ON OPUS AND TYPE start.** It builds the eight new Doctor checks from today's two reviews (the pharmacy's bank and cash, the medical PC, the order days, the nightly stock comparison; the Scan App's reader, stationery and scanner script) and the asset archive's Sunday restore drill; then, after tomorrow's bundle, the lab's lock fix and the staff-login check's calibration. Each kit comes to you as one `publish S####` line.
 
-**1a146 · DONE 25–26-Dec (sessions 775–788)** — the Doctor card watches every scheduled job, the machines, the lab mobile, the sites, the self-tests, the report mails, your PC's nightly, the reception phone's messages, the slip books, the money-file copy, the lab's urine-later list, the lab database's lock, the centre samples on the way, saves sent twice, and now each staff login's pages every night; the lab's 'busy' is repaired; a money save is written once; the pop-ups on your pages work in your Claude app. Nothing for you to do.
+**1a147 · TWO MONEY ITEMS FROM TODAY'S PHARMACY REVIEW — on your Sanjeevni hub (Cash and Bank).** (a) **The bank received ₹3,50,000 on 12-Nov and the books show no deposit for it** — record the deposit, or tell me what it was (counter cash banked / a transfer / the HUF), and the row closes. (b) **Three days' counter cash (22, 23, 25-Dec) are not yet logged as received** on your receipt log. One question for Darpan when convenient: was the counter open on Sunday 20-Dec? No sale report ever came for that day.
+
+**1a148 · FIVE LICENCES WITHOUT THEIR CURRENT PAPER** — the Licences page lists them; when the renewed papers are at hand, Shavez scans them at reception (the usual scan button). Until then the page keeps saying 'paper awaited'; nothing is broken.
+
+**1a146 · DONE 25–26-Dec (sessions 775–791)** — the Doctor card watches every scheduled job, the machines, the lab mobile, the sites, the self-tests, the report mails, your PC's nightly, the reception phone's messages, the slip books, the money-file copy, the lab's urine-later list, the lab database's lock, the centre samples on the way, saves sent twice, and each staff login's pages every night; the lab's 'busy' is repaired; a money save is written once — on the pharmacy's 15 doors and your approvals page too (today); the pop-ups on your pages work in your Claude app; the pharmacy and the Scan App reviewed end to end (today, read-only). Nothing for you to do.
 
 **1a145 · DONE 25-Dec** — both publishes (the cause reader 17:04; the lab busy answer 17:22).
 
@@ -1677,6 +1682,14 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S791 CLOSE — 26-Dec-2026 (the parent, Fable 5.1)
+
+- **The pharmacy system reviewed end to end, read-only** — healthy; what nobody watches is now listed, and the next session turns it into Doctor checks.
+- **The Scan App reviewed end to end, read-only** — healthy; the same.
+- **Your approvals page saves once** — the once-only key now reaches your pharmacy day-entry saves; nothing looks different.
+- **The Sanjeevni chat's three fixes the same afternoon** — its 15 money doors save once; a dead nightly job retired; the manojz watchdog's blind minutes fixed.
+- **The Scan App chat took its one item** — newsletters will no longer be offered as renewal mails.
 
 ## ✅ DONE AT THE S788 CLOSE — 26-Dec-2026 (the parent, Opus 5.5)
 
