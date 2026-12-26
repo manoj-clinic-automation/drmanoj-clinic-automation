@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S793 close** (the Scan App chat), 26-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S792 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S793 close** (the Scan App chat), 26-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S789 close** (the Scan App chat), 26-Dec-2026, afternoon — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S791 close** (the parent, Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S788 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -1292,7 +1293,7 @@ Session 790 (Opus): anything reported about the urine flow; the first TEST run a
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S791 close (26-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S792 close (26-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1312,13 +1313,13 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (792): OPEN A NEW CHAT ON OPUS AND TYPE start.** It builds the eight new Doctor checks from today's two reviews (the pharmacy's bank and cash, the medical PC, the order days, the nightly stock comparison; the Scan App's reader, stationery and scanner script) and the asset archive's Sunday restore drill; then, after tomorrow's bundle, the lab's lock fix and the staff-login check's calibration. Each kit comes to you as one `publish S####` line.
+**1a138 · THE NEXT CLINIC SESSION (795): OPEN A NEW CHAT ON FABLE AND TYPE start.** It reviews this project end to end (slips, the day check, money, the packs, the portal and homes, the phones, the console) — reading only, nothing installed — and ends with the fix list for the Opus session after it. Before it: double-click `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only).
 
 **1a147 · TWO MONEY ITEMS FROM TODAY'S PHARMACY REVIEW — on your Sanjeevni hub (Cash and Bank).** (a) **The bank received ₹3,50,000 on 12-Nov and the books show no deposit for it** — record the deposit, or tell me what it was (counter cash banked / a transfer / the HUF), and the row closes. (b) **Three days' counter cash (22, 23, 25-Dec) are not yet logged as received** on your receipt log. One question for Darpan when convenient: was the counter open on Sunday 20-Dec? No sale report ever came for that day.
 
 **1a148 · FIVE LICENCES WITHOUT THEIR CURRENT PAPER** — the Licences page lists them; when the renewed papers are at hand, Shavez scans them at reception (the usual scan button). Until then the page keeps saying 'paper awaited'; nothing is broken.
 
-**1a146 · DONE 25–26-Dec (sessions 775–791)** — the Doctor card watches every scheduled job, the machines, the lab mobile, the sites, the self-tests, the report mails, your PC's nightly, the reception phone's messages, the slip books, the money-file copy, the lab's urine-later list, the lab database's lock, the centre samples on the way, saves sent twice, and each staff login's pages every night; the lab's 'busy' is repaired; a money save is written once — on the pharmacy's 15 doors and your approvals page too (today); the pop-ups on your pages work in your Claude app; the pharmacy and the Scan App reviewed end to end (today, read-only). Nothing for you to do.
+**1a146 · DONE 25–26-Dec (sessions 775–792)** — the Doctor card watches every scheduled job, the machines, the lab mobile, the sites, the self-tests, the report mails, your PC's nightly, the reception phone's messages, the slip books, the money-file copy, the lab's urine-later list, the lab database's lock, the centre samples on the way, saves sent twice, every login's home each night (calibrated 26-Dec) — and from 26-Dec evening the pharmacy's bank and cash, the medical PC, the order days, the nightly stock comparison and the Scan App's reader, stationery and scanner script; the Scan App's archive is restored on test every Sunday.
 
 **1a145 · DONE 25-Dec** — both publishes (the cause reader 17:04; the lab busy answer 17:22).
 
@@ -1695,6 +1696,15 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S792 CLOSE — 26-Dec-2026 (the parent, Opus 5.5)
+
+- **The Doctor card watches the pharmacy and the Scan App** — eight new checks; the installs' own read-backs no longer count as faults.
+- **The Scan App's archive restored on test every Sunday 02:40** — the first tonight.
+- **The extra backup you asked for at 17:05** — taken 17:09 with every build of the day.
+- **The lab: the statement upload, the lab mobile, the lab PC** hold the lab database far less (three of the NK review's fixes).
+- **The nightly walk of every login's home calibrated** — its first 37 findings read one by one; 30 were its own reading.
+- **Staff homes carry only links their reader can open** — Sukhveer, Sandeep, Shavez; reception's two broken tiles hidden.
 
 ## ✅ DONE AT THE S791 CLOSE — 26-Dec-2026 (the parent, Fable 5.1)
 

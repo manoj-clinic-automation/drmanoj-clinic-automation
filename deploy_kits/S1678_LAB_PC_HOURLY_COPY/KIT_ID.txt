@@ -1,0 +1,1 @@
+S1678_LAB_PC_HOURLY_COPY  the parent, S792, 26-Dec-2026 (NK's lab PC, board planned_S792_labpc_config)
