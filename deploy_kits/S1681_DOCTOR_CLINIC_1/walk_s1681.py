@@ -98,7 +98,7 @@ ck("W03 clinic_check marks the five ok", all(oks.get(n) == 1 for n in FIVE), oks
 b = live("bank-sms")
 ck("W04 bank-sms: the door refused once in 24 h -> S2 with a need", b.get("door refused", {}).get("severity") == "S2" and "1 time(s)" in b.get("door refused", {}).get("evidence", "")
    and b.get("door refused", {}).get("need"), b)
-ck("W05 bank-sms: no settlement finding on 26-Dec (3 days, under its own 5-day gap); no 'no sms'", "settlement sms" not in b and "no sms" not in b, list(b))
+ck("W05 bank-sms: no 'no sms' on 26-Dec (the phone's SMS are coming)", "no sms" not in b, list(b))
 ck("W06 bank-sms: nothing carries the door's key or an SMS text", not any("SECRETKEY" in (r["evidence"] + r["need"]) or "bad_key" in r["evidence"] for r in b.values()))
 
 m = live("money-flags")
@@ -143,19 +143,34 @@ run("2026-12-26T13:05:00", only=("day-check",))
 ck("W16 day-check: after the hour it is read again (same findings, fresh time)", set(live("day-check")) == set(dc)
    and D.kv_get(con, "day-check.at", "").startswith("2026-12-26 13:05"), D.kv_get(con, "day-check.at", ""))
 
-# bank-sms over the days
-run("2026-12-29T12:00:00", only=("bank-sms",))
+# bank-sms over the days: the walk's copy is given its own settlement SMS -- every second day from 1-Oct to 20-Dec at 07:10 (its longest
+# gap 2 days), so the clocks below judge the same on any day's copy (F: the first walk read the 26-Dec copy's own dates)
+cols = [r[1] for r in con.execute("PRAGMA table_info(bank_sms_settlement)")]
+con.execute("DELETE FROM bank_sms_settlement")
+d0 = dt.date(2026, 10, 1)
+while d0 <= dt.date(2026, 12, 20):
+    row = {"unit": "clinic", "credit_date": d0.isoformat(), "business_date": (d0 - dt.timedelta(days=1)).isoformat(), "amount_p": 100000,
+           "balance_p": 0, "acct_tail": "0000", "ref": "WALK", "sms_text": "walk", "phone_sender": "WALK", "received_at": d0.isoformat() + " 07:10:00",
+           "seen": 0, "parse_grade": "strict"}
+    ks = [k for k in row if k in cols]
+    con.execute("INSERT INTO bank_sms_settlement (%s) VALUES (%s)" % (", ".join(ks), ",".join("?" * len(ks))), [row[k] for k in ks])
+    d0 += dt.timedelta(days=2)
+con.commit()
+run("2026-12-22T12:00:00", only=("bank-sms",))
+ck("W17 bank-sms 22-Dec 12:00: 2 days since the last settlement SMS = its longest gap -> no settlement finding", "settlement sms" not in live("bank-sms"),
+   list(live("bank-sms")))
+run("2026-12-23T12:00:00", only=("bank-sms",))
 b = live("bank-sms")
-ck("W17 bank-sms 29-Dec 12:00: the settlement SMS 6 days -> S3, no need; the door refusal of 26-Dec gone", b.get("settlement sms", {}).get("severity") == "S3"
-   and not b["settlement sms"]["need"] and "door refused" not in b, {k: v["severity"] for k, v in b.items()})
-run("2026-12-29T10:30:00", only=("bank-sms",))
-ck("W18 bank-sms 29-Dec 10:30 (before 11:00): today not judged yet -> no settlement finding", "settlement sms" not in live("bank-sms"))
-run("2026-12-31T12:00:00", only=("bank-sms",))
+ck("W18 bank-sms 23-Dec 12:00: 3 days -> S3, no need", b.get("settlement sms", {}).get("severity") == "S3" and not b["settlement sms"]["need"]
+   and "never more than 2 days apart" in b["settlement sms"]["evidence"], b.get("settlement sms"))
+run("2026-12-23T10:30:00", only=("bank-sms",))
+ck("W19 bank-sms 23-Dec 10:30 (before 11:00): today not judged yet -> no settlement finding", "settlement sms" not in live("bank-sms"))
+run("2026-12-25T12:00:00", only=("bank-sms",))
 b = live("bank-sms")
-ck("W19 bank-sms 31-Dec: 8 days -> S2 with a need", b.get("settlement sms", {}).get("severity") == "S2" and b["settlement sms"]["need"], b.get("settlement sms"))
+ck("W20 bank-sms 25-Dec: 5 days (2 past its gap + 1) -> S2 with a need", b.get("settlement sms", {}).get("severity") == "S2" and b["settlement sms"]["need"], b.get("settlement sms"))
 run("2027-01-05T12:00:00", only=("bank-sms",))
 b = live("bank-sms")
-ck("W20 bank-sms 5-Jan: no SMS of any kind for days -> 'no sms' S3 with a need", b.get("no sms", {}).get("severity") == "S3" and b["no sms"]["need"], list(b))
+ck("W20b bank-sms 5-Jan: no SMS of any kind for days -> 'no sms' S3 with a need", b.get("no sms", {}).get("severity") == "S3" and b["no sms"]["need"], list(b))
 
 # money-flags later
 run("2026-12-28T12:00:00", only=("money-flags",))

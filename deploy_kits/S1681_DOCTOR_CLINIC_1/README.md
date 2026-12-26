@@ -16,8 +16,8 @@ written is the doctor's own `clinic_kv` (the staff-push device counts, the day-c
 Evidence: kinds, counts, days, logins, slot names, amounts — never an SMS text, the door's key, a phone number, a day-check line's key
 (it holds a clinic ID) or a patient field. The day-check is read again at most once an hour (the last findings kept).
 
-**Proof:** `walk_s1681.py` 28/28 on a copy of finance.db (26-Dec 03:25) at fixed clocks with made-up portal files; the live file red
-(6/28); every function of 416bea46 the same code in the new file (W27). The older doctor walks equal on the new file; S1669's R01
+**Proof:** `walk_s1681.py` 29/29 on a copy of finance.db (26-Dec 03:25) at fixed clocks with made-up portal files; the live file red
+(7/29); every function of 416bea46 the same code in the new file (W27). The older doctor walks equal on the new file; S1669's R01
 ('the eight are the last checks') goes red by design and is the only line the installer forgives. Rehearsed on a box-shaped root.
 
 Install: `publish S1681` (Termius) — or after the double-click of PUBLISH_ALL.bat:
