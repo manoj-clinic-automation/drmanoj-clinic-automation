@@ -1,0 +1,1407 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""doctor_core.py -- kit S1621_DOCTOR_CARD (the parent, S775, 25-Dec-2026; the doctor plan's D5; CLINIC_DOCTOR_PROTOCOL_v1 §3, §7, §8). NEW.
+
+HIS WORDS: "a loop of automatic resolution as far as possible and automatic detection and escalation comes only when needed";
+"for all the systems... comprehensive"; "at one place". The Doctor card needs no mock-up and no FINAL (25-Dec 14:47).
+
+WHAT IT IS. ONE findings table over the watchers that already exist. It builds no new watcher: each check below is a small reader
+(an adapter) of a file or a table a watcher already writes, and every thing a check sees becomes ONE row of `clinic_finding`, the
+protocol's §3 shape. Read-only on everything it reads; the only thing it writes is its own three tables in finance.db.
+
+THE TABLE'S NAME. The protocol (§3) names it doctor_finding; finance.db already holds a table of that name -- the pharmacy data
+doctor's (data_doctor.py, S1085: run_id, code, sev, item, detail). So the clinic doctor's table is clinic_finding, the protocol's
+shape column for column (plus what / need / note / closed_at, the card's words), and data_doctor.py is not touched.
+
+THE CHECKS (each is listed once in deploy_kits/KB_canon_all/DOCTOR_CHECKS.md):
+  errors          logs/error_watch.json (S1616 + S1618, nightly 06:40) -> one finding per page + answer, by the protocol's §7 table
+  freshness       freshness.json (hourly) -> a STALE / NEVER / ERROR leg; S1 for a backup or a device road, else S2
+  services        /root/deploy/clinic_doctor.log (the 5-minute self-repair) -> a part restarted by itself in 24 h = TREATED;
+                  clinic_doctor_status.json 'still_bad' -> S1
+  watchman        /root/wa/watchdog_state.json -> a service the watchman holds as DOWN, S1
+  certs           /root/deploy/cert_doctor_state.json -> a site due (S3) / failed to renew (S2)
+  attendance      /root/att_silence_watch.state.json -> the machine silent or no punch now: S2, S1 after 14:00
+  phone           phone_check_run (daily 10:00) -> the newest check FAILED: S1
+  pharmacy-data   the data doctor's newest run (doctor_run / doctor_finding) -> one finding per RED rule, S2
+  crawl           logs/page_crawl.json (S1622, nightly 05:40: every page's addresses asked of the server by OPTIONS) -> a save to a
+                  missing address or one that refuses POST = S1; a GET address missing or refusing GET = S2; an address made of
+                  Jinja's reserved names = S1; an app whose addresses could not be judged (5 or more, a quarter or more) = S3
+  jobs            S1624: the run mark every clinic cron line stamps at its end (/root/finance/pulse/<key>, job_marks.py) -> a job that
+                  missed its slot S2 / ended with an error S2 (S1 for a backup or the money road); a line with no mark S3; a timer that
+                  failed S2. Treats (allow-list 2 and 4): a missed backup or nightly reader, a failed backup, a missed day report -> run
+                  once more, the finding 'treated' (job_marks.treat; off: /root/finance/_off/S1624_RERUN_OFF)
+  health          S1627: the finance health page's own rows (/finance/health: the reception PC, the medical PC and its link, manojz's
+                  pipeline, the Marg report and backup, the backup, the outbox, the bank-statement road, the parts loaded) and the lab
+                  PC's row (the Clinic PCs page) -- read in the finance app through a door only the box's cron token opens
+                  (/finance/console/api/doctor/rows). A system row amber or red -> one finding (red S1 for a backup, the Marg backup or a
+                  part not loaded, else S2; amber S2). The owner's own rows (days to approve, the cash drawer, renewals, the cash/UPI
+                  notes) are his work, not faults: not findings.
+  phones          S1627: the lab mobile (lab.db lab_msg_kv 'seen', its every poll) silent 60 minutes or more inside the lab's
+                  hours (08:30-20:30) -> S2, NK Pathology
+  sites           S1627: logs/doctor_probe.json (doctor_probe.py --sites, hourly :12): each clinic site over HTTPS by its public name,
+                  the certificate checked, its own page's word on it; wrong two hours running = the site's severity (S1 for the
+                  portal, the register, the finance app, the scan app), one hour = S2 at most
+  mails           S1632: logs/doctor_probe.json (doctor_probe.py --mails, hourly :47): today's Daily Clinic Report, Clinic Accounts daily
+                  and UPI reconciliation mails, each by its time (13:00 / 13:15 / 13:30) -- S2 when one has not come
+  nightly         S1636: manojz's nightly (NIGHTLY.bat, 03:10 or the morning catch-up) sends its five reports' times and verdicts
+                  through pipeline-status as source 'manojz-nightly' (nightly_push.py). From 09:00, no push since 03:00 while the PC's
+                  10-minute pull is posting = S2 (the night did not run); the PC not posting either = S3, said as asleep, never red
+                  (a catch-up run is a run). A core report missing or red, or one not renewed that night = S2; another missing = S3
+  messages        S1637: the reception phone's message queue (supplier_msg, read-only): a message the phone took and never reported as
+                  sent for over an hour (it may have gone: a person decides Send again / Remove -- never sent again by the doctor, F-960),
+                  one that failed five times (on no list), or messages waiting over two hours for the phone in its hours -> S2
+  selftests       S1627: logs/doctor_probe.json (doctor_probe.py --selftests, nightly 03:55): the staff ledger's 342 checks on a fixed
+                  clock (F-2340) and the job pulse's self-test; a failure -> S2
+  doctor          the doctor on itself: a source above its age, or not readable -> S2, naming the source (F-2430)
+A check whose source is missing or too old changes none of its own findings on that run (it cannot say "cleared" from no
+evidence); the doctor's own finding says why.
+
+LIFE OF A FINDING (§3). check + key is unique among the rows not closed. A thing seen again touches its row (last_seen, count,
+evidence); a thing a check no longer sees is closed on that run: state 'fixed', kit '' -- "cleared by itself" -- or the kit of
+clinic_fix when a kit was recorded for it; a thing that comes back re-opens the same row (state open, count +1). 'accepted' (by
+him or by the parent, with a reason) is never re-opened by a check; 'accepted by rule' (the §7 table's designed refusals) is
+judged again on every run.
+
+  GET  /finance/console/api/doctor          the card's data (his login alone: the console's own gate); ?project=parent|sanj|nk|scan
+  POST /finance/console/api/doctor          {act: accept, id, text} (it stays -- a reason needed) . {act: reopen, id}
+  GET  /finance/console/doctor.js           the card; owner_console.html hands it a place (doctorPut), above the Clean-up plan
+  python3 doctor_core.py --run              cron every 15 minutes (# S1621_DOCTOR_CARD); off: /root/finance/_off/S1621_DOCTOR_OFF
+  python3 doctor_core.py --list [--all]     the open findings in text
+  python3 doctor_core.py --line             the morning line (the health mail's first line)
+  python3 doctor_core.py --fixed <check> "<key>" --kit <KIT> --since "YYYY-MM-DD HH:MM"   a kit's close records what it fixed
+No patient data: an address, a count, a time, a unit, a leg's name, a rule's code -- never a name, a number, a clinic ID."""
+import datetime as dt
+import json
+import os
+import re
+import sqlite3
+import sys
+
+KIT = "S1621_DOCTOR_CARD"                 # + S1622_NIGHTLY_CRAWL: the 'crawl' check + S1623_DOCTOR_RING: the S1 rung + S1624_JOB_PULSE: 'jobs' + S1627_DOCTOR_WIDE: health, phones, sites, selftests + S1632_DOCTOR_MAILS: 'mails' + S1636_NIGHTLY_PUSH: 'nightly' + S1637_DOCTOR_MESSAGES: 'messages' + S1645_DOCTOR_SLIPS_ROAD: 'slips-book', 'road' + S1647_DOCTOR_LAB_URINE: 'lab-urine' + S1650_DOCTOR_LAB_LOCK: 'lab-lock', 'lab-centre', the lab PC's morning (D1690) + S1652_ONCE_ONLY_SAVE: 'once' (and mounts once_save)
+FIN = os.path.dirname(os.path.abspath(__file__))
+DB = os.environ.get("DOCTOR_DB") or os.path.join(FIN, "finance.db")
+E = os.environ.get
+SRC = {
+    "errors": E("DOCTOR_ERRORS") or os.path.join(FIN, "logs", "error_watch.json"),
+    "freshness": E("DOCTOR_FRESH") or os.path.join(FIN, "freshness.json"),
+    "services": E("DOCTOR_DLOG") or "/root/deploy/clinic_doctor.log",
+    "services_status": E("DOCTOR_DSTAT") or "/root/deploy/clinic_doctor_status.json",
+    "watchman": E("DOCTOR_WSTATE") or "/root/wa/watchdog_state.json",
+    "certs": E("DOCTOR_CERT") or "/root/deploy/cert_doctor_state.json",
+    "attendance": E("DOCTOR_ATT") or "/root/att_silence_watch.state.json",
+    "crawl": E("DOCTOR_CRAWL") or os.path.join(FIN, "logs", "page_crawl.json"),       # S1622
+    "probe": E("DOCTOR_PROBE") or os.path.join(FIN, "logs", "doctor_probe.json"),     # S1627: sites + selftests
+    "lab_db": E("DOCTOR_LAB_DB") or "/root/labdata/lab.db",                           # S1627: the lab mobile's last poll
+    "rows_url": E("DOCTOR_ROWS_URL") or "http://127.0.0.1:8106/finance/console/api/doctor/rows",   # S1627: the health page's rows
+    "bundle_log": E("DOCTOR_BUNDLE_LOG") or "/root/state_backup/code_bundle.log",     # S1645: the money road's sibling (S1638)
+    "fin_unit": E("DOCTOR_FIN_UNIT") or "clinic-finance",                             # S1650: whose journal carries 'BUSY lab.db'
+}
+OFF = E("DOCTOR_OFF") or os.path.join(FIN, "_off", "S1621_DOCTOR_OFF")
+RING_OFF = E("DOCTOR_RING_OFF") or os.path.join(FIN, "_off", "S1623_RING_OFF")
+PORTAL_DIR = E("DOCTOR_PORTAL_DIR") or "/root/portal"
+QUIET = (22, 0), (6, 30)               # S1623: an S1 found at night rings at 06:30, not in his sleep
+CARD_URL = "https://followup.dr-manoj.in/finance/console#s-doctor"
+MAX_AGE_H = {"errors": 26, "freshness": 10, "services_status": 0.5, "watchman": 0.5, "certs": 3, "attendance": 0.5, "phone": 50,
+             "pharmacy-data": 26, "crawl": 26, "sites": 3, "selftests": 26, "mails": 3}
+SEEN_H = 72            # an error-watch line whose last time is older than this is no longer seen
+RECENT_H = 24          # ... and one within this reaches staff "today"
+TREAT_H = 24           # a restart by itself stays on the card (treated) this long
+PROJECTS = (("parent", "Clinic"), ("sanj", "Sanjeevni"), ("nk", "NK Pathology"), ("scan", "Scan App"))
+SEV = ("S1", "S2", "S3")
+SCHEMA = (
+    "CREATE TABLE IF NOT EXISTS clinic_finding (id INTEGER PRIMARY KEY, \"check\" TEXT NOT NULL, key TEXT NOT NULL, first_seen TEXT NOT NULL, "
+    "last_seen TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 1, severity TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'open', evidence TEXT NOT NULL DEFAULT '', "
+    "kit TEXT NOT NULL DEFAULT '', project TEXT NOT NULL DEFAULT 'parent', what TEXT NOT NULL DEFAULT '', need TEXT NOT NULL DEFAULT '', "
+    "note TEXT NOT NULL DEFAULT '', closed_at TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL DEFAULT '')",
+    "CREATE INDEX IF NOT EXISTS clinic_finding_ck ON clinic_finding (\"check\", key)",
+    "CREATE TABLE IF NOT EXISTS clinic_fix (\"check\" TEXT NOT NULL, key TEXT NOT NULL, kit TEXT NOT NULL, since TEXT NOT NULL, PRIMARY KEY (\"check\", key))",
+    "CREATE TABLE IF NOT EXISTS clinic_check (\"check\" TEXT PRIMARY KEY, last_run TEXT NOT NULL, ok INTEGER NOT NULL, note TEXT NOT NULL DEFAULT '', source_at TEXT NOT NULL DEFAULT '')",
+    "CREATE TABLE IF NOT EXISTS clinic_finding_log (id INTEGER PRIMARY KEY, at TEXT NOT NULL, by_whom TEXT NOT NULL, finding INTEGER NOT NULL, act TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '')")
+COLS = ("id", "check", "key", "first_seen", "last_seen", "count", "severity", "state", "evidence", "kit", "project", "what", "need", "note",
+        "closed_at", "updated_at", "rung_at")
+LIVE = ("open", "treated", "accepted")
+BY_RULE = "by rule: "
+# what the kits before this one fixed (the protocol's §7 'fixed with the kit when the kit lands'); the next kits add theirs by --fixed
+SEED_FIX = (("errors", "POST /scanapp/rm/vehicles/%3CTemplateReference%20None%3E 405", "S1613", "2026-12-25 11:45:00"),
+            ("errors", "GET /finance/api/lab/msg/next 500", "S1620", "2026-12-25 17:22:00"),
+            ("errors", "POST /finance/lab/j/api 500", "S1620", "2026-12-25 17:22:00"))
+
+
+def now():
+    v = E("DOCTOR_NOW", "")
+    return dt.datetime.fromisoformat(v) if v else (dt.datetime.utcnow() + dt.timedelta(hours=5, minutes=30)).replace(microsecond=0)
+
+
+def stamp(t=None):
+    return (t or now()).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def parse(s):
+    """A time as the watchers write it (IST): 2026-12-25 17:06:06 . 2026-12-25T17:06:06 . 25-Dec-2026 17:06:06 IST -> datetime or None."""
+    s = str(s or "").strip()
+    try:
+        return dt.datetime.fromisoformat(s[:19].replace("T", " "))
+    except ValueError:
+        pass
+    try:
+        return dt.datetime.strptime(s[:20], "%d-%b-%Y %H:%M:%S")
+    except ValueError:
+        return None
+
+
+def hours(a, b):
+    return (a - b).total_seconds() / 3600.0
+
+
+def ago(h):
+    return "%d min" % round(h * 60) if h < 1.5 else ("%d h" % round(h) if h < 48 else "%d days" % round(h / 24))
+
+
+def ensure(con):
+    for s in SCHEMA:
+        con.execute(s)
+    if "rung_at" not in [r[1] for r in con.execute("PRAGMA table_info(clinic_finding)")]:      # S1623: when his phone was told
+        con.execute("ALTER TABLE clinic_finding ADD COLUMN rung_at TEXT NOT NULL DEFAULT ''")
+    if con.execute("SELECT 1 FROM clinic_fix LIMIT 1").fetchone() is None:
+        con.executemany("INSERT OR IGNORE INTO clinic_fix (\"check\", key, kit, since) VALUES (?,?,?,?)", SEED_FIX)
+    con.commit()
+
+
+def log(con, by, fid, act, detail=""):
+    con.execute("INSERT INTO clinic_finding_log (at, by_whom, finding, act, detail) VALUES (?,?,?,?,?)", (stamp(), by, fid, act, detail[:400]))
+
+
+# ============================================================================================ the core: one run of one check
+def reconcile(con, check, items, t=None):
+    """items: what the check sees now -- [{key, severity, what, evidence, project, last, count?, state? ('open'|'treated'|
+    'accepted'), need?, note?}]. Opens, touches, re-opens and closes the check's rows by the protocol's §3. -> (opened, touched, closed)."""
+    t = t or now()
+    at = stamp(t)
+    fixes = {r[0]: (r[1], parse(r[2])) for r in con.execute("SELECT key, kit, since FROM clinic_fix WHERE \"check\"=?", (check,))}
+    rows = {}
+    for r in con.execute("SELECT %s FROM clinic_finding WHERE \"check\"=? ORDER BY id" % ", ".join('"check"' if c == "check" else c for c in COLS), (check,)):
+        d = dict(zip(COLS, r))
+        if d["key"] not in rows or d["state"] in LIVE:
+            rows[d["key"]] = d                                       # the live row of a key, else its newest closed one
+    seen, opened, touched, closed = set(), 0, 0, 0
+    for it in items:
+        k = it["key"][:200]
+        last = it.get("last") or at
+        fx = fixes.get(k)
+        if fx and fx[1] and parse(last) and parse(last) < fx[1]:
+            if k not in rows:                                        # fixed before the doctor first looked: kept as history
+                con.execute("INSERT INTO clinic_finding (\"check\", key, first_seen, last_seen, count, severity, state, evidence, kit, project, what, "
+                            "closed_at, updated_at) VALUES (?,?,?,?,?,?,'fixed',?,?,?,?,?,?)",
+                            (check, k, it.get("first") or last, last, int(it.get("count") or 1), it["severity"], it["evidence"][:300], fx[0],
+                             it.get("project") or "parent", it.get("what", "")[:160], fx[1].strftime("%Y-%m-%d %H:%M:%S"), at))
+            continue                                                 # not seen: a live row of it closes below with the kit
+        seen.add(k)
+        st = it.get("state") or "open"
+        note = it.get("note", "")
+        r = rows.get(k)
+        if r and r["state"] in LIVE:
+            if r["state"] == "accepted" and not r["note"].startswith(BY_RULE):
+                st, note = "accepted", r["note"]                       # his (or the parent's) word stands
+            cnt = int(it["count"]) if it.get("count") else r["count"] + (1 if r["last_seen"] != last else 0)
+            con.execute("UPDATE clinic_finding SET last_seen=?, count=?, severity=?, state=?, evidence=?, project=?, what=?, need=?, note=?, updated_at=? "
+                        "WHERE id=?", (last, cnt, it["severity"], st, it["evidence"][:300], it.get("project") or r["project"], it.get("what", "")[:160],
+                                       it.get("need", "")[:200], note[:300], at, r["id"]))
+            if r["state"] != st:
+                log(con, "doctor", r["id"], st, it["evidence"][:200])
+            touched += 1
+        elif r:                                                      # it came back: the same row, re-opened
+            con.execute("UPDATE clinic_finding SET last_seen=?, count=count+1, severity=?, state=?, evidence=?, project=?, what=?, need=?, note=?, kit='', "
+                        "closed_at='', rung_at='', updated_at=? WHERE id=?", (last, it["severity"], st, ("seen again after %s: " % r["kit"] if r["kit"] else "back: ")
+                                                                   + it["evidence"][:280], it.get("project") or r["project"], it.get("what", "")[:160],
+                                                                   it.get("need", "")[:200], note[:300], at, r["id"]))
+            log(con, "doctor", r["id"], "reopen", it["evidence"][:200])
+            opened += 1
+        else:
+            cur = con.execute("INSERT INTO clinic_finding (\"check\", key, first_seen, last_seen, count, severity, state, evidence, project, what, need, note, "
+                              "updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                              (check, k, it.get("first") or last, last, int(it.get("count") or 1), it["severity"], st, it["evidence"][:300],
+                               it.get("project") or "parent", it.get("what", "")[:160], it.get("need", "")[:200], note[:300], at))
+            log(con, "doctor", cur.lastrowid, "open" if st == "open" else st, it["evidence"][:200])
+            opened += 1
+    for k, r in rows.items():
+        if r["state"] in ("open", "treated") or (r["state"] == "accepted" and r["note"].startswith(BY_RULE)):
+            if k in seen:
+                continue
+            kit = fixes.get(k, ("", None))[0]
+            con.execute("UPDATE clinic_finding SET state='fixed', kit=?, closed_at=?, updated_at=? WHERE id=?", (kit, at, at, r["id"]))
+            log(con, "doctor", r["id"], "fixed", ("by %s" % kit) if kit else "cleared by itself")
+            closed += 1
+    return opened, touched, closed
+
+
+def mark_check(con, check, ok, note, source_at=""):
+    con.execute("INSERT INTO clinic_check (\"check\", last_run, ok, note, source_at) VALUES (?,?,?,?,?) ON CONFLICT(\"check\") DO UPDATE SET "
+                "last_run=excluded.last_run, ok=excluded.ok, note=excluded.note, source_at=excluded.source_at", (check, stamp(), 1 if ok else 0, note[:200], source_at))
+
+
+# ============================================================================================ the adapters (each read-only)
+class Blind(Exception):
+    """The check cannot judge: its source is missing, unreadable or too old -- said in words."""
+
+
+def _json(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except FileNotFoundError:
+        raise Blind("%s is not there" % path)
+    except (OSError, ValueError) as ex:
+        raise Blind("%s could not be read (%s)" % (path, type(ex).__name__))
+
+
+def _fresh(name, at, t):
+    a = parse(at)
+    if a is None:
+        raise Blind("%s carries no time" % name)
+    h = hours(t, a)
+    if h > MAX_AGE_H[name]:
+        raise Blind("%s was last written %s ago (more than %s h)" % (name, ago(h), MAX_AGE_H[name]))
+    return stamp(a)
+
+
+def project_of(page):
+    p = page.lower()
+    if p.startswith(("/finance/lab", "/finance/api/lab", "/lab")):
+        return "nk"
+    if p.startswith(("/scanapp", "/rm", "/bills", "/assets", "/stationery", "/procroom", "/ot/", "/renewals")):
+        return "scan"
+    if p.startswith(("/finance/api/marg", "/finance/darpan", "/finance/amir", "/finance/porders", "/finance/stock", "/finance/api/supplier-msg",
+                     "/finance/purchase", "/finance/orders", "/finance/spine", "/finance/sale", "/finance/expiry", "/finance/returns")):
+        return "sanj"
+    return "parent"
+
+
+def rule_errors(x, t):
+    """The protocol's §7 table for one error-watch line -> (severity, state, what, note) or None (not a finding)."""
+    st, m, last = str(x.get("status")), str(x.get("method")), parse(x.get("last"))
+    recent = bool(last and hours(t, last) <= RECENT_H)
+    crash, verdict = int(x.get("crash") or 0), str(x.get("verdict") or "")
+    two_days = str(x.get("first", ""))[:10] != str(x.get("last", ""))[:10]
+    if st.startswith("5"):
+        if verdict == "cause":
+            return ("S1" if recent else "S2"), "open", "The server failed on this page", ""
+        if st == "503":
+            return "S3", "open", "A service was restarting (busy for seconds)", ""
+        return ("S1" if recent and two_days else "S2"), "open", "The server failed on this page (no trace kept)", ""
+    if st == "413":
+        return "S2", "open", "An upload was too big for the server", ""
+    if crash:
+        return ("S1" if recent else "S2"), "open", "A save on this page crashed", ""
+    if st in ("400", "404") or (st == "405" and verdict in ("designed", "not known")):
+        if verdict == "designed":
+            return "S3", "accepted", "The page refused entries with its own message", BY_RULE + "a designed refusal is not a fault"
+        if verdict == "not known" or (st == "400" and not verdict):
+            return "S3", "accepted", "Refusals counted before the refusal log began", BY_RULE + "before the log (17:04 25-Dec)"
+    if m == "POST" and st in ("405", "404"):
+        return ("S1" if recent else "S2"), "open", "A save on this page cannot reach the server", ""
+    if st == "405":
+        return "S3", "open", "A visit to an address that only saves (a probe or an old link)", ""
+    return "S3", "open", "The page answered %s" % st, ""
+
+
+def check_errors(t):
+    d = _json(SRC["errors"])
+    src = _fresh("errors", d.get("at"), t)
+    out = []
+    for x in (d.get("report") or {}).get("rows") or []:
+        last = parse(x.get("last"))
+        if not last or hours(t, last) > SEEN_H:
+            continue
+        r = rule_errors(x, t)
+        if r is None:
+            continue
+        sev, state, what, note = r
+        why = str(x.get("why") or x.get("words") or "")
+        why = re.sub(r"\d{6,}", "#", why)                               # no long number, ever
+        out.append(dict(key="%s %s %s" % (x.get("method"), x.get("page"), x.get("status")), severity=sev, state=state, note=note,
+                        what="%s — %s" % (what, x.get("page")), project=project_of(str(x.get("page") or "")), count=int(x.get("count") or 1),
+                        first=str(x.get("first") or "")[:19], last=stamp(last),
+                        evidence=("%s %s answered %s x%d (%s to %s)%s" % (x.get("method"), x.get("page"), x.get("status"), int(x.get("count") or 0),
+                                                                          str(x.get("first", ""))[5:16], str(x.get("last", ""))[5:16],
+                                                                          ("; " + why[:150]) if why else ""))))
+    return out, src
+
+
+_DEVICE = re.compile(r"\b(PC|phone|phones|laptop|heartbeat|arriving|sending|mobile)\b", re.I)
+
+
+def check_freshness(t):
+    d = _json(SRC["freshness"])
+    src = _fresh("freshness", d.get("generated_iso"), t)
+    out = []
+    for l in d.get("legs") or []:
+        v = str(l.get("verdict") or "")
+        if v == "OK" or not v:
+            continue
+        g, n = str(l.get("group") or ""), str(l.get("name") or "")
+        sev = "S1" if g == "Backups" or _DEVICE.search(n) else "S2"
+        out.append(dict(key=n[:120], severity=sev, what="Not fresh — %s" % n, project="sanj" if g == "Marg lane" else ("nk" if g == "Lab" else "parent"),
+                        evidence="%s (%s): %s, last %s, allowed %s h" % (n, g, v, l.get("age_words") or l.get("last_iso") or "never", l.get("max_age_h")),
+                        last=src))
+    return out, src
+
+
+def check_services(t):
+    s = _json(SRC["services_status"])
+    src = _fresh("services_status", s.get("at"), t)
+    out = {}
+    try:
+        with open(SRC["services"], encoding="utf-8", errors="replace") as fh:
+            fh.seek(0, 2)
+            fh.seek(max(0, fh.tell() - 200000))
+            lines = fh.read().splitlines()
+    except FileNotFoundError:
+        lines = []                                                   # the automatic run writes its log only when something was wrong
+    for ln in lines:
+        p = [x.strip() for x in ln.split("|")]
+        if len(p) < 4 or p[1] != "auto":
+            continue
+        a = parse(p[0])
+        if not a or hours(t, a) > TREAT_H:
+            continue
+        m = re.match(r"restarted: (.*)", p[3])
+        for u in [x.strip() for x in (m.group(1) if m else "").split(",") if x.strip() and x.strip() != "-"]:
+            k = "restart " + u[:60]
+            o = out.setdefault(k, dict(key=k, severity="S2", state="treated", what="Restarted by itself — %s" % u, project="parent", count=0,
+                                       first=stamp(a), last=stamp(a), evidence=""))
+            o["count"] += 1
+            o["last"] = max(o["last"], stamp(a))
+            o["evidence"] = "the 5-minute self-repair restarted %s %d time(s) in 24 h, last %s (%s)" % (u, o["count"], o["last"][5:16], p[2])
+    for u in s.get("still_bad") or []:
+        k = "down " + str(u)[:60]
+        out[k] = dict(key=k, severity="S1", what="Not answering — %s" % u, project="parent", last=src,
+                      evidence="the self-repair could not bring %s back (status %s, %s)" % (u, s.get("verdict"), str(s.get("at"))[:17]))
+    return list(out.values()), src
+
+
+def check_watchman(t):
+    try:
+        mt = dt.datetime.fromtimestamp(os.path.getmtime(SRC["watchman"]))
+    except OSError:
+        raise Blind("%s is not there" % SRC["watchman"])
+    d = _json(SRC["watchman"])
+    src = _fresh("watchman", d.get("updated") or stamp(mt), t)
+    return [dict(key="down " + str(u)[:60], severity="S1", what="Down — %s" % u, project="parent", last=src,
+                 evidence="the watchman holds %s as DOWN (its state %s)" % (u, src[5:16])) for u in d.get("down_alerted") or []], src
+
+
+def check_certs(t):
+    d = _json(SRC["certs"])
+    src = _fresh("certs", d.get("last_run_iso"), t)
+    out = []
+    for s in d.get("failed") or []:
+        out.append(dict(key=str(s)[:80], severity="S2", what="Certificate not renewed — %s" % s, project="parent", last=src,
+                        evidence="cert doctor: %s still due after its night's steps" % s))
+    for s in d.get("due") or []:
+        if s not in (d.get("failed") or []):
+            out.append(dict(key=str(s)[:80], severity="S3", state="treated", what="Certificate due, renewing itself — %s" % s, project="parent",
+                            last=src, evidence="cert doctor: %s due; it renews itself from 22:00 IST" % s))
+    return out, src
+
+
+def check_attendance(t):
+    d = _json(SRC["attendance"])
+    src = _fresh("attendance", d.get("last_run_iso"), t)
+    f, o = parse(d.get("last_failure_iso")), parse(d.get("last_ok_iso"))
+    if f and (not o or f > o):
+        c = parse(d.get("last_contact_iso"))
+        return [dict(key="machine", severity="S1" if t.hour >= 14 else "S2", what="The attendance machine is silent", project="parent", last=src,
+                     need="Is the attendance machine switched on and on the Wi-Fi?",
+                     evidence="the silence watch reads no contact or no punch now (machine last heard %s)" % (stamp(c)[5:16] if c else "not known"))], src
+    return [], src
+
+
+def check_phone(con, t):
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='phone_check_run'").fetchone() is None:
+        raise Blind("phone_check_run is not in finance.db")
+    r = con.execute("SELECT day, result, step, decided_at, started_at FROM phone_check_run ORDER BY id DESC LIMIT 1").fetchone()
+    if r is None:
+        raise Blind("phone_check_run holds no run")
+    src = _fresh("phone", r[3] or r[4], t)
+    if r[1] == "fail":
+        return [dict(key="reception", severity="S1", what="The reception phone's daily check FAILED", project="parent", last=src,
+                     need="Look at the reception phone's WhatsApp: today's check message did not get through",
+                     evidence="phone check %s: FAILED at step '%s' (%s)" % (r[0], r[2] or "?", str(r[3] or "")[11:16]))], src
+    return [], src
+
+
+def check_pharmacy(con, t):
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='doctor_run'").fetchone() is None:
+        raise Blind("the data doctor's doctor_run is not in finance.db")
+    r = con.execute("SELECT id, at FROM doctor_run ORDER BY id DESC LIMIT 1").fetchone()
+    if r is None:
+        raise Blind("the data doctor has no run")
+    src = _fresh("pharmacy-data", r[1], t)
+    out = []
+    for code, n in con.execute("SELECT code, COUNT(*) FROM doctor_finding WHERE run_id=? AND sev='red' GROUP BY code ORDER BY code", (r[0],)):
+        out.append(dict(key=str(code)[:60], severity="S2", what="Pharmacy data — rule %s" % code, project="sanj", last=src, count=1,
+                        evidence="the data doctor's run of %s: %d line(s) red under %s" % (str(r[1])[:16].replace("T", " "), n, code)))
+    return out, src
+
+
+SAVES = ("POST", "PUT", "DELETE", "PATCH")
+
+
+def check_crawl(t):
+    """S1622: the nightly crawl's report -> findings (CLINIC_DOCTOR_PROTOCOL_v1 §2: a page that sends where the server does not take it)."""
+    d = _json(SRC["crawl"])
+    src = _fresh("crawl", d.get("at"), t)
+    out = []
+    for x in d.get("missing") or []:
+        m, a = str(x.get("method") or ""), str(x.get("addr") or "")
+        save = m in SAVES
+        out.append(dict(key="%s %s" % (m or "ANY", a[:160]), severity="S1" if save else "S2", project=project_of(a), last=src,
+                        what=("A save sends to an address that does not exist — %s" if save else "A page uses an address that does not exist — %s") % a,
+                        evidence="page code %s uses %s %s: the server answers 404 (the crawl of %s)" % (", ".join((x.get("where") or [])[:2]), m or "it",
+                                                                                                         a, src[5:16])))
+    for x in d.get("wrong") or []:
+        m, a = str(x.get("method") or ""), str(x.get("addr") or "")
+        save = m in SAVES
+        out.append(dict(key="%s %s" % (m, a[:160]), severity="S1" if save else "S2", project=project_of(a), last=src,
+                        what=("A save cannot reach the server: the address does not take %s — %s" if save else "A page asks in a way the address does not take (%s) — %s")
+                        % (m, a), evidence="page code %s sends %s to %s, which takes %s only (the crawl of %s)" % (
+                            ", ".join((x.get("where") or [])[:2]), m, a, "/".join(x.get("allow") or []) or "nothing", src[5:16])))
+    for w in d.get("lint") or []:
+        out.append(dict(key="reserved " + str(w)[:120], severity="S1", project=project_of("/scanapp" if str(w).startswith("assetapp") else "/x"), last=src,
+                        what="A form's address is made from a name Jinja reserves (the petrol-page fault) — %s" % w,
+                        evidence="%s builds an address from self / super / loop / caller: the page posts to '<TemplateReference ...>' (F-2428)" % w))
+    per = d.get("per_app") or {}
+    for app, n in sorted((d.get("not_judged") or {}).items()):
+        tot = int(per.get(app) or n)
+        if n >= 5 and n * 4 >= tot:
+            out.append(dict(key="not judged " + str(app)[:40], severity="S3", project=project_of("/" + str(app)), last=src,
+                            what="The crawl could not judge the /%s addresses" % app,
+                            evidence="%d of %d /%s addresses answered neither 200 nor 404 to OPTIONS (a gate, a redirect, no answer)" % (n, tot, app)))
+    if not d.get("token"):
+        out.append(dict(key="no token", severity="S3", project="parent", last=src, what="The crawl ran without the finance app's token",
+                        evidence="FINANCE_CRON_TOKEN was not read from clinic-finance's unit: the /finance addresses could not pass its gate"))
+    return out, src
+
+
+def check_jobs(con, t):
+    """S1624: the run marks (job_marks.py) -> findings, after the allow-list's items 2 and 4. Blind until the marks have begun."""
+    sys.path.insert(0, FIN)
+    import job_marks                                                 # noqa: PLC0415
+    try:
+        items = job_marks.doctor_items(con, t)
+    except RuntimeError as ex:
+        raise Blind(str(ex))
+    return items, stamp(t)
+
+
+# ---------------------------------------------------------------------------------------- S1627_DOCTOR_WIDE: four more limbs
+HEALTH_SYS = {"push": ("sanj", "S2"), "upi": ("parent", "S2"), "backup": ("parent", "S1"), "pipeline": ("parent", "S2"), "outbox": ("parent", "S2"),
+              "watcher": ("sanj", "S2"), "medical": ("sanj", "S2"), "link": ("sanj", "S2"), "tailscale": ("sanj", "S3"), "margbackup": ("sanj", "S1"),
+              "gasdrift": ("parent", "S3"), "reception": ("parent", "S2"), "stmtroad": ("parent", "S2"), "mounts": ("parent", "S1"), "labpc": ("nk", "S2")}
+HEALTH_OWNER = ("days", "drawer", "renewals", "upisplit", "corrlist", "margmonth", "flags", "nevfired")    # his work, not faults
+
+
+def _cron_token():
+    sys.path.insert(0, FIN)
+    import page_crawl                                                # noqa: PLC0415 -- S1622's own reader of the unit file
+    return page_crawl._token()
+
+
+LABPC_GRACE = (10, 30)       # S1650 (D1690, F-2460): the lab PC is switched off at night and on in the morning
+
+
+def labpc_morning(d, t):
+    """S1650: True when the lab PC's amber/red row only says it has not been switched on yet today -- its last heartbeat is from
+    before today and it is not yet 10:30 IST. D1690: silent until its first start of the day is normal, never a finding."""
+    r, heard = d.get("labpc"), parse(d.get("labpc_heard"))
+    if not isinstance(r, dict) or heard is None or t is None:
+        return False
+    return heard.date() < t.date() and (t.hour, t.minute) < LABPC_GRACE
+
+
+def health_items(d, src, t=None):
+    """The health page's rows (+ the lab PC's) -> findings. A system row amber/red is one finding; his own rows never are."""
+    out = []
+    rows = list((d.get("health") or {}).get("checks") or [])
+    if isinstance(d.get("labpc"), dict) and not labpc_morning(d, t):
+        rows.append(d["labpc"])
+    for r in rows:
+        k, st = str(r.get("key") or ""), str(r.get("state") or "")
+        if st not in ("warn", "bad") or k in HEALTH_OWNER:
+            continue
+        proj, base = HEALTH_SYS.get(k, ("parent", ""))
+        if not base:
+            sev, what = "S3", "A health-page row the doctor does not know is %s — %s" % ("red" if st == "bad" else "amber", r.get("label") or k)
+        else:
+            sev = base if (st == "bad" or base == "S3") else ("S2" if base in ("S1", "S2") else base)
+            if st == "warn" and sev == "S1":
+                sev = "S2"
+            what = "%s — %s" % ("Red on the health page" if st == "bad" else "Amber on the health page", r.get("label") or k)
+        det = re.sub(r"\d{6,}", "#", str(r.get("detail") or ""))[:220]
+        out.append(dict(key=k[:60], severity=sev, project=proj, last=src, what=what[:160],
+                        evidence="%s (%s): %s" % (r.get("label") or k, st, det)))
+    return out
+
+
+def check_health(t):
+    import urllib.request                                            # noqa: PLC0415
+    try:
+        tok = _cron_token()
+    except Exception as ex:                                          # noqa: BLE001
+        raise Blind("the box's cron token could not be read (%s)" % type(ex).__name__)
+    if not tok:
+        raise Blind("the box's cron token could not be read from clinic-finance's unit")
+    try:
+        req = urllib.request.Request(SRC["rows_url"], headers={"X-Finance-Cron": tok})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            d = json.loads(r.read().decode("utf-8"))
+    except Exception as ex:                                          # noqa: BLE001
+        raise Blind("the health page's rows could not be read (%s)" % type(ex).__name__)
+    if not d.get("ok") or not isinstance(d.get("health"), dict):
+        raise Blind("the health page's rows came back empty (%s)" % str(d.get("error") or "no health")[:80])
+    src = stamp(t)
+    return health_items(d, src, t), src
+
+
+LAB_OPEN, LAB_SHUT, LAB_SILENT_MIN = (8, 30), (20, 30), 60
+
+
+def check_phones(t):
+    """The lab mobile asks the server for its next message every minute or so (lab_msg.py writes 'seen' each time)."""
+    p = SRC["lab_db"]
+    if not os.path.exists(p):
+        raise Blind("%s is not there" % p)
+    try:
+        c = sqlite3.connect("file:%s?mode=ro" % p, uri=True, timeout=10)
+        try:
+            r = c.execute("SELECT v FROM lab_msg_kv WHERE k='seen'").fetchone()
+        finally:
+            c.close()
+    except sqlite3.Error as ex:
+        raise Blind("lab.db's lab_msg_kv could not be read (%s)" % type(ex).__name__)
+    src = stamp(t)
+    seen = parse(r[0]) if r else None
+    if seen is None or not (LAB_OPEN <= (t.hour, t.minute) < LAB_SHUT):
+        return [], src                                               # not set up yet, or the lab is shut: nothing to judge
+    start = t.replace(hour=LAB_OPEN[0], minute=LAB_OPEN[1], second=0)
+    m = int((t - max(seen, start)).total_seconds() // 60)
+    if m < LAB_SILENT_MIN:
+        return [], src
+    return [dict(key="lab mobile", severity="S2", project="nk", last=src, what="The lab mobile has gone quiet",
+                 need="", evidence="the lab mobile last asked the server %s (%d minutes in the lab's hours); patient messages wait until it asks"
+                 % (stamp(seen)[5:16], m))], src
+
+
+def check_sites(t):
+    d = _json(SRC["probe"]).get("sites") or {}
+    src = _fresh("sites", d.get("at"), t)
+    out = []
+    for r in d.get("rows") or []:
+        if r.get("ok"):
+            continue
+        n = int(r.get("bad_n") or 1)
+        sev = str(r.get("sev") or "S2")
+        if n < 2 and sev == "S1":
+            sev = "S2"
+        out.append(dict(key=str(r.get("name"))[:60], severity=sev, project=str(r.get("project") or "parent"), last=src,
+                        what="A site does not answer as itself — %s" % r.get("name"),
+                        evidence="%s: %s (%s hour%s running, %s ms)" % (r.get("url"), str(r.get("why") or "wrong")[:160], n, "" if n == 1 else "s",
+                                                                       r.get("ms"))))
+    return out, src
+
+
+def check_selftests(t):
+    d = _json(SRC["probe"]).get("selftests") or {}
+    src = _fresh("selftests", d.get("at"), t)
+    return [dict(key=str(r.get("name"))[:60], severity="S2", project="parent", last=src, what="A self-test of the code fails — %s" % r.get("name"),
+                 evidence="%s: exit %s after %ss; %s" % (r.get("what") or r.get("name"), r.get("rc"), r.get("secs"), str(r.get("line") or "")[:180]))
+            for r in d.get("rows") or [] if not r.get("ok")], src
+
+
+def check_mails(t):
+    """S1632: the Apps Script report mails (doctor_probe.py --mails, hourly): today's of each by its time."""
+    d = _json(SRC["probe"]).get("mails")
+    if not isinstance(d, dict):
+        raise Blind("the mails part of %s has not been written yet" % SRC["probe"])
+    src = _fresh("mails", d.get("at"), t)
+    if d.get("error"):
+        raise Blind("Gmail could not be read: %s" % str(d["error"])[:200])
+    return [dict(key="mail " + str(r.get("name"))[:50], severity="S2", project="parent", last=src,
+                 what="A report mail did not come — %s" % r.get("name"),
+                 evidence="%s (it usually comes before noon); the Apps Script that sends it may have stopped or need re-authorising"
+                          % (r.get("why") or "not come"))
+            for r in d.get("rows") or [] if not r.get("ok")], src
+
+
+# ---------------------------------------------------------------------------------------- S1636_NIGHTLY_PUSH: manojz's night
+NIGHT_FROM = E("DOCTOR_NIGHT_FROM") or "2026-12-26 09:00:00"     # a missed night is judged from here (the first push: 26-Dec 03:10)
+NIGHT_AT, NIGHT_DUE, AWAKE_H = 3, 9, 0.5                         # the night starts 03:00; judged from 09:00; the pull posts every 10 min
+NIGHT_CORE = ("REBUILD_REPORT", "MAINTENANCE_REPORT", "CANON_SUMS")
+NIGHT_WORDS = {"REBUILD_REPORT": "the manifest rebuild", "MAINTENANCE_REPORT": "the maintenance run (server code, the SSD mirror)",
+               "CANON_SUMS": "the canon gate", "UNREAD_LISTS": "the unread-lists count", "PC_STATE_BACKUP": "your PC's own state backup"}
+
+
+def check_nightly(con, t):
+    """S1636: manojz's nightly, as nightly_push.py sends it (pipeline_status, source 'manojz-nightly'); the pull's own posts
+    (source 'manojz') say whether the PC is on."""
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pipeline_status'").fetchone() is None:
+        raise Blind("pipeline_status is not in finance.db")
+    r = con.execute("SELECT received_at, payload_json FROM pipeline_status WHERE source='manojz-nightly' ORDER BY id DESC LIMIT 1").fetchone()
+    a = con.execute("SELECT received_at FROM pipeline_status WHERE source='manojz' ORDER BY id DESC LIMIT 1").fetchone()
+    pushed, alive = (parse(r[0]) if r else None), (parse(a[0]) if a else None)
+    due = t.replace(hour=NIGHT_AT, minute=0, second=0, microsecond=0)
+    if t.hour < NIGHT_DUE:
+        due -= dt.timedelta(days=1)
+    out, src = [], stamp(pushed) if pushed else stamp(t)
+    since = parse(NIGHT_FROM)
+    if (pushed is None or pushed < due) and since and t >= since:
+        last = ("the newest came %s" % stamp(pushed)[5:16]) if pushed else "none has come yet"
+        if alive and hours(t, alive) <= AWAKE_H:
+            out.append(dict(key="night", severity="S2", project="parent", last=stamp(t), what="Last night's nightly did not run on your PC",
+                            evidence="no nightly report has come since %s (%s), though your PC is on: its 10-minute pull posted at %s"
+                                     % (stamp(due)[5:16], last, stamp(alive)[5:16])))
+        else:
+            out.append(dict(key="night", severity="S3", project="parent", last=stamp(t), what="Your PC was asleep or off: last night's nightly waits for it",
+                            evidence="no nightly report since %s (%s); your PC's 10-minute pull last posted %s -- the nightly runs when it wakes, and a "
+                                     "catch-up run counts" % (stamp(due)[5:16], last, stamp(alive)[5:16] if alive else "never")))
+    if r:
+        try:
+            p = json.loads(r[1])
+        except ValueError:
+            raise Blind("the newest nightly push could not be read")
+        for name, x in sorted(((p.get("reports") or {}) if isinstance(p, dict) else {}).items()):
+            if not isinstance(x, dict):
+                continue
+            core, words = name in NIGHT_CORE, NIGHT_WORDS.get(name, name)
+            v = str(x.get("verdict") or "")
+            if x.get("missing"):
+                sev, what, ev = ("S2" if core else "S3"), "A nightly report was not written — %s" % words, "%s_LATEST.txt is not on your PC" % name
+            elif v.upper().startswith(("FAIL", "RED", "(NO VERDICT")):
+                sev, what, ev = "S2", "A nightly report is red — %s" % words, "%s %s: %s" % (name, x.get("when") or "", v)
+            elif x.get("age_h") is not None and float(x.get("age_h") or 0) > 24:
+                sev, what, ev = "S2", "A nightly report was not renewed last night — %s" % words, "%s last written %s (%s h before the push)" % (
+                    name, x.get("when") or "", x.get("age_h"))
+            else:
+                continue
+            out.append(dict(key="report " + name[:40], severity=sev, project="parent", last=src, what=what[:160],
+                            evidence=re.sub(r"\d{6,}", "#", "%s; sent %s by %s" % (ev, src[5:16], p.get("reporter") or "?"))[:280]))
+    return out, src
+
+
+# ---------------------------------------------------------------------------------------- S1637_DOCTOR_MESSAGES: the phone's queue
+MSG_STUCK_MIN, MSG_WAIT_MIN, MSG_MAX_TRIES, MSG_DAYS = 60, 120, 5, 30   # handed within 37 min, sent within 1 min (calibrated 25-Nov..24-Dec)
+MSG_HOURS = (8, 30), (21, 0)                                            # the reception phone's working hours for 'waiting'
+MSG_SKIP = ("test", "check", "amir_visit")                              # his own tests, the phone check, his visit report
+MSG_WORDS = {"neft": "payment notice", "cheque": "payment notice", "order": "order to a supplier", "summary": "month-summary reminder",
+             "summary_diff": "month-summary reminder", "stationery": "stationery order", "procroom": "procedure-room order",
+             "renewal": "renewal message", "xray_film": "X-ray film order", "gst": "GST message to the accountant"}
+MSG_PROJECT = {"stationery": "scan", "procroom": "scan", "renewal": "scan", "xray_film": "parent", "gst": "parent"}
+MSG_PAGE = "https://followup.dr-manoj.in/finance/porders"
+
+
+def check_messages(con, t):
+    """S1637: the reception phone's message queue (supplier_msg, Sanjeevni's table; read-only). Kinds and counts only -- never a
+    number, a name or a text."""
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='supplier_msg'").fetchone() is None:
+        raise Blind("supplier_msg is not in finance.db")
+    since = (t - dt.timedelta(days=MSG_DAYS)).strftime("%Y-%m-%d")
+    q = ",".join("?" * len(MSG_SKIP))
+    rows = con.execute("SELECT id, kind, status, queued_at, handed_at, attempts FROM supplier_msg WHERE to_number IS NOT NULL AND "
+                       "status IN ('queued','failed') AND kind NOT IN (%s) AND substr(queued_at,1,10)>=?" % q, MSG_SKIP + (since,)).fetchall()
+    src, groups = stamp(t), {}
+    start = t.replace(hour=MSG_HOURS[0][0], minute=MSG_HOURS[0][1], second=0, microsecond=0)
+    open_now = MSG_HOURS[0] <= (t.hour, t.minute) < MSG_HOURS[1]
+    for mid, kind, st, qd, hd, tries in rows:
+        kind, qa, ha = str(kind or ""), parse(qd), parse(hd)
+        if st == "failed" and int(tries or 0) >= MSG_MAX_TRIES:
+            g = "dead"
+        elif ha is not None and kind != "order" and hours(t, ha) * 60 >= MSG_STUCK_MIN:
+            g = "stuck"
+        elif ha is None and st == "queued" and qa is not None and open_now and (t - max(qa, start)).total_seconds() / 60 >= MSG_WAIT_MIN:
+            g = "waiting"
+        else:
+            continue
+        x = groups.setdefault((g, kind), dict(n=0, first=qa, ids=[]))
+        x["n"] += 1
+        x["ids"].append(int(mid))
+        if qa and (x["first"] is None or qa < x["first"]):
+            x["first"] = qa
+    out = []
+    for (g, kind), x in sorted(groups.items()):
+        words, n, first = MSG_WORDS.get(kind, kind or "message"), x["n"], stamp(x["first"])[5:16] if x["first"] else "?"
+        ids = ", ".join("#%d" % i for i in x["ids"][:6]) + (" ..." if n > 6 else "")
+        if g == "stuck":
+            what = "The reception phone took a message and never said it went — %s" % words
+            need, ev = ("On the Orders page, the phone's card: Send again, or Remove (it may already have gone) — %s" % MSG_PAGE,
+                        "%d %s taken by the phone over %d min ago and never reported sent (first queued %s; rows %s)" % (n, words, MSG_STUCK_MIN, first, ids))
+        elif g == "dead":
+            what, need = "A message failed five times and will not be tried again — %s" % words, ""
+            ev = "%d %s failed %d times; no list shows it (first queued %s; rows %s)" % (n, words, MSG_MAX_TRIES, first, ids)
+        else:
+            what, need = "Messages are waiting for the reception phone — %s" % words, ""
+            ev = "%d %s queued and not taken by the phone for over %d min in its hours (first queued %s; rows %s); is the phone on and its app running?" % (
+                n, words, MSG_WAIT_MIN, first, ids)
+        out.append(dict(key="%s %s" % (g, kind[:40]), severity="S2", project=MSG_PROJECT.get(kind, "sanj"), last=src, what=what[:160],
+                        need=need[:200], evidence=re.sub(r"\d{6,}", "#", ev)[:280]))
+    return out, src
+
+
+# ---------------------------------------------------------------------------------------- S1645_DOCTOR_SLIPS_ROAD: two more limbs
+ROAD_FROM = E("DOCTOR_ROAD_FROM") or "2026-12-27 00:00:00"     # S1638's first night: before it a bundle with no road line is not a fault
+SLIP_WORDS = {"opd": "OPD", "xp": "X-ray & Proc"}
+
+
+def check_slips(con, t):
+    """S1645 ('slips-book', after S1644's book key): every live parchi has its book; the book in use is open, one a series, its range
+    as the set-book form gave it, and not run out; no number twice inside a book. Counts and numbers of books only -- no patient."""
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='slip_book_log'").fetchone() is None:
+        raise Blind("slip_book_log is not in finance.db (S1644 not in)")
+    out, src = [], stamp(t)
+    page = "https://followup.dr-manoj.in/finance/slips/desk"
+    n0 = con.execute("SELECT COUNT(*) FROM slip WHERE book_id=0 AND state<>'void'").fetchone()[0]
+    if n0:
+        out.append(dict(key="no book", severity="S2", project="parent", last=src, what="Parchis saved without their book",
+                        evidence="%d live slip row(s) carry book_id 0 -- written by code that does not know the book key (S1644)" % n0))
+    dup = con.execute("SELECT COUNT(*) FROM (SELECT 1 FROM slip WHERE state<>'void' GROUP BY series, book_id, slip_no HAVING COUNT(*)>1)").fetchone()[0]
+    if dup:
+        out.append(dict(key="twice", severity="S1", project="parent", last=src, what="A parchi number is saved twice inside one book",
+                        evidence="%d number(s) live twice in the same book: the book key's index is missing" % dup))
+    for b in con.execute("SELECT series, first_no, last_no, book_id FROM slip_book ORDER BY series").fetchall():
+        s, word = b[0], SLIP_WORDS.get(b[0], b[0])
+        opens = con.execute("SELECT COUNT(*) FROM slip_book_log WHERE series=? AND ended_day=''", (s,)).fetchone()[0]
+        if b[3] is None:
+            out.append(dict(key="pointer " + s, severity="S2", project="parent", last=src, what="The %s book in use has no book row" % word,
+                            evidence="slip_book.book_id is empty for %s: the book key's backfill did not finish" % s))
+            continue
+        r = con.execute("SELECT first_no, last_no, ended_day FROM slip_book_log WHERE id=?", (b[3],)).fetchone()
+        if r is None or (int(r[0]), int(r[1])) != (int(b[1]), int(b[2])) or r[2]:
+            out.append(dict(key="pointer " + s, severity="S2", project="parent", last=src, what="The %s book in use and its book row disagree" % word,
+                            evidence="slip_book %d-%d vs book row %s" % (b[1], b[2], ("%s-%s ended %s" % (r[0], r[1], r[2] or "-")) if r else "missing")))
+        if opens != 1:
+            out.append(dict(key="open " + s, severity="S2", project="parent", last=src, what="%s has %d open books (one expected)" % (word, opens),
+                            evidence="slip_book_log: %d row(s) of %s with no ended_day" % (opens, s)))
+        m = con.execute("SELECT MAX(slip_no) FROM slip WHERE series=? AND book_id=? AND state<>'void'", (s, b[3])).fetchone()[0]
+        if m is not None and int(m) >= int(b[2]):
+            out.append(dict(key="full " + s, severity="S3", project="parent", last=src, what="The %s book has run out" % word,
+                            need="Shavez sets the new book's three numbers on the parchi desk: " + page,
+                            evidence="the book %d-%d is written up to %d" % (b[1], b[2], m)))
+    return out, src
+
+
+def check_road(t):
+    """S1645 ('road'): the money road's sibling on Drive (S1638, AF-51). code_bundle.log after the night's bundle: shipped, or its
+    WARNING line -> S3. Words of the log only (no number of six digits or more)."""
+    try:
+        with open(SRC["bundle_log"], "rb") as fh:
+            fh.seek(0, 2)
+            fh.seek(max(0, fh.tell() - 65536))
+            lines = fh.read().decode("utf-8", "replace").splitlines()
+    except OSError as ex:
+        raise Blind("%s cannot be read: %s" % (SRC["bundle_log"], type(ex).__name__))
+    k = max([i for i, l in enumerate(lines) if "shipped -> code_nightly.tar.gz" in l] or [-1])
+    if k < 0:
+        raise Blind("no night's bundle in %s" % SRC["bundle_log"])
+    m = re.match(r"\[(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\]", lines[k])
+    at = m.group(1) if m else ""
+    after = lines[k + 1:]
+    ok_line = [l for l in after if "S1638 code_money_road.tar.gz" in l]
+    bad = [l for l in after if ("S1638 WARNING" in l) or ("code_money_road.tar.gz" in l and ("WARNING" in l or "missing" in l))]
+    if bad:
+        return [dict(key="money road", severity="S3", project="parent", last=at or stamp(t),
+                     what="The money road's files were not copied to Drive last night",
+                     evidence=re.sub(r"\d{6,}", "#", bad[-1].strip())[:240])], at or stamp(t)
+    if not ok_line and at >= ROAD_FROM:
+        return [dict(key="money road", severity="S3", project="parent", last=at,
+                     what="The money road's files were not copied to Drive last night",
+                     evidence="code_bundle.log: the bundle shipped %s and no S1638 line followed it (an older code_bundle.py?)" % at)], at
+    return [], at or stamp(t)
+
+
+# ---------------------------------------------------------------------------------------- S1647_DOCTOR_LAB_URINE: NK's urine-later (S1643)
+URINE_WINDOW = 7          # S1643's WINDOW: after it an open row should have become not_done
+URINE_CHECK_DAYS = 3
+
+
+def check_urine(t):
+    """S1647 ('lab-urine', NK's messages/nk_S783_to_parent_watch): NK's lab.db opened read-only. (1) an open row with a later urine
+    bill of its IPD in its window and no link -- by NK's own candidates(); (2) a linked row whose later bill is another IPD's or dated
+    before the booking; (3) money 'twice', and 'check' older than 3 days; (4) open past the window (the 5-minute tick not moving it).
+    Row ids, Lab Nos. and days only -- never an IPD, a name or a phone."""
+    p = SRC["lab_db"]
+    if not os.path.isfile(p):
+        raise Blind("%s is not there" % p)
+    c = sqlite3.connect("file:%s?mode=ro" % p, uri=True, timeout=10)
+    try:
+        c.execute("PRAGMA busy_timeout=4000")
+        if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='lab_urine_wait'").fetchone() is None:
+            raise Blind("lab_urine_wait is not in lab.db yet (S1643's first tick)")
+        today, src, out = stamp(t)[:10], stamp(t), []
+        def ago(day):
+            try:
+                return (dt.date.fromisoformat(today) - dt.date.fromisoformat(str(day)[:10])).days
+            except ValueError:
+                return 0
+        cols = ("id", "ipd", "lab0", "day0", "at0", "bk0", "state", "bk1", "lab1", "day1", "money", "link_at", "no_bk", "rec_ans", "rec_day")
+        R = [dict(zip(cols, r)) for r in c.execute("SELECT %s FROM lab_urine_wait" % ", ".join(cols))]
+        late = [r for r in R if r["state"] == "open" and ago(r["day0"]) > URINE_WINDOW]
+        if late:
+            out.append(dict(key="open past window", severity="S2", project="nk", last=src, what="Urine pending past %d days — the lab's urine tick may not be running" % URINE_WINDOW,
+                            evidence="%d open row(s) older than %d days (rows %s; oldest booked %s); S1643's 5-minute tick should have made them not_done"
+                                     % (len(late), URINE_WINDOW, ", ".join("#%d" % r["id"] for r in late[:6]), min(r["day0"] for r in late))))
+        tw = [r for r in R if r["state"] == "linked" and r["money"] == "twice" and ago(r["day1"] or r["day0"]) <= 14]
+        if tw:
+            out.append(dict(key="twice", severity="S2", project="nk", last=src, what="Urine charged twice on a later bill",
+                            evidence="%d linked row(s) with money 'twice' in 14 days (Lab No. %s); the lab corrects it in Labmate"
+                                     % (len(tw), ", ".join("%s→%s" % (r["lab0"], r["lab1"]) for r in tw[:6]))))
+        ck = [r for r in R if r["state"] == "linked" and r["money"] == "check" and ago(r["link_at"] or r["day1"] or r["day0"]) > URINE_CHECK_DAYS]
+        if ck:
+            out.append(dict(key="check", severity="S3", project="nk", last=src, what="A urine charge waits to be checked over %d days" % URINE_CHECK_DAYS,
+                            evidence="%d linked row(s) with money 'check' older than %d days (Lab No. %s)" % (len(ck), URINE_CHECK_DAYS,
+                                                                                                    ", ".join("%s→%s" % (r["lab0"], r["lab1"]) for r in ck[:6]))))
+        try:
+            sys.path.insert(0, FIN)
+            import lab_urine_later as U                      # noqa: PLC0415 -- NK's own reader, called read-only
+        except Exception as ex:                              # noqa: BLE001
+            out.append(dict(key="reader", severity="S3", project="nk", last=src, what="The doctor cannot use NK's urine reader",
+                            evidence="lab_urine_later could not be imported: %s" % type(ex).__name__))
+            return out, src
+        linked = [r for r in R if r["state"] == "linked" and ago(r["day0"]) <= 30]
+        opened = [r for r in R if r["state"] == "open" and 1 <= ago(r["day0"]) <= URINE_WINDOW]
+        lo = min([r["day0"] for r in linked + opened] or [today])
+        B = U.bills(c, lo)
+        bad = [r for r in linked if r["bk1"] in B and (B[r["bk1"]]["ipd"] != r["ipd"] or str(B[r["bk1"]]["day"]) < str(r["day0"]))]
+        if bad:
+            out.append(dict(key="wrong link", severity="S2", project="nk", last=src, what="A later urine Lab No. is linked to the wrong booking",
+                            evidence="%d linked row(s) whose later bill is another patient's or dated before the booking (rows %s)"
+                                     % (len(bad), ", ".join("#%d" % r["id"] for r in bad[:6]))))
+        nm = U.names(c)
+        used = set(r["bk1"] for r in R if r["bk1"] and r["state"] == "linked")
+        un = [r for r in opened if U.candidates(r, B, used, nm)]
+        if un:
+            out.append(dict(key="unlinked", severity="S2", project="nk", last=src, what="A later urine Lab No. is left unlinked",
+                            evidence="%d open row(s) with a later indoor urine bill in their %d days and no link (rows %s; Lab No. %s)"
+                                     % (len(un), URINE_WINDOW, ", ".join("#%d" % r["id"] for r in un[:6]), ", ".join(str(r["lab0"]) for r in un[:6]))))
+        return out, src
+    finally:
+        c.close()
+
+# ---------------------------------------------------------------------------------------- S1650_DOCTOR_LAB_LOCK: D9 (F-2432) + NK S771's watch
+LOCK_LONG_S = 15            # a Labmate copy read under lab.db's write lock longer than this keeps staff taps waiting (they wait 20 s)
+WAL_BIG_MB = 64             # D9 §2: a -wal this large by day means the checkpoint is starved (fix 6 decides on this)
+CENTRE_DAYS = 2             # NK S771: a centre slip 'on its way' (state here) older than this never arrived, or arrived and was not tapped
+
+
+def _busy_today(t):
+    """'BUSY lab.db' lines (S1620's answers) in finance's journal since today's midnight IST -- a count only, never a line's text."""
+    import subprocess                                                # noqa: PLC0415
+    since = t.replace(hour=0, minute=0, second=0) - dt.timedelta(hours=5, minutes=30)          # journalctl reads UTC
+    try:
+        p = subprocess.run(["journalctl", "-u", SRC["fin_unit"], "--since", since.strftime("%Y-%m-%d %H:%M:%S"), "--utc", "-o", "cat",
+                            "--no-pager"], capture_output=True, text=True, timeout=40)
+    except Exception:                                                # noqa: BLE001
+        return None
+    if p.returncode != 0:
+        return None
+    return sum(1 for ln in p.stdout.splitlines() if "BUSY lab.db" in ln)
+
+
+def check_lab_lock(t):
+    """S1650 ('lab-lock', D9 step 0 every 15 minutes): NK's lab.db opened read-only. lab_reader.py parses each full Labmate copy inside
+    BEGIN IMMEDIATE, so copies.seconds is how long lab.db's write lock was held. Today's full reads over 15 s -> S2; S1620's 'busy'
+    answers in finance's journal today -> S3; a -wal file over 64 MB -> S3. Counts, seconds and times only."""
+    p = SRC["lab_db"]
+    if not os.path.isfile(p):
+        raise Blind("%s is not there" % p)
+    today, src, out = stamp(t)[:10], stamp(t), []
+    try:
+        c = sqlite3.connect("file:%s?mode=ro" % p, uri=True, timeout=10)
+        try:
+            c.execute("PRAGMA busy_timeout=4000")
+            R = c.execute("SELECT kind, status, read_at, seconds FROM copies WHERE read_at >= ? AND status IN ('read','delta')",
+                          (today,)).fetchall()
+        finally:
+            c.close()
+    except sqlite3.Error as ex:
+        raise Blind("lab.db's copies could not be read (%s)" % type(ex).__name__)
+    full = [r for r in R if r[1] == "read" and r[3] is not None]
+    delta = [r for r in R if r[1] == "delta" and r[3] is not None]
+    long_ = sorted([r for r in full + delta if float(r[3]) > LOCK_LONG_S], key=lambda r: -float(r[3]))
+    try:
+        wal = os.path.getsize(p + "-wal") / 1048576.0
+    except OSError:
+        wal = 0.0
+    def avg(rs):
+        return (sum(float(r[3]) for r in rs) / len(rs)) if rs else 0.0
+    base = ("today %d full copies read (avg %.1f s, longest %.1f s), %d deltas (avg %.1f s); lab.db-wal %.1f MB"
+            % (len(full), avg(full), max([float(r[3]) for r in full] or [0]), len(delta), avg(delta), wal))
+    if long_:
+        out.append(dict(key="long lock", severity="S2", project="nk", last=src,
+                        what="lab.db is held by the Labmate copy read longer than staff pages wait",
+                        evidence=("%d read(s) today held lab.db's write lock over %d s (longest %.1f s at %s); staff taps wait 20 s, the "
+                                  "mobile 4 s. %s. The fix is D9 kit 1 (parse first, lock second)"
+                                  % (len(long_), LOCK_LONG_S, float(long_[0][3]), str(long_[0][2])[11:16], base))[:280]))
+    n = _busy_today(t)
+    if n:
+        out.append(dict(key="busy answers", severity="S3", project="nk", last=src, what="Lab pages answered 'busy, press again' today",
+                        evidence="%d 'BUSY lab.db' answer(s) in %s's journal since midnight (S1620's words to staff instead of a crash). %s"
+                                 % (n, SRC["fin_unit"], base)))
+    if wal > WAL_BIG_MB:
+        out.append(dict(key="wal large", severity="S3", project="nk", last=src, what="lab.db's write-ahead log is large",
+                        evidence="lab.db-wal is %.0f MB (over %d MB): the checkpoint is starved by the day's readers (D9 fix 6)" % (wal, WAL_BIG_MB)))
+    return out, src
+
+
+def check_lab_centre(t):
+    """S1650 ('lab-centre', NK S771's watch, S1619): a centre's slip entered on reception's form before NK has it waits as a
+    lab_collect 'centre' row in state 'here' with no Lab No.; one older than 2 days never arrived, or arrived and was not tapped.
+    Row ids and days only."""
+    p = SRC["lab_db"]
+    if not os.path.isfile(p):
+        raise Blind("%s is not there" % p)
+    src = stamp(t)
+    edge = (t.date() - dt.timedelta(days=CENTRE_DAYS)).isoformat()
+    try:
+        c = sqlite3.connect("file:%s?mode=ro" % p, uri=True, timeout=10)
+        try:
+            c.execute("PRAGMA busy_timeout=4000")
+            if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='lab_collect'").fetchone() is None:
+                raise Blind("lab_collect is not in lab.db")
+            R = c.execute("SELECT id, day FROM lab_collect WHERE kind='centre' AND state='here' AND cancelled_at IS NULL AND day < ?"
+                          " ORDER BY day", (edge,)).fetchall()
+        finally:
+            c.close()
+    except sqlite3.Error as ex:
+        raise Blind("lab.db's lab_collect could not be read (%s)" % type(ex).__name__)
+    if not R:
+        return [], src
+    return [dict(key="centre waiting", severity="S2", project="nk", last=src, what="A centre's sample is 'on its way' for over %d days" % CENTRE_DAYS,
+                 evidence="%d centre row(s) still 'on its way' with no Lab No. (rows %s; oldest %s): never reached NK, or reached and not "
+                          "tapped 'aa gaye -> Lab No.' at reception" % (len(R), ", ".join("#%d" % r[0] for r in R[:6]), R[0][1]))], src
+
+
+# ---------------------------------------------------------------------------------------- S1652_ONCE_ONLY_SAVE: D7b item 6
+ONCE_REPLAYS_MANY = 20      # retries / second sends caught in a day above this: something upstream is busy too often (F-2432)
+
+
+def check_once(t):
+    """S1652 ('once'): once_save.db read only. A covered save whose first run took its key and never finished, older than 5 minutes ->
+    S2 (a person may be missing an entry: the login and the page are named, never the details); more than 20 second sends caught today
+    -> S3. Before the first keyed save there is nothing to read: no finding."""
+    try:
+        sys.path.insert(0, FIN)
+        import once_save as O                                        # noqa: PLC0415
+    except Exception as ex:                                          # noqa: BLE001
+        raise Blind("once_save could not be imported (%s)" % type(ex).__name__)
+    src = stamp(t)
+    try:
+        d = O.stats(E("DOCTOR_ONCE_DB") or O.DB, src)
+    except sqlite3.Error as ex:
+        raise Blind("save_once.db could not be read (%s)" % type(ex).__name__)
+    if d is None:
+        return [], src
+    out = []
+    if d["half"]:
+        h = d["half"]
+        out.append(dict(key="half-way", severity="S2", project="parent", last=src, what="A staff save stopped half-way",
+                        evidence="%d save(s) took their key and never finished today (%s); the page told the person to check -- look for "
+                                 "the entry" % (len(h), "; ".join("%s %s at %s" % (x["login"] or "?", x["path"], x["at"][11:16]) for x in h[:4]))))
+    if d["replays"] > ONCE_REPLAYS_MANY:
+        out.append(dict(key="many replays", severity="S3", project="parent", last=src, what="Many saves were sent twice today",
+                        evidence="%d second sends caught today over %d keyed saves (each written once); a busy server or a weak network"
+                                 % (d["replays"], d["keys"])))
+    return out, src
+
+
+CHECKS = (("errors", check_errors), ("freshness", check_freshness), ("services", check_services), ("watchman", check_watchman),
+          ("certs", check_certs), ("attendance", check_attendance), ("phone", check_phone), ("pharmacy-data", check_pharmacy),
+          ("crawl", check_crawl), ("jobs", check_jobs), ("health", check_health), ("phones", check_phones), ("sites", check_sites),
+          ("selftests", check_selftests), ("mails", check_mails), ("nightly", check_nightly), ("messages", check_messages),
+          ("slips-book", check_slips), ("road", check_road), ("lab-urine", check_urine), ("lab-lock", check_lab_lock),
+          ("lab-centre", check_lab_centre), ("once", check_once))
+WITH_CON = ("phone", "pharmacy-data", "jobs", "nightly", "messages", "slips-book")
+
+
+def run_all(con, t=None, only=None):
+    t = t or now()
+    ensure(con)
+    said, blind = [], []
+    for name, fn in CHECKS:
+        if only and name not in only:
+            continue
+        try:
+            items, src = fn(con, t) if name in WITH_CON else fn(t)
+            o, k, c = reconcile(con, name, items, t)
+            mark_check(con, name, True, "%d seen: %d new, %d again, %d closed" % (len(items), o, k, c), src)
+            said.append("%s %d/%d/%d" % (name, o, k, c))
+        except Blind as b:
+            mark_check(con, name, False, str(b))
+            blind.append(dict(key=name, severity="S2", what="The doctor cannot read its %s check" % name, project="parent", last=stamp(t),
+                              evidence=str(b)[:280]))
+            said.append("%s BLIND" % name)
+        except Exception as ex:                                      # noqa: BLE001 -- one broken reader never stops the others
+            con.rollback()
+            mark_check(con, name, False, "the reader failed: %s" % type(ex).__name__)
+            blind.append(dict(key=name, severity="S2", what="The doctor's %s check failed" % name, project="parent", last=stamp(t),
+                              evidence="the reader failed: %s: %s" % (type(ex).__name__, re.sub(r"\d{6,}", "#", str(ex))[:200])))
+            said.append("%s FAILED" % name)
+        con.commit()
+    if not only:
+        reconcile(con, "doctor", blind, t)
+        mark_check(con, "doctor", True, "%d source(s) not readable" % len(blind), stamp(t))
+        con.commit()
+    return "; ".join(said)
+
+
+# ============================================================================================ the ladder's phone rung (S1623, protocol §4)
+def quiet(t):
+    a, b = QUIET
+    hm = (t.hour, t.minute)
+    return hm >= a or hm < b
+
+
+def _push(title, body):
+    """His own devices (the portal's Web Push, as the Clean-up plan's morning line). -> sent count."""
+    sys.path.insert(0, PORTAL_DIR)
+    import ring_common as rc                                         # noqa: PLC0415
+    s, _f = rc.push_user("manoj", {"title": title, "body": body, "url": "/finance/console#s-doctor", "tag": "s1623-doctor", "ttl": 21600})
+    return s
+
+
+def _ntfy(title, body):
+    """His private ntfy topic (as the error watch and the tax reminders). -> True when it took the message."""
+    import urllib.request                                            # noqa: PLC0415
+    sys.path.insert(0, FIN)
+    import reports_watch                                             # noqa: PLC0415
+    url = reports_watch._conf_url()
+    if not url:
+        return False
+    urllib.request.urlopen(urllib.request.Request(url, data=body.encode("utf-8"), method="POST", headers={
+        "Title": title.encode("ascii", "replace").decode("ascii"), "Priority": "high", "Tags": "rotating_light"}), timeout=20).read()
+    return True
+
+
+def ring(con, t=None, pusher=None, ntfy=None):
+    """Every open S1 not yet told (new, re-opened, or promoted to S1) -> ONE message to his phone, all of them in it; never in the quiet
+    hours (it waits for 06:30); a message no device or topic took leaves nothing marked, so the next run tries again. -> words."""
+    t = t or now()
+    ensure(con)
+    if os.path.exists(RING_OFF):
+        return "ring off"
+    todo = rows(con, "state='open' AND severity='S1' AND rung_at=''")
+    if not todo:
+        return "nothing to ring"
+    if quiet(t):
+        return "%d S1 waiting for 06:30" % len(todo)
+    todo.sort(key=lambda r: r["last_seen"], reverse=True)
+    lines = ["%s (%s)" % (r["what"], dict(PROJECTS).get(r["project"], r["project"])) for r in todo[:4]]
+    if len(todo) > 4:
+        lines.append("and %d more" % (len(todo) - 4))
+    title = "Clinic doctor: %d urgent" % len(todo)
+    body = re.sub(r"\d{6,}", "#", "\n".join(lines) + "\nClaude fixes these at the next session. " + CARD_URL)[:900]
+    how = ""
+    try:
+        if (pusher or _push)(title, body):
+            how = "phone"
+    except Exception as ex:                                          # noqa: BLE001 -- ntfy next
+        how = ""
+        print("S1623 push not sent: %s" % type(ex).__name__, file=sys.stderr)
+    if not how:
+        try:
+            if (ntfy or _ntfy)(title, body):
+                how = "ntfy"
+        except Exception as ex:                                      # noqa: BLE001
+            print("S1623 ntfy not sent: %s" % type(ex).__name__, file=sys.stderr)
+    if not how:
+        return "%d S1 NOT told (no device and no topic took it); tried again next run" % len(todo)
+    at = stamp(t)
+    for r in todo:
+        con.execute("UPDATE clinic_finding SET rung_at=? WHERE id=?", (at, r["id"]))
+        log(con, "doctor", r["id"], "rang", how)
+    con.commit()
+    return "rang %d S1 by %s" % (len(todo), how)
+
+
+# ============================================================================================ reading (the card, the line)
+def rows(con, where="1=1", args=()):
+    return [dict(zip(COLS, r)) for r in con.execute("SELECT %s FROM clinic_finding WHERE %s" % (", ".join('"check"' if c == "check" else c for c in COLS), where), args)]
+
+
+def card(con, t=None, project=None):
+    t = t or now()
+    ensure(con)
+    pw, pa = ("1=1", ()) if not project else ("project=?", (project,))
+    live = rows(con, "state IN ('open','treated','accepted') AND " + pw, pa)
+    o = [r for r in live if r["state"] == "open"]
+    o.sort(key=lambda r: r["last_seen"], reverse=True)                # newest first, then by severity (a stable sort keeps the order)
+    o.sort(key=lambda r: SEV.index(r["severity"]) if r["severity"] in SEV else 9)
+    need = [r for r in o if r["need"]]
+    since = stamp(t - dt.timedelta(days=7))
+    fixed = rows(con, "state='fixed' AND closed_at>=? AND " + pw, (since,) + pa)
+    fixed.sort(key=lambda r: r["closed_at"], reverse=True)
+    checks = [dict(zip(("check", "last_run", "ok", "note", "source_at"), r)) for r in con.execute(
+        "SELECT \"check\", last_run, ok, note, source_at FROM clinic_check ORDER BY \"check\"")]
+    n = {s: sum(1 for r in o if r["severity"] == s) for s in SEV}
+    return dict(ok=True, kit=KIT, at=stamp(t), counts=n, open_n=len(o), needs=need, open=[r for r in o if not r["need"]],
+                treated=sorted((r for r in live if r["state"] == "treated"), key=lambda r: r["last_seen"], reverse=True),
+                accepted=sorted((r for r in live if r["state"] == "accepted"), key=lambda r: r["last_seen"], reverse=True),
+                fixed=fixed[:40], checks=checks, projects=[dict(key=k, name=v) for k, v in PROJECTS], line=line(con, t, project))
+
+
+def line(con, t=None, project=None):
+    """The morning line: one sentence, plain English."""
+    pw, pa = ("1=1", ()) if not project else ("project=?", (project,))
+    o = rows(con, "state='open' AND " + pw, pa)
+    tr = con.execute("SELECT COUNT(*) FROM clinic_finding WHERE state='treated' AND " + pw, pa).fetchone()[0]
+    nd = [r for r in o if r["need"]]
+    n = {s: sum(1 for r in o if r["severity"] == s) for s in SEV}
+    if not o:
+        s = "Doctor: nothing open"
+    else:
+        s = "Doctor: %d open (S1 %d · S2 %d · S3 %d)" % (len(o), n["S1"], n["S2"], n["S3"])
+        top = sorted(o, key=lambda r: (SEV.index(r["severity"]) if r["severity"] in SEV else 9, r["last_seen"]))[0]
+        if top["severity"] != "S3":
+            s += "; first: %s" % top["what"]
+    if tr:
+        s += "; %d treated by itself" % tr
+    s += "; needs you: %s." % ("; ".join(r["need"] for r in nd[:2]) if nd else "nothing")
+    return s[:300]
+
+
+# ============================================================================================ his buttons
+def change(con, b, by):
+    ensure(con)
+    act = str(b.get("act") or "")
+    try:
+        fid = int(b.get("id"))
+    except (TypeError, ValueError):
+        raise ValueError("no such finding")
+    r = con.execute("SELECT state, note FROM clinic_finding WHERE id=?", (fid,)).fetchone()
+    if r is None:
+        raise ValueError("no such finding")
+    at = stamp()
+    if act == "accept":
+        why = " ".join(str(b.get("text") or "").split())[:300]
+        if len(why) < 3:
+            raise ValueError("say in a few words why it stays")
+        if r[0] not in ("open", "treated", "accepted"):
+            raise ValueError("this finding is closed")
+        con.execute("UPDATE clinic_finding SET state='accepted', note=?, updated_at=? WHERE id=?", ("%s (%s, %s)" % (why, by, at[:16]), at, fid))
+        say = "It stays. The doctor will not raise it again."
+    elif act == "reopen":
+        if r[0] != "accepted":
+            raise ValueError("only a finding that stays can be watched again")
+        con.execute("UPDATE clinic_finding SET state='open', note='', updated_at=? WHERE id=?", (at, fid))
+        say = "Watched again."
+    else:
+        raise ValueError("no such button")
+    log(con, by, fid, act, str(b.get("text") or "")[:200])
+    con.commit()
+    return say
+
+
+# ============================================================================================ the doors
+def init(app, db_getter, require_fn, unit="packs"):
+    from flask import Blueprint, Response, jsonify, request            # noqa: PLC0415
+    bp = Blueprint("doctor_card", __name__)
+
+    def out(d, code=200):
+        r = jsonify(d)
+        r.headers["Cache-Control"] = "no-store"
+        return r, code
+
+    def pj():
+        p = request.args.get("project") or ""
+        return p if p in dict(PROJECTS) else None
+
+    @bp.route("/finance/console/api/doctor")
+    def doctor_get():
+        _u, err = require_fn("checker", unit=unit)
+        if err:
+            return err
+        con = db_getter()
+        try:
+            return out(card(con, project=pj()))
+        except sqlite3.Error as e:
+            print("S1621 doctor card not read: %r" % (e,), file=sys.stderr)
+            return out(dict(ok=False, error="not read, try again in a minute"), 503)
+
+    @bp.route("/finance/console/api/doctor", methods=["POST"])
+    def doctor_post():
+        u, err = require_fn("checker", unit=unit)
+        if err:
+            return err
+        b = request.get_json(silent=True)
+        if not isinstance(b, dict):
+            return out(dict(ok=False, error="nothing was sent"), 400)
+        con = db_getter()
+        try:
+            say = change(con, b, str((u or {}).get("user") or "manoj"))
+        except ValueError as e:
+            con.rollback()
+            return out(dict(ok=False, error=str(e)), 400)
+        except sqlite3.Error as e:
+            con.rollback()
+            print("S1621 doctor change not saved: %r" % (e,), file=sys.stderr)
+            return out(dict(ok=False, error="not saved, try again in a minute"), 503)
+        return out(dict(card(con), note=say, id=b.get("id")))
+
+    @bp.route("/finance/console/api/doctor/rows")
+    def doctor_rows():
+        """S1627: the health page's rows and the lab PC's row, for the doctor's 15-minute run on this box. Only the box's own cron
+        token opens it (no login does): the rows name systems, never a patient."""
+        import hmac                                                  # noqa: PLC0415
+        fa = sys.modules.get("finance_app")
+        tok = str(getattr(fa, "CRON_TOKEN", "") or os.environ.get("FINANCE_CRON_TOKEN", ""))
+        given = str(request.headers.get("X-Finance-Cron") or "")
+        if not tok or not given or not hmac.compare_digest(given, tok):
+            return out(dict(ok=False, error="not permitted"), 403)
+        d = dict(ok=True, kit="S1627_DOCTOR_WIDE", at=stamp())
+        try:
+            d["health"] = fa._health_state(db_getter()) if fa is not None and hasattr(fa, "_health_state") else None
+        except Exception as e:                                       # noqa: BLE001 -- said, not raised
+            d["health"], d["health_error"] = None, type(e).__name__
+        try:
+            pk = sys.modules.get("pc_kits")
+            d["labpc"] = pk._lab_row() if pk is not None and hasattr(pk, "_lab_row") else None
+            try:                                                     # S1650: the heartbeat's own time, for the morning rule (D1690)
+                with open(getattr(pk, "LAB_BEAT", "/root/labdata/lab_heartbeat.json"), encoding="utf-8") as fh:
+                    d["labpc_heard"] = str((json.load(fh) or {}).get("received_ist") or "")[:19]
+            except Exception:                                        # noqa: BLE001 -- no time: the row is judged as before
+                d["labpc_heard"] = ""
+        except Exception as e:                                       # noqa: BLE001
+            d["labpc"], d["labpc_error"] = None, type(e).__name__
+        return out(d)
+
+    @bp.route("/finance/console/doctor.js")
+    def doctor_js():
+        _u, err = require_fn("checker", unit=unit)
+        if err:
+            return err
+        r = Response(JS, mimetype="application/javascript")
+        r.headers["Cache-Control"] = "no-cache"
+        return r
+
+    app.register_blueprint(bp)
+    print("doctor_core mounted S1621", file=sys.stderr)
+    try:                                                             # S1652: the once-only key on the parent's money saves
+        sys.path.insert(0, FIN)
+        import once_save                                             # noqa: PLC0415
+
+        def _who():
+            fa = sys.modules.get("finance_app")
+            try:
+                return str((fa.current_user() or {}).get("user") or "").strip().lower() if fa is not None else ""
+            except Exception:                                        # noqa: BLE001
+                return ""
+        once_save.init(app, _who)
+    except Exception as ex:                                          # noqa: BLE001 -- the saves then work exactly as before
+        print("doctor_core: once_save NOT mounted: %r" % (ex,), file=sys.stderr)
+
+
+JS = r"""/* S1621_DOCTOR_CARD -- the Doctor card on the Command console, beside the Clean-up plan (the same machinery as plan.js). Drawn once and
+kept: the console hands it a place at every drawing (doctorPut). English; no patient data reaches it. */
+(function(){
+var D=null,node=null,host=null,opened={},openRow=0,folds={},draft={},said={};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],PN={parent:'Clinic',sanj:'Sanjeevni',nk:'NK Pathology',scan:'Scan App'};
+var CN={errors:'Pages refused or failed',freshness:'Feeds and backups on time',services:'The server\u2019s parts',watchman:'The watchman',certs:'Certificates',attendance:'Attendance machine',phone:'Reception phone check','pharmacy-data':'Pharmacy data',crawl:'Pages and their addresses',jobs:'Scheduled jobs',health:'The health page',phones:'The lab mobile',sites:'The sites answer',selftests:'The code\u2019s self-tests',mails:'The daily report mails',nightly:'Your PC\u2019s nightly',messages:'The reception phone\u2019s messages','slips-book':'The parchi books',road:'The money road\u2019s copy','lab-urine':'NK urine done later','lab-lock':'NK lab.db held long','lab-centre':'NK centre samples on the way',once:'Saves sent twice',doctor:'The doctor itself'};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function dh(s){var m=/^\d{4}-(\d\d)-(\d\d)[ T](\d\d:\d\d)?/.exec(String(s||''));return m?(Number(m[2])+'-'+MON[Number(m[1])-1]+(m[3]?' '+m[3]:'')):'';}
+var css=el('style',null,
+'.dc .in{background:var(--paper,#fff);border-top:1px solid var(--line)}.dc .gh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 12px 6px;font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}'+
+'.dc .ln{padding:10px 12px;font-size:.92rem;border-top:1px solid var(--line)}.dc .rw{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:46px;padding:8px 12px;border:0;border-top:1px solid var(--line);background:var(--paper,#fff);color:var(--fg);font:inherit;text-align:left;cursor:pointer}'+
+'.dc .rw.nd{background:var(--warn-soft)}.dc .sv{font-size:.75rem;font-weight:700;border-radius:6px;padding:2px 6px;text-align:center;background:var(--chip);color:var(--muted)}.dc .sv.S1{background:var(--bad-soft);color:var(--bad)}.dc .sv.S2{background:var(--warn-soft);color:var(--warn)}'+
+'.dc .wh{display:block;font-size:.92rem;line-height:1.35;overflow-wrap:anywhere}.dc .ny{display:block;font-size:.84rem;font-weight:600;color:var(--warn)}.dc .sm{display:block;font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}.dc .rt{color:var(--muted)}'+
+'.dc .op{padding:4px 12px 12px;display:flex;flex-direction:column;gap:8px;background:var(--paper,#fff)}.dc .op .ev{font-size:.84rem;color:var(--fg);overflow-wrap:anywhere}.dc .op .r{display:flex;gap:8px;flex-wrap:wrap}'+
+'.dc .op button{font:inherit;font-size:.86rem;font-weight:600;min-height:42px;padding:0 16px;border-radius:8px;border:1px solid var(--accent);background:var(--paper,#fff);color:var(--accent);cursor:pointer}.dc .op button.s{background:var(--accent);color:#fff}.dc .op button:disabled{opacity:.55}'+
+'.dc .op input{flex:1 1 180px;min-width:0;font:inherit;font-size:1rem;min-height:42px;border:1px solid var(--line);border-radius:8px;padding:0 12px}.dc .op .sd{font-size:.82rem;font-weight:600;color:var(--warn)}'+
+'.dc details.fd{border-top:1px solid var(--line)}.dc details.fd>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:0 12px;font-size:.88rem;font-weight:600}.dc details.fd>summary::-webkit-details-marker{display:none}.dc details.fd>summary span+span{color:var(--muted);white-space:nowrap}'+
+'.dc .dn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:7px 12px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}.dc .no{padding:8px 12px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}.dc .cnt.b{color:var(--bad);background:var(--bad-soft)}'+
+'@media (min-width:600px){.dc .op{padding-left:66px}}');
+document.head.appendChild(css);
+function post(b,box){if(box)box.querySelectorAll('button').forEach(function(x){x.disabled=true;});
+ return fetch('/finance/console/api/doctor',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {ok:false,error:'the server answered '+r.status};});}).catch(function(){return {ok:false,error:'the server did not answer'};})
+ .then(function(d){said={};if(d&&d.ok){D=d;said[b.id]=d.note||'Saved.';delete draft[b.id];}else said[b.id]='Not saved: '+((d&&d.error)||'try again');draw();});}
+function row(f){var w=el('div'),b=el('button','rw'+(f.need?' nd':'')),m=el('span'),o=openRow===f.id;b.type='button';b.setAttribute('aria-expanded',o?'true':'false');
+ b.appendChild(el('span','sv '+f.severity,f.state==='open'?f.severity:(f.state==='treated'?'self':'stays')));
+ m.appendChild(el('span','wh',f.what||f.key));if(f.need)m.appendChild(el('span','ny','Needs you: '+f.need));
+ m.appendChild(el('span','sm',[PN[f.project]||f.project,CN[f.check]||f.check,'seen '+dh(f.last_seen)+(f.count>1?(' · '+f.count+' times since '+dh(f.first_seen)):'')].join(' · ')));b.appendChild(m);
+ b.appendChild(el('span','rt',o?'\u25B4':'\u25BE'));b.onclick=function(){openRow=o?0:f.id;said={};draw();};w.appendChild(b);
+ if(o){var x=el('div','op');x.appendChild(el('div','ev',f.evidence));if(f.note)x.appendChild(el('div','sm','Why it stays: '+f.note));
+  var q=el('div','r');
+  if(f.state==='accepted'){var z=el('button',null,'Watch it again');z.type='button';z.onclick=function(){post({act:'reopen',id:f.id},x);};q.appendChild(z);}
+  else{var i=el('input','dcnote');i.type='text';i.maxLength=300;i.placeholder='If it is fine as it is: why, in a few words';i.setAttribute('aria-label','Why it stays');i.value=draft[f.id]||'';i.oninput=function(){draft[f.id]=i.value;};
+   var sv=el('button','s','It stays');sv.type='button';sv.onclick=function(){post({act:'accept',id:f.id,text:i.value},x);};i.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();sv.click();}};q.appendChild(i);q.appendChild(sv);}
+  x.appendChild(q);if(said[f.id])x.appendChild(el('span','sd',said[f.id]));w.appendChild(x);}
+ return w;}
+function fold(k,t,n,kids){var d=el('details','fd'),s=el('summary');s.appendChild(el('span',null,t));s.appendChild(el('span',null,n+' \u25BE'));d.appendChild(s);kids.forEach(function(x){d.appendChild(x);});if(folds[k])d.open=true;d.addEventListener('toggle',function(){folds[k]=d.open;});return d;}
+function gh(t,r){var g=el('div','gh');g.appendChild(el('span',null,t));g.appendChild(el('span',null,r));return g;}
+function draw(){if(!node){node=el('details','sec dc');node.id='s-doctor';node.addEventListener('toggle',function(e){if(e.target===node)opened.c=node.open;});}
+ node.textContent='';var s=el('summary');s.appendChild(el('span','caret','\u25B8'));var nm=el('span','name');nm.appendChild(el('span','nm','Doctor'));s.appendChild(nm);node.appendChild(s);
+ if(!D){s.appendChild(el('span','cnt','not read'));var z=el('div','in');z.appendChild(el('div','no','The doctor could not be read just now. It is asked for again in two minutes.'));node.appendChild(z);put();return;}
+ var c=D.counts||{};if(D.needs.length)s.appendChild(el('span','cnt w',D.needs.length+(D.needs.length===1?' needs you':' need you')));
+ if(c.S1)s.appendChild(el('span','cnt b',c.S1+' urgent'));if(D.open_n)s.appendChild(el('span','cnt',D.open_n+' open'));else s.appendChild(el('span','cnt g','all well'));
+ var b=el('div','in');b.appendChild(el('div','ln',D.line));
+ b.appendChild(gh('Needs you',String(D.needs.length)));if(D.needs.length)D.needs.forEach(function(f){b.appendChild(row(f));});else b.appendChild(el('div','no','Nothing. What is open below is Claude\u2019s to fix at the next session.'));
+ b.appendChild(gh('Open, most urgent first',String(D.open.length)));if(D.open.length)D.open.forEach(function(f){b.appendChild(row(f));});else b.appendChild(el('div','no','Nothing open.'));
+ b.appendChild(fold('tr','Treated by itself',String(D.treated.length),D.treated.length?D.treated.map(row):[el('div','no','Nothing in the last day.')]));
+ b.appendChild(fold('ac','It stays (known, not a fault)',String(D.accepted.length),D.accepted.length?D.accepted.map(row):[el('div','no','None.')]));
+ b.appendChild(fold('fx','Fixed, last 7 days',String(D.fixed.length),D.fixed.length?D.fixed.map(function(f){var d=el('div','dn');d.appendChild(el('span',null,dh(f.closed_at)));d.appendChild(el('span',null,'\u2713 '+(f.what||f.key)+(f.kit?(' \u2014 by '+f.kit):' \u2014 cleared by itself')));return d;}):[el('div','no','None.')]));
+ b.appendChild(fold('ck','The checks',String(D.checks.length),D.checks.map(function(k){var d=el('div','dn');d.appendChild(el('span',null,dh(k.last_run)));d.appendChild(el('span',null,(k.ok?'\u2713 ':'\u26A0 ')+(CN[k.check]||k.check)+' \u2014 '+k.note));return d;})));
+ node.appendChild(b);put();}
+function put(){if(!host||!node)return;if(node.parentNode!==host)host.appendChild(node);if(opened.c!==undefined)node.open=opened.c;else if(D&&(D.needs.length||(D.counts||{}).S1))node.open=true;}
+window.doctorPut=function(h){host=h;put();};if(window.doctorHost)host=window.doctorHost;
+var busy=false,first=true;
+function load(){if(busy)return;var a=document.activeElement;if(D&&a&&a.className==='dcnote')return;busy=true;
+ fetch('/finance/console/api/doctor',{credentials:'same-origin',cache:'no-store'}).then(function(r){return (r.ok&&(r.headers.get('Content-Type')||'').indexOf('json')>=0)?r.json():null;}).catch(function(){return null;}).then(function(d){busy=false;
+  if(d&&d.ok)D=d;else if(D)return;if(first&&location.hash==='#s-doctor')opened.c=true;draw();if(first&&location.hash==='#s-doctor')setTimeout(function(){node.scrollIntoView({block:'start'});},400);first=false;});}
+load();setInterval(function(){if(!document.hidden)load();},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});
+})();
+"""
+
+
+def main(argv):
+    if argv[:1] == ["--run"]:
+        if os.path.exists(OFF):
+            print("%s doctor: off (%s)" % (stamp(), OFF))
+            return 0
+        con = sqlite3.connect(DB, timeout=30)
+        try:
+            print("%s doctor %s: %s | %s | %s" % (stamp(), KIT, run_all(con), ring(con), line(con)))
+        finally:
+            con.close()
+        return 0
+    if argv[:1] in (["--list"], ["--line"], ["--fixed"]):
+        con = sqlite3.connect(DB, timeout=30)
+        try:
+            ensure(con)
+            if argv[0] == "--fixed":
+                try:
+                    ck, key = argv[1], argv[2]
+                    kit, since = argv[argv.index("--kit") + 1], argv[argv.index("--since") + 1]
+                except (IndexError, ValueError):
+                    print("by hand: --fixed <check> \"<key>\" --kit <KIT> --since \"YYYY-MM-DD HH:MM\"")
+                    return 2
+                if parse(since) is None:
+                    print("not recorded: the time is not as YYYY-MM-DD HH:MM")
+                    return 2
+                con.execute("INSERT INTO clinic_fix (\"check\", key, kit, since) VALUES (?,?,?,?) ON CONFLICT(\"check\", key) DO UPDATE SET kit=excluded.kit, "
+                            "since=excluded.since", (ck, key, kit[:40], stamp(parse(since))))
+                con.commit()
+                print("recorded: %s / %s fixed by %s since %s" % (ck, key, kit, stamp(parse(since))))
+                return 0
+            if argv[0] == "--line":
+                print(line(con))
+                return 0
+            w = "1=1" if "--all" in argv else "state IN ('open','treated','accepted')"
+            for r in sorted(rows(con, w), key=lambda r: (r["state"], r["severity"], r["last_seen"])):
+                print("%-4d %-8s %-2s %-13s %-6s %s | %s" % (r["id"], r["state"], r["severity"], r["check"], r["project"], r["key"][:70], r["evidence"][:90]))
+            print(line(con))
+        finally:
+            con.close()
+        return 0
+    print("by hand: --run | --list [--all] | --line | --fixed <check> \"<key>\" --kit <KIT> --since \"YYYY-MM-DD HH:MM\"")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
