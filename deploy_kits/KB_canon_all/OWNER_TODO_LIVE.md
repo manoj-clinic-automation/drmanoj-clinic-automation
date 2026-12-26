@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S791 close** (the parent, Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S789 close** (the Scan App chat), 26-Dec-2026, afternoon — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S791 close** (the parent, Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S788 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S783 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, afternoon — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S786 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -861,7 +862,7 @@ Session 790 (Opus): anything reported about the urine flow; the first TEST run a
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S786 close (26-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S789 close (26-Dec, afternoon)
 
 - **Variety's monthly statement** — never made (21 lines since 24-Aug unbilled, 14 without a rate). When you say: one tap makes November's on your Stationery page; the rates you or Shavez fill. `https://followup.dr-manoj.in/scanapp/stationery`
 - **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first (carried).
@@ -873,11 +874,17 @@ Session 790 (Opus): anything reported about the urine flow; the first TEST run a
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S786_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_789.md` (Opus, today).*
+*Detail: `S789_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_793.md` (Opus).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S786 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S789 close
 
-- **789 (reserved, Opus, today 26-Dec)** — the tidy-ups `c2` (Stationery) and `c2b` (R&M, F-1956's first half beside), each written once inside; then F-2106(a) (the machine page's totals line). The rest of S724's plan (`c2c`–`c2h`) two a day, 27-Dec on; F-2106(b) beside `c2g`, F-2011 beside `c2f`. The first NK receipt book when he switches giving ON.
+- **793 (reserved, Opus)** — F-1956's first half (an R&M job marked Paid writes its bill's payment on the sorting desk; shown to him first — money records); then `c2c` (Procedure room written once) by the S789 method; `c2d`–`c2h` after it, one project's clean-up install at a time. F-2106(b) beside `c2g`; the scanner_widget.js jsdom walk with its next change.
+
+## ✅ DONE AT THE S789 CLOSE — 26-Dec-2026 (the Scan App project)
+
+- **Tidy-ups 1 and 2** — Stationery (S1656, 12:11) and R&M (S1662, 15:14) written once inside; nothing on any screen changed (proven page by page and save by save); plan card c2, c2b done.
+- **Renewals mails with no renewal word not offered** (S1667, 15:59): 9 set aside today, 15 left to look at — the parent's D11 item.
+- **The genset's totals line counts its R&M job** (S1668, 15:59): ₹5,200 (was ₹0) — F-2106(a).
 
 ## ✅ DONE AT THE S786 CLOSE — 26-Dec-2026 (the Scan App project)
 
