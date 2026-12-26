@@ -1,0 +1,8 @@
+acc5cf4fd7c86bc3c62d004ab75c5b38  ./KIT_ID.txt
+27283544ead007ed926064144d8e9a52  ./README.md
+f161a71276b99c0d62551bb59287a340  ./install_S1664_SHADOW_OFF_PULL_WATCH.sh
+fef09c40255ecdc00c41c913a70ac3e2  ./manojz/mk_watchdog_s1664.py
+c248b8b5bfafdaa386c187f4341a4c75  ./manojz/pull_watchdog.py
+bceca520ab21ba19b657590e975e0fb4  ./manojz/walk_watchdog_s1664.py
+e0c6d5b8e0e67214d4d867edd16b20f9  ./shadow_lines.txt
+9ee61d4358c9f1b1311492eb0baf9e5c  ./undo_s1664.sh

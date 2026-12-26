@@ -1,0 +1,14 @@
+bc1be9878c3e733e883093d13d694fea  ./FROM_PINS.md5
+a866dee1b2a44d5fdd2f572a19a02f6e  ./KIT_ID.txt
+8fbf86fa24e226c6c7faf89cfd39a4be  ./README.md
+290c1f5a6122ea7a028907b41bca157d  ./TO_PINS.md5
+5ebe425cf1d67ead6a3c1609e7d9c787  ./install_S1663_SANJ_ONCE_DOORS.sh
+3376b6b97cff9fb663144fc8cccb86ba  ./mk_s1663.py
+fa8519733788c9dfb9aa99e9462ea075  ./to/darpan_app.py
+3b25cce40df9135d9e4483f9dddf6204  ./to/darpan_kal.py
+9daf13636098c2e598e313ffca881bab  ./to/hub_cash.py
+7397b0dc0bb6c3a1743b7125f50f4a40  ./to/purchase_app.py
+b811b46354ce4ebc6abbccb33d20b675  ./to/returns_desk.py
+63c2d1b56f2537d4980091a997b2a469  ./to/stock_app.py
+c9c0dc4440ee1fbca2e15d50b40fe8e4  ./undo_s1663.sh
+dd48959c9b3e2be3e08340aad15742f1  ./walk_s1663.py

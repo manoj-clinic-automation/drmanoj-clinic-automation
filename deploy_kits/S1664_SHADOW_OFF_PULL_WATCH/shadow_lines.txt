@@ -1,0 +1,2 @@
+20 23 * * * flock -n /tmp/marg_shadow.lock /root/wa/venv/bin/python3 -B /root/marg_ingest/marg_shadow.py >> /root/marg_ingest/logs/shadow.log 2>&1 ; /root/finance/pulse_mark.sh marg_shadow.py $? # S240_MARG_SHADOW
+20 6 * * * flock -n /tmp/marg_shadow.lock /root/wa/venv/bin/python3 -B /root/marg_ingest/marg_shadow.py >> /root/marg_ingest/logs/shadow.log 2>&1 ; /root/finance/pulse_mark.sh marg_shadow.py.2 $? # S240_MARG_SHADOW
