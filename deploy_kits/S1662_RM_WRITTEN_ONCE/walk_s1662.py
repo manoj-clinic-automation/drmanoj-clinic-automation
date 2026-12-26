@@ -26,11 +26,14 @@ if "--probe" not in _sys0.argv:
     _POOL = _cf.ThreadPoolExecutor(max_workers=3)                  # the three runs of one setting side by side
     for sw in ("off", "on", "mid"):
         a, b, c = ["%s/%s_%s.json" % (W, n, sw) for n in ("old", "old2", "new")]
-        oks = [f.result() for f in [_POOL.submit(_run, sw, LIVE0, a), _POOL.submit(_run, sw, LIVE0, b), _POOL.submit(_run, sw, FILES0 or LIVE0, c)]]
+        _fa, _fc = _POOL.submit(_run, sw, LIVE0, a), _POOL.submit(_run, sw, FILES0 or LIVE0, c)
+        _ra = _fa.result()
+        oks = [_ra, _run(sw, LIVE0, b), _fc.result()]        # the second live run AFTER the first: what the real clock moves shows as noise
         if not all(x[0] for x in oks):
             R0.append((False, "switches %s: a run failed -- %s" % (sw, [x[1] for x in oks if not x[0]][0][-300:]))); continue
         A, B, C = (_j.load(open(x)) for x in (a, b, c)); bad = []
         total += len(A)
+        noise = set()                                          # the tables the real clock moved between the two live runs (reported)
         for k in sorted(set(A) | set(C)):
             if k == "st_names" or A.get(k) == C.get(k):
                 continue
@@ -38,11 +41,12 @@ if "--probe" not in _sys0.argv:
                 bad.append(k); continue
             if k.startswith("DB") or k == "db0":
                 la, lb, lc = _rd(a, k), _rd(b, k), _rd(c, k)
+                noise.update(x.split(" ")[0] for x, y in zip(la, lb) if x != y)
                 if len(la) != len(lc) or any(x == y and x != z for x, y, z in zip(la, lb, lc)):
                     bad.append(k)
             else:
                 bad.append(k)
-        R0.append((not bad, "switches %s: %d probes; the tested file answers as the live one%s" % (sw, len(A), (" -- NOT: %s" % bad[:4]) if bad else "")))
+        R0.append((not bad, "switches %s: %d probes; the tested file answers as the live one (noise tables: %s)%s" % (sw, len(A), ",".join(sorted(noise)) or "none", (" -- NOT: %s" % bad[:4]) if bad else "")))
         nm = (_rd(a, "st_names"), _rd(c, "st_names"))
         gone = sorted(set(nm[0]) - set(nm[1]))
         R0.append((all(_r.fullmatch(r"(S\d+_[A-Z0-9_]+|_c0|_a|_b|_init_\w+|_ensure_\w+) \w+", g) and not g.split()[0].endswith("_PLACED") for g in gone) or not FILES0,
