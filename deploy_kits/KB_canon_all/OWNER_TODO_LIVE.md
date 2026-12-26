@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S779 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S771 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S780 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S779 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S778 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S777 close** (the parent, Opus 5.5, full EOS), 25-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S768 close** (the Scan App chat), 25-Dec-2026, night — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -539,18 +541,24 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S770 close (25-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S771 close (26-Dec, morning)
 
 1. **Now:** the publish of this close — on manojz: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Next NK session on FABLE** (session 771).
-3. **Dr Bhawna:** the 1121 fasting sugar (waiting since 23-Dec); her OK on the 17 note wordings.
-4. **Reception:** the PS issue entry; Surendra's slip photo for IPD …6185; the 5 reports waiting (oldest 15 days, ₹950 due on lab no 2); the ₹800 old balance — let go?
+2. **Next NK session (783, Opus):** the DTH later-urine build.
+3. **Tell Alisha and Shivani:** at Dr Anju's, enter samples on the collector screen (`https://followup.dr-manoj.in/finance/lab/c`), not reception.
+4. **Dr Bhawna:** her OK on the 17 note wordings.
 5. **The first TEST run** (kidney package first).
-6. **Carried:** mock-up v2 OK (`https://claude.ai/artifact/SRfbkWijjsstyWTGFqVPuD`) · the Hindi message to reception about the mobile · Sandeep and Surendra's morning list (held).
+6. **Carried:** the Hindi message to reception about the mobile · Sandeep and Surendra's morning list (held).
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S770 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S771 close
 
-Session 771 (Fable): the lab 500s → 'patients' / Shavez / the 8401 book → the NK map → read-only checkers → the code read (`S770_NK_REVIEW_PLAN.md`). The clinic doctor: NK's Stage 2 once the parent's Stage 1 lands.
+Session 783 (Opus): the DTH later-urine flow (`S771_DTH_URINE_LATER_PLAN.md`); then the carried list. No doctor work (D1659).
+
+## ✅ DONE AT THE S771 CLOSE — 26-Dec-2026 (the NK Pathology project)
+
+- **'Patients not entered'**; **Shavez** opens the report from his home; the 8401 book from 24-Dec; F-2426 (S1617).
+- **No Lab No. for a centre's slip before NK** (S1619).
+- **The DTH later-urine look-back** (S1640) and its plan.
 
 ## ✅ DONE AT THE S770 CLOSE — 25-Dec-2026 (the NK Pathology project)
 
@@ -841,10 +849,11 @@ Session 771 (Fable): the lab 500s → 'patients' / Shavez / the 8401 book → th
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S778 close (26-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S780 close (26-Dec, morning)
 
-- **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first. `https://followup.dr-manoj.in/scanapp/stationery`
-- **Turn ON for the team when ready** (the Switches card on the scan app): the one-time count (`ots.count1`), Round 2 cases (`ots.case`), the desk on phone (`desk.mobile`).
+- **Variety's monthly statement** — never made (21 lines since 24-Aug unbilled, 14 without a rate). When you say: one tap makes November's on your Stationery page; the rates you or Shavez fill. `https://followup.dr-manoj.in/scanapp/stationery`
+- **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first (carried).
+- **Turn ON for the team when ready** (the Switches card on the scan app): the one-time count (`ots.count1`), Round 2 cases (`ots.case`), the desk on phone (`desk.mobile`) (carried).
 - **Sceptre** — what is it? The one OT store line left unnamed (carried).
 - **Minimum levels for the OT store** (and the K-wires) on your page (carried). `https://followup.dr-manoj.in/scanapp/ot/store/admin`
 - **The drum and pack photos** — when you have them (carried).
@@ -852,12 +861,16 @@ Session 771 (Fable): the lab 500s → 'patients' / Shavez / the 8401 book → th
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S778_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_780.md` (Opus).*
+*Detail: `S780_BUILD_BRIEF.md` and `S780_STATIONERY_REVIEW.md` part 1; the next chat's entry is `START_HERE_SESSION_782.md` (Opus).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S778 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S780 close
 
-- **780 (reserved, Opus)** — when he switches giving ON, read the first book given from his login; Sceptre, the drum pack lists and the K-wire stock (carried).
-- Then `f2237` (27-Dec) and the tidy-ups `c2`–`c2h` (28–31 Dec) as S724 planned; `stk_numbers.py` read whole and consolidated first (6 patches).
+- **782 (reserved, Opus)** — the three stationery kits of `S780_STATIONERY_REVIEW.md` part 3: the stock counts right (F-2446, F-2448, F-2450 + the smaller items) · the numbers right (F-2447, F-2451, F-2452; `stk_numbers.py` consolidated; the clinic receipt book retired) · sets and words (F-2449, F-2453).
+- Then: the first NK receipt book given when he switches ON; Sceptre, the drum pack lists and the K-wire stock (carried); `f2237`; the tidy-ups `c2b`–`c2h` (S724's plan; `c2` folds into kit 1).
+
+## ✅ DONE AT THE S780 CLOSE — 26-Dec-2026 (the Scan App project)
+
+- **The stationery system reviewed end to end** (read only): 37 findings, 8 faults minted, the build plan for Opus; your four answers of 07:07 taken in.
 
 ## ✅ DONE AT THE S778 CLOSE — 26-Dec-2026 (the Scan App project)
 
