@@ -587,3 +587,6 @@ _scratch/
 !deploy_kits/S1643_LAB_URINE_LATER/made/masters_sources.json
 # S1655 (the parent S788): the login walk's config -- page addresses and a calibration flag only, no number, no secret. Exact path.
 !deploy_kits/S1655_LOGIN_WALK/to/login_walk_config.json
+# S1666 (NK Pathology S790): the same two lists as S1643's, for its carried walk's made-up database. Exact paths.
+!deploy_kits/S1666_LAB_MISSED_ENTRY_TAP/made/lm_rows.json
+!deploy_kits/S1666_LAB_MISSED_ENTRY_TAP/made/masters_sources.json
