@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S795 close** (the parent, Fable 5.1, EOS — documents only), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S799 close** (the parent, Opus 5.5 then Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S795 close** (the parent, Fable 5.1, EOS — documents only), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S769 close** (the Sanjeevni chat), 26-Dec-2026, evening — the Sanjeevni sections refreshed here (S1663, S1664 live; kit C placed, its line after the third clean night; kit D's mock-up next on Fable, session 797); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S790 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S794 close** (the Scan App chat), 26-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -1310,7 +1311,7 @@ Session 798 (Opus): anything reported about reception's entries; the cross-login
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S795 close (26-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S799 close (26-Dec, late night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1330,7 +1331,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (799): OPEN A NEW CHAT ON OPUS AND TYPE start.** It builds the five Doctor checks and the two small fixes the clinic review (D12) named — the bank SMS road, a staff phone no longer subscribed, old money flags, a statement that never reached the shelf, a day-check line left open. Before it: double-click `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only).
+**1a138 · THE NEXT CLINIC SESSION (800): OPEN A NEW CHAT ON FABLE AND TYPE start.** It builds the Income tax page you drew final tonight (mock-up v4), then runs the Lab-page test and files the Zerodha statements. Before it: tonight's double-click (records only).
+
+**1a150 · SIX LINES ON YOUR DOCTOR CARD FROM THE NEW CHECKS — one tap or one word each, whenever.** (a) ₹3,200 came into the clinic bank on 5-Dec with no counter money beside it — say what it was on the Morning match page (if 1a101 is done, it clears by itself). (b) The HDFC Regalia card statement has not come since 15-Oct — fetch November's, or say where it comes now. (c) Six locked statements no stored password opens (fetched 5-Nov to 16-Dec) — which bank are they from? (d) Two day-check lines you marked 'don't know' (14-Dec ₹600 consultation, 19-Dec ₹600 X-ray) wait for your word. (e) A parchi of 21-Dec has a missing payment — Shavez or reception enters it on the day check. (f) Awdhesh's phone gets no clinic notifications — he opens the clinic app and presses Allow. The card: `https://followup.dr-manoj.in/finance/console#s-doctor`
 
 **1a149 · FOUR ONE-LINE ANSWERS FROM THE CLINIC REVIEW (D12) — whenever.** (a) The morning match's maker / checker tap on `/finance/clinic/match` has not been made for 67 clinic days while the automatic match works every day: retire it, or make it a compulsory morning duty? (b) `push_patient_mirror.py` runs at 08:00 with no key and shows on the Doctor card: place the key, or retire the line? (c) HDFC Business Regalia card statements — November's and December's never reached the shelf (last read 15-Oct): do they still come by mail? (d) The reception PC runs Windows 10 Home with no Windows update since Nov-2025 — noted for you; your call.
 
@@ -1715,6 +1718,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S799 CLOSE — 26-Dec-2026 (the parent, Opus 5.5 then Fable 5.1)
+
+- **Your Doctor card watches five more things** — the bank SMS from the reception phone, staff phones with no notifications, old money flags, missing bank and card statements, day-check lines left open (S1681, 20:59).
+- **The pushes say who had no phone**; Arjun Dev's daily tile warning ends (S1682, 20:59).
+- **The old reconciliation rows and the two Sunday flags closed with a reason**, backed up, undo kept (S1684, 21:07, your YES).
+- **The Income tax page redrawn — FINAL on mock-up v4** (your word 21:24); built next session on Fable (your word 21:26).
 
 ## ✅ DONE AT THE S795 CLOSE — 26-Dec-2026 (the parent, Fable 5.1)
 

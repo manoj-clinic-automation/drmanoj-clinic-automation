@@ -1,0 +1,13 @@
+12a0152ed31151bc57b7e10ffde90802  KIT_ID.txt
+e9816013d0c657a016823fd6af6a6099  README.md
+fa72dd9bafeb69a638f78b8158b9ed9e  TO_PINS.md5
+6568eeb1f0b93e41879be4b6656a7091  install_S1685_LAB_NEXT_NK_SLIP.sh
+0f2192a2bd1c1885b3ce622d3eab450d  log_look.py
+795f6a2cc2d1cbd5b6b747ad743d4830  to/lab_door.py
+a54d53a5b073026bca64d4000caa3a2a  to/lab_slipnext.py
+d462aa259d69a9c703d33bab7b306d2c  undo_s1685.sh
+3fec806eeff270a94fc77f25a7c985b1  walk_s1666.py
+0f8ac0741b2066cc40fcc6661d46bae7  walk_s1679.py
+bf949aea294a28f1e5c898d64f2838c5  walk_s1683.py
+a2cf4e53e7d01e7d6344c5da05d6dcb5  walk_s1685.py
+685db69fcb64ca8c64fb88c6b7e259ac  was/lab_door.py
