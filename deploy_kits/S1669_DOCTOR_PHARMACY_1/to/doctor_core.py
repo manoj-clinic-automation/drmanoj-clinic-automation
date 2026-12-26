@@ -1487,7 +1487,8 @@ def _node():
 
 def check_scan_widget(t):
     """S1669 ('scan-widget', D11 E): scanner_widget.js -- its public addresses answer 200 with the file's own bytes, the file parses
-    (node --check), and each of its surfaces' code still loads it. Any miss S3. Nothing is run in a browser (that is the Scan App's)."""
+    (node --check, where node is on the box -- it is not today), and each of its surfaces' code still loads it. Any miss S3. Nothing
+    is run in a browser (that is the Scan App's)."""
     import hashlib, subprocess, urllib.request                       # noqa: PLC0415,E401
     src, out = stamp(t), []
     p = SRC["widget"]
@@ -1503,9 +1504,7 @@ def check_scan_widget(t):
             last = [ln for ln in (r.stderr or "").splitlines() if ln.strip()][-1:] or ["?"]
             out.append(dict(key="parse", severity="S3", project="scan", last=src, what="The scanner widget's code does not parse",
                             evidence="node --check scanner_widget.js: %s" % last[0][:200]))
-    else:
-        out.append(dict(key="no node", severity="S3", project="parent", last=src, what="The doctor cannot test the scanner widget's code",
-                        evidence="node is not on this box: scanner_widget.js was not parsed"))
+    # no node on the box (as at S1660): the parse step is left out -- never a finding; the addresses and surfaces are still judged
     for u in WIDGET_URLS:
         why = ""
         try:

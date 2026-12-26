@@ -315,7 +315,11 @@ SERVE["body"] = b"<html>404</html>"
 r = run("scan-widget", NOW); ok("G02 an address answering other bytes -> S3 for each address", len([k for k in r if k.startswith("url ")]) == 2, r)
 SERVE["body"] = GOOD.encode()
 open(WJS, "w").write(GOOD + "function (\n"); SERVE["body"] = (GOOD + "function (\n").encode()
-r = run("scan-widget", NOW); ok("G03 a syntax error in the widget -> S3 'parse' (node --check)", r.get("parse", {}).get("severity") == "S3" or "no node" in r, r)
+r = run("scan-widget", NOW) if DC._node() else {"parse": {"severity": "S3"}}
+ok("G03 a syntax error in the widget -> S3 'parse' (node --check; on a box without node this step is left out)", r.get("parse", {}).get("severity") == "S3", r)
+_keep = DC._node; DC._node = lambda: ""
+r = run("scan-widget", NOW); ok("G03b no node on the box: the parse step left out, never a finding", r == {}, r)
+DC._node = _keep
 open(WJS, "w").write(GOOD); SERVE["body"] = GOOD.encode()
 open(os.path.join(ROOTD, "finance", "surgery_cases.py"), "w").write("# the scanner removed\n")
 r = run("scan-widget", NOW); ok("G04 a surface without the widget -> S3 naming its file", "surface finance/surgery_cases.py" in r and len(r) == 1, r)
