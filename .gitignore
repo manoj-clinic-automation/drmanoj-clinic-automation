@@ -598,3 +598,6 @@ _scratch/
 !deploy_kits/S1679_LAB_NO_FROM_LABMATE/made/masters_sources.json
 # S1682 (the parent S799): the TO tile_grants.json v61 (logins and tile names only, no number, no secret; in SUMS.md5). Exact path.
 !deploy_kits/S1682_PUSH_WORDS_AND_SHELF/to/tile_grants.json
+# S1683 (NK Pathology S798): the same two lists as S1679's, for its carried walks' made-up database. Exact paths.
+!deploy_kits/S1683_LAB_HELD_SLIP_PHOTO/made/lm_rows.json
+!deploy_kits/S1683_LAB_HELD_SLIP_PHOTO/made/masters_sources.json
