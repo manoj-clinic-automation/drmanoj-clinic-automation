@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S771 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S782 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S771 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S780 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S779 close** (the parent, Opus 5.5, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S778 close** (the Scan App chat), 26-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -849,7 +850,7 @@ Session 783 (Opus): the DTH later-urine flow (`S771_DTH_URINE_LATER_PLAN.md`); t
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S780 close (26-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S782 close (26-Dec, morning)
 
 - **Variety's monthly statement** — never made (21 lines since 24-Aug unbilled, 14 without a rate). When you say: one tap makes November's on your Stationery page; the rates you or Shavez fill. `https://followup.dr-manoj.in/scanapp/stationery`
 - **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first (carried).
@@ -861,12 +862,16 @@ Session 783 (Opus): the DTH later-urine flow (`S771_DTH_URINE_LATER_PLAN.md`); t
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S780_BUILD_BRIEF.md` and `S780_STATIONERY_REVIEW.md` part 1; the next chat's entry is `START_HERE_SESSION_782.md` (Opus).*
+*Detail: `S782_BUILD_BRIEF.md` and `S780_STATIONERY_REVIEW.md` part 1; the next chat's entry is `START_HERE_SESSION_784.md` (Opus).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S780 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S782 close
 
-- **782 (reserved, Opus)** — the three stationery kits of `S780_STATIONERY_REVIEW.md` part 3: the stock counts right (F-2446, F-2448, F-2450 + the smaller items) · the numbers right (F-2447, F-2451, F-2452; `stk_numbers.py` consolidated; the clinic receipt book retired) · sets and words (F-2449, F-2453).
-- Then: the first NK receipt book given when he switches ON; Sceptre, the drum pack lists and the K-wire stock (carried); `f2237`; the tidy-ups `c2b`–`c2h` (S724's plan; `c2` folds into kit 1).
+- **784 (reserved, Opus)** — kit 2, the numbers right (F-2447 with the parent's slip book key F-2370, F-2451, F-2452; `stk_numbers.py` consolidated; the clinic receipt book retired) · kit 3, sets and words (F-2449, F-2453).
+- Then: the first NK receipt book given when he switches ON; Sceptre, the drum pack lists and the K-wire stock (carried); `f2237`; the tidy-ups `c2`–`c2h` (S724's plan, in their slot).
+
+## ✅ DONE AT THE S782 CLOSE — 26-Dec-2026 (the Scan App project)
+
+- **The stationery stock counts right** (S1642, installed 07:49): the Lab's challans counted; a late-sorted challan on its own date; counted and numbered items never issued; a Variety bill never counted twice; orders by their own moment; a same-day count replaces; the Ayushman pad 3,000.
 
 ## ✅ DONE AT THE S780 CLOSE — 26-Dec-2026 (the Scan App project)
 
