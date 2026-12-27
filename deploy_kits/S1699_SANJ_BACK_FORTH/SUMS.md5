@@ -1,0 +1,15 @@
+2040e67d25e113ac509078943a50b2d3  ./FROM_PINS.md5
+fd26d9c3bed24310b03db7c74870fe61  ./KIT_ID.txt
+71ea05d77dfc23ec54a70a20bd2c6f7b  ./README.md
+74639fc775f1b57bbab279074cec224b  ./TO_PINS.md5
+5167d6be46c0cc7ce5c75eaee207ca79  ./install_S1699_SANJ_BACK_FORTH.sh
+b7b3a04d17fabace543d625172b2690e  ./mk_s1699.py
+a5c40779b14eeb8537201489e74a7f52  ./to/darpan_app.py
+af3c90f47cee96bb046577dede8ab503  ./to/darpan_kal.py
+91d1214612e9bc17975910f342cc102a  ./to/sale_check.py
+8763c7890a1354160d1ae32a4990d9f8  ./to/sanjeevni_approvals.py
+11cada7115d93e3d3a8401153c1ebbdd  ./to/section_count.py
+bf58753e3faa9e06a4499a7b637d5878  ./to/stock_app.py
+712852e67194c9f406bccfedbf1c9938  ./to/stockmatch.py
+ca77ed0a7525b4809482227eec883664  ./undo_s1699.sh
+369c0357edcfd545b44f463b21f7d1ad  ./walk_s1699.py

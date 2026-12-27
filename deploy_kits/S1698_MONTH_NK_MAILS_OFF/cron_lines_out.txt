@@ -1,0 +1,4 @@
+30 11 * * * cd /root && /usr/bin/python3 /root/att_mailer.py morning >> /root/att_mailer.log 2>&1 ; /root/finance/pulse_mark.sh att_mailer.py $?
+0 21 * * * cd /root && /usr/bin/python3 /root/att_mailer.py evening >> /root/att_mailer.log 2>&1 ; /root/finance/pulse_mark.sh att_mailer.py.2 $?
+0 11 * * * /root/wa/venv/bin/python3 /root/wa/recordings-archive/daily_digest.py --pulse >> /root/wa/recordings-archive/digest_cron.log 2>&1 ; /root/finance/pulse_mark.sh daily_digest.py $?
+30 21 * * * /root/wa/venv/bin/python3 /root/wa/recordings-archive/daily_digest.py --digest >> /root/wa/recordings-archive/digest_cron.log 2>&1 ; /root/finance/pulse_mark.sh daily_digest.py.2 $?
