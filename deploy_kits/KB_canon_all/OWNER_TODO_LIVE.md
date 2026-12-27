@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S802 close** (the parent, Fable 5.1, EOS — documents only), 27-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S803 close** (the Scan App chat, Fable 5.1, EOS — documents only), 27-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S802 close** (the parent, Fable 5.1, EOS — documents only), 27-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S800 close** (the parent, Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S798 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S799 close** (the parent, Opus 5.5 then Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -886,23 +887,27 @@ Session 801 (Opus): anything reported about the slip photo and the filled slip n
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S794 close (26-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S803 close (27-Dec, morning)
 
 - **Variety's monthly statement** — never made (21 lines since 24-Aug unbilled, 14 without a rate). When you say: one tap makes November's on your Stationery page; the rates you or Shavez fill. `https://followup.dr-manoj.in/scanapp/stationery`
 - **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first (carried).
 - **Turn ON for the team when ready** (the Switches card on the scan app): the one-time count (`ots.count1`), Round 2 cases (`ots.case`), the desk on phone (`desk.mobile`) (carried).
 - **Sceptre** — what is it? The one OT store line left unnamed (carried).
-- **Minimum levels for the OT store** (and the K-wires) on your page (carried). `https://followup.dr-manoj.in/scanapp/ot/store/admin`
+- **The OT store page build — open a new Scan App chat on OPUS and paste the line in `S803_BUILD_BRIEF`** (session 805; your FINAL of 09:35 is the specification). After it: the **minimum levels** for the OT store (and the K-wires) on the new page's edit form (carried). `https://followup.dr-manoj.in/scanapp/ot/store/admin`
 - **The drum and pack photos** — when you have them (carried).
 - **Set your defaults per procedure, once** (carried). `https://followup.dr-manoj.in/scanapp/procroom/defaults`
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S794_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_796.md` (Opus).*
+*Detail: `S803_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_805.md` (Opus).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S794 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S803 close
 
-- **796 (reserved, Opus)** — `c2d` (Licences written once) + `c2h` (the archive folder), on the 27-Dec bundle; then `c2g`, `c2e` (Sanjeevni told first), `c2f` — two clean-up installs a day at most. F-2106(b) beside `c2g`; the scanner_widget.js jsdom walk with its next change.
+- **805 (reserved, Opus)** — the OT store page v2 (`S803_OT_STORE_PAGE_V2_PLAN`, one kit: `ot_store.py` + `ot_count.py` + the data step; F-2501 closes with it); then `c2d` (Licences written once) + `c2h` (the archive folder); then `c2g`, `c2e` (Sanjeevni told first), `c2f` — two clean-up installs a day at most. F-2106(b) beside `c2g`; the scanner_widget.js jsdom walk with its next change.
+
+## ✅ DONE AT THE S803 CLOSE — 27-Dec-2026 (the Scan App project)
+
+- **Your OT store page re-planned with you** (mock-up v1 07:0x → v2 on your edits → FINAL 09:35): the store's contents as the page, every section collapsed, a row's whole history, the Income tax page's look, an OT almirah of three shelves, the expired lines off the counts, Rubber sheet and Surgical sheet added; the build plan written for Opus. Nothing changed on the live page yet.
 
 ## ✅ DONE AT THE S794 CLOSE — 26-Dec-2026 (the Scan App project)
 
