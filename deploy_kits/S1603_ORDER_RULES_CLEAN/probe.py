@@ -108,7 +108,12 @@ R["notice_after_relist"] = rows("SELECT day, slot, text FROM order_notice WHERE 
 # the edits: a quantity, a remove, a tick, an add -- on the first open row with two lines or more
 try:
     pr = con.execute("SELECT supplier_norm, kind, lines FROM order_proposal WHERE day=? AND status IN ('open','held') ORDER BY supplier_norm, kind", q).fetchall()
-    pick = next((r for r in pr if len(json.loads(r[2] or "[]")) >= 2), None)
+    try:                                                               # S1603 27-Dec: the edits go on a row with no pack-family line, so old and new
+        import med_names as _MN                                        # edit the SAME items (on a family row the two engines list a different count)
+        _FAM = {m for v in (_MN.families(con) or {}).values() for m in v.get("members") or []}
+    except Exception:                                                  # noqa: BLE001
+        _FAM = set()
+    pick = next((r for r in pr if len(json.loads(r[2] or "[]")) >= 2 and not any(l.get("item") in _FAM for l in json.loads(r[2] or "[]"))), None)
     if pick:
         ls = json.loads(pick[2])
         run("edit_qty", OR.s997_set_qty, con, DAY, pick[0], ls[0]["item"], int(ls[0]["qty"] or 1) + 5, "walk", pick[1])

@@ -87,6 +87,8 @@ def follows(path):
     """A vendor's (or a stored row's) total, the K-C shadow's value and the nightly's FAMILY_ORDER count follow the family lines."""
     if path in ("/family_order#len", "/kc_compute/value_p") or path.startswith("/family_order["):
         return True
+    if path == "/kc_compute/interim_n" and fam_pre:                     # 27-Dec: two packs in one line -> one interim line fewer
+        return True
     for suf in ("/total_p", "/optional_p", "/held", "/lines#len"):
         if path.endswith(suf) and path[: -len(suf)] in fam_pre:
             return True
