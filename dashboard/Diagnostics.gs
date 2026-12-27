@@ -62,6 +62,8 @@ function checkFollowupListFresh() {
   var todayStr = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
   var res = { ok: false, today: todayStr, fileFound: null, rows: 0,
               newestDue: '', fresh: false, alerted: false, note: '' };
+  // S804 (27-Dec-2026, the owner): on Sunday the clinic sees no patients and no follow-up list is made -- no check, no mail.
+  if (Utilities.formatDate(new Date(), tz, 'EEE') === 'Sun') { res.ok = true; res.note = 'sunday-skip'; Logger.log(JSON.stringify(res)); return res; }
   try {
     // 1) Was today's list GENERATED?  (search Drive by the day's exact filename)
     var wantName = SENTINEL_FILE_PREFIX + todayStr + '.xlsx';

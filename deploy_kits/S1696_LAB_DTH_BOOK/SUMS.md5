@@ -1,0 +1,15 @@
+426aab680a8b35866757781be7762852  KIT_ID.txt
+0301c03589d0c40076ce87c21aba914b  README.md
+ca7ffe27b58dfcb6448351ef3263ad68  TO_PINS.md5
+286452afd01d5a1c9b0e86784016c3ab  install_S1696_LAB_DTH_BOOK.sh
+0f2192a2bd1c1885b3ce622d3eab450d  log_look.py
+7074d086c433557e045156fda6238d0c  to/lab_door.py
+0e22f67a951688c2e9e3ba74bdbc6635  to/lab_dthbook.py
+47c21e40b3afb02e4be60f06782b25be  undo_s1696.sh
+2a293a8bcaa2d5314b7ae4c9451ef951  walk_s1643.py
+3fec806eeff270a94fc77f25a7c985b1  walk_s1666.py
+0f8ac0741b2066cc40fcc6661d46bae7  walk_s1679.py
+bf949aea294a28f1e5c898d64f2838c5  walk_s1683.py
+a2cf4e53e7d01e7d6344c5da05d6dcb5  walk_s1685.py
+fe1694ce2bc3375069642ce929975c75  walk_s1696.py
+795f6a2cc2d1cbd5b6b747ad743d4830  was/lab_door.py
