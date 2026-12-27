@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S798 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S800 close** (the parent, Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S798 close** (the NK Pathology chat, Opus 5.5, full EOS), 26-Dec-2026, night — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S799 close** (the parent, Opus 5.5 then Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S795 close** (the parent, Fable 5.1, EOS — documents only), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S769 close** (the Sanjeevni chat), 26-Dec-2026, evening — the Sanjeevni sections refreshed here (S1663, S1664 live; kit C placed, its line after the third clean night; kit D's mock-up next on Fable, session 797); the other projects' sections as their closes left them.
@@ -1318,7 +1319,7 @@ Session 801 (Opus): anything reported about the slip photo and the filled slip n
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S799 close (26-Dec, late night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S800 close (26-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1338,7 +1339,7 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (800): OPEN A NEW CHAT ON FABLE AND TYPE start.** It builds the Income tax page you drew final tonight (mock-up v4), then runs the Lab-page test and files the Zerodha statements. Before it: tonight's double-click (records only).
+**1a138 · THE NEXT CLINIC SESSION (802): OPEN A NEW CHAT ON OPUS AND TYPE start.** It reads tomorrow's results (the lab-page verdict at 05:45, the shelf's pass at 05:40, the Sunday drills) and carries on. Before it: tonight's double-click (records only).
 
 **1a150 · SIX LINES ON YOUR DOCTOR CARD FROM THE NEW CHECKS — one tap or one word each, whenever.** (a) ₹3,200 came into the clinic bank on 5-Dec with no counter money beside it — say what it was on the Morning match page (if 1a101 is done, it clears by itself). (b) The HDFC Regalia card statement has not come since 15-Oct — fetch November's, or say where it comes now. (c) Six locked statements no stored password opens (fetched 5-Nov to 16-Dec) — which bank are they from? (d) Two day-check lines you marked 'don't know' (14-Dec ₹600 consultation, 19-Dec ₹600 X-ray) wait for your word. (e) A parchi of 21-Dec has a missing payment — Shavez or reception enters it on the day check. (f) Awdhesh's phone gets no clinic notifications — he opens the clinic app and presses Allow. The card: `https://followup.dr-manoj.in/finance/console#s-doctor`
 
@@ -1725,6 +1726,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S800 CLOSE — 26-Dec-2026 (the parent, Fable 5.1)
+
+- **The Income tax page is the one you drew final** — one header line, one advance-tax table, the months strip, the folded sections (S1686, 22:10). The Returns line's blank date stays by your word.
+- **The nightly login check names the table a page wrote to**; the three lab pages are re-checked at 05:45 (S1687, 22:21).
+- **Zerodha's fortnightly funds / securities statements file themselves on the shelf**; the eight waiting ones at 05:40 (S1688, 22:30).
 
 ## ✅ DONE AT THE S799 CLOSE — 26-Dec-2026 (the parent, Opus 5.5 then Fable 5.1)
 
