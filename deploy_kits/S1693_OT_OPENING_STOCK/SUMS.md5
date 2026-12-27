@@ -1,0 +1,11 @@
+54fa6be02b37894fdf302cec23275c29  KIT_ID.txt
+c957abedd5aa9a4ccb4cdc3a654a9229  README.md
+c432e864d7a25af93cfbcb36daadfecc  install_S1693_OT_OPENING_STOCK.sh
+4f9b239b39d4761d818bf30abb6f659e  undo_s1693.sh
+2bd5d19af5257f4900344076bb240447  ot_store.py
+ec4afe6dbd88c4b96532de63a60a3fa5  ot_count.py
+7d0b57c0cbc69843cb512e5ae2aee6b4  control_ot_store.py
+334becf9078eeb5168fb529b533627f6  control_ot_count.py
+bb3c281f5a7871302308a904ba4f80f3  data_s1693.py
+78570a7d6c4e1083e01310d3947feb1b  walk_s1693.py
+4674ed9dcdc33e0835dd675b2b79261e  mut_s1693.py
