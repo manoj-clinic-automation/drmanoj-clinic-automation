@@ -1,0 +1,9 @@
+# S802 — BUILD BRIEF (for Dr Manoj) — 27-Dec-2026, morning
+
+**A short session: your OT store page reviewed, the plan handed to the Scan App chat, and last night's results read. Nothing installed. One double-click left.**
+
+1. **The OT store page** (`/scanapp/ot/store/admin`): read from your login and its code. Why it reads badly — the two middle tables repeat "location not recorded" ~44 times (86 of 142 lines have no shelf yet), the store's contents sit only in a folded list of 142 edit-forms at the bottom, and settings sit above the contents. Shavez's suture-box count of yesterday evening landed right (11 of 14 suture lines in *Suture box*; Qualgut QNW4242, Prolene NW843 and NW807 still without a shelf). One small fault for the Scan App: the count page writes a log line at every keystroke, so "The last 40 changes" is filled by one line's typing (F-2501). The layout plan — the contents as the body of the page, by category and by place, with a filter line replacing the two tables; everything else folded to one line — went to you as a copy block and is now in the Scan App's session 803 on Fable. **Your part there:** the FINAL on its mock-up.
+2. **Last night's results:** the eight Zerodha statements are on the shelf (unplaced 0). The 05:47 login check now names the table a page writes to: two of the three lab pages are cleared; `/finance/lab/statement` does write (`lab_event`) — NK's to answer. One of your own pages (`/portal/console/staff`) also writes a `share` row when opened — the next session judges it.
+
+**Your one step:** double-click `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only; nothing follows it).
+**Next session (804):** a new chat on **OPUS**, type start — the Sunday drills, the new checks' first day, the console's speed after 28-Dec. Still yours, whenever: the four rulings and the six Doctor-card lines (on the board).
