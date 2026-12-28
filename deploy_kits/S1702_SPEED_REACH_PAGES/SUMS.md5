@@ -1,0 +1,15 @@
+78b821676630976274a155fc650c4cfc  KIT_ID.txt
+52467c89612b8e549442c9eac70834f9  TO_PINS.md5
+a057d8369d89ed26bfc082cb95ae93cf  cron_line_in.txt
+3f37ff21f24b28b06c9bbb930bec7371  install_S1702_SPEED_REACH_PAGES.sh
+b01987321643322e77216f4f9c47cda7  rehearse_s1702.sh
+1816fda4031961edc0bf8269f8fe66ce  walk_s1702.py
+598b98f3fb10e344209f518dcc63835e  walk_s1700.py
+adada8cfa6925c17de852158b11a7c44  walk_s1694.py
+f9811ce5ded74d85e4b1c917dd995182  to/clinic_health_report.py
+33e13c91ffbaab4c0b8d84e54100a986  to/doctor_core.py
+d0d5751d68bc648d3d8552d7c9596e10  to/home_frame.py
+a241f15442e4e9c20c4fe9d8b559aae7  to/login_walk.py
+541d4955ba95ba6b1162100729bbdae6  to/ring_common.py
+cca671b983ec9e911d046397a958ea29  to/speed_probe.py
+a45b2d30991bae50e02e282eb6761b91  README.md

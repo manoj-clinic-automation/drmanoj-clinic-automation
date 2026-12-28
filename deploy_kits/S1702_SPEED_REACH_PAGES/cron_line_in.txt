@@ -1,0 +1,1 @@
+*/5 8-20 * * * sleep 3; [ -e /root/finance/_off/ALL_OFF ] || /root/wa/venv/bin/python3 -B /root/portal/speed_probe.py >> /root/finance/logs/speed_probe.log 2>&1 ; /root/finance/pulse_mark.sh speed_probe.py $? # S1702_SPEED_REACH_PAGES seven pages timed as the owner every 5 min 08:00-20:55 (the doctor's 'speed')
