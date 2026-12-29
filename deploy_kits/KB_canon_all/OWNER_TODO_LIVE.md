@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S805 close** (the Scan App chat, Opus 5.5, full EOS), 28-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S804 close** (the parent, Opus 5.5, full EOS), 28-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S807 close** (the Sanjeevni chat), 28-Dec-2026, afternoon — the Sanjeevni sections refreshed here (kit C live, step 4 closed; S1699, S1701 live; kit D's mock-up next on Fable, session 808); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S805 close** (the Scan App chat, Opus 5.5, full EOS), 28-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S803 close** (the Scan App chat, Fable 5.1, EOS — documents only), 27-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S802 close** (the parent, Fable 5.1, EOS — documents only), 27-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S800 close** (the parent, Fable 5.1, full EOS), 26-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -1334,7 +1336,7 @@ Session 801 (Opus): anything reported about the slip photo and the filled slip n
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S802 close (27-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S804 close (28-Dec, afternoon)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1354,11 +1356,11 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (804): OPEN A NEW CHAT ON OPUS AND TYPE start.** It reads the Sunday drills and the new checks' first day, judges one page of yours that writes a row when opened, and carries on with the console's speed after 28-Dec. Before it: this morning's double-click (records only). **In the Scan App chat (session 803, Fable):** the FINAL on the OT store page's mock-up is yours.
+**1a138 · THE NEXT CLINIC SESSION (809): OPEN A NEW CHAT ON OPUS AND TYPE start.** It reads tomorrow's results (the 05:45 check's Back-button lines closed, the first full day of the speed watch, any staff message that reached no phone) and carries on with the doctor plan. Before it: this afternoon's double-click (records only).
 
-**1a150 · SIX LINES ON YOUR DOCTOR CARD FROM THE NEW CHECKS — one tap or one word each, whenever.** (a) ₹3,200 came into the clinic bank on 5-Dec with no counter money beside it — say what it was on the Morning match page (if 1a101 is done, it clears by itself). (b) The HDFC Regalia card statement has not come since 15-Oct — fetch November's, or say where it comes now. (c) Six locked statements no stored password opens (fetched 5-Nov to 16-Dec) — which bank are they from? (d) Two day-check lines you marked 'don't know' (14-Dec ₹600 consultation, 19-Dec ₹600 X-ray) wait for your word. (e) A parchi of 21-Dec has a missing payment — Shavez or reception enters it on the day check. (f) Awdhesh's phone gets no clinic notifications — he opens the clinic app and presses Allow. The card: `https://followup.dr-manoj.in/finance/console#s-doctor`
+**1a150 · FIVE LINES ON YOUR DOCTOR CARD FROM THE NEW CHECKS — one tap or one word each, whenever.** (a) ₹3,200 came into the clinic bank on 5-Dec with no counter money beside it — say what it was on the Morning match page (if 1a101 is done, it clears by itself). (b) Six locked statements no stored password opens (fetched 5-Nov to 16-Dec) — which bank are they from? (c) Two day-check lines you marked 'don't know' (14-Dec ₹600 consultation, 19-Dec ₹600 X-ray) wait for your word. (d) A parchi of 21-Dec has a missing payment — Shavez or reception enters it on the day check. (e) Awdhesh's phone gets no clinic notifications — he opens the clinic app and presses Allow. (The HDFC Regalia line: answered 27-Dec — no transactions on the card.) The card: `https://followup.dr-manoj.in/finance/console#s-doctor`
 
-**1a149 · FOUR ONE-LINE ANSWERS FROM THE CLINIC REVIEW (D12) — whenever.** (a) The morning match's maker / checker tap on `/finance/clinic/match` has not been made for 67 clinic days while the automatic match works every day: retire it, or make it a compulsory morning duty? (b) `push_patient_mirror.py` runs at 08:00 with no key and shows on the Doctor card: place the key, or retire the line? (c) HDFC Business Regalia card statements — November's and December's never reached the shelf (last read 15-Oct): do they still come by mail? (d) The reception PC runs Windows 10 Home with no Windows update since Nov-2025 — noted for you; your call.
+**1a149 · ONE ONE-LINE ANSWER LEFT FROM THE CLINIC REVIEW (D12) — whenever.** `push_patient_mirror.py` runs at 08:00 with no key and shows on the Doctor card: place the key, or retire the line? (Your other three answered 27-Dec: the morning match is Shavez's morning task — done; HDFC Regalia — no transactions, accepted; the reception PC's Windows 10 — left as it is.)
 
 **1a147 · TWO MONEY ITEMS FROM TODAY'S PHARMACY REVIEW — on your Sanjeevni hub (Cash and Bank).** (a) **The bank received ₹3,50,000 on 12-Nov and the books show no deposit for it** — record the deposit, or tell me what it was (counter cash banked / a transfer / the HUF), and the row closes. (b) **Three days' counter cash (22, 23, 25-Dec) are not yet logged as received** on your receipt log. One question for Darpan when convenient: was the counter open on Sunday 20-Dec? No sale report ever came for that day.
 
@@ -1741,6 +1743,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S804 CLOSE — 28-Dec-2026 (the parent, Opus 5.5)
+
+- **The 08:00 mail's doctor section is laid out** — what needs you numbered with its step and link, then what is watched (S1691).
+- **Back / Home / Forward on every page** for you and every staff login; Shavez's first job is the morning match, and closing it brings him back (S1694, S1700).
+- **NK Pathology in your month view from December**, linked to NK's month page; **the old report mails are off**; the Sunday follow-up mail stopped (S1698).
+- **The speed watch** times seven pages every 5 minutes; **staff messages that reach no phone** show on the Doctor card; your review page has its Back pill (S1702).
 
 ## ✅ DONE AT THE S802 CLOSE — 27-Dec-2026 (the parent, Fable 5.1)
 
@@ -3185,28 +3194,30 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S769 close (26-Dec, 20:xx)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S807 close (28-Dec, 13:xx)
 
-1. **Tomorrow morning (27-Dec) after 07:10:** if the night check is clean I send you one line — type it in Termius:
-```
-publish S1603
-```
-2. **Publish the records** when convenient — double-click on your PC: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`
-3. **Next session (797):** open a new chat in this project on **Fable** and type `START` — the mock-up of your order section for your look.
-4. **The packs page:** the 25 card shops; the card and ICICI passwords (D713).
-5. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
-6. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
-7. **Purchase returns** waiting for your OK (R-0001 L.K., R-0002 Ess Kay, R-0003 Shivaaz).
-8. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills; after his fix, export November again.
-9. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
+1. **Publish the records** when convenient — double-click on your PC: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`
+2. **Next session (808):** open a new chat in this project on **Fable** and type `START` — the mock-up of your order section for your look.
+3. **The packs page:** the 25 card shops; the card and ICICI passwords (D713).
+4. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
+5. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
+6. **Purchase returns** waiting for your OK (R-0001 L.K., R-0002 Ess Kay, R-0003 Shivaaz).
+7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills; after his fix, export November again.
+8. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
+9. **When you like:** delete the folder `D:\dr-manoj-git\_to_delete_S769\` (two leftover test folders, nothing live).
 10. **System orders stay on hold** until kit E; you see them meanwhile at `https://followup.dr-manoj.in/finance/porders/system-preview`.
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S769 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S807 close
 
-1. 27-Dec 07:10: the third night read; your `publish S1603` line if clean — the ordering engine written once; step 4 closed.
-2. Kit D — your order section written clean, mock-up for your look first (session 797, Fable); then the build on your OK.
-3. Kit E — the restart on your word.
-4. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+1. Kit D — your order section written clean, mock-up for your look first (session 808, Fable); then the build on your OK.
+2. Kit E — the restart on your word.
+3. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S807 CLOSE — 28-Dec-2026 (the Sanjeevni project)
+
+- Step 4 closed: three clean night checks in a row.
+- The ordering engine written once is live; its first list orders ONKET DT and TRAMATEE only in the packs bought now, and no old pack.
+- Back / Home / Forward on every pharmacy page — ten more pages, and Kal ka hisaab for Dr Bhawna and Darpan.
 
 ## ✅ DONE AT THE S769 CLOSE — 26-Dec-2026 (the Sanjeevni project)
 
