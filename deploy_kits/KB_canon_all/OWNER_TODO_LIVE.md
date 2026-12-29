@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S811 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (kit D live; the revenue dashboard's mock-up next on Fable, session 815); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S812 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S811 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (kit D live; the revenue dashboard's mock-up next on Fable, session 815); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S813 close** (the NK Pathology chat, Fable 5.1, EOS-light), 29-Dec-2026 — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S810 close** (the NK Pathology chat, Opus 5.5, full EOS), 29-Dec-2026 — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S809 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -1351,7 +1352,7 @@ Session 814 (Opus): `lab_volumes.py` from `S813_TEST_VOLUMES_PLAN.md` (D1742) �
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S809 close (29-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S812 close (29-Dec, evening)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1371,7 +1372,11 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (812): OPEN A NEW CHAT ON OPUS AND TYPE start.** It builds your clinic revenue page in NK Pathology's style, from 1 April (a mock-up for your look first). Before it: this afternoon's double-click (records only).
+**1a138 · THE NEXT CLINIC SESSION (816): OPEN A NEW CHAT ON OPUS AND TYPE start.** It checks today's installs in the night's backup, then the slow console page and the backup catch-up fault. Before it: this evening's double-click (records only).
+
+**1a153 · YOUR CLINIC REVENUE PAGE — LIVE, NOTHING TO DO.** The tile **Clinic revenue** in your Accounts & month-end folder (and **NK revenue** beside it): `https://followup.dr-manoj.in/finance/clinic/revenue`
+
+**1a154 · SANJEEVNI'S REVENUE PAGE — WHEN YOU HAVE TIME: OPEN A NEW SANJEEVNI CHAT AND TYPE start.** Your rule of 17:30 is waiting for it on the board; the combined page of all three comes after it.
 
 **1a151 · YOUR ISSUES FOR CLAUDE — LIVE, USE IT WHEN SOMETHING COMES UP.** On your Tasks page, the list **For Claude**: write a line, add a photo or a screenshot (camera, or Ctrl+V); every Claude chat reads it when it starts and answers under your line — your phone rings. A voice note that starts with "Claude," lands there too: `https://followup.dr-manoj.in/finance/tasks`
 
@@ -1762,6 +1767,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S812 CLOSE — 29-Dec-2026 (the parent, Opus 5.5)
+
+- **Your clinic revenue page** from 1 April: My revenue, the year, the month's work (Sundays, your days off and shifts off, a day not in red), Settings (S1712, S1713).
+- **Clinic revenue and NK revenue tiles** at the end of your Accounts & month-end folder (S1715); your console's month view links the clinic page.
+- **Your Sanjeevni revenue rule** (net sales after returns, home and procedure medicines, expired and lost stock at purchase price; profit from sales beside it) is with the Sanjeevni chat.
 
 ## ✅ DONE AT THE S809 CLOSE — 29-Dec-2026 (the parent, Opus 5.5)
 
