@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S817 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue page live; Darpan's end-of-day sheet FINAL, its build next on Opus, session 819); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S806 close** (the Scan App chat, Opus 5.5, full EOS), 29-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S817 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue page live; Darpan's end-of-day sheet FINAL, its build next on Opus, session 819); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S814 close** (the NK Pathology chat; written by session 818), 29-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S815 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue dashboard's mock-up OK'd, its build next on Opus, session 817); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S812 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -915,8 +916,8 @@ No build waits. The 30-Dec bundle's five rows confirmed; December's freeze read 
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S805 close (28-Dec, morning)
-- **This close's records** — double-click `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only). Then, when you like, a new Scan App chat on OPUS (session 806), type `start`.
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S806 close (29-Dec, evening)
+- **This close's records** — double-click `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only). Then a new Scan App chat on OPUS (session 820, the last tidy-up), type `start`; after it a new Scan App chat on FABLE (session 821, the scanner mock-up), type `start`.
 
 - **Variety's monthly statement** — never made (21 lines since 24-Aug unbilled, 14 without a rate). When you say: one tap makes November's on your Stationery page; the rates you or Shavez fill. `https://followup.dr-manoj.in/scanapp/stationery`
 - **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first (carried).
@@ -928,11 +929,19 @@ No build waits. The 30-Dec bundle's five rows confirmed; December's freeze read 
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S805_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_806.md` (Opus).*
+*Detail: `S806_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_820.md` (820 Opus, then 821 Fable).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S805 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S806 close
 
-- **806 (reserved, Opus)** — `c2g` (F-2106(b) beside it), `c2e` (Sanjeevni told first), `c2f` (F-2011 beside it) — two clean-up installs a day at most; the scanner_widget.js jsdom walk with its next change.
+- **820 (reserved, Opus)** — `c2f`, the app's reading step (F-2011 beside it), from `S806_C2F_STEP0.md`.
+- **821 (reserved, Fable)** — the scanner mock-up on Adobe Scan's flow (his report of 20:45, Shavez's phone), from `S806_SCANNER_PHONE_NOTE.md`; then the build on Opus, switched off until his OK.
+- F-2106(a) (`asset_machine.py`); the scanner_widget.js jsdom walk with its next change.
+
+## ✅ DONE AT THE S806 CLOSE — 29-Dec-2026 (the Scan App project)
+
+- **Renewals, the sorting desk and the duplicate checks tidied inside** (S1717, 18:35) — nothing you see changed but one word: a monthly renewal reads "1 month".
+- **The paper reader tidied inside** (S1719, 19:14) — every paper read with the very same words; Sanjeevni told first.
+- **Your question on NK's scanned purchase bills** answered: the papers are the Scan App's; their use in NK's expenses is the NK chat's.
 
 ## ✅ DONE AT THE S805 CLOSE — 27/28-Dec-2026 (the Scan App project)
 
