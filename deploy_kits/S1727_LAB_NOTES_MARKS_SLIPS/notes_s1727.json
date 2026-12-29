@@ -1,0 +1,138 @@
+[
+ {
+  "n": 1,
+  "code": "G01S03T18",
+  "cid": "376",
+  "note": "Standard",
+  "was": "0f1099c122e6d7a2df1c6d7b8d0941c6",
+  "text": "HbA1c reflects the average blood glucose over the previous 2 to 3 months.\n\nInterpretation (American Diabetes Association):\nBelow 5.7 %      : Normal\n5.7 - 6.4 %      : Prediabetes (raised risk of diabetes)\n6.5 % and above  : Diabetes\n\nFor a person with diabetes the usual goal is below 7.0 %; the treating doctor\nsets the goal for each patient.\n\nAnaemia, recent blood loss or transfusion, pregnancy and some haemoglobin\nvariants can make HbA1c read falsely high or low."
+ },
+ {
+  "n": 2,
+  "code": "G01S03T18",
+  "cid": "327",
+  "note": "Comment 3",
+  "was": "0f1099c122e6d7a2df1c6d7b8d0941c6",
+  "text": "Patient's Value =            %\n\nHbA1c reflects the average blood glucose over the previous 2 to 3 months.\n\nInterpretation (American Diabetes Association):\nBelow 5.7 %      : Normal\n5.7 - 6.4 %      : Prediabetes (raised risk of diabetes)\n6.5 % and above  : Diabetes\n\nFor a person with diabetes the usual goal is below 7.0 %; the treating doctor\nsets the goal for each patient.\n\nAnaemia, recent blood loss or transfusion, pregnancy and some haemoglobin\nvariants can make HbA1c read falsely high or low."
+ },
+ {
+  "n": 3,
+  "code": "G07S01T01",
+  "cid": "417",
+  "note": "Standard",
+  "was": "7a5e8ed39d277dc997a9361b5022e858",
+  "text": "TEST NAME                      RESULT          BIOLOGICAL REF RANGE\n\nVIDAS VITAMIN B12 TOTAL                        167 - 900 pg/mL\n\nMethod: Enzyme Linked Fluorescent Assay (ELFA), VIDAS Vitamin B12 Total.\n\nNotes:\n1. The result should be interpreted together with the clinical findings.\n2. In people with signs and symptoms of vitamin B12 deficiency and a borderline\n   (indeterminate) result, further testing with methylmalonic acid (MMA) or\n   homocysteine is suggested.\n3. Vitamin B12 values obtained by different assay methods cannot be compared\n   with each other."
+ },
+ {
+  "n": 4,
+  "code": "G08S01T93",
+  "cid": "387",
+  "note": "Standard",
+  "was": "4b20005d30f0a89a4815daeaae17c247",
+  "text": "Anti-HCV antibody screening test. A reactive result is not a diagnosis by itself\nand is confirmed by HCV RNA testing. A non-reactive result does not rule out a\nvery recent infection."
+ },
+ {
+  "n": 5,
+  "code": "G08S01T26",
+  "cid": "328",
+  "note": "NK NEGATIVE",
+  "was": "965a965e7074f6aeb53c0732940a9fb2",
+  "text": "HIV I and II antibodies  :  NON REACTIVE\n\nAntibodies to HIV-1 and HIV-2. Method: immunochromatography (rapid test).\n\nNon-reactive: no antibodies to HIV-1 or HIV-2 were found by this method.\nAntibodies may not yet be found early after infection (window period); if\nexposure is suspected, the test is repeated after 3 months.\n\nReactive: this is a screening result, not a diagnosis; it is confirmed with\nfurther tests as per the national (NACO) guidelines."
+ },
+ {
+  "n": 6,
+  "code": "G08S01T26",
+  "cid": "282",
+  "note": "NK NON REACTIVE",
+  "was": "965a965e7074f6aeb53c0732940a9fb2",
+  "text": "HIV I and II antibodies  :  NON REACTIVE\n\nAntibodies to HIV-1 and HIV-2. Method: immunochromatography (rapid test).\n\nNon-reactive: no antibodies to HIV-1 or HIV-2 were found by this method.\nAntibodies may not yet be found early after infection (window period); if\nexposure is suspected, the test is repeated after 3 months.\n\nReactive: this is a screening result, not a diagnosis; it is confirmed with\nfurther tests as per the national (NACO) guidelines."
+ },
+ {
+  "n": 7,
+  "code": "G08S03T04",
+  "cid": "238",
+  "note": "Comment1",
+  "was": "6466ffa26115d0b1e5b8970e72ae8978",
+  "text": "Patient's Value =            IU/mL\n\nINTERPRETATION\n< 30 IU/mL       = Negative\n30 - 50 IU/mL    = Slightly raised\n50 - 100 IU/mL   = Raised\n> 100 IU/mL      = Highly raised\n\n1. RA factor is found in about 80 % of patients with rheumatoid arthritis.\n2. False positive results may occur in hepatitis, sarcoidosis, cirrhosis of the\n   liver, Sjogren's syndrome, acute bacterial and viral infections, and in some\n   healthy elderly people.\n3. Rheumatoid arthritis is not diagnosed on this test alone, but together with a\n   complete clinical evaluation."
+ },
+ {
+  "n": 8,
+  "code": "G06S02T03",
+  "cid": "33",
+  "note": "Comment1",
+  "was": "6d2364dbaacc28d4ef66e9c9e7036c22",
+  "text": "Patient's Value =            uIU/mL\n\nNormal range = 0.25 - 5.5 uIU/mL\n\nMethod: fully automated immunofluorescence assay on MINI VIDAS BLUE (bioMerieux,\nFrance)."
+ },
+ {
+  "n": 9,
+  "code": "G06S02T04",
+  "cid": "409",
+  "note": "NK",
+  "was": "b7786ea5dc5465c4f4a7f1b9fe4d7ea8",
+  "text": "Patient's Value =            pmol/L\n\nNormal value = 9.0 - 25 pmol/L\n\nMethod: fully automated immunofluorescence assay."
+ },
+ {
+  "n": 10,
+  "code": "G02S02T14",
+  "cid": "115",
+  "note": "Comment1",
+  "was": "fe3612e5dcdff73efb600b5a0d7aa9de",
+  "text": "HDL cholesterol is measured directly (not calculated).\n\nTriglycerides above 250 mg/dL are linked with about twice the risk of coronary\nheart disease. Triglycerides are raised by obesity, some medicines, fasting for\nless than 12 hours, alcohol, diabetes mellitus and pancreatitis.\n\nCholesterol, its fractions and triglycerides are the main blood lipids used to\njudge cardiovascular risk and to manage cardiovascular disease. Cholesterol and\nLDL cholesterol can be strongly altered by thyroid, kidney and liver disease and\nby inherited factors.\n\nHDL cholesterol below 40 mg/dL is linked with a higher risk of coronary heart\ndisease, even when total and LDL cholesterol are at desirable levels.\n\nTotal cholesterol : desirable below 200; borderline high 200 - 239;\n                    high 240 mg/dL or above.\nLDL cholesterol   : desirable below 130; borderline high 130 - 159;\n                    high 160 mg/dL or above.\nCholesterol/HDL   : desirable below 4.5; borderline 4.5 - 6.0;\nratio               high above 6.0."
+ },
+ {
+  "n": 11,
+  "code": "G02S02T14",
+  "cid": "302",
+  "note": "NK small",
+  "was": "fe3612e5dcdff73efb600b5a0d7aa9de",
+  "text": "HDL cholesterol is measured directly (not calculated).\n\nTriglycerides above 250 mg/dL are linked with about twice the risk of coronary\nheart disease. Triglycerides are raised by obesity, some medicines, fasting for\nless than 12 hours, alcohol, diabetes mellitus and pancreatitis.\n\nCholesterol, its fractions and triglycerides are the main blood lipids used to\njudge cardiovascular risk and to manage cardiovascular disease. Cholesterol and\nLDL cholesterol can be strongly altered by thyroid, kidney and liver disease and\nby inherited factors.\n\nHDL cholesterol below 40 mg/dL is linked with a higher risk of coronary heart\ndisease, even when total and LDL cholesterol are at desirable levels.\n\nTotal cholesterol : desirable below 200; borderline high 200 - 239;\n                    high 240 mg/dL or above.\nLDL cholesterol   : desirable below 130; borderline high 130 - 159;\n                    high 160 mg/dL or above.\nCholesterol/HDL   : desirable below 4.5; borderline 4.5 - 6.0;\nratio               high above 6.0."
+ },
+ {
+  "n": 12,
+  "code": "G01S03T18",
+  "cid": "5",
+  "note": "Comment1",
+  "was": "0f1099c122e6d7a2df1c6d7b8d0941c6",
+  "text": "Patient's Value =            %\n\nHbA1c reflects the average blood glucose over the previous 2 to 3 months.\n\nInterpretation (American Diabetes Association):\nBelow 5.7 %      : Normal\n5.7 - 6.4 %      : Prediabetes (raised risk of diabetes)\n6.5 % and above  : Diabetes\n\nFor a person with diabetes the usual goal is below 7.0 %; the treating doctor\nsets the goal for each patient.\n\nAnaemia, recent blood loss or transfusion, pregnancy and some haemoglobin\nvariants can make HbA1c read falsely high or low."
+ },
+ {
+  "n": 13,
+  "code": "G01S03T18",
+  "cid": "280",
+  "note": "Comment 2",
+  "was": "0f1099c122e6d7a2df1c6d7b8d0941c6",
+  "text": "Patient's Value =            %\n\nHbA1c reflects the average blood glucose over the previous 2 to 3 months.\n\nInterpretation (American Diabetes Association):\nBelow 5.7 %      : Normal\n5.7 - 6.4 %      : Prediabetes (raised risk of diabetes)\n6.5 % and above  : Diabetes\n\nFor a person with diabetes the usual goal is below 7.0 %; the treating doctor\nsets the goal for each patient.\n\nAnaemia, recent blood loss or transfusion, pregnancy and some haemoglobin\nvariants can make HbA1c read falsely high or low."
+ },
+ {
+  "n": 14,
+  "code": "G08S03T02",
+  "cid": "236",
+  "note": "Comment1",
+  "was": "c32a86cb0b1499d6c48e8ab9b0c6ed95",
+  "text": "Patient's Value =            mg/L\n\nIn healthy people CRP is usually below 10 mg/L.\n\nCRP is an acute phase protein that rises in infection, inflammation and tissue\ninjury; it begins to rise 6 to 10 hours after the stimulus, earlier than the\nother acute phase reactants (24 to 72 hours)."
+ },
+ {
+  "n": 15,
+  "code": "G06S01T35",
+  "cid": "406",
+  "note": "VITAMIN D",
+  "was": "34c2cda6ed748bd151c50722984090d5",
+  "text": "25 Hydroxy Vitamin D =            ng/mL\n\nSufficient        : 30 - 100 ng/mL\nInsufficient      : 20 - 29 ng/mL\nDeficient         : below 20 ng/mL\nPossible toxicity : above 100 ng/mL\n\nMethod: Enzyme Linked Fluorescent Assay (ELFA) on MINI VIDAS BLUE (bioMerieux,\nFrance).\n\nVitamin D is a fat-soluble steroid hormone precursor, made mainly in the skin on\nexposure to sunlight. It is itself biologically inert and must undergo two\nsuccessive hydroxylations, in the liver and the kidney, to become the\nbiologically active 1,25-dihydroxyvitamin D. 25-Hydroxyvitamin D is the main\nstorage form of vitamin D in the body and the best measure of a person's vitamin\nD status; its level is about 1000 times that of 1,25-dihydroxyvitamin D, and its\nhalf-life is 2 to 3 weeks."
+ },
+ {
+  "n": 16,
+  "code": "G07S01T01",
+  "cid": "418",
+  "note": "COMMENT1",
+  "was": "7a5e8ed39d277dc997a9361b5022e858",
+  "text": "TEST NAME                      RESULT          BIOLOGICAL REF RANGE\n\nVIDAS VITAMIN B12 TOTAL                        167 - 900 pg/mL\n\nMethod: Enzyme Linked Fluorescent Assay (ELFA), VIDAS Vitamin B12 Total.\n\nNotes:\n1. The result should be interpreted together with the clinical findings.\n2. In people with signs and symptoms of vitamin B12 deficiency and a borderline\n   (indeterminate) result, further testing with methylmalonic acid (MMA) or\n   homocysteine is suggested.\n3. Vitamin B12 values obtained by different assay methods cannot be compared\n   with each other."
+ },
+ {
+  "n": 17,
+  "code": "G01S01T24",
+  "cid": "383",
+  "note": "Standard",
+  "was": "05b8191cb35516ea87052282213ea4db",
+  "text": "Platelet counts may be decreased in many clinical conditions, but a falsely low\ncount may also result from normal daily variation. Errors before testing, mainly\nin sampling, cause a falsely low count (pseudothrombocytopenia) in many cases\nand a falsely high count in a few.\n\nIf the result does not fit the clinical picture, a repeat test is advised: the\nsample is taken in the lab with a 21 or 22 G needle by a clean venepuncture,\nallowing free flow of blood, and is counted at the earliest - within 1 hour at\nroom temperature, or within 4 to 5 hours if kept at 4 to 8 degrees C."
+ }
+]

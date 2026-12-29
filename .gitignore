@@ -609,3 +609,5 @@ _scratch/
 !deploy_kits/S1706_LAB_MOBILE_SEND_TAP/was/lab_msg_macro.json
 # S1712 (the parent S812): the clinic's old day totals, 1-Apr..14-Jun + 17-Jun (day totals only: no patient, number or ID; in SUMS.md5). Exact path.
 !deploy_kits/S1712_CLINIC_REVENUE_PAGE/to/clinic_rev_old.json
+# S1727 (NK Pathology S818): the 17 proposed report note wordings (test codes and note texts only: no patient, number or secret; in SUMS.md5). Exact path.
+!deploy_kits/S1727_LAB_NOTES_MARKS_SLIPS/notes_s1727.json

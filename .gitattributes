@@ -54,3 +54,5 @@
 *.vbs text eol=crlf
 *.json text eol=lf
 *.gs  text eol=lf
+# S818 (NK Pathology): the Labmate note drafts are pasted from Notepad, so they keep Windows line ends (after *.txt above, so this wins).
+claude_code_briefs/LABMATE_NOTES_S818_DRAFT/*.txt text eol=crlf
