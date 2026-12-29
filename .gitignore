@@ -604,3 +604,6 @@ _scratch/
 # S1704 (NK Pathology S810): the lab mobile macro, new and old (placeholders only, no number, no token; in SUMS.md5). Exact paths.
 !deploy_kits/S1704_LAB_MOBILE_SEND_BUTTON/to/lab_msg_macro.json
 !deploy_kits/S1704_LAB_MOBILE_SEND_BUTTON/was/lab_msg_macro.json
+# S1706 (NK Pathology S810): the lab mobile macro v3 and v2 (placeholders only, no number, no token; in SUMS.md5). Exact paths.
+!deploy_kits/S1706_LAB_MOBILE_SEND_TAP/to/lab_msg_macro.json
+!deploy_kits/S1706_LAB_MOBILE_SEND_TAP/was/lab_msg_macro.json
