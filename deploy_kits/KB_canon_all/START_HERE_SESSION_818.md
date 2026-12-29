@@ -1,0 +1,15 @@
+# START HERE — SESSION 818 — written with the S814 close (the NK Pathology chat), 29-Dec-2026, evening
+
+**Project: NK PATHOLOGY (the lab's chat).** The claude.ai project was made anew on 29-Dec after the old one was deleted by accident; its old chats and project memory are gone. Canon, the repository, the server and the board lost nothing.
+
+1. **Session 818 is taken** (v5609 → v5610) and wrote the S814 close. A later NK chat takes its own number from `board/_numbers` as its first act. First line of every reply: **NK PATHOLOGY chat · S###**. The routine is `OPEN_ROUTINE_v1_6.md`. Every python run on a kit file with `-B` and `PYTHONPYCACHEPREFIX` outside the kit and the repository (F-2521). Kit numbers: read `kit_next` from the version just fetched; the full kit name always.
+2. **What is live since S814:** `/finance/lab/volumes` (S1714 + S1716; him and Dr Bhawna); 'DTH payments' on Shavez's home (S1718). Undo scripts are in each kit.
+3. **Read and tell (no build):** the 30-Dec bundle should CONFIRM `lab_volumes.py` 89d36100, `lab_door.py` 963d2788, `shavez_home.py` 4c4a817a, `lab_ipdseq.py` 17f3bdc7, `lab_msg_macro.json` 7223fa70. The IPD list on `https://followup.dr-manoj.in/finance/lab/me`. From 1-Jan 02:40 IST: December frozen on the volumes page.
+4. **The doctor (D1659):** read NK's findings (`https://followup.dr-manoj.in/finance/console/api/doctor?project=nk`); build no checks or watchers; report a fault as `messages/nk_S###_to_parent_fault`. On 29-Dec 19:31: 3 open — S2 the lab PC amber (Google Drive not running, My Drive not visible), S2 `/finance/api/lab/phone/put` crashed x2 (last 28-Dec), S3 'busy, press again'.
+5. **ON HOLD — the lab mobile's WhatsApp (F-2518, D1740): do nothing unless he lifts it.** State: 'NK WhatsApp v3' on the phone; MacroDroid runs every step, no error; WhatsApp Business takes no press since 25-Dec evening; the reception mobile's identical macro sends. When lifted: regular WhatsApp on the lab mobile and a test; else SMS; and the macro must stop reporting 'sent' blindly.
+6. **The work:** Runbook §2N in order. Ask him once whether anything on the volumes page is to change: what he said of it in the lost chat is unknown.
+7. **Not without his word:** the next slip number for centres or DTH; NK in the console's month view before December; volume months before Apr-2026.
+8. **Rules:** Labmate never written; no patient-bearing file through the cloud workspace; no patient name, number or ID in the repository; staff screens Hindi, his English; nothing on others' files without a PLANNED line; no technical choices put to him; a proof line only from its run; read our own code before naming another system (F-2517); compare the working twin before naming a cause (F-2520); a counting page is read on the real data straight after its install (F-2530).
+9. **An install stopped?** Read its log first: `grep -E '^!!|^\[|RED' /root/deploy/S####_install.log | cut -c1-700`
+
+*Written with the S814 close by session 818, 29-Dec-2026, evening IST.*

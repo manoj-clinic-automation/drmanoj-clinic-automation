@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S812 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S814 close** (the NK Pathology chat; written by session 818), 29-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S815 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue dashboard's mock-up OK'd, its build next on Opus, session 817); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S812 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S811 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (kit D live; the revenue dashboard's mock-up next on Fable, session 815); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S813 close** (the NK Pathology chat, Fable 5.1, EOS-light), 29-Dec-2026 — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S810 close** (the NK Pathology chat, Opus 5.5, full EOS), 29-Dec-2026 — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -570,17 +572,23 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S813 close (29-Dec, late afternoon)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S814 close (29-Dec, evening)
 
 1. **Now:** the publish of this close — on manojz: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Next session (814, Opus):** the test-volume page built from the plan — its kit comes to you to publish.
+2. **Your look at the test volumes page:** https://followup.dr-manoj.in/finance/lab/volumes — say if anything on it is to change (what you said in the lost chat was not saved).
 3. **When you choose — the lab mobile's WhatsApp (on hold):** regular WhatsApp on the lab mobile (the 86 number; linked computers re-linked; the Business chats do not carry over), then a test; else SMS. Until then nothing goes from the lab mobile — the staff may press Send by hand on a message they see typed.
 4. **Carried:** whether one reception person may remove another's waiting entry; Dr Bhawna's OK on the 17 note wordings; the first TEST run.
 5. **Any time:** `D:\dr-manoj-git\_to_delete_S810\` and `D:\dr-manoj-git\drmanoj-clinic-automation\_to_delete_S798\` may be deleted (`WHY_SAFE.txt` inside each).
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S813 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S814 close
 
-Session 814 (Opus): `lab_volumes.py` from `S813_TEST_VOLUMES_PLAN.md` (D1742) — the walk on a made-up lab.db with a control; the 30-Dec bundle's three rows confirmed first; `lab_door.py` read whole before its MOUNTS line. The WhatsApp hold untouched unless he lifts it (F-2518). Watch the IPD list. The carried list. No doctor work (D1659).
+No build waits. The 30-Dec bundle's five rows confirmed; December's freeze read on 1-Jan; the IPD list watched; the carried list (Runbook §2N). The WhatsApp hold untouched unless he lifts it (F-2518). No doctor work (D1659).
+
+## ✅ DONE AT THE S814 CLOSE — 29-Dec-2026 (the NK Pathology project)
+
+- **The test volumes page live** (S1714 17:48, S1716 18:03) — five views, both set-ups' reagent costs, April to November frozen, Excel.
+- **"DTH payments" on Shavez's home** (S1718 18:35).
+- **The lost chat's records rebuilt** from the board, the kits and the install logs.
 
 ## ✅ DONE AT THE S813 CLOSE — 29-Dec-2026 (the NK Pathology project)
 
@@ -3231,25 +3239,33 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S811 close (29-Dec, 17:5x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S815 close (29-Dec, 19:2x)
 
 1. **Publish the records** when convenient — double-click on your PC: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`
-2. **Next session (815):** open a new chat in this project on **Fable** and type `START` — the revenue dashboard's mock-up for your look, and one day's system list beside Darpan's sheet.
-3. **The Rs 3,50,000 bank receipt of 12-Nov:** say what it was, or record the deposit, on the Bank card: `https://followup.dr-manoj.in/finance/approvals#bankCard`
-4. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
-5. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
-6. **Purchase returns** waiting for your OK (R-0001 L.K., R-0002 Ess Kay, R-0003 Shivaaz).
-7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills; after his fix, export November again.
-8. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
-9. **When you like:** delete the folder `D:\dr-manoj-git\_to_delete_S769\` (two leftover test folders, nothing live).
-10. **Your order section** (held preview until kit E): `https://followup.dr-manoj.in/finance/porders/flow#today`
+2. **Next session (817):** open a new chat in this project on **Opus** and type `START` — it builds the revenue dashboard from the plan you OK'd.
+3. **One line, whenever:** does the store pay electricity, rent, internet or phone? (the Expenses tab asks once)
+4. **One word, whenever:** kit E (the system order's restart) now, or after the dashboard?
+5. **The Rs 3,50,000 bank receipt of 12-Nov:** say what it was, or record the deposit, on the Bank card: `https://followup.dr-manoj.in/finance/approvals#bankCard`
+6. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
+7. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
+8. **Purchase returns** waiting for your OK (R-0001 L.K., R-0002 Ess Kay, R-0003 Shivaaz).
+9. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills; after his fix, export November again.
+10. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
+11. **When you like:** delete the folder `D:\dr-manoj-git\_to_delete_S769\` (two leftover test folders, nothing live).
+12. **Your order section** (held preview until kit E): `https://followup.dr-manoj.in/finance/porders/flow#today`
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S811 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S815 close
 
-1. The revenue dashboard's mock-up (session 815, Fable) — then its build on Opus after your OK.
-2. One day's system list read beside Darpan's sheet → kit E (the restart) on your word.
-3. Amir's "Entered in Marg" step on the packs page (Opus, after 815).
+1. The revenue dashboard with its Expenses tab, from `S815_REVENUE_DASHBOARD_PLAN` (session 817, Opus).
+2. Amir's "Entered in Marg" step on the packs page (Opus, after it).
+3. Kit E (the restart) on your word.
 4. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S815 CLOSE — 29-Dec-2026 (the Sanjeevni project)
+
+- Sanjeevni's revenue dashboard designed on real figures and OK'd by you (five views, with the expenses and the month's profit after them); the build plan written.
+- One day's system list read beside Darpan's Marg sheets (28-Dec).
+- The overdue cold backup kit of the records taken.
 
 ## ✅ DONE AT THE S811 CLOSE — 29-Dec-2026 (the Sanjeevni project)
 
