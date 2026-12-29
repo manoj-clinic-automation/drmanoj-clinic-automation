@@ -1,0 +1,13 @@
+2e54c8b4c8fd720f65ae2ed59bb5ecd6  KIT_ID.txt
+a649fe78516af06dd42dcab1f10fc447  README.md
+c0e82de918ffada46e54d0f04201819e  TO_PINS.md5
+8a9d867f32d3e230387249c02557b436  install_S1724_LAB_BOTTLE_TESTS.sh
+0f2192a2bd1c1885b3ce622d3eab450d  log_look.py
+5720f7f62785b6eaf78f69011116200b  make_s1724.py
+9863077c822538b5b733d49348782a1c  to/lab_bottles.py
+10eebf96359764c6b74fb7d916f7482d  to/lab_door.py
+d78bb6f7ec5a22871006cc63d897bb64  to/lab_test_costs.py
+4be90efc0ffa928257c6ae2149a162fb  undo_s1724.sh
+f2c9af76a9aee05006f25a71fe78815f  walk_s1724.py
+963d27886e809e93ee17ba665b787258  was/lab_door.py
+64407901922e551c4d94510de2b59178  was/lab_test_costs.py

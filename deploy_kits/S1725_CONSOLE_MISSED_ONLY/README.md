@@ -1,0 +1,13 @@
+# S1725_CONSOLE_MISSED_ONLY — the Call Console faster (the parent, S816, 29-Dec-2026)
+
+From START_HERE_SESSION_816 item 2 (the doctor's speed check: `/portal/console` 2.6 s at busy times). Profiled on the server at 20:4x 29-Dec (his two read-only pastes): the page 1.45 s; of it, the follow-up list 0.74 s and the "Waiting for a call back" tile 0.38–0.47 s. That tile (`call_list_page.waiting`) built the WHOLE staff page (`calls_staff.build_lists`: the WhatsApp tab 0.08 s, Handled today 0.13 s, the follow-up rows, the procedure rows, the page's signature) only to take its missed-call rows.
+
+**The change.** `/root/portal/calls_staff.py` 4a015463 → TO_PINS: `build_lists(..., need="all")` — with `need="missed"` it returns once the missed / call-again / evening rows of the missed-call path (today's and yesterday's carry) and "who is calling" are made, sorted exactly as the whole build sorts them. `/root/portal/call_list_page.py` a6440f08 → TO_PINS: `waiting()` asks for `need="missed"`. Every other caller (the staff page, callback_clock's reception reading) keeps the whole build. The home feed and the phone alert read `waiting()` too and get the same rows, faster. The call route's and the reply route's "offered" memory is no longer refreshed by the owner's page; each route already reads the lists again by itself when a number is not in it (calls_staff, once a minute).
+
+Install (phone): `publish S1725` — or after PUBLISH_ALL.bat on the PC:
+`cd /root/deploy/repo && git pull --ff-only && bash deploy_kits/S1725_CONSOLE_MISSED_ONLY/install_S1725_CONSOLE_MISSED_ONLY.sh`
+About two minutes; restarts clinic-portal once. Undo: `bash /root/deploy/repo/deploy_kits/S1725_CONSOLE_MISSED_ONLY/undo_s1725.sh`.
+
+**Proof.** `walk_s1725.py`, run by the installer on the LIVE data, read only (the follow-up list read without its live wrapper, `share_write=False`; nothing written): the missed-call rows equal, character for character, with the kit's way and with everything made, at the current minute and seven moments of the last three days; the whole Call Console page equal (two renders each way); the kit's render faster. The control (the live files) must give at least 4 reds. Offline, in the device VM: the walk's own logic on stand-in modules — new shape 13/13, the old files 0/13, a planted row difference red (W03 ×8, W05). Installer rehearsed on a made-up root: DRY, forced red at [4/5] and [5/5] put back, install, ALREADY INSTALLED, undo, drift stopped at [2/5]; the lock released and the scratch removed every time.
+
+**check: none** — the doctor's speed check (speed_probe, every 5 min 08–21) measures `/portal/console` as before; tomorrow's figure is the proof in use.

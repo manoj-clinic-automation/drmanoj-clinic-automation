@@ -1,0 +1,9 @@
+bb57b5015543f20e22744108ce7037e1  ./KIT_ID.txt
+feb670647fde32cdb6d05fdfd9117d33  ./FROM_PINS.md5
+f462160ba0f8f51ab076eb501f0590d7  ./TO_PINS.md5
+46889986505ba232270dabea4bc4d243  ./install_S1725_CONSOLE_MISSED_ONLY.sh
+60c08834b4935c439764f7a67ab9443d  ./undo_s1725.sh
+e2624774279ce86c94df74b9db78b62e  ./walk_s1725.py
+b7e8bb0c8e3dcb63593c096a1d6dd218  ./README.md
+4bc5890050bb87d0e33b12de82e0ea00  ./to/calls_staff.py
+0710e65a0181eb46f9bf301f3bdabec9  ./to/call_list_page.py
