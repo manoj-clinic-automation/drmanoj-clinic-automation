@@ -1,0 +1,464 @@
+<!doctype html>
+<!-- packs.html · kit S408_MONTH_END_PACKS (26-Sep-2026, D624) · the owner's Month-end packs page (English). PARENT (clinic).
+     Three cards: the accountant pack (every item of his list, ready / missing / late, previews, the two paper ticks, ONE Send),
+     Amir's pack (Sanjeevni), Shavez's checklist as he sees it; above them the statement shelf (the month's cells, the unplaced files
+     with the one-tap 'which account?'). Everything from /finance/packs/api/state.
+     S412: the 'Statement passwords' card -- the owner types Yes Bank's statement password once (masked, one candidate per line); the page
+     shows only 'set on <date>' and Replace, never the value; the shelf opens the locked PDFs itself.
+     S434 (28-Sep-2026, the owner: "do not keep it so long to scroll -- collapsible, expandable sections"): one summary card at the top
+     (ready count, what is missing, the Send button); every section below is folded and opens on a tap -- its summary line says what is
+     inside; a section with something to do (an unplaced file) opens by itself; the open/closed choice is remembered on this browser. -->
+<!-- S1707 (the parent, S809, 29-Dec-2026, his FINAL on mock-up PoSjyretowLfsNk1ZV1y3u): the page on one laptop screen -- a strip with the month,
+     Needs you now, Sent so far and one table by source; tick what is ready and send it in batches; each row says when it went; every
+     section below stays as it was, folded, and opens under the table when its row is tapped. The page as it was: /finance/packs/old. -->
+<!-- S476 (F-723): one line above the summary card when the statement road is quiet -- amber while no bank statement has reached
+     the shelf this month (the relay's Google authorisation may have lapsed), a grey note when none came for three days. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Month-end packs — Dr. Manoj Agarwal Clinic</title>
+<style>
+body{margin:0;padding:14px;background:#f3f2ee;color:#23272f;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+h1{font-size:22px;color:#1c3d5a;margin:0 0 10px}h2{font-size:18px;color:#1c3d5a;margin:0 0 8px}
+.card{background:#fbfaf8;border:1px solid #e6e3dc;border-radius:10px;padding:14px;margin:0 0 14px;overflow-x:auto}
+.mut{color:#666d78;font-size:14px}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #e6e3dc;padding:6px 8px;text-align:left;vertical-align:top;font-size:14.5px}
+th{background:#f5f4f0}.ok{color:#0c7a0c;font-weight:600}.bad{color:#9c2a20;font-weight:600}.warn{color:#8a6100;font-weight:600}
+button{border:1px solid #1c5cab;background:#2a78d6;color:#fff;border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
+button.ghost{background:#fff;color:#23272f;border-color:#c9c5bb}button.big{font-size:17px;padding:10px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.cell{border:1px solid #e6e3dc;border-radius:8px;padding:8px;background:#fff}.cell b{display:block;font-size:13.5px}
+.st-empty{background:#fdecea}.st-arrived{background:#fdf3d7}.st-read{background:#e9f6e9}.st-matched{background:#dff2df}
+.green{background:#e9f6e9;border-left:6px solid #2f6b45;padding:10px 14px;margin-bottom:12px;font-size:17px}
+input,select{padding:6px;font-size:14px;border:1px solid #c9c5bb;border-radius:6px}
+details.sec{background:#fbfaf8;border:1px solid #e6e3dc;border-radius:10px;margin:0 0 10px}
+details.sec>summary{cursor:pointer;padding:12px 14px;font-size:16.5px;color:#1c3d5a;font-weight:600;list-style:none}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary:before{content:"\25B8";display:inline-block;width:18px;color:#8a8f98}
+details.sec[open]>summary:before{content:"\25BE"}
+details.sec>summary .sm{font-weight:400;font-size:14px;color:#666d78;margin-left:6px}
+details.sec>.in{padding:0 14px 14px;overflow-x:auto}
+.top{background:#fff;border:1px solid #d9d5cc;border-left:6px solid #1c5cab;border-radius:10px;padding:12px 14px;margin:10px 0 12px}
+.top .big1{font-size:19px;font-weight:600;color:#1c3d5a}.top ul{margin:6px 0 8px 18px;padding:0}.top li{font-size:14.5px}
+textarea.sec{-webkit-text-security:disc;font-family:monospace;font-size:14px;border:1px solid #c9c5bb;border-radius:6px;padding:6px;width:260px;vertical-align:middle}
+tr.r-miss>td{background:#fdecea}tr.r-wait>td{background:#fdf6e0}
+.c99{display:inline-block;padding:1px 9px;border-radius:10px;font-size:13px;font-weight:600}.cm{background:#f6c9c3;color:#7d1d14}.cw{background:#f5df9e;color:#6b4b00}.cr{background:#d8efd8;color:#1d5c1d}
+.cn{background:#ecebe7;color:#555}table.sub{margin-top:6px}table.sub td{font-size:13.5px}label.snd{white-space:nowrap;font-weight:600}   /* S1099 */
+
+/* S1707: the page on one laptop screen -- the strip, Needs you now, Sent so far, one table by source; every section below is folded and opens under the table */
+body.v2{padding:0;background:#F4F6F8;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#12181F}
+body.v2 .oldbar,body.v2 #topcard{display:none}
+body.v2 #upcard{display:none;margin:10px 24px}body.v2.up #upcard{display:block}
+body.v2 details.sec{display:none;margin:12px 24px}body.v2 details.sec.show{display:block}
+body.v2 #flash,body.v2 #road{margin:0 24px}
+.v2bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 24px;background:#fff;border-bottom:1px solid #DDE3E9}
+.v2bar h1{margin:0 6px 0 0;font-size:21px;color:#12181F}.v2bar .sp{flex:1 1 0}
+button.v2b{height:34px;padding:0 12px;border:1px solid #C9D2DB;background:#fff;color:#33404C;border-radius:8px;font-size:13.5px;cursor:pointer}
+button.v2b.dash{border-style:dashed}button.v2b.nav{width:34px;padding:0;font-size:16px}
+.v2mon{font-size:15px;font-weight:600;min-width:128px;text-align:center}
+.v2rel{position:relative}.v2menu{position:absolute;right:0;top:40px;background:#fff;border:1px solid #DDE3E9;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:6px 0;z-index:9;min-width:250px;display:none}
+.v2menu.on{display:block}.v2menu a{display:block;padding:8px 14px;color:#12181F;font-size:14px;text-decoration:none}.v2menu a:hover{background:#F4F6F8}
+.v2wrap{display:flex;gap:16px;padding:12px 24px 6px;flex-wrap:wrap;align-items:flex-start}
+.v2left{width:340px;flex:none;display:flex;flex-direction:column;gap:10px}
+.v2card{background:#fff;border:1px solid #DDE3E9;border-radius:12px;padding:11px 15px}
+.v2card h2{font-size:15px;margin:0 0 5px;color:#12181F}
+.v2big{font-size:28px;font-weight:700;letter-spacing:-.4px}.v2bar8{height:8px;background:#E6EBF0;border-radius:4px;overflow:hidden;margin:6px 0}.v2bar8 i{display:block;height:8px;background:#1E4FA0}
+.v2need a{display:flex;gap:9px;padding:6px 0;border-top:1px solid #EEF1F4;color:#12181F;text-decoration:none;font-size:13.5px;line-height:1.35}
+.v2need a:hover b{text-decoration:underline}
+.v2need .n{flex:none;width:21px;height:21px;border-radius:11px;background:#FEF0E1;color:#9A3F07;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.v2sent1{border-top:1px solid #EEF1F4;padding:6px 0;font-size:13.5px;line-height:1.4;color:#33404C}
+.v2links a{display:block;font-size:13.5px;color:#1E4FA0;padding:2px 4px;text-decoration:none}.v2links a:hover{text-decoration:underline}
+.v2main{flex:999 1 560px;min-width:0;background:#fff;border:1px solid #DDE3E9;border-radius:12px;overflow:hidden}
+.v2head{display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+button.v2send{height:36px;padding:0 16px;border:0;border-radius:9px;background:#1E4FA0;color:#fff;font-size:14px;font-weight:600;cursor:pointer}button.v2send[disabled]{background:#8A99A8;cursor:default}
+.v2res{padding:0 16px;font-size:13.5px}
+.v2scroll{overflow-x:auto}
+table.v2t{width:100%;border-collapse:collapse}
+table.v2t th{background:none;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:#4A5560;font-weight:600;padding:5px 8px;border-bottom:1px solid #DDE3E9}
+table.v2t td{font-size:13.5px;padding:4px 8px;border-bottom:1px solid #EEF1F4;vertical-align:middle}
+table.v2t td:first-child,table.v2t th:first-child{padding-left:16px;width:22px}
+table.v2t tr.on>td{background:#F3F7FE}table.v2t tr.cur>td{background:#FFF8E6}
+table.v2t td.nm button{border:0;background:none;padding:0;color:#12181F;font-weight:600;font-size:13.5px;cursor:pointer;text-align:left;border-radius:0}
+table.v2t td.nm button:hover{color:#1E4FA0;text-decoration:underline}
+table.v2t tr.sub>td{background:#F7F9FB;font-size:13px;padding:3px 8px}
+table.v2t input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:#1E4FA0;cursor:pointer}
+.v2c{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.v2ok{background:#E3F4EA;color:#0B5E37}.v2mi{background:#FEF0E1;color:#9A3F07}.v2wa{background:#E4EDFB;color:#163B78}.v2nd{background:#EEF1F4;color:#4A5560}
+.v2sent{color:#0B5E37;font-size:13px;white-space:nowrap}.v2not{color:#6B7782;font-size:13px;white-space:nowrap}
+@media(max-width:760px){.v2left{width:100%}.v2wrap,.v2bar{padding-left:12px;padding-right:12px}}
+</style></head><body class="v2">
+<div class="v2bar"><h1>Month-end packs</h1>
+ <button class="v2b nav" type="button" aria-label="Previous month" onclick="v2Month(-1)">&lsaquo;</button><span class="v2mon" id="v2mon">…</span><button class="v2b nav" type="button" aria-label="Next month" onclick="v2Month(1)">&rsaquo;</button>
+ <span class="sp"></span>
+ <button class="v2b dash" type="button" onclick="v2Up()">+ Add statements (SBI, PPF)</button>
+ <span class="v2rel"><button class="v2b" type="button" id="v2mb" aria-expanded="false" onclick="v2Menu()">Related pages &#9662;</button><span class="v2menu" id="v2menu"><a href="/finance/packs/tax">Income tax</a><a href="/finance/packs/checklist">Shavez's checklist (his page)</a><a href="#" onclick="v2Menu();refreshShelf();return false">Read the statement inbox now</a><a href="/finance/packs/old">The packs page as it was</a><a href="/portal">Portal</a></span></span>
+</div>
+<div class="mut oldbar">Month <input type="month" id="m" value="{{month}}" onchange="load()"> · <button class="ghost" onclick="load()">show</button>
+ · <button class="ghost" onclick="refreshShelf()">re-read the shelf inbox</button> · <a href="/finance/packs/checklist">Shavez's checklist</a> · <a href="/portal">Portal</a></div>
+<div id="flash"></div>
+<div id="road"></div>
+<!-- S1707: the one-screen layout -->
+<div class="v2wrap" id="v2wrap">
+ <div class="v2left">
+  <div class="v2card"><div><span class="v2big" id="v2ready">…</span> <span class="mut">ready</span></div><div class="v2bar8"><i id="v2pct" style="width:0"></i></div><div class="mut" id="v2counts"></div></div>
+  <div class="v2card"><h2 id="v2senth">Sent so far</h2><div id="v2sent" class="mut">…</div></div>
+  <div class="v2card v2need"><h2 id="v2needh">Needs you now</h2><div id="v2need"></div></div>
+  <div class="v2links"><a href="#" id="v2pw" onclick="v2Open('d_pw');return false">Statement passwords</a><a href="#" onclick="v2Open('d_chk');v2Items();return false">Edit the pack's items</a><a href="#" onclick="v2Open('d_wa');return false">WhatsApp to the accountants and the banks</a><a href="#" onclick="v2Open('d_pack');return false">All items, one by one</a></div>
+ </div>
+ <div class="v2main">
+  <div class="v2head"><h2 style="margin:0;font-size:15px;color:#12181F">The pack</h2><span class="mut">tick what is ready, then send &middot; tap a row to open it below</span><span style="flex:1 1 0"></span><button class="v2send" id="v2send" type="button" onclick="v2Send()" disabled>Tick to send</button></div>
+  <div class="v2res" id="v2res"></div>
+  <div class="v2scroll"><table class="v2t"><thead><tr><th><span style="position:absolute;width:1px;height:1px;overflow:hidden">Send</span></th><th>Item</th><th style="width:84px">Status</th><th>What is left</th><th style="width:118px">Sent</th></tr></thead><tbody id="v2rows"><tr><td></td><td colspan="4" class="mut">loading…</td></tr></tbody></table></div>
+ </div>
+</div>
+<div class="top" id="topcard"><div class="big1" id="topline">loading…</div><ul id="toplist"></ul>
+<button class="big" id="sendbtn" onclick="sendPack()">Send to accountants</button> <span class="mut" id="to"></span><div id="sendres" style="margin-top:8px"></div><div id="sends" class="mut" style="margin-top:4px"></div></div>
+<div class="top" id="upcard" style="border-left-color:#2f6b45"><b>Add statements</b> <span class="mut">— the ones you download yourself from SBI (savings, loans, PPF). Pick one or several PDFs; the name does not matter. Each is opened with its password (Statement passwords, further down) and filed by what it says inside.</span><br><input type="file" id="upf" accept="application/pdf,.pdf" multiple style="margin-top:6px;max-width:100%"> <button onclick="upload()" id="upb">Add</button><div id="upres" style="margin-top:6px"></div></div>
+<details class="sec" id="d_pack" open><summary>Accountant pack — every item <span class="sm" id="s_pack"></span></summary><div class="in"><div id="rows">loading…</div></div></details>
+<!-- S1100: parts 2 and 4 of the packs mock-up -->
+<details class="sec" id="d_cad" open><summary>Statements on their own cadence <span class="sm">SBI savings and loans quarterly · PPF and Union Bank half-yearly · Zerodha</span></summary><div class="in"><div id="cad">loading…</div></div></details>
+<!-- S1103: Sanjeevni GST -- CMP-08 and GSTR-4, Hemant Maurya's daily WhatsApp -->
+<details class="sec" id="d_gst" open><summary>Sanjeevni GST — CMP-08 and GSTR-4 <span class="sm">Hemant Maurya and you are reminded every day from the 7th of the due month until it is marked done</span></summary><div class="in"><div id="gst">loading…</div></div></details>
+<!-- S1289: WhatsApp from the reception phone -- the accountants when the pack is emailed; Vikrant (Yes Bank) and Shadab (ICICI) on the 1st -->
+<details class="sec" id="d_wa" open><summary>WhatsApp from the reception phone <span class="sm">the accountants when the pack is emailed · Vikrant (Yes Bank) and Shadab (ICICI) on the 1st for last month's statements</span></summary><div class="in"><div id="wa">loading…</div></div></details>
+<details class="sec" id="d_lanes" open><summary>Scanned bills of the month — every clinic group <span class="sm">tick a group to send it with the pack</span></summary><div class="in"><div id="lanes">loading…</div></div></details>
+<details class="sec" id="d_shelf"><summary>The statement shelf — <span id="mn"></span> <span class="sm" id="s_shelf"></span></summary><div class="in">
+<div class="mut">One cell per account or card. At 05:40 and again at 07:30 the box lists the Drive folders and files what it finds by the statement's own content — the bank, the holder's name, the account or card tail, the period. Never by file name. Two cycle statements that together cover the month count as the month's statement.</div>
+<div class="grid" id="cells"></div>
+<div id="unplaced"></div></div></details>
+<!-- S504: the card spends -- every line of each card statement, proved against its own totals; two words per line (the owner's,
+     the accountant's ledger); the merchants still to be named, named once here. -->
+<details class="sec" id="d_cards"><summary>Card spends — <span id="mn2"></span> <span class="sm" id="s_cards"></span></summary><div class="in">
+<div class="mut">Every line of each card statement dated in the month, read by the server and checked against the totals the statement itself prints. Each line has two words: what it is for you, and the ledger the accountants post it to. Name a merchant once below and every line of it — past and future — follows.</div>
+<div id="cards">loading…</div></div></details>
+<details class="sec" id="d_amir"><summary>Amir's pack <span class="sm" id="s_amir"></span></summary><div class="in"><div class="mut">Sanjeevni · shown on his board, no email.</div><div id="amir"></div></div></details>
+<details class="sec" id="d_chk"><summary>Shavez's checklist <span class="sm" id="s_chk"></span></summary><div class="in"><div id="chk"></div>
+<details><summary class="mut">Edit the items (add / rename / retire)</summary><div id="items"></div>
+<div style="margin-top:8px"><input id="ng" placeholder="group (Sanjeevni / Lab / Clinic / Accountant ka samaan)" style="width:230px"> <input id="ni" placeholder="new item" style="width:300px"> <button class="ghost" onclick="addItem()">add</button></div></details></div></details>
+<details class="sec" id="d_pw"><summary>Statement passwords <span class="sm" id="s_pw"></span></summary><div class="in">
+<div class="mut">For every password-locked PDF — the banks' e-statements and the credit-card statements. One box per Yes Bank, ICICI and SBI account and per card; the bank-wide rows at the end take any other. The shelf opens the files itself; nothing waits on an outside script. Typed once, kept on the server only, never shown again, never in any mail or log.</div>
+<div id="secrets"></div></div></details>
+<script>
+function $(i){return document.getElementById(i)}
+function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function flash(t,cls){$("flash").innerHTML=t?'<div class="green">'+esc(t)+'</div>':''}
+var S=null;
+function load(){
+  var m=$("m").value; fetch("/finance/packs/api/state?month="+encodeURIComponent(m)+"&_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){$("rows").innerHTML='<span class="bad">'+esc(j.message||j.error)+'</span>';return}
+    S=j; $("mn").textContent=j.month_name;
+    roadLine(j.road);
+    $("cells").innerHTML=j.cells.map(function(c){var f=c.file;return '<div class="cell st-'+c.state+'"><b>'+esc(c.label)+'</b><span class="mut">'+esc(c.bank)+' · '+esc(c.kind)+(c.tail?' · …'+esc(c.tail):' · tail not learned yet')+' · <a href="#" onclick="words('+c.slot_id+',\''+esc(c.words||"").replace(/'/g,"\\'")+'\');return false">words</a></span><br>'+
+      (f?('<span class="'+(c.state==="partial"?"warn":"ok")+'">'+esc(c.state)+'</span> <span class="mut">'+(c.pieces&&c.pieces.length?c.pieces.map(function(p){return esc(p.period_from||"")+' → '+esc(p.period_to||"")}).join(' + '):esc(f.period_from||"")+' → '+esc(f.period_to||""))+(f.read_status&&f.read_status!=="read"?' · '+esc(f.read_status):'')+(f.locked?' · opened from the locked e-statement':'')+(c.state==="partial"&&c.partial_words?' · '+esc(c.partial_words):'')+'</span> '+(c.pieces&&c.pieces.length?c.pieces.map(function(p,i){return '<a href="/finance/packs/file/'+p.id+'" target="_blank">open part '+(i+1)+'</a>'}).join(' '):'<a href="/finance/packs/file/'+f.id+'" target="_blank">open</a>')):'<span class="bad">empty</span>')+
+      (c.note?'<br><span class="warn">'+esc(c.note)+'</span>':'')+
+      (c.copies&&c.copies.length?'<br><span class="mut">also on the shelf: '+c.copies.map(function(x){return '<a href="/finance/packs/file/'+x.id+'" target="_blank">'+esc(x.what)+'</a> ('+esc(x.read_status||"not read")+(x.matched_status?' · '+esc(x.matched_status):'')+')'}).join(' · ')+'</span>':'')+'</div>'}).join("");
+    var u=j.unplaced||[];
+    $("unplaced").innerHTML=u.length?('<h3 style="font-size:15px;margin:10px 0 4px">Unplaced files — which account? (one tap)</h3><table><tr><th>File</th><th>Holder (as the PDF prints it)</th><th>Bank / kind / tail</th><th>Period</th><th>Why unplaced</th><th>Which account?</th></tr>'+
+      u.map(function(x){return '<tr><td>'+esc(x.name)+' <span class="mut">('+esc(x.folder)+(x.subfolder?'/'+esc(x.subfolder):'')+')</span></td><td>'+(x.holder?esc(x.holder):(x.locked?'<span class="warn">'+(x.no_password?'locked — the stored password does not open it':'locked — password needed (Statement passwords, below)')+'</span>':'<span class="mut">—</span>'))+'</td><td>'+esc(x.bank||"?")+' / '+esc(x.kind||"?")+(x.tail?' / …'+esc(x.tail):'')+'</td><td class="mut">'+esc(x.period_from||"")+' → '+esc(x.period_to||"")+'</td><td class="mut">'+esc(x.why||"")+'</td><td><select id="sl'+x.id+'">'+j.slots.map(function(s){return '<option value="'+s.id+'">'+esc(s.holder_label)+'</option>'}).join("")+'</select> <button onclick="assign('+x.id+')">this one</button> <button class="ghost" onclick="notNeeded('+x.id+',this)">Not needed</button></td></tr>'}).join("")+'</table>'):'<div class="mut" style="margin-top:6px">No unplaced file.</div>';
+    var sc=j.secrets||{banks:[]};
+    $("secrets").innerHTML='<table><tr><th>Account / bank</th><th>Password</th><th></th></tr>'+sc.banks.map(function(b){return '<tr><td><b>'+esc(b.label)+'</b>'+(b.account?'':' <span class="mut">(bank-wide)</span>')+'</td><td>'+(b.set?'<span class="ok">set</span> <span class="mut">on '+esc((b.set_at||"").slice(0,16).replace("T"," "))+' by '+esc(b.set_by||"")+' · '+b.candidates+' candidate'+(b.candidates===1?'':'s')+(b.opened?' · opened '+b.opened+' file'+(b.opened===1?'':'s')+' ✓':' · opened nothing yet')+'</span>':'<span class="warn">not set</span>')+
+      '</td><td><textarea class="sec" id="sec_'+esc(b.bank).replace(/:/g,"_")+'" rows="2" placeholder="one candidate per line" autocomplete="off"></textarea> <button class="ghost" onclick="setSecret(\''+esc(b.bank)+'\')">'+(b.set?'Replace':'Set')+'</button></td></tr>'}).join("")+'</table>'+
+      '<div class="mut" style="margin-top:6px">Locked files still closed: '+sc.locked_open+(sc.no_password?' ('+sc.no_password+' that no stored password opens)':'')+' · opened by the shelf so far: '+sc.opened+'</div>'+
+      ((sc.locked_files||[]).length?'<table style="margin-top:6px"><tr><th>Locked file, waiting for its password</th><th>Arrived</th><th>State</th><th></th></tr>'+sc.locked_files.map(function(x){return '<tr><td><b>'+esc(x.what)+'</b>'+(x.card?' <span class="mut">('+esc(x.card)+')</span>':'')+'<br><span class="mut">'+esc(x.name)+'</span></td><td class="mut">'+esc(x.arrived)+'</td><td class="mut">'+esc(x.why)+'</td><td><button class="ghost" onclick="setAside('+x.id+',false)">Set aside — not needed</button></td></tr>'}).join("")+'</table>':'')+
+      ((sc.set_aside||[]).length?'<div class="mut" style="margin-top:6px">Set aside (never tried, never counted): '+sc.set_aside.map(function(x){return esc(x.what)+' <a href="#" onclick="setAside('+x.id+',true);return false">put back</a>'}).join(' · ')+'</div>':'');
+    $("rows").innerHTML=s1099Rows(s1100Part1(j)); s1100Load(j.month); s1103Load(); s1289Load();   /* S1289 . S1099 . S1100: parts 2 and 4 below . S1103: GST */
+    $("to").textContent=j.to?("to: "+j.to):"the accountants' addresses are not set (packs.accountant_to)";
+    $("sendbtn").textContent=(j.sends||[]).length?"Send again to accountants":"Send to accountants";   // S529 (F-855)
+    $("sends").innerHTML=(j.sends||[]).length?'Sent: '+j.sends.map(function(s){return esc(s.sent_at.slice(0,16))+' by '+esc(s.sent_by)+(s.resend?' (re-send)':'')+' · '+s.parts+' part(s) · '+(s.bytes/1048576).toFixed(1)+' MB'}).join(' · '):'Not sent yet for this month.';
+    var a=j.amir; $("amir").innerHTML=a.ready?('<span class="ok">ready</span> — both Sanjeevni statements are on the shelf; Amir sees "Pichle mahine ka pack" on his board. '+(a.seen?('Dekh liya ✓ '+esc(a.seen.by)+' '+esc((a.seen.at||"").slice(0,16))):'<span class="mut">not yet opened by him</span>')):'<span class="mut">not yet — it appears when both Sanjeevni statements (Yes Bank + ICICI) of the month are on the shelf.</span>';
+    var groups={}; j.checklist.forEach(function(c){(groups[c.grp]=groups[c.grp]||[]).push(c)});
+    $("chk").innerHTML=Object.keys(groups).map(function(g){return '<h3 style="font-size:15px;margin:8px 0 2px">'+esc(g)+'</h3><table>'+groups[g].map(function(c){return '<tr><td>'+esc(c.item)+'</td><td>'+(c.done?'<span class="ok">done'+(c.auto?' (system)':'')+'</span> <span class="mut">'+esc(c.done_by||"")+' '+esc((c.done_at||"").slice(0,16))+' '+esc(c.words||"")+'</span>':'<span class="warn">open</span> <span class="mut">'+esc(c.words||"")+'</span>')+'</td></tr>'}).join("")+'</table>'}).join("");
+    fillSummaries(j);
+    cardsView(j);
+    try{v2Draw(j)}catch(e){if(window.console)console.log("S1707",e)}   /* S1707 */
+    $("items").innerHTML='<table>'+j.items.map(function(i){return '<tr><td class="mut">'+esc(i.grp)+'</td><td>'+esc(i.item)+(i.auto_key?' <span class="mut">(auto: '+esc(i.auto_key)+')</span>':'')+'</td><td>'+(i.active?'<button class="ghost" onclick="itemAct('+i.id+',\'retire\')">retire</button>':'<button class="ghost" onclick="itemAct('+i.id+',\'restore\')">restore</button>')+' <button class="ghost" onclick="renameItem('+i.id+',\''+esc(i.item).replace(/'/g,"\\'")+'\')">rename</button></td></tr>'}).join("")+'</table>';
+  }).catch(function(e){$("rows").innerHTML='<span class="bad">could not reach the server ('+e+')</span>'});
+}
+/* S504: the card spends */
+function rs(p){var n=Math.abs(p||0)/100;return (p<0?"-":"")+"₹"+n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function cardsView(j){var c=j.cards||{}, e=$("cards"); $("mn2").textContent=j.month_name||"";
+  if(!c.statements){e.innerHTML='<span class="mut">The card reader is not on this server.</span>';$("s_cards").textContent="";return}
+  var st=c.statements, un=c.unnamed||[], spent=(c.by_category||[]).filter(function(g){return g.category!=="repayment"}).reduce(function(a,g){return a+g.net_p},0);
+  $("s_cards").textContent="· "+(st.length?st.length+" statement"+(st.length===1?"":"s")+(c.all_proved?", all proved":", "+st.filter(function(s){return !s.proof_ok}).length+" NOT proved")+" · spent "+rs(spent)+" (after refunds)":"no card statement dated this month yet")+(un.length?" · "+un.length+" merchant"+(un.length===1?"":"s")+" to name":"");
+  var h='<table><tr><th>Card</th><th>Statement dated</th><th>Covers</th><th>Lines</th><th>Checked against its own totals</th></tr>'+(st.length?st.map(function(s){return '<tr><td>'+esc(s.label)+(s.card_tail?' <span class="mut">…'+esc(s.card_tail)+'</span>':'')+'</td><td>'+esc(s.statement_date)+'</td><td class="mut">'+esc(s.covers||"")+'</td><td>'+s.lines+'</td><td>'+(s.proof_ok?'<span class="ok">proved</span>':'<span class="bad">does not add up</span>')+' <span class="mut">'+esc(s.proof)+'</span></td></tr>'}).join(""):'<tr><td colspan="5" class="mut">none yet</td></tr>')+'</table>';
+  h+='<h3 style="font-size:15px;margin:12px 0 4px">By what it is</h3><table><tr><th>For you</th><th>Accountant\'s ledger</th><th>Spent</th><th>Credits</th><th>Net</th><th>Lines</th></tr>'+(c.by_category||[]).map(function(g){return '<tr><td>'+esc(g.owner_label)+'</td><td class="mut">'+esc(g.ledger)+'</td><td>'+rs(g.debit_p)+'</td><td>'+(g.credit_p?rs(g.credit_p):'')+'</td><td><b>'+rs(g.net_p)+'</b></td><td>'+g.lines+'</td></tr>'}).join("")+'</table>';
+  if(un.length){var opts=(c.categories||[]).filter(function(k){return k.key!=="unnamed"}).map(function(k){return '<option value="'+esc(k.key)+'">'+esc(k.owner_label)+' — '+esc(k.ledger)+'</option>'}).join("");
+    h+='<h3 style="font-size:15px;margin:12px 0 4px">Name these merchants (once — every line of each follows)</h3><table><tr><th>Merchant, as the card prints it</th><th>Lines</th><th>Amount (all statements)</th><th>What it is</th><th></th></tr>'+un.map(function(x,i){return '<tr><td>'+esc(x.merchant)+'</td><td>'+x.lines+'</td><td>'+rs(x.amount_p)+'</td><td><select id="cm'+i+'"><option value="">— choose —</option>'+opts+'</select></td><td><button class="ghost" onclick="nameMerchant('+i+')">Save</button></td></tr>'}).join("")+'</table>'}
+  var ln=c.lines||[];
+  h+='<details style="margin-top:10px"><summary class="mut">Every line ('+ln.length+')</summary><table><tr><th>Date</th><th>Card</th><th>Narration</th><th>For you</th><th>Ledger</th><th>Amount</th></tr>'+ln.map(function(l){return '<tr><td>'+esc(l.date.slice(8,10)+"-"+l.date.slice(5,7))+'</td><td class="mut">'+esc(l.card)+'</td><td>'+esc(l.description)+(l.intl?' <span class="mut">('+esc(l.intl)+')</span>':'')+'</td><td>'+esc(l.owner_label)+'</td><td class="mut">'+esc(l.ledger)+'</td><td>'+(l.credit?'<span class="ok">'+rs(l.amount_p)+' CR</span>':rs(l.amount_p))+'</td></tr>'}).join("")+'</table></details>';
+  e.innerHTML=h; CU=un}
+var CU=[];
+function nameMerchant(i){var x=CU[i], k=$("cm"+i).value; if(!x||!k){alert("choose what it is first");return}
+  post("/finance/packs/api/card-merchant",{merchant:x.merchant,category:k}).then(function(j){if(!j.ok){alert(j.message||j.error);return} flash("Named — every line of "+x.merchant+" follows."); load()})}
+/* S434: the summaries -- what each folded section holds, in one line; the top card says what is missing */
+function fillSummaries(j){
+  var rows=j.rows||[], ready=rows.filter(function(r){return r.status==="ready"}), miss=rows.filter(function(r){return r.status!=="ready"});
+  $("topline").textContent=j.month_name+" — accountant pack: "+ready.length+" of "+rows.length+" ready";
+  $("toplist").innerHTML=miss.map(function(r){return '<li>'+esc(r.title.replace(/^[\d.]+ · /,""))+' — <span class="'+((r.status==="tick"||r.status==="partial")?"warn":"bad")+'">'+(r.status==="tick"?"tick when handed over":esc(r.why||"missing"))+'</span></li>'}).join("");
+  $("s_pack").textContent="· "+ready.length+" of "+rows.length+" ready";
+  var cl=j.cells||[], on=cl.filter(function(c){return c.file}), em=cl.filter(function(c){return !c.file});
+  var u=(j.unplaced||[]).length;
+  $("s_shelf").textContent="· "+on.length+" of "+cl.length+" on the shelf"+(em.length?" · missing: "+em.map(function(c){return c.label}).join(", "):"")+(u?" · "+u+" file"+(u===1?"":"s")+" need a tap":"");
+  if(u) $("d_shelf").open=true;
+  $("s_amir").textContent="· "+(j.amir&&j.amir.ready?(j.amir.seen?"ready, seen by Amir":"ready, not yet opened by Amir"):"not yet");
+  var ch=j.checklist||[], dn=ch.filter(function(c){return c.done});
+  $("s_chk").textContent="· "+dn.length+" of "+ch.length+" done · "+(ch.length-dn.length)+" open";
+  var sc=j.secrets||{banks:[]}, set=sc.banks.filter(function(b){return b.set}).length;
+  $("s_pw").textContent="· "+(set?set+" set":"none set")+" · "+sc.locked_open+" locked, waiting for a password"+((sc.set_aside||[]).length?" · "+sc.set_aside.length+" set aside":"");
+}
+function remember(){try{["d_pack","d_shelf","d_cards","d_amir","d_chk","d_pw"].forEach(function(id){var d=$(id); var k="packs_open_"+id; var v=localStorage.getItem(k); if(v==="1")d.open=true; d.addEventListener("toggle",function(){try{localStorage.setItem(k,d.open?"1":"0")}catch(e){}})})}catch(e){}}
+function isxl(h){return /\/finance\/packs\/preview\/(cards|income|upi|digest|bankcheck)(\?|$)/.test(h)}   /* S877: the xlsx previews */
+function dlink(h,t){return isxl(h)?'<a href="'+esc(h)+'" download onclick="dlnote(this)">'+t+'</a>':'<a href="'+esc(h)+'" target="_blank">'+t+'</a>'}
+function dlnote(a){var s=a.nextSibling; if(s&&s.nodeType===1&&s.className==="dln mut")s.remove(); s=document.createElement("span"); s.className="dln mut"; s.textContent=" — downloading… it lands in your browser's Downloads folder (not opened here)"; a.parentNode.insertBefore(s,a.nextSibling); setTimeout(function(){if(s.parentNode)s.remove()},9000)}
+function post(p,b){return fetch(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(function(r){return r.json()})}
+/* S411: the words a slot's holder must print, one tap to edit (data, never code); the unplaced files are re-identified */
+function words(sid,cur){var w=prompt("The words this account's statement prints in its holder line (all must appear; the longest match wins):",cur||""); if(w==null||!w.trim()) return;
+  post("/finance/packs/api/slot-words",{slot:sid,words:w}).then(function(j){if(!j.ok){alert(j.message||j.error||"not saved");return} flash("words saved: "+j.words+" · re-identified "+JSON.stringify(j.reidentified)); load();});}
+/* S412: the password goes to the server once and is cleared from the box; the answer carries counts, never the value */
+function setSecret(bank){var box=$("sec_"+bank.replace(/:/g,"_")); var t=box.value; if(!t.trim()){alert("type at least one candidate");return}
+  post("/finance/packs/api/secret",{bank:bank,text:t}).then(function(j){box.value=""; if(!j.ok){alert(j.message||j.error||"not saved");return}
+    var r=j.result||{}; flash("Password "+j.action+" for "+bank+" ("+j.candidates+" candidate"+(j.candidates===1?"":"s")+") · opened now: "+(r.unlocked||0)+", read: "+(r.read||0)+", still unplaced: "+(r.unplaced||0)+"."); load();});}
+/* S503: a locked file the owner does not need is set aside (never tried, never counted); one tap puts it back */
+function setAside(fid,back){if(!back&&!confirm("Set this file aside? It will not be tried or counted. You can put it back later."))return;
+  post("/finance/packs/api/set-aside",{file:fid,back:!!back}).then(function(j){if(!j.ok){alert(j.message||j.error||"not saved");return} flash(back?"Put back — it is tried again on the next run.":"Set aside."); load()})}
+/* S1097: an unplaced file the owner does not need -- two taps (no dialog), set aside as S503's; put back from the set-aside list */
+function notNeeded(fid,b){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Tap again: not needed";setTimeout(function(){if(b.dataset.armed==="1"){b.dataset.armed="";b.textContent="Not needed"}},6000);return}
+  b.dataset.armed="";b.disabled=true;post("/finance/packs/api/set-aside",{file:fid,back:false,why:"not needed (unplaced)"}).then(function(j){if(!j.ok){b.disabled=false;b.textContent="Not needed";flash(j.message||j.error||"not saved");return} flash("Set aside as not needed. It is listed under Statement passwords, Set aside: one tap puts it back."); load()})}
+function assign(fid){var s=$("sl"+fid).value; post("/finance/packs/api/assign",{file:fid,slot:parseInt(s,10)}).then(function(j){if(!j.ok){alert(j.message||j.error);return} flash("Filed"+(j.tail_learned?" — the account's tail …"+j.tail_learned+" is learned for ever":"")+"."); load()})}
+function send8(l,on){post("/finance/packs/api/send8",{month:$("m").value,lane:l,on:on}).then(function(j){if(!j.ok){alert(j.message||j.error);return} flash(on?"It will go with the pack for this month.":"Kept back -- it will not go."); load()})}   /* S875 */
+/* S1098: each item goes only when ticked (none by default); one tap ticks every ready item or clears all */
+function sendOpt(k,on){post("/finance/packs/api/sendopt",{month:$("m").value,key:k,on:!!on}).then(function(j){if(!j.ok){flash(j.message||j.error||"not saved");load();return} flash(on?"Ticked -- it goes with the pack.":"Unticked -- it will not go."); load()})}
+function sendAll(on){post("/finance/packs/api/sendopt",{month:$("m").value,all:true,on:!!on}).then(function(j){if(!j.ok){flash(j.message||j.error||"not saved");return} flash(on?("Ticked "+j.n+" ready item(s)."):"All ticks cleared -- nothing will go until you tick."); load()})}
+/* S1099: the accountant pack as one table (the mock-up's part 1) -- lines that need something first, coloured; the bank statements
+   one line and the card papers one line, each opening to its items; bank and card statements ticked to go by default */
+function s1099Rows(j){
+  var rows=j.rows||[], m=j.month;
+  function num(r){var x=/^([\d.]+) · /.exec(r.title||"");return x?x[1]:(r.status==="tick"?"P":"")}
+  function nm(r){return (r.title||"").replace(/^[\d.]+ · /,"")}
+  function rk(s){return s==="missing"?0:(s==="ready"?2:1)}
+  function chip(s){return s==="ready"?'<span class="c99 cr">Ready</span>':(s==="missing"?'<span class="c99 cm">Missing</span>':'<span class="c99 cw">'+(s==="late"?"Late":(s==="partial"?"Part":"Waiting"))+'</span>')}
+  function pv(r){var p=r.preview?dlink(r.preview,'open'):'';
+    if(r.key==="income")p+=(p?' · ':'')+dlink('/finance/packs/preview/income?month='+m,'the sheet');
+    if(r.key==="upi")p+=(p?' · ':'')+dlink('/finance/packs/preview/upi?month='+m,'the sheet')+' · '+dlink('/finance/packs/preview/bankcheck?month='+m,'the clinic bank check (yours only)');
+    if(r.key==="digest")p=dlink('/finance/packs/preview/digest?month='+m,'the sheet');
+    if(r.key==="neft")p+=(p?' · ':'')+'<a href="/finance/packs/preview/neft_letter?month='+m+'" target="_blank">the letter (PDF)</a>';
+    if(r.key.indexOf("bundle:")===0)p='<a href="/finance/packs/preview/bundle_'+r.key.slice(7)+'?month='+m+'" target="_blank">the bundle</a>';
+    return p}
+  function left(r){if(r.status==="tick")return '<button class="ghost" onclick="tick(\''+esc(r.key)+'\')">Tick — handed over</button> <span class="mut">'+esc(r.why||"")+'</span>';
+    var t=r.status==="ready"?'':esc(r.why||""), f=(r.files&&r.files.length)?'<span class="mut">'+r.files.map(esc).join(", ")+'</span>':'', p=pv(r);
+    return [t,f,p].filter(function(x){return x}).join('<br>')||'<span class="mut">—</span>'}
+  function okey(r){return r.optin?(r.optin.key||("bundle:"+r.optin.lane)):""}
+  function box(r){if(!(r.optin&&r.optin.can))return '<span class="mut">—</span>';
+    return '<label class="snd"><input type="checkbox" '+(r.optin.on?'checked ':'')+'onchange="sendPick([\''+esc(okey(r))+'\'],this.checked)"> send</label>'}
+  var rc=["r-miss","r-wait",""];
+  function line(r){return '<tr class="'+rc[rk(r.status)]+'"><td class="mut">'+esc(num(r))+'</td><td>'+esc(nm(r))+'</td><td>'+chip(r.status)+'</td><td>'+left(r)+'</td><td>'+box(r)+'</td></tr>'}
+  var items=[], seen={};
+  rows.forEach(function(r){var g=/^stmt:/.test(r.key)?"3":((/^card:/.test(r.key)||r.key==="cards")?"4":"");
+    if(!g){items.push({r:r});return}
+    if(!seen[g]){seen[g]={g:g,rs:[]};items.push(seen[g])} seen[g].rs.push(r)});
+  items.forEach(function(it,i){it.i=i; if(it.rs){var w=2; it.rs.forEach(function(r){w=Math.min(w,rk(r.status))}); it.k=w}else it.k=rk(it.r.status)});
+  items.sort(function(a,b){return a.k-b.k||a.i-b.i});
+  var n=[0,0,0]; rows.forEach(function(r){n[rk(r.status)]++});
+  var h='<div style="margin:2px 0 8px"><span class="c99 cr">Ready '+n[2]+'</span> <span class="c99 cw">Waiting '+n[1]+'</span> <span class="c99 cm">Missing '+n[0]+'</span> <span class="mut">· lines that need something come first</span></div>'+
+    '<table class="t99"><tr><th>#</th><th>Item</th><th>Status</th><th>What is left</th><th>Send</th></tr>';
+  items.forEach(function(it){
+    if(it.r){h+=line(it.r);return}
+    var rs=it.rs, rd=rs.filter(function(r){return r.status==="ready"}), cn=rs.filter(function(r){return r.optin&&r.optin.can}), on=cn.filter(function(r){return r.optin.on}), nr=rs.filter(function(r){return r.status!=="ready"});
+    var title=it.g==="3"?"Bank statements":"Card statements and the cards' sheet";
+    var gk=cn.map(function(r){return "\'"+esc(okey(r))+"\'"}).join(",");
+    h+='<tr class="'+rc[it.k]+'"><td class="mut">'+it.g+'</td><td>'+title+' <span class="mut">('+rs.length+')</span><details><summary class="mut">Show the '+rs.length+'</summary><table class="sub">'+rs.map(line).join("")+'</table></details></td><td>'+chip(it.k===2?"ready":(it.k===0?"missing":"tick"))+'</td><td>'+rd.length+' of '+rs.length+' ready'+(nr.length?'<br><span class="mut">'+nr.map(function(r){return esc(nm(r))}).join(" · ")+'</span>':'')+'</td><td>'+(cn.length?'<label class="snd"><input type="checkbox" '+(on.length===cn.length?'checked ':'')+'onchange="sendPick(['+gk+'],this.checked)"> send all</label><br><span class="mut">'+on.length+' of '+cn.length+' ticked</span>':'<span class="mut">—</span>')+'</td></tr>'});
+  h+='</table><div class="mut" style="margin-top:6px">Ticked to go: '+j.attachments.length+' attachment(s), '+(j.attachments.reduce(function(a,x){return a+x.bytes},0)/1048576).toFixed(1)+' MB · bank and card statements are ticked by default · <a href="#" onclick="sendPickAll(true);return false">tick every ready item</a> · <a href="#" onclick="sendPickAll(false);return false">clear all ticks</a> · a pack over '+esc(j.limit_mb)+' MB goes as part 1 / part 2.</div>';
+  return h}
+function sendPick(keys,on){post("/finance/packs/api/sendpick",{month:$("m").value,keys:keys,on:!!on}).then(function(j){if(!j.ok){flash(j.message||j.error||"not saved");load();return} flash(on?"Ticked -- it goes with the pack.":"Unticked -- it will not go."); load()})}
+function sendPickAll(on){post("/finance/packs/api/sendpick",{month:$("m").value,all:true,on:!!on}).then(function(j){if(!j.ok){flash(j.message||j.error||"not saved");return} flash(on?("Ticked "+j.n+" ready item(s)."):"All ticks cleared -- nothing will go until you tick."); load()})}
+/* S1100: parts 2 and 4 of the mock-up -- the cadence statements and every clinic group's scans, read from /finance/packs/api/s1100 */
+function s1100Part1(j){var c={};for(var k in j)c[k]=j[k];c.rows=(j.rows||[]).filter(function(r){return !r.s1100});return c}
+function s1100Load(m){fetch("/finance/packs/api/s1100?month="+encodeURIComponent(m)+"&_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+  if(!d.ok){$("cad").innerHTML=$("lanes").innerHTML='<span class="bad">'+esc(d.message||d.error)+'</span>';return}
+  $("cad").innerHTML=s1100Cad(d); $("lanes").innerHTML=s1100Lanes(d);try{V2.s1100=d;v2Draw()}catch(e){}}).catch(function(e){$("cad").innerHTML='<span class="bad">could not be read</span>'})}
+function s1100Chip(s){return s==="ready"?'<span class="c99 cr">Ready</span>':(s==="missing"?'<span class="c99 cm">Missing</span>':(s==="waiting"?'<span class="c99 cw">Waiting</span>':'<span class="c99 cn">'+(s==="none"?"None":"Not due")+'</span>'))}
+function s1100Sort(a){var rk={missing:0,waiting:1,ready:2,notdue:3,none:4};return a.map(function(x,i){return [x,i]}).sort(function(p,q){return ((rk[p[0].status]||0)-(rk[q[0].status]||0))||(p[1]-q[1])}).map(function(p){return p[0]})}
+function s1100Cad(d){var rc={missing:"r-miss",waiting:"r-wait"}, c=s1100Sort(d.cadence||[]);
+  return (c.length?'<table class="t99"><tr><th>Account</th><th>Comes</th><th>Period</th><th>Status</th><th>What is left</th><th>Next</th></tr>'+c.map(function(x){return '<tr class="'+(rc[x.status]||"")+'"><td>'+esc(x.label)+'</td><td>'+esc(x.cadence)+'</td><td>'+esc(x.last)+'</td><td>'+s1100Chip(x.status)+'</td><td>'+esc(x.left)+(x.file?'<br><span class="mut">'+esc(x.file)+'</span>':'')+'</td><td class="mut">'+esc(x.next)+' — due after '+esc(x.next_due)+'</td></tr>'}).join("")+'</table>':'<span class="mut">No statement on its own cadence is set up.</span>')+(d.cadence_why?'<div class="bad">'+esc(d.cadence_why)+'</div>':'')+
+    '<div class="mut" style="margin-top:6px">In the month a period ends, its statements are also lines of the bank statements above, ticked to go.</div>'}
+function s1100Lanes(d){var rc={missing:"r-miss",waiting:"r-wait"}, l=s1100Sort(d.lanes||[]);
+  return (l.length?'<table class="t99"><tr><th>Group</th><th>Scanned this month</th><th>Status</th><th>What is left</th><th>Send with pack</th></tr>'+l.map(function(x){return '<tr class="'+(rc[x.status]||"")+'"><td>'+esc(x.label)+'</td><td>'+esc(x.scanned)+'</td><td>'+s1100Chip(x.status)+'</td><td>'+esc(x.left)+'</td><td>'+(x.bills?'<label class="snd"><input type="checkbox" '+(x.on?'checked ':'')+'onchange="sendPick([\'bundle:'+esc(x.key)+'\'],this.checked)"> send</label>':'<span class="mut">—</span>')+'</td></tr>'}).join("")+'</table>':'')+(d.lanes_why?'<div class="mut">'+esc(d.lanes_why)+'</div>':'')+
+    '<div class="mut" style="margin-top:6px">Dr Bhawna\'s lab purchase, the two expense files and the construction bills marked for the accountant are lines 8.1–8.4 of the pack above. A ticked group goes as its own numbered bundle.</div>'}
+/* S1103: Sanjeevni's GST -- CMP-08 each quarter, GSTR-4 each year; Hemant Maurya's WhatsApp and the owner's reminder every day
+   from the 7th of the due month until the line is marked done (by him or by the GST department's SMS) */
+function s1103Load(){fetch("/finance/packs/api/gst?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){try{V2.gst=d.ok?d:null;v2Draw()}catch(e){}$("gst").innerHTML=d.ok?s1103Draw(d):'<span class="bad">'+esc(d.message||d.error)+'</span>'}).catch(function(){$("gst").innerHTML='<span class="bad">could not be read</span>'})}
+function s1103Draw(d){
+  var chip={done:"cr",sms:"cr",prov:"cw",due:"cw",over:"cm",open:"cn",notdue:"cn"}, rc={over:"r-miss",due:"r-wait",prov:"r-wait"};
+  var h='<table class="t99"><tr><th>Item</th><th>Due</th><th>Status</th><th>Papers</th><th>Hemant\'s WhatsApp</th><th>Mark</th></tr>';
+  (d.items||[]).forEach(function(x){
+    var pp=x.papers.map(function(p){return esc(p.label)+': '+(p.files.length?p.files.map(function(f){return '<a href="/finance/packs/gst/file/'+f.id+'" target="_blank">'+esc(f.name)+'</a>'}).join(", "):'<span class="c99 cm">not yet</span>')+
+      ' <label style="cursor:pointer;text-decoration:underline;color:#1c5cab">upload<input type="file" style="display:none" onchange="s1103Up(\''+esc(x.key)+'\',\''+esc(p.paper)+'\',this)"></label>'}).join("<br>");
+    var mk=x.state==="open"?'<button onclick="s1103Mark(\''+esc(x.key)+'\',\'done\')">'+(x.kind==="cmp08"?"Done — filed and paid":"Done — filed")+'</button><br><button class="ghost" style="margin-top:4px" onclick="s1103Mark(\''+esc(x.key)+'\',\'done_prov\')">Done — papers to come</button>':'<button class="ghost" onclick="s1103Mark(\''+esc(x.key)+'\',\'open\')">Undo</button>';
+    h+='<tr class="'+(rc[x.status]||"")+'"><td><b>'+esc(x.title)+'</b><br><span class="mut">'+esc(x.what)+'</span></td><td>'+esc(x.due_words)+'<br><span class="mut">'+esc(x.days_words)+'</span></td><td><span class="c99 '+(chip[x.status]||"cn")+'">'+esc(x.status_words)+'</span>'+(x.state_note?'<br><span class="mut">'+esc(x.state_note)+'</span>':'')+'</td><td>'+pp+'</td><td class="mut">'+esc(x.hemant_words)+'</td><td>'+(x.status==="notdue"?'<span class="mut">—</span>':mk)+'</td></tr>'});
+  h+='</table><div class="mut" style="margin-top:8px">Your reminder comes with Hemant\'s, every day at 10:00 from the 7th of the due month, until you mark the line done. · Hemant Maurya\'s WhatsApp number: '+(d.number_set?'<span class="ok">set</span>':'<span class="bad">not set</span>')+
+    ' <input id="gstnum" type="tel" inputmode="numeric" placeholder="'+(d.number_set?"replace it":"10-digit mobile")+'" style="width:150px"> <button class="ghost" onclick="s1103Num()">Save</button> <span>(kept on the server, never shown again)</span></div>';
+  return h}
+function s1103Mark(k,s){post("/finance/packs/api/gst/mark",{key:k,state:s}).then(function(j){flash(j.ok?(s==="open"?"Opened again -- the reminders resume.":"Marked done -- Hemant's messages and your reminder stop."):(j.message||j.error));s1103Load()})}
+function s1103Up(k,p,inp){var f=inp.files&&inp.files[0]; if(!f)return; var fd=new FormData(); fd.append("key",k); fd.append("paper",p); fd.append("file",f);
+  fetch("/finance/packs/api/gst/upload",{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(j){flash(j.ok?("Uploaded: "+j.name):(j.message||j.error));s1103Load()}).catch(function(){flash("The upload did not go through.")})}
+function s1103Num(){var v=($("gstnum").value||"").trim(); if(!v){flash("Type the number first.");return}
+  post("/finance/packs/api/gst/hemant",{number:v}).then(function(j){$("gstnum").value=""; flash(j.ok?("Saved -- Hemant's number ending "+j.ends+"."):(j.message||j.error)); s1103Load()})}
+function tick(k){post("/finance/packs/api/tick",{month:$("m").value,item:k}).then(function(j){if(!j.ok){alert(j.message||j.error);return} flash("Ticked."); load()})}
+// S529 (F-855): the answer appears right under the button -- Sending..., then Sent at HH:MM or NOT sent -- and the button
+// cannot be pressed twice while a send is on its way. The owner pressed twice on 11-Oct because no answer showed where he looked.
+function sendRes(html){$("sendres").innerHTML=html}
+function sendPack(){var b=$("sendbtn");var again=(b.textContent.indexOf("again")>=0);if(!confirm((again?"This pack was already sent. Send it AGAIN":"Send the "+$("mn").textContent+" pack")+" to the accountants now?"))return;var old=b.textContent;b.disabled=true;b.textContent="Sending… (up to a minute)";sendRes('<div class="mut">Sending the pack now — please keep this page open.</div>');post("/finance/packs/api/send",{month:$("m").value}).then(function(j){b.disabled=false;b.textContent=old;if(!j.ok){sendRes('<div class="green" style="background:#fbeaea;border-left-color:#a33">NOT sent — '+esc(j.message||j.error)+'</div>');return}var hm=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});var t=j.already?j.message:("Sent at "+hm+" — "+j.parts+" mail(s), "+j.attachments+" attachment(s)"+(j.resend?" (a re-send, recorded)":"")+".");sendRes('<div class="green">✓ '+esc(t)+'</div>');flash(t);load()}).catch(function(){b.disabled=false;b.textContent=old;sendRes('<div class="green" style="background:#fff6e0;border-left-color:#b27a00">The page lost the answer. Wait a minute, then look at the Sent line below before pressing again.</div>')})}
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function dmy(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||""); return m?(m[3]+"\u00a0"+MON[+m[2]-1]+"\u00a0"+m[1]):""}
+/* S621 (D754): Add statements -- one file per request, so a big one cannot sink the rest */
+/* S622: a locked file added by hand -- one tap to the passwords card */
+function goPw(){var d=$("d_pw"); if(!d)return; d.open=true; d.scrollIntoView({behavior:"smooth",block:"start"})}
+function upload(){var fs=$("upf").files; if(!fs||!fs.length){alert("Choose one or more PDF files first.");return}
+  var list=Array.prototype.slice.call(fs), b=$("upb"), out=[], i=0; b.disabled=true; b.textContent="Adding…";
+  function show(more){$("upres").innerHTML=out.join("")+(more?'<div class="mut">Adding '+(i+1)+' of '+list.length+' — keep this page open.</div>':'')}
+  function one(x){var p=x.account?'<span class="ok">'+esc(x.account)+'</span>'+(x.period_from?' <span class="mut">'+dmy(x.period_from)+' to '+dmy(x.period_to)+'</span>':'')+(x.again?' <span class="mut">· already on the shelf</span>':''):'<span class="warn">'+esc(x.why||"not placed")+'</span>'+(/^locked/.test(x.why||"")?' <button class="ghost" onclick="goPw()">Go to its password box</button>':'');
+    return '<div>'+esc(x.name)+' — '+p+'</div>'}
+  function next(){if(i>=list.length){b.disabled=false;b.textContent="Add";$("upf").value="";show(false);load();return} show(true);
+    var f=list[i], fd=new FormData(); fd.append("files",f);
+    fetch("/finance/packs/api/upload",{method:"POST",body:fd}).then(function(r){if(r.status===413)return {refused:[{name:f.name,why:"too large for the server"}]}; return r.json()})
+      .then(function(j){(j.files||[]).forEach(function(x){out.push(one(x))}); (j.refused||[]).forEach(function(x){out.push('<div>'+esc(x.name)+' — <span class="bad">'+esc(x.why)+'</span></div>')});
+        if(!(j.files||[]).length&&!(j.refused||[]).length)out.push('<div>'+esc(f.name)+' — <span class="bad">'+esc(j.message||j.error||"not added")+'</span></div>'); i++; next()})
+      .catch(function(){out.push('<div>'+esc(f.name)+' — <span class="warn">the page lost the answer; look at the shelf below before adding it again</span></div>'); i++; next()})}
+  next()}
+function refreshShelf(){post("/finance/packs/api/refresh",{}).then(function(j){flash("Shelf re-read: placed "+j.placed+", unplaced "+j.unplaced+", read "+j.read+", refused "+j.refused+"."); load()})}
+function addItem(){post("/finance/packs/api/item",{action:"add",grp:$("ng").value,item:$("ni").value}).then(function(j){if(!j.ok){alert(j.message||j.error);return} $("ni").value=""; load()})}
+function itemAct(id,a){post("/finance/packs/api/item",{action:a,id:id}).then(function(){load()})}
+function renameItem(id,cur){var v=prompt("New wording:",cur); if(!v)return; post("/finance/packs/api/item",{action:"rename",id:id,item:v}).then(function(){load()})}
+/* S476 (F-723): the statement road -- amber when no bank statement has reached the shelf this month, a grey note when it is quiet */
+function roadLine(r){var e=$("road"); if(!e)return; if(!r||!r.text||r.state==="ok"){e.innerHTML="";return}
+  var w=(r.state==="warn"); e.innerHTML='<div class="top" style="border-left-color:'+(w?"#8a6100":"#8a8f98")+'"><span class="'+(w?"warn":"mut")+'">'+esc(r.text)+'</span>'+(r.hint?'<div class="mut">'+esc(r.hint)+'</div>':'')+'</div>';}
+/* S1289: WhatsApp from the reception phone -- the two accountants when the pack is emailed (Send), Vikrant (Yes Bank) and Shadab (ICICI)
+   on the 1st at 09:05 for last month's statements. Numbers typed once here (the accountants' are the income tax page's too); shown as
+   their last 4 only. Two taps to clear a number, no dialog. */
+function s1289Load(){fetch("/finance/packs/api/wa?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){$("wa").innerHTML=d.ok?s1289Draw(d):'<span class="bad">'+esc(d.message||d.error)+'</span>'}).catch(function(){$("wa").innerHTML='<span class="bad">could not be read</span>'})}
+function s1289Draw(d){
+  var chip={queued:"cr",waiting:"cw",new:"cw",skipped:"cn",refused:"cm",error:"cm"}, word={queued:"on the phone",waiting:"waiting",new:"waiting",skipped:"not sent",refused:"refused",error:"not sent (fault)"};
+  var h='<table class="t99"><tr><th>Who</th><th>WhatsApp</th><th>Gets</th><th>Change</th></tr>';
+  (d.contacts||[]).forEach(function(c){
+    var gets=c.code.indexOf("acct")===0?"a short line each time you press Send to accountants: the pack is emailed, check your mail":"on the 1st at 09:05: please mail last month's statements";
+    h+='<tr><td><b>'+esc(c.name||c.label)+'</b><br><span class="mut">'+esc(c.label)+'</span></td><td>'+(c.set?'<span class="ok">ends '+esc(c.ends)+'</span>'+(c.source==="gst"?'<br><span class="mut">Hemant\'s number from the GST box</span>':''):'<span class="bad">not set &mdash; nothing is sent</span>')+
+      '</td><td class="mut">'+gets+'</td><td><input id="wan_'+c.code+'" value="'+esc(c.name)+'" placeholder="name" style="width:150px"> <input id="wap_'+c.code+'" type="tel" inputmode="numeric" placeholder="'+(c.set?"replace it":"10-digit mobile")+'" style="width:130px"> <button class="ghost" onclick="s1289Save(\''+c.code+'\')">Save</button>'+
+      (c.set&&c.source!=="gst"?' <button class="ghost" onclick="s1289Clear(\''+c.code+'\',this)">Clear</button>':'')+'</td></tr>'});
+  h+='</table>';
+  var rs=d.rows||[];
+  h+='<div class="mut" style="margin-top:8px">'+(rs.length?'Last messages:':'No message yet.')+'</div>';
+  if(rs.length){h+='<table class="sub">'+rs.map(function(r){return '<tr><td class="mut">'+esc(r.at)+'</td><td>'+esc(r.name||r.who)+'</td><td>'+(r.what==="bank_ask"?"statements of "+esc(r.month)+" asked":"pack of "+esc(r.month)+" emailed")+'</td><td><span class="c99 '+(chip[r.status]||"cn")+'">'+esc(word[r.status]||r.status)+'</span> <span class="mut">'+esc(r.note||"")+'</span></td></tr>'}).join("")+'</table>'}
+  h+='<div class="mut" style="margin-top:6px">WhatsApp goes from the reception phone between 08:00 and 21:00; a message pressed later goes at 09:05 the next morning. Numbers are kept on the server and shown as their last 4 only.</div>';
+  return h}
+function s1289Save(code){var n=($("wan_"+code).value||"").trim(), p=($("wap_"+code).value||"").trim();
+  post("/finance/packs/api/wa/number",{code:code,name:n,number:p}).then(function(j){flash(j.ok?("Saved"+(j.ends?" -- the number ends "+j.ends:"")+"."):(j.message||j.error)); s1289Load()}).catch(function(){flash("Not saved -- the server did not answer.")})}
+function s1289Clear(code,b){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Tap again: clear";setTimeout(function(){if(b.dataset.armed==="1"){b.dataset.armed="";b.textContent="Clear"}},6000);return}
+  b.disabled=true;post("/finance/packs/api/wa/number",{code:code,clear:true}).then(function(j){flash(!j.ok?(j.message||j.error):(j.source==="gst"&&j.ends?"Cleared -- accountant 1 now uses Hemant's number from the GST box (ends "+j.ends+").":"Cleared -- nothing will be sent to this number.")); s1289Load()}).catch(function(){flash("Not cleared -- the server did not answer.")})}
+/* S1707 (the parent, S809, 29-Dec-2026): the one-screen layout. It reads what load() already fetched; every old section stays
+   as it was, folded, and opens under the table when its row is tapped. Sending: the rows ticked here are the ones that go --
+   the server's own send ticks are set to exactly them, then the one Send. Each send's files come back with the state, so each
+   row says when it went. */
+var V2={tick:{},touched:{},open:"",amir:false,busy:false,s1100:null,gst:null,j:null,rows:[]};
+var V2MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function v2Mon(m){var p=/^(\d{4})-(\d{2})/.exec(m||"");return p?V2MON[+p[2]-1]+" "+p[1]:String(m||"")}
+function v2Day(s){var m=/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(s||"");return m?(+m[3]+"\u2011"+V2MON[+m[2]-1].slice(0,3)+(m[4]?" "+m[4]+":"+m[5]:"")):""}
+function v2Strip(t){return String(t||"").replace(/^[\d.]+ \u00b7 /,"")}
+function v2Short(w){w=String(w||"");var late=/(\d+) days late/.exec(w),f=w.split(/ -- | \u2014 |; |\. |: | \(/)[0];if(f.length>80)f=f.slice(0,78)+"\u2026";return f+(late&&f.indexOf("days late")<0?" \u2014 "+late[1]+" days late":"")}
+function v2Month(d){var p=/^(\d{4})-(\d{2})$/.exec($("m").value);if(!p)return;var y=+p[1],mo=+p[2]+d;if(mo<1){mo=12;y--}if(mo>12){mo=1;y++}
+  $("m").value=y+"-"+(mo<10?"0":"")+mo;V2.tick={};V2.touched={};V2.open="";V2.s1100=null;v2Show("");$("v2res").innerHTML="";load()}
+function v2Up(){document.body.classList.toggle("up");if(document.body.classList.contains("up"))$("upcard").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function v2Menu(){var m=$("v2menu"),on=!m.classList.contains("on");m.classList.toggle("on",on);$("v2mb").setAttribute("aria-expanded",on?"true":"false")}
+function v2Show(id){[].forEach.call(document.querySelectorAll("details.sec"),function(d){var s=(d.id===id);d.classList.toggle("show",s);if(s)d.open=true})}
+function v2Open(id){V2.open=(V2.open===id?"":id);v2Show(V2.open);v2Draw();if(V2.open){var d=$(V2.open);if(d)d.scrollIntoView({behavior:"smooth",block:"start"})}}
+function v2Items(){var x=$("d_chk")&&$("d_chk").querySelector("details");if(x)x.open=true}
+function v2Tick(id,on){V2.tick[id]=!!on;V2.touched[id]=true;v2Draw()}
+function v2Amir(){V2.amir=!V2.amir;v2Draw()}
+function v2Chip(s){return '<span class="v2c '+({ready:"v2ok",missing:"v2mi",waiting:"v2wa",open:"v2wa",notdue:"v2nd"}[s]||"v2nd")+'">'+({ready:"Ready",missing:"Missing",waiting:"Waiting",open:"Open",notdue:"Not due"}[s]||esc(s))+'</span>'}
+function v2Chip2(w){return '<span class="v2c '+({Seen:"v2ok",Shown:"v2ok",Paid:"v2ok","Not yet":"v2wa"}[w]||"v2nd")+'">'+esc(w)+'</span>'}
+function v2SentOf(names,sends){var n=0,last="";names.forEach(function(f){var at="";(sends||[]).forEach(function(s){if((s.what||[]).indexOf(f)>=0&&s.sent_at>at)at=s.sent_at});if(at){n++;if(at>last)last=at}});return {n:n,all:names.length>0&&n===names.length,last:last}}
+function v2SentPrefix(prefix,sends){var at="";(sends||[]).forEach(function(s){(s.what||[]).forEach(function(f){if(f.indexOf(prefix)===0&&s.sent_at>at)at=s.sent_at})});return at}
+function v2Group(id,name,rs,target,left){
+  var ready=rs.filter(function(r){return r.status==="ready"}),miss=rs.filter(function(r){return r.status!=="ready"}),files=[];
+  rs.forEach(function(r){(r.files||[]).forEach(function(f){files.push(f)})});
+  var can=rs.filter(function(r){return r.optin&&r.optin.can}),keys=can.map(function(r){return r.optin.key});
+  if(left==null)left=rs.length>1?(ready.length+" of "+rs.length+" ready"+(miss.length?" \u00b7 "+miss.map(function(r){return v2Strip(r.title).replace(/ \((?:card|password removed)\)/g,"").replace(/ statement$/,"")}).slice(0,2).join(", ")+(miss.length>2?" +"+(miss.length-2):"")+" awaited":"")):(miss.length?v2Short(rs[0].why||"missing"):"");
+  return {id:id,name:name,status:miss.length?"missing":"ready",left:left,keys:keys,files:files,on:keys.length>0&&can.every(function(r){return r.optin.on}),target:target,canSend:keys.length>0}}
+function v2Rows(j){
+  var R=j.rows||[],by={},out=[];R.forEach(function(r){by[r.key]=r});
+  var pick=function(re){return R.filter(function(r){return re.test(r.key)})};
+  var bank=pick(/^stmt:/);if(bank.length)out.push(v2Group("bank","Bank statements ("+bank.length+")",bank,"d_shelf"));
+  var cards=pick(/^card:|^cards$/);if(cards.length)out.push(v2Group("cards","Card statements + the cards' sheet ("+cards.length+")",cards,"d_cards"));
+  [["income","Income sheet + clinic ledger"],["upi","UPI totals + correction report"],["electricity","Electricity (the auto-paid bills)"],["neft","Sanjeevni NEFT details"],["digest","Payment papers not on a card"]].forEach(function(p){if(by[p[0]])out.push(v2Group(p[0],p[1],[by[p[0]]],"d_pack"))});
+  pick(/^bundle:/).forEach(function(r){out.push(v2Group(r.key,v2Strip(r.title).replace(/^Scanned bills: /,"").replace(/ \(numbered bundle \+ index\)/,""),[r],"d_pack",r.status==="ready"?"":v2Short(r.why||"none scanned")))});
+  var ph=pick(/^(lab_register|lab_receipt_book)$/);if(ph.length){var g=v2Group("paper","Paper: lab register + receipt book",ph,"d_pack",ph.every(function(r){return r.status==="ready"})?"Handed over":"Tick in the list when handed over");g.canSend=false;g.nosent=true;out.push(g)}
+  var d=V2.s1100;
+  if(d){var cad=d.cadence||[],cm=cad.filter(function(x){return x.status==="missing"});
+    if(cad.length)out.push({id:"cad",name:"Statements on their own cadence",status:cm.length?"missing":(cad.some(function(x){return x.status==="waiting"})?"waiting":"ready"),
+      left:cm.length?cm.length+" to download \u00b7 "+v2Banks(cm):"Nothing due",target:"d_cad",nosent:true,keys:[],files:[]});
+    var lw=[];(d.lanes||[]).forEach(function(x){if(x.status==="none")return;if(!x.bills&&x.status==="waiting"){lw.push(x.label);return}
+      out.push({id:"lane:"+x.key,name:"Clinic bills \u00b7 "+x.label,status:x.status,left:x.scanned+(x.left&&x.left!=="bills Rs 0"?" \u00b7 "+x.left:""),keys:x.bills?["bundle:"+x.key]:[],files:[],on:!!x.on,
+        target:"d_lanes",canSend:!!x.bills&&x.status==="ready",lane:v2SentPrefix(x.label+" - ",j.sends)})});
+    if(lw.length)out.push({id:"lanes_wait",name:"Clinic bills \u00b7 estimate slips",status:"waiting",left:lw.join(", ")+" \u2014 the real bill to come",target:"d_lanes",nosent:true,keys:[],files:[]})}
+  var g2=V2.gst;if(g2&&(g2.items||[]).length){var it=g2.items.filter(function(x){return x.status!=="done"})[0]||g2.items[0];
+    out.push({id:"gst",name:"Sanjeevni GST",status:it.status==="notdue"?"notdue":(it.status==="done"?"ready":"open"),left:String(it.title||"").replace(/^GST /,"")+" \u00b7 due "+(it.due_words||""),target:"d_gst",nosent:true,keys:[],files:[]})}
+  var a=j.amir||{},pd=a.paid||null;
+  out.push({id:"amir",amir:true,name:"Amir's pack \u00b7 "+v2Mon(a.month||j.month),status:!a.ready?"waiting":(pd&&pd.neft?"ready":"open"),
+    left:!a.ready?"Waiting for both Sanjeevni statements":(pd&&pd.neft?"Paid \u00b7 bank's message "+v2Day(pd.neft)+" \u00b7 Marg entry by Amir":"Shown to Amir"+(a.seen?", seen "+v2Day(a.seen.at):"")+" \u00b7 payments not made yet"),target:"d_amir",nosent:true,keys:[],files:[]});
+  var ch=j.checklist||[],dn=ch.filter(function(c){return c.done}).length;
+  out.push({id:"chk",name:"Shavez's checklist",status:dn===ch.length?"ready":"open",left:dn+" of "+ch.length+" done \u00b7 "+(ch.length-dn)+" open",target:"d_chk",nosent:true,keys:[],files:[]});
+  return out}
+function v2AmirSubs(a){if(!a||!a.ready)return [];var pd=a.paid||{},mn=v2Mon(a.month);
+  var per=function(f){return f&&f.period_from?(v2Day(f.period_from)+" \u2192 "+v2Day(f.period_to)):"on the shelf"};
+  return [["1 \u00b7 "+mn+" payment sheet (system)",a.seen?"Seen":"Shown",a.seen?"Seen by Amir "+v2Day(a.seen.at):"On his board, not opened yet"],
+    ["2 \u00b7 Yes Bank statement, Sanjeevni","Shown",per(a.yes)],["3 \u00b7 ICICI statement, Sanjeevni","Shown",per(a.icici)],
+    ["4 \u00b7 "+mn+" payments made",pd.neft?"Paid":"Not yet",pd.neft?("bank's message "+v2Day(pd.neft)+(pd.bank?" \u00b7 statement line "+v2Day(pd.bank):" \u00b7 statement line awaited")):"Made in the next month; the bank's message confirms it"],
+    ["5 \u00b7 Entered in Marg by Amir","\u2014","Not recorded on the system yet"]]}
+function v2Banks(xs){var b=[];xs.forEach(function(x){var m=/\(([^)]*)\)/.exec(String(x.label||"")),k=(m?m[1]:String(x.bank||"")).replace(/ statement of transactions$/,"");if(k&&b.indexOf(k)<0)b.push(k)});return b.join(", ")}
+function v2Batches(sends){var b=[];(sends||[]).forEach(function(s){var k=String(s.sent_at||"").slice(0,16),l=b[b.length-1];if(l&&l.k===k){l.names=l.names.concat(s.what||[])}else b.push({k:k,at:s.sent_at,by:s.sent_by,names:(s.what||[]).slice()})});return b}
+function v2What(names,rows){var left=names.slice(),out=[];
+  rows.forEach(function(r){var n=0;if(r.lane!==undefined){left=left.filter(function(f){if(f.indexOf(r.name.replace(/^Clinic bills \u00b7 /,"")+" - ")===0){n++;return false}return true})}
+    else (r.files||[]).forEach(function(f){var i=left.indexOf(f);if(i>=0){left.splice(i,1);n++}});
+    if(n)out.push(r.files&&r.files.length>1?r.name.replace(/ \(\d+\)$/,"")+" ("+n+")":r.name)});
+  if(left.length)out.push(left.length+" other file"+(left.length===1?"":"s"));return out.join(", ")}
+function v2Draw(j){if(j)V2.j=j;j=V2.j;if(!j||!$("v2rows"))return;
+  $("v2mon").textContent=j.month_name||v2Mon(j.month);
+  var rows=v2Rows(j),sends=j.sends||[];V2.rows=rows;
+  rows.forEach(function(r){var s=(r.lane!==undefined)?{n:r.lane?1:0,all:!!r.lane,last:r.lane}:v2SentOf(r.files||[],sends);r.sentAll=s.all;r.sentN=s.n;r.sentLast=s.last;
+    if(!V2.touched[r.id])V2.tick[r.id]=!!(r.canSend&&r.on&&!r.sentAll&&(r.files.length>0||r.lane!==undefined))});
+  $("v2rows").innerHTML=rows.map(function(r){var t=!!(V2.tick[r.id]&&r.canSend);
+    var box=r.canSend?'<input type="checkbox" aria-label="Send '+esc(r.name)+(r.sentAll?' again':'')+'"'+(r.sentAll?' title="Already sent \u2014 tick to send again"':'')+(t?" checked":"")+' onchange="v2Tick(\''+r.id+'\',this.checked)">':'';
+    var sent=r.nosent?'<span class="v2not">\u2014</span>':(r.sentAll?'<span class="v2sent">'+esc(v2Day(r.sentLast))+'</span>':(r.sentN?'<span class="v2sent">'+r.sentN+' of '+r.files.length+' \u00b7 '+esc(v2Day(r.sentLast))+'</span>':'<span class="v2not">Not sent</span>'));
+    var nm='<button type="button" '+(r.amir?'aria-expanded="'+(V2.amir?"true":"false")+'" onclick="v2Amir()"':'onclick="v2Open(\''+r.target+'\')"')+'>'+(r.amir?(V2.amir?"\u25be ":"\u25b8 "):"")+esc(r.name)+'</button>';
+    var h='<tr class="'+(t?"on ":"")+(V2.open&&V2.open===r.target?"cur":"")+'"><td>'+box+'</td><td class="nm">'+nm+'</td><td>'+v2Chip(r.status)+'</td><td>'+esc(r.left)+'</td><td>'+sent+'</td></tr>';
+    if(r.amir&&V2.amir)h+=v2AmirSubs(j.amir).map(function(x){return '<tr class="sub"><td></td><td style="padding-left:22px">'+esc(x[0])+'</td><td>'+v2Chip2(x[1])+'</td><td>'+esc(x[2])+'</td><td></td></tr>'}).join("");
+    return h}).join("");
+  var n=rows.filter(function(r){return V2.tick[r.id]&&r.canSend}).length,b=$("v2send");
+  if(!V2.busy){b.disabled=!n;b.textContent=n?"Send ticked ("+n+")":"Tick to send"}
+  var R=j.rows||[],rd=R.filter(function(r){return r.status==="ready"}).length,bt=v2Batches(sends);
+  $("v2ready").textContent=rd+" of "+R.length;$("v2pct").style.width=(R.length?Math.round(100*rd/R.length):0)+"%";
+  $("v2counts").innerHTML='<b style="color:#12181F">'+bt.length+'</b> batch'+(bt.length===1?'':'es')+' sent \u00b7 <b style="color:#12181F">'+(R.length-rd)+'</b> missing'+(j.to?'':' \u00b7 <span class="bad">the accountants\' addresses are not set</span>');
+  $("v2senth").textContent="Sent so far \u00b7 "+(bt.length?bt.length+" batch"+(bt.length===1?"":"es"):"nothing yet");
+  $("v2sent").innerHTML=bt.length?bt.map(function(x){return '<div class="v2sent1"><b style="color:#12181F">'+esc(v2Day(x.at))+'</b> \u00b7 '+esc(x.by||"")+'<br>'+esc(v2What(x.names,rows))+'</div>'}).join(""):'Nothing sent for '+esc(j.month_name||"")+' yet.';
+  var need=[],sc=j.secrets||{},d=V2.s1100;
+  if(sc.locked_open)need.push(['<b>'+sc.locked_open+' statement'+(sc.locked_open===1?'':'s')+' locked</b> \u2014 give '+(sc.locked_open===1?'its password':'their passwords'),'d_pw']);
+  if((j.unplaced||[]).length)need.push(['<b>'+j.unplaced.length+' file'+(j.unplaced.length===1?'':'s')+'</b> on the shelf need \u201cwhich account?\u201d','d_shelf']);
+  R.filter(function(r){return /^(stmt|card):/.test(r.key)&&r.status!=="ready"}).forEach(function(r){need.push(['<b>'+esc(v2Strip(r.title).replace(/ \(password removed\)/,""))+'</b> \u2014 '+esc(v2Short(r.why||"not come yet")),/^card/.test(r.key)?'d_cards':'d_shelf'])});
+  var un=(j.cards&&j.cards.unnamed)||[];if(un.length)need.push(['<b>'+un.length+' card merchant'+(un.length===1?'':'s')+'</b> to name, once','d_cards']);
+  if(d){var cm=(d.cadence||[]).filter(function(x){return x.status==="missing"});if(cm.length)need.push(['<b>'+cm.length+' statement'+(cm.length===1?'':'s')+'</b> to download \u2014 '+esc(v2Banks(cm)),'d_cad'])}
+  var nn=need.length,shown=need.slice(0,5);
+  $("v2needh").textContent=nn?"Needs you now \u00b7 "+nn:"Nothing needs you now";
+  $("v2need").innerHTML=shown.map(function(x,i){return '<a href="#" onclick="v2Open(\''+x[1]+'\');return false"><span class="n">'+(i+1)+'</span><span>'+x[0]+'</span></a>'}).join("")+(nn>5?'<a href="#" onclick="v2Open(\'d_pack\');return false"><span class="n">+</span><span>'+(nn-5)+' more \u2014 all items, one by one</span></a>':'');
+  var set=(sc.banks||[]).filter(function(x){return x.set}).length;$("v2pw").textContent="Statement passwords ("+set+" set \u00b7 "+(sc.locked_open||0)+" locked)"}
+function v2Send(){var j=V2.j,rows=V2.rows||[];if(!j||V2.busy)return;
+  var go=rows.filter(function(r){return V2.tick[r.id]&&r.canSend});if(!go.length)return;
+  if(!confirm("Send these to the accountants now?\n\n"+go.map(function(r){return "\u2022 "+r.name+(r.sentAll?" (again)":"")}).join("\n")))return;
+  var on=[],all=[];rows.forEach(function(r){(r.keys||[]).forEach(function(k){if(all.indexOf(k)<0)all.push(k);if(V2.tick[r.id]&&r.canSend&&on.indexOf(k)<0)on.push(k)})});
+  var off=all.filter(function(k){return on.indexOf(k)<0}),m=$("m").value,b=$("v2send");
+  V2.busy=true;b.disabled=true;b.textContent="Sending\u2026 (up to a minute)";$("v2res").innerHTML='<div class="mut" style="padding:4px 0 6px">Sending now \u2014 please keep this page open.</div>';
+  var step=function(keys,val){return keys.length?post("/finance/packs/api/sendpick",{month:m,keys:keys,on:val}).then(function(x){if(!x.ok)throw new Error(x.message||x.error||"the ticks were not saved");return x}):Promise.resolve({ok:true})};
+  step(off,false).then(function(){return step(on,true)}).then(function(){return post("/finance/packs/api/send",{month:m})}).then(function(x){V2.busy=false;
+    if(!x.ok){$("v2res").innerHTML='<div class="bad" style="padding:4px 0 6px">NOT sent \u2014 '+esc(x.message||x.error)+'</div>';load();return}
+    var hm=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+    $("v2res").innerHTML=x.already?'<div class="warn" style="padding:4px 0 6px">'+esc(x.message)+'</div>':'<div class="ok" style="padding:4px 0 6px">\u2713 Sent at '+esc(hm)+' \u2014 '+x.attachments+' file'+(x.attachments===1?'':'s')+(x.parts>1?' in '+x.parts+' mails':'')+'.</div>';
+    V2.tick={};V2.touched={};load()}).catch(function(e){V2.busy=false;$("v2res").innerHTML='<div class="bad" style="padding:4px 0 6px">NOT sent \u2014 '+esc(e.message||String(e))+'</div>';load()})}
+document.addEventListener("click",function(e){var m=$("v2menu");if(m&&m.classList.contains("on")&&!e.target.closest(".v2rel"))v2Menu()});
+remember();
+load();
+</script></body></html>
