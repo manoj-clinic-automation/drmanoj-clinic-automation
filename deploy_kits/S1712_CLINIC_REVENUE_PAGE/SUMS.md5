@@ -1,0 +1,10 @@
+f5143eb56d8f021ab5184e01341d1ad1  ./KIT_ID.txt
+d95dfa54675e9e2b7cb68332d26069d3  ./FROM_PINS.md5
+5335c8b61bb318d69a0d3d69cdc35a06  ./TO_PINS.md5
+32dc5199512801944c1737f52f946b96  ./install_S1712_CLINIC_REVENUE_PAGE.sh
+587729238c75f36d86effa6d76082fc1  ./undo_s1712.sh
+f6a99e5efbd741bab9e5f561ddb0111f  ./walk_s1712.py
+4ea0286e3c1aecc7aa247d66258ad99c  ./README.md
+06560296b2ccd201427614981f5d3f59  ./to/clinic_money.py
+d3bfb84ee2564ed6982b3da184eb0cd5  ./to/clinic_revenue.py
+c43a26ea77b4a4f54eedc1212d0e020f  ./to/clinic_rev_old.json

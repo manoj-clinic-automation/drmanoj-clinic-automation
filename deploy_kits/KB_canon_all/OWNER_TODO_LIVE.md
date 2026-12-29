@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S809 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S810 close** (the NK Pathology chat, Opus 5.5, full EOS), 29-Dec-2026 — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S809 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S808 close** (the Sanjeevni chat), 29-Dec-2026, midday — the Sanjeevni sections refreshed here (kit D's mock-up OK'd, its build next on Opus, session 811); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S804 close** (the parent, Opus 5.5, full EOS), 28-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S807 close** (the Sanjeevni chat), 28-Dec-2026, afternoon — the Sanjeevni sections refreshed here (kit C live, step 4 closed; S1699, S1701 live; kit D's mock-up next on Fable, session 808); the other projects' sections as their closes left them.
@@ -566,18 +567,23 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S798 close (26-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S810 close (29-Dec, afternoon)
 
 1. **Now:** the publish of this close — on manojz: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Tell reception:** Lab No. 11 of 26-Dec (slip 7904) — take the slip photo again with "Add slip"; the slip box now shows the next NK number, type over it for a centre's slip; IPD …6327's Lab Nos. 12 and 13 — one entered twice?
-3. **In a few days:** whether one reception person may remove another's entry still waiting for Labmate.
-4. **Dr Bhawna:** her OK on the 17 note wordings.
-5. **The first TEST run** (kidney package first).
-6. **Any time:** `D:\dr-manoj-git\drmanoj-clinic-automation\_to_delete_S798\` may be deleted (compiled bytes and an empty folder; `WHY_SAFE.txt` inside).
+2. **When you choose — the lab mobile's WhatsApp (on hold):** regular WhatsApp on the lab mobile (the 86 number; linked computers re-linked; the Business chats do not carry over), then a test; else SMS. Until then nothing goes from the lab mobile — the staff may press Send by hand on a message they see typed.
+3. **Next session (813, Fable):** the test-volume mock-up — your look.
+4. **Carried:** whether one reception person may remove another's waiting entry; Dr Bhawna's OK on the 17 note wordings; the first TEST run.
+5. **Any time:** `D:\dr-manoj-git\_to_delete_S810\` and `D:\dr-manoj-git\drmanoj-clinic-automation\_to_delete_S798\` may be deleted (`WHY_SAFE.txt` inside each).
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S798 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S810 close
 
-Session 801 (Opus): anything reported about the slip photo and the filled slip number; IPD …6327 read; the cross-login delete asked; the first TEST run and kit 3 of the report check; the carried list. No doctor work (D1659). No next-slip for centres or DTH without his word.
+Session 813 (Fable): the test-volume mock-up (D1741) with cost on both set-ups; then Opus builds. The WhatsApp hold untouched unless he lifts it (F-2518). Watch the IPD list. The carried list. No doctor work (D1659).
+
+## ✅ DONE AT THE S810 CLOSE — 29-Dec-2026 (the NK Pathology project)
+
+- **An IPD number out of the series warned at entry and listed until settled** (S1710 14:50, S1711 15:11).
+- **The lab mobile's WhatsApp traced** — the server sends on time; WhatsApp Business on the lab mobile takes no press since 25-Dec evening; on hold (S1704, S1706 tried).
+- **Reports from 1 April confirmed** on NK's own pages; the console stays from December (your word).
 
 ## ✅ DONE AT THE S798 CLOSE — 26-Dec-2026 (the NK Pathology project)
 
