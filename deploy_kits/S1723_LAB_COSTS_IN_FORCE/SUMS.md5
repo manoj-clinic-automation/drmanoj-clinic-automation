@@ -1,0 +1,13 @@
+f0283768a0f9b26b981b28e23fc32b1e  KIT_ID.txt
+3a83c39c6027068307e133ce5cb90b25  README.md
+85a0d55e4049f36a25fc02b62a6434ee  TO_PINS.md5
+94c2de4f8723a7f418a831fb2877587a  apply_s1723.py
+678c170075ed24c8340addb7053a744b  install_S1723_LAB_COSTS_IN_FORCE.sh
+0f2192a2bd1c1885b3ce622d3eab450d  log_look.py
+daffa59e74b494afe67edd8234f9f4c4  make_s1723.py
+7cae3b0a9927e0ee9e2459e3aa2598b8  to/lab_master.py
+64407901922e551c4d94510de2b59178  to/lab_test_costs.py
+a5410abe5cc629c5c87f13200248e44e  undo_s1723.sh
+04c1518be9218fe603822e570912c18f  walk_s1723.py
+589650ebda206114a0853d9f6e07d18c  was/lab_master.py
+9b1aaa8b50753c5231f0e6c5f5c3ae8f  was/lab_test_costs.py
