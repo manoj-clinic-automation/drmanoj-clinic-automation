@@ -1,0 +1,12 @@
+c20134392ed9ff104994ac22697e1453  ./FROM_PINS.md5
+1ce84ef419d5da03cea65581106a2359  ./KIT_ID.txt
+305b4b31e096bf5c564605eab14b1772  ./README.md
+0e4d4fcd5b88f9bb6d22de9fbd629b4f  ./TO_PINS.md5
+c13fbc3bb113b552c8a46b4834062560  ./eq_s1705.py
+9e8dece0d4b633f2540c5265e000cffb  ./install_S1705_OWNER_ORDER_CLEAN.sh
+a359fe6f43be5c5b10caebf2236acc2a  ./mk_s1705.py
+d04f2e4348b6474aa4d90e843b95e695  ./to/order_owner.py
+5a989fde7f59baba39508aa3f2296ab9  ./to/order_today.py
+2c2f82df54e800edf972cb60121e95f3  ./to/owner_book.py
+e34a49f67c4a920ed68fbddc414dae38  ./undo_s1705.sh
+e7db92a0b1a19f347084867384705d75  ./walk_s1705.py
