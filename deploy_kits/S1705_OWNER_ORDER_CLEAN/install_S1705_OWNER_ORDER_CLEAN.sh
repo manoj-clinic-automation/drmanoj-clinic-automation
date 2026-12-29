@@ -112,8 +112,9 @@ import order_today, order_owner
 print('READ the installed files: %s' % ('order_owner %s, his section %d characters' % (order_owner.VERSION, len(order_today.OWNER_HTML)) if order_today.KIT_FILE == 'S1705_OWNER_ORDER_CLEAN' else 'NOT S1705'))
 " | grep '^READ' | tail -1)
 echo "$RD" | grep -q "^READ the installed files: order_owner 1.0" || restore "the read in place: $(echo "$RD" | cut -c1-200)"
-hb=$(hbody 8106 /finance/porders/api/today/healthz); echo "$hb" | grep -q '"module":"order_owner"\|"module": "order_owner"' || restore "the section's door answers: $(echo "$hb" | cut -c1-120)"
+h=$(hz 8106 /finance/porders/api/today/healthz); case "$h" in 404|000|5*) restore "his section's door answers $h";; esac
+h2=$(hz 8106 /finance/porders/flow); case "$h2" in 404|000|5*) restore "/finance/porders/flow answers $h2";; esac
 PLACING=0
 rm -f "$SCR/w.db" "$SCR/c.db"
-say "[5/5] ${RD#READ } . its door answers (order_owner)"
+say "[5/5] ${RD#READ } . his page and its door answer a visitor with no login ($h2 / $h -- the login gate)"
 say "$KIT INSTALLED $(TZ=Asia/Kolkata date '+%d-%b %H:%M IST'). Your order section on Purchase orders is the new one (a preview while the system order is held). Undo: bash /root/deploy/repo/deploy_kits/$KIT/undo_s1705.sh"
