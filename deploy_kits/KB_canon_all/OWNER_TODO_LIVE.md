@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S813 close** (the NK Pathology chat, Fable 5.1, EOS-light), 29-Dec-2026 — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S811 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (kit D live; the revenue dashboard's mock-up next on Fable, session 815); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S813 close** (the NK Pathology chat, Fable 5.1, EOS-light), 29-Dec-2026 — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S810 close** (the NK Pathology chat, Opus 5.5, full EOS), 29-Dec-2026 — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S809 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S808 close** (the Sanjeevni chat), 29-Dec-2026, midday — the Sanjeevni sections refreshed here (kit D's mock-up OK'd, its build next on Opus, session 811); the other projects' sections as their closes left them.
@@ -3219,25 +3220,31 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S808 close (29-Dec, 12:2x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S811 close (29-Dec, 17:5x)
 
 1. **Publish the records** when convenient — double-click on your PC: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`
-2. **Next session (811):** open a new chat in this project on **Opus** and type `START` — it builds your order screen from the plan you OK'd.
+2. **Next session (815):** open a new chat in this project on **Fable** and type `START` — the revenue dashboard's mock-up for your look, and one day's system list beside Darpan's sheet.
 3. **The Rs 3,50,000 bank receipt of 12-Nov:** say what it was, or record the deposit, on the Bank card: `https://followup.dr-manoj.in/finance/approvals#bankCard`
-4. **The packs page:** the 25 card shops; the card and ICICI passwords (D713).
-5. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
-6. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
-7. **Purchase returns** waiting for your OK (R-0001 L.K., R-0002 Ess Kay, R-0003 Shivaaz).
-8. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills; after his fix, export November again.
-9. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
-10. **When you like:** delete the folder `D:\dr-manoj-git\_to_delete_S769\` (two leftover test folders, nothing live).
-11. **System orders stay on hold** until kit E; you see them meanwhile at `https://followup.dr-manoj.in/finance/porders/system-preview`.
+4. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
+5. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
+6. **Purchase returns** waiting for your OK (R-0001 L.K., R-0002 Ess Kay, R-0003 Shivaaz).
+7. **Ram Singh / Marg support:** Marg's November bill-wise statement misses four 10-Nov bills; after his fix, export November again.
+8. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
+9. **When you like:** delete the folder `D:\dr-manoj-git\_to_delete_S769\` (two leftover test folders, nothing live).
+10. **Your order section** (held preview until kit E): `https://followup.dr-manoj.in/finance/porders/flow#today`
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S808 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S811 close
 
-1. Kit D — your order section written clean, from `S808_KIT_D_PLAN` (session 811, Opus); then one day read side by side.
-2. Kit E — the restart on your word.
-3. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+1. The revenue dashboard's mock-up (session 815, Fable) — then its build on Opus after your OK.
+2. One day's system list read beside Darpan's sheet → kit E (the restart) on your word.
+3. Amir's "Entered in Marg" step on the packs page (Opus, after 815).
+4. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S811 CLOSE — 29-Dec-2026 (the Sanjeevni project)
+
+- Your order section rebuilt from the mock-up you OK'd and installed (14:10); Darpan's tab, reception and the pushes unchanged, checked answer by answer.
+- The old preview page now opens your section; the old preview file retired.
+- The revenue dashboard's pricing rule settled with you (every sold medicine priced; old stock at the shop's average).
 
 ## ✅ DONE AT THE S808 CLOSE — 29-Dec-2026 (the Sanjeevni project)
 
