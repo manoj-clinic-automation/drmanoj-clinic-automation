@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S808 close** (the Sanjeevni chat), 29-Dec-2026, midday — the Sanjeevni sections refreshed here (kit D's mock-up OK'd, its build next on Opus, session 811); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S809 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S808 close** (the Sanjeevni chat), 29-Dec-2026, midday — the Sanjeevni sections refreshed here (kit D's mock-up OK'd, its build next on Opus, session 811); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S804 close** (the parent, Opus 5.5, full EOS), 28-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S807 close** (the Sanjeevni chat), 28-Dec-2026, afternoon — the Sanjeevni sections refreshed here (kit C live, step 4 closed; S1699, S1701 live; kit D's mock-up next on Fable, session 808); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S805 close** (the Scan App chat, Opus 5.5, full EOS), 28-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -1337,7 +1338,7 @@ Session 801 (Opus): anything reported about the slip photo and the filled slip n
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S804 close (28-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S809 close (29-Dec, afternoon)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1357,7 +1358,11 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (809): OPEN A NEW CHAT ON OPUS AND TYPE start.** It reads tomorrow's results (the 05:45 check's Back-button lines closed, the first full day of the speed watch, any staff message that reached no phone) and carries on with the doctor plan. Before it: this afternoon's double-click (records only).
+**1a138 · THE NEXT CLINIC SESSION (812): OPEN A NEW CHAT ON OPUS AND TYPE start.** It builds your clinic revenue page in NK Pathology's style, from 1 April (a mock-up for your look first). Before it: this afternoon's double-click (records only).
+
+**1a151 · YOUR ISSUES FOR CLAUDE — LIVE, USE IT WHEN SOMETHING COMES UP.** On your Tasks page, the list **For Claude**: write a line, add a photo or a screenshot (camera, or Ctrl+V); every Claude chat reads it when it starts and answers under your line — your phone rings. A voice note that starts with "Claude," lands there too: `https://followup.dr-manoj.in/finance/tasks`
+
+**1a152 · THE MONTH-END PACKS PAGE ON ONE SCREEN — LIVE, NOTHING TO DO.** Tick what is ready and press Send; each row shows when it went; Sent so far shows the last two batches; Amir's pack says its month. The old page is under Related pages: `https://followup.dr-manoj.in/finance/packs`
 
 **1a150 · FIVE LINES ON YOUR DOCTOR CARD FROM THE NEW CHECKS — one tap or one word each, whenever.** (a) ₹3,200 came into the clinic bank on 5-Dec with no counter money beside it — say what it was on the Morning match page (if 1a101 is done, it clears by itself). (b) Six locked statements no stored password opens (fetched 5-Nov to 16-Dec) — which bank are they from? (c) Two day-check lines you marked 'don't know' (14-Dec ₹600 consultation, 19-Dec ₹600 X-ray) wait for your word. (d) A parchi of 21-Dec has a missing payment — Shavez or reception enters it on the day check. (e) Awdhesh's phone gets no clinic notifications — he opens the clinic app and presses Allow. (The HDFC Regalia line: answered 27-Dec — no transactions on the card.) The card: `https://followup.dr-manoj.in/finance/console#s-doctor`
 
@@ -1744,6 +1749,13 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S809 CLOSE — 29-Dec-2026 (the parent, Opus 5.5)
+
+- **The nightly backup caught up** after your restart (06:36 – 07:16, sent to Drive).
+- **Your issues for Claude** go on the Tasks page's For Claude list, with photos and screenshots; Claude answers under the line (S1703).
+- **The month-end packs page fits one laptop screen** — tick and send in batches, what went shown, Amir's pack per month, the old page kept (S1708, S1709).
+- **The clinic revenue page is planned** — tabs agreed, no Patients tab, costs later on an Expenses page; built next session.
 
 ## ✅ DONE AT THE S804 CLOSE — 28-Dec-2026 (the parent, Opus 5.5)
 
