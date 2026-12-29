@@ -72,7 +72,7 @@ offs = [r[0] for r in c.execute("SELECT day FROM clinic_off_day WHERE day LIKE '
 w = cl.get(B + "/work?m=2026-12").get_data(as_text=True)
 ok("W8 his days off are marked, not missing (December: %s)" % (", ".join(offs) or "none"), d.get("off") == offs and not set(offs) & set(d.get("missing") or []) and ("your day off" in w) == bool(offs), (d.get("off"), d.get("missing")))
 so = [r[0] for r in c.execute("SELECT business_date FROM clinic_day_revenue WHERE business_date LIKE '2026-12%' AND strftime('%w', business_date) <> '0' "
-                               "AND morning + evening > 0 AND (morning = 0 OR evening = 0) ORDER BY 1")]
+                               "AND morning + evening > 0 AND (morning = 0 OR evening = 0) AND business_date < ? ORDER BY 1", (today.isoformat(),))]   # S1713: today is never judged
 ok("W9 a shift off is marked (December: %s)" % (", ".join(so) or "none"), [x[0] for x in d.get("shift_off") or []] == so and (("evening off" in w or "morning off" in w) == bool(so)), d.get("shift_off"))
 gone = c.execute("SELECT business_date FROM clinic_day_revenue WHERE business_date LIKE '2026-12%' AND strftime('%w', business_date) BETWEEN '1' AND '6' ORDER BY 1 LIMIT 1").fetchone()[0]
 c.execute("DELETE FROM clinic_day_revenue WHERE business_date=?", (gone,)); c.commit()
