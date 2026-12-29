@@ -1,0 +1,7 @@
+Patient's Value =            mg/L
+
+In healthy people CRP is usually below 10 mg/L.
+
+CRP is an acute phase protein that rises in infection, inflammation and tissue
+injury; it begins to rise 6 to 10 hours after the stimulus, earlier than the
+other acute phase reactants (24 to 72 hours).

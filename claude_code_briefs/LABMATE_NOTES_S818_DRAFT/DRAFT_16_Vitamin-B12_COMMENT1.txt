@@ -1,0 +1,13 @@
+TEST NAME                      RESULT          BIOLOGICAL REF RANGE
+
+VIDAS VITAMIN B12 TOTAL                        167 - 900 pg/mL
+
+Method: Enzyme Linked Fluorescent Assay (ELFA), VIDAS Vitamin B12 Total.
+
+Notes:
+1. The result should be interpreted together with the clinical findings.
+2. In people with signs and symptoms of vitamin B12 deficiency and a borderline
+   (indeterminate) result, further testing with methylmalonic acid (MMA) or
+   homocysteine is suggested.
+3. Vitamin B12 values obtained by different assay methods cannot be compared
+   with each other.

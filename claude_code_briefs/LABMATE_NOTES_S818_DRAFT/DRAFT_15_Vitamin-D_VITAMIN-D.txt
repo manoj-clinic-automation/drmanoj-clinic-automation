@@ -1,0 +1,17 @@
+25 Hydroxy Vitamin D =            ng/mL
+
+Sufficient        : 30 - 100 ng/mL
+Insufficient      : 20 - 29 ng/mL
+Deficient         : below 20 ng/mL
+Possible toxicity : above 100 ng/mL
+
+Method: Enzyme Linked Fluorescent Assay (ELFA) on MINI VIDAS BLUE (bioMerieux,
+France).
+
+Vitamin D is a fat-soluble steroid hormone precursor, made mainly in the skin on
+exposure to sunlight. It is itself biologically inert and must undergo two
+successive hydroxylations, in the liver and the kidney, to become the
+biologically active 1,25-dihydroxyvitamin D. 25-Hydroxyvitamin D is the main
+storage form of vitamin D in the body and the best measure of a person's vitamin
+D status; its level is about 1000 times that of 1,25-dihydroxyvitamin D, and its
+half-life is 2 to 3 weeks.

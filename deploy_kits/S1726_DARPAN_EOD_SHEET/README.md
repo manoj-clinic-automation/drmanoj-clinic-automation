@@ -1,0 +1,15 @@
+# S1726_DARPAN_EOD_SHEET — Darpan's end-of-day sheet (Sanjeevni S819, 29-Dec-2026; D1751)
+
+His FINAL 20:40 on mock-up v1.3 (`https://claude.ai/artifact/NVGB4o4DQUe7qoYbEi7tXy`); plan `S817_DARPAN_EOD_PLAN.md`.
+
+**What it does.** `https://followup.dr-manoj.in/finance/darpan/eod` — Darpan's evening screen (Devanagari; the owner sees it in English): the sale report's total (already net of returns) − home − procedure medicine − the POS UPI total he types (two taps) = cash to hand over; the bill-number check (inside the day and against the day before); Print → the A4 sheet `/finance/darpan/eod/sheet/<id>` (grey rows for home / procedure bills and sale returns; sheet N of the day; FINAL or VOID; three signature lines). A later export of the day voids the earlier sheet. One amber line per earlier day not handed over (from `_pending_days`), and yesterday's bill after its sheet, on his screen only. The Hub's day gains "Evening sheet … final · cash · UPI (POS) · bills A–B, no gap", the morning comparison, and a Needs-you line for a day with no sheet by 21:00 or a missing number; the cash month gains "Cash on sheet" and "After the sheet".
+
+**Files.** NEW `/root/finance/darpan_eod.py` (1c30ac5d); `/root/finance/darpan_kal.py` 33d3c0fe → 82c674c4 (one guarded mount block at the end of `init`). Re-bound at mount, not changed: `sanjeevni_day.day_view`, the cash month's two views. Tables (made on first use): `darpan_eod_sheet`, `darpan_eod_upi`, `darpan_eod_gap`.
+
+**Decisions (stated, not asked).** (1) The evening export comes by the existing marg-push road and is applied on arrival (S243); the page looks again every 15 s until it is in — no server change. (2) While the bank's SMS stands in by itself (`bank_sms.standin_on` = 1, as now) the typed UPI stays on the sheet only; nothing is written to the parent's `bank_standin` (a typed row would only wait on the owner). With that switch off it is written as one 'typed' row (board `planned_S819_bank_standin`). (3) The sheet prints bill, amount, mode, note — no names: the server keeps no patient name for sale bills (S186).
+
+**Proof.** `walk_s1726.py --fin <dir> --db <copy>`: 42/42 on the 29-Dec copy (the evening cash = `compute_day` with the POS total standing on 10 December days; first/last/count = `sale_bill`; the UPI tap; sheet 1 → sheet 2 FINAL / sheet 1 VOID; grey rows exact; gaps inside and across days; the owner's cancel; the Hub line, the bill after the sheet with its cash; the cash month; the old answers unchanged on days with no sheet; every door as darpan, manoj, bhawna, a stranger; the SMS switch; the off file). Control on the live files: red. The installer runs both again on a copy of the live database before placing.
+
+**Install.** `publish S1726` (phone). PC fallback after `PUBLISH_ALL.bat`: `cd /root/deploy/repo && git pull --ff-only && bash deploy_kits/S1726_DARPAN_EOD_SHEET/install_S1726_DARPAN_EOD_SHEET.sh`. Undo: `bash …/undo_s1726.sh`. Off: `touch /root/finance/_off/S1726_DARPAN_EOD_SHEET` + restart.
+
+check: crawl — `/finance/darpan/eod` and its doors join the login walk's pages for darpan and manoj.

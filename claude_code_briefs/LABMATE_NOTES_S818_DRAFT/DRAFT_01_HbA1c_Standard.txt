@@ -1,0 +1,12 @@
+HbA1c reflects the average blood glucose over the previous 2 to 3 months.
+
+Interpretation (American Diabetes Association):
+Below 5.7 %      : Normal
+5.7 - 6.4 %      : Prediabetes (raised risk of diabetes)
+6.5 % and above  : Diabetes
+
+For a person with diabetes the usual goal is below 7.0 %; the treating doctor
+sets the goal for each patient.
+
+Anaemia, recent blood loss or transfusion, pregnancy and some haemoglobin
+variants can make HbA1c read falsely high or low.

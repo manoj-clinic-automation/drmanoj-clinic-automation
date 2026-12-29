@@ -1,0 +1,14 @@
+Patient's Value =            IU/mL
+
+INTERPRETATION
+< 30 IU/mL       = Negative
+30 - 50 IU/mL    = Slightly raised
+50 - 100 IU/mL   = Raised
+> 100 IU/mL      = Highly raised
+
+1. RA factor is found in about 80 % of patients with rheumatoid arthritis.
+2. False positive results may occur in hepatitis, sarcoidosis, cirrhosis of the
+   liver, Sjogren's syndrome, acute bacterial and viral infections, and in some
+   healthy elderly people.
+3. Rheumatoid arthritis is not diagnosed on this test alone, but together with a
+   complete clinical evaluation.

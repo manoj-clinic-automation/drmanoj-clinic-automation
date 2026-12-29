@@ -1,0 +1,20 @@
+HDL cholesterol is measured directly (not calculated).
+
+Triglycerides above 250 mg/dL are linked with about twice the risk of coronary
+heart disease. Triglycerides are raised by obesity, some medicines, fasting for
+less than 12 hours, alcohol, diabetes mellitus and pancreatitis.
+
+Cholesterol, its fractions and triglycerides are the main blood lipids used to
+judge cardiovascular risk and to manage cardiovascular disease. Cholesterol and
+LDL cholesterol can be strongly altered by thyroid, kidney and liver disease and
+by inherited factors.
+
+HDL cholesterol below 40 mg/dL is linked with a higher risk of coronary heart
+disease, even when total and LDL cholesterol are at desirable levels.
+
+Total cholesterol : desirable below 200; borderline high 200 - 239;
+                    high 240 mg/dL or above.
+LDL cholesterol   : desirable below 130; borderline high 130 - 159;
+                    high 160 mg/dL or above.
+Cholesterol/HDL   : desirable below 4.5; borderline 4.5 - 6.0;
+ratio               high above 6.0.

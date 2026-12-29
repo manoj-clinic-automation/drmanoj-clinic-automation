@@ -1,0 +1,5 @@
+Patient's Value =            pmol/L
+
+Normal value = 9.0 - 25 pmol/L
+
+Method: fully automated immunofluorescence assay.

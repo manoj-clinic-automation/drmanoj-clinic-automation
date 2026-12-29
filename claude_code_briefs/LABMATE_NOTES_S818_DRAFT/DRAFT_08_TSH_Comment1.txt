@@ -1,0 +1,6 @@
+Patient's Value =            uIU/mL
+
+Normal range = 0.25 - 5.5 uIU/mL
+
+Method: fully automated immunofluorescence assay on MINI VIDAS BLUE (bioMerieux,
+France).

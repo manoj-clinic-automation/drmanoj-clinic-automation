@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S806 close** (the Scan App chat, Opus 5.5, full EOS), 29-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S816 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S806 close** (the Scan App chat, Opus 5.5, full EOS), 29-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S817 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue page live; Darpan's end-of-day sheet FINAL, its build next on Opus, session 819); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S814 close** (the NK Pathology chat; written by session 818), 29-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S815 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue dashboard's mock-up OK'd, its build next on Opus, session 817); the other projects' sections as their closes left them.
@@ -1370,7 +1371,7 @@ No build waits. The 30-Dec bundle's five rows confirmed; December's freeze read 
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S812 close (29-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S816 close (29-Dec, night)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1390,11 +1391,13 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (816): OPEN A NEW CHAT ON OPUS AND TYPE start.** It checks today's installs in the night's backup, then the slow console page and the backup catch-up fault. Before it: this evening's double-click (records only).
+**1a138 · THE NEXT CLINIC SESSION (822): OPEN A NEW CHAT ON FABLE AND TYPE start.** It makes the mock-up of the balance-payment screens (the slip desk, and your balances list) for your look; the build follows on Opus after your OK.
+
+**1a155 · THE FASTER CALL CONSOLE (S1725) — ONE DOUBLE-CLICK, THEN ONE WORD.** `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`, then in Termius `publish S1725` (about two minutes). It checks itself on the real data and stops if anything would differ.
 
 **1a153 · YOUR CLINIC REVENUE PAGE — LIVE, NOTHING TO DO.** The tile **Clinic revenue** in your Accounts & month-end folder (and **NK revenue** beside it): `https://followup.dr-manoj.in/finance/clinic/revenue`
 
-**1a154 · SANJEEVNI'S REVENUE PAGE — WHEN YOU HAVE TIME: OPEN A NEW SANJEEVNI CHAT AND TYPE start.** Your rule of 17:30 is waiting for it on the board; the combined page of all three comes after it.
+**1a154 · SANJEEVNI'S REVENUE PAGE — BUILT BY THE SANJEEVNI CHAT (S817).** Nothing to do here; the combined page of all three is the next Clinic build after the balance screens.
 
 **1a151 · YOUR ISSUES FOR CLAUDE — LIVE, USE IT WHEN SOMETHING COMES UP.** On your Tasks page, the list **For Claude**: write a line, add a photo or a screenshot (camera, or Ctrl+V); every Claude chat reads it when it starts and answers under your line — your phone rings. A voice note that starts with "Claude," lands there too: `https://followup.dr-manoj.in/finance/tasks`
 
@@ -1785,6 +1788,11 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S816 CLOSE — 29-Dec-2026 (the parent, Opus 5.5)
+
+- **The slow Call Console** measured on the server with your two pastes; the fix (S1725) is ready — the missed-call box builds only its own rows.
+- **Your balance-payment rule** recorded: the slip desk only, every balance shown to you, the later payment taken on the slip desk, never a later Docterz entry.
 
 ## ✅ DONE AT THE S812 CLOSE — 29-Dec-2026 (the parent, Opus 5.5)
 

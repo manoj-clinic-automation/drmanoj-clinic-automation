@@ -1,0 +1,9 @@
+Platelet counts may be decreased in many clinical conditions, but a falsely low
+count may also result from normal daily variation. Errors before testing, mainly
+in sampling, cause a falsely low count (pseudothrombocytopenia) in many cases
+and a falsely high count in a few.
+
+If the result does not fit the clinical picture, a repeat test is advised: the
+sample is taken in the lab with a 21 or 22 G needle by a clean venepuncture,
+allowing free flow of blood, and is counted at the earliest - within 1 hour at
+room temperature, or within 4 to 5 hours if kept at 4 to 8 degrees C.
