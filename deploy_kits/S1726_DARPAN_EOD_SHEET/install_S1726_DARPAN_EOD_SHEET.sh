@@ -79,12 +79,12 @@ c1=$(wait200); [ "$c1" = 200 ] || restore "finance healthz $c1 after the restart
 DD=""
 for d in /finance/darpan/eod /finance/darpan/eod/api/day /finance/darpan/kal /finance/darpan/kal/month /finance/approvals; do
   x=$(door "$d"); DD="$DD$x "; case "$x" in 302|401|403) ;; *) restore "$d answers $x to an unsigned caller (closed wanted)";; esac; done
-HZ=$(body /finance/darpan/eod/api/healthz)
-echo "$HZ" | grep -q "\"kit\": *\"$KIT\"" || restore "the sheet's healthz did not answer $KIT: $(echo "$HZ" | cut -c1-120)"
+HC=$(door /finance/darpan/eod/api/healthz); HZ=$(body /finance/darpan/eod/api/healthz)   # F: behind the login gate a visitor gets 302 (S1705's lesson)
+case "$HC" in 200) echo "$HZ" | grep -q "\"kit\": *\"$KIT\"" || restore "the sheet's healthz answered 200 without $KIT";; 302|401|403) ;; *) restore "the sheet's healthz answers $HC";; esac
 sleep "${NAP:-6}"
 bad=$(flog | grep -iE "darpan_eod not mounted|is not mounted|NOT mounted|Traceback|$KIT: .*not bound" | head -3)
 [ -z "$bad" ] || restore "the service log after the restart: $(echo "$bad" | head -1 | cut -c1-140)"
 [ "${REHEARSE_RED_AT:-}" = 5 ] && restore "rehearsal: a forced red at [5/5]"
 PLACING=0
-say "[4/5] darpan_eod.py and darpan_kal.py placed (backup $b1), read back; $SVC restarted $(TZ=Asia/Kolkata date '+%H:%M IST') (finance $c1); the pages closed to an unsigned caller ($DD); the sheet's healthz answers $KIT; the log clean"
+say "[4/5] darpan_eod.py and darpan_kal.py placed (backup $b1), read back; $SVC restarted $(TZ=Asia/Kolkata date '+%H:%M IST') (finance $c1); the pages closed to an unsigned caller ($DD); the sheet's healthz $HC (signed-in read follows from Claude); the log clean"
 say "[5/5] $KIT INSTALLED $(TZ=Asia/Kolkata date '+%d-%b %H:%M IST'). Undo: bash $KDIR/undo_s1726.sh"
