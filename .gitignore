@@ -601,3 +601,6 @@ _scratch/
 # S1683 (NK Pathology S798): the same two lists as S1679's, for its carried walks' made-up database. Exact paths.
 !deploy_kits/S1683_LAB_HELD_SLIP_PHOTO/made/lm_rows.json
 !deploy_kits/S1683_LAB_HELD_SLIP_PHOTO/made/masters_sources.json
+# S1704 (NK Pathology S810): the lab mobile macro, new and old (placeholders only, no number, no token; in SUMS.md5). Exact paths.
+!deploy_kits/S1704_LAB_MOBILE_SEND_BUTTON/to/lab_msg_macro.json
+!deploy_kits/S1704_LAB_MOBILE_SEND_BUTTON/was/lab_msg_macro.json
