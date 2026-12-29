@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S810 close** (the NK Pathology chat, Opus 5.5, full EOS), 29-Dec-2026 — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S813 close** (the NK Pathology chat, Fable 5.1, EOS-light), 29-Dec-2026 — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S810 close** (the NK Pathology chat, Opus 5.5, full EOS), 29-Dec-2026 — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S809 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S808 close** (the Sanjeevni chat), 29-Dec-2026, midday — the Sanjeevni sections refreshed here (kit D's mock-up OK'd, its build next on Opus, session 811); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S804 close** (the parent, Opus 5.5, full EOS), 28-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -567,17 +568,22 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S810 close (29-Dec, afternoon)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S813 close (29-Dec, late afternoon)
 
 1. **Now:** the publish of this close — on manojz: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **When you choose — the lab mobile's WhatsApp (on hold):** regular WhatsApp on the lab mobile (the 86 number; linked computers re-linked; the Business chats do not carry over), then a test; else SMS. Until then nothing goes from the lab mobile — the staff may press Send by hand on a message they see typed.
-3. **Next session (813, Fable):** the test-volume mock-up — your look.
+2. **Next session (814, Opus):** the test-volume page built from the plan — its kit comes to you to publish.
+3. **When you choose — the lab mobile's WhatsApp (on hold):** regular WhatsApp on the lab mobile (the 86 number; linked computers re-linked; the Business chats do not carry over), then a test; else SMS. Until then nothing goes from the lab mobile — the staff may press Send by hand on a message they see typed.
 4. **Carried:** whether one reception person may remove another's waiting entry; Dr Bhawna's OK on the 17 note wordings; the first TEST run.
 5. **Any time:** `D:\dr-manoj-git\_to_delete_S810\` and `D:\dr-manoj-git\drmanoj-clinic-automation\_to_delete_S798\` may be deleted (`WHY_SAFE.txt` inside each).
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S810 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S813 close
 
-Session 813 (Fable): the test-volume mock-up (D1741) with cost on both set-ups; then Opus builds. The WhatsApp hold untouched unless he lifts it (F-2518). Watch the IPD list. The carried list. No doctor work (D1659).
+Session 814 (Opus): `lab_volumes.py` from `S813_TEST_VOLUMES_PLAN.md` (D1742) — the walk on a made-up lab.db with a control; the 30-Dec bundle's three rows confirmed first; `lab_door.py` read whole before its MOUNTS line. The WhatsApp hold untouched unless he lifts it (F-2518). Watch the IPD list. The carried list. No doctor work (D1659).
+
+## ✅ DONE AT THE S813 CLOSE — 29-Dec-2026 (the NK Pathology project)
+
+- **The test-volume page designed and given FINAL** (mock-up v1, 16:23) — five views, both set-ups' reagent costs, frozen months, Excel.
+- **The build plan written** (`S813_TEST_VOLUMES_PLAN.md`); Opus builds next.
 
 ## ✅ DONE AT THE S810 CLOSE — 29-Dec-2026 (the NK Pathology project)
 
