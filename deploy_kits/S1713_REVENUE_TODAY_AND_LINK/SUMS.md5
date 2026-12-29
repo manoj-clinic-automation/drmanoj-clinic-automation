@@ -1,0 +1,9 @@
+63e7a6221ccbde84693da28ef9e80e19  ./KIT_ID.txt
+4980b01632d6753dd5af671eccee14fc  ./FROM_PINS.md5
+4696fd8e955dea0a75aa34d86e0d52d7  ./TO_PINS.md5
+3477ce66dd209de785be4ab8c09bc96c  ./install_S1713_REVENUE_TODAY_AND_LINK.sh
+db0f6f0aa24364a3bab190ef41521e22  ./undo_s1713.sh
+71b9a066419ad93b09fca6adef6fb573  ./walk_s1713.py
+3e6538045e8d890a7697554093666601  ./README.md
+df8223c9b4b88a08c19606a61c0132a9  ./to/clinic_revenue.py
+87d951005dac379223abe953b946b1ab  ./to/month_read.py
