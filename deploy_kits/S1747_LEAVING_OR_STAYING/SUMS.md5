@@ -1,0 +1,13 @@
+715c83e236c05d6660e872685c00b904  KIT_ID.txt
+973cff72ec5f1991081c510a7bebf41c  README.md
+d59aaa1b58467ba40a38b26db50fcb61  TO_PINS.md5
+c72eac08572f33bd653025f794bc86e5  install_S1747_LEAVING_OR_STAYING.sh
+a80713f7f3bd28214b2c16ab8187e8bd  to/cover.py
+ec6a5ca86063738b6a9fd03262c7ede4  to/phone_alert.py
+534dceb4ace80f0925c9e909c1badd6d  to/phone_desk.py
+746409d13dc97ae9ce261fae579b204c  to/phone_rec.py
+5682b7df28dac40a39a199e4ee5c90af  to/presence.py
+cb7a2db2b18bbfbebf93596429266417  to/reception_home.py
+7546003b18f5ea12d420977fd4a0f2e6  to/stay_ask.py
+e092a21bcb11fb2b0261c013f89c9f34  undo_s1747.sh
+f300142937d12424e63c2eeb1691de6c  walk_s1747.py
