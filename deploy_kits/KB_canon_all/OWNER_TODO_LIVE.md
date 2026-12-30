@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S818 close** (the NK Pathology chat, full EOS), 30-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S822 close** (the parent, Fable 5.1, EOS-light), 30-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S818 close** (the NK Pathology chat, full EOS), 30-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S816 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S806 close** (the Scan App chat, Opus 5.5, full EOS), 29-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S817 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue page live; Darpan's end-of-day sheet FINAL, its build next on Opus, session 819); the other projects' sections as their closes left them.
@@ -1382,7 +1383,7 @@ No build waits. December's freeze read on 1-Jan; the state of the one sum (D1568
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S816 close (29-Dec, night)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S822 close (30-Dec, early morning)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1402,7 +1403,9 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (822): OPEN A NEW CHAT ON FABLE AND TYPE start.** It makes the mock-up of the balance-payment screens (the slip desk, and your balances list) for your look; the build follows on Opus after your OK.
+**1a138 · THE NEXT CLINIC SESSION (824): OPEN A NEW CHAT ON OPUS AND TYPE start.** It builds the balance screens from the plan you made FINAL (slip desk Balances button, your OK on Shavez's marks and payments, cash / UPI / part, forgive); slips 1828 and 1829 are marked by that install.
+
+**1a155 · DONE 29-Dec 21:55** — the faster Call Console (S1725) is installed; nothing to do.
 
 **1a155 · THE FASTER CALL CONSOLE (S1725) — ONE DOUBLE-CLICK, THEN ONE WORD.** `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`, then in Termius `publish S1725` (about two minutes). It checks itself on the real data and stops if anything would differ.
 
@@ -1799,6 +1802,11 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S822 CLOSE — 30-Dec-2026 (the parent, Fable 5.1)
+
+- **Balance payments — designed and FINAL** on the canvas: you or Shavez mark a balance on the slip desk; Shavez's waits for your OK there; open balances stand on the slip desk for both; the money is taken there (cash, UPI, part); a payment Shavez takes comes to you to accept; forgiving is yours alone; nothing goes into Docterz; counted on the day it comes. The build plan is written for the next session.
+- **The faster Call Console (S1725)** installed by your hand and recorded; yesterday's installs all confirmed by the night's copy.
 
 ## ✅ DONE AT THE S816 CLOSE — 29-Dec-2026 (the parent, Opus 5.5)
 
