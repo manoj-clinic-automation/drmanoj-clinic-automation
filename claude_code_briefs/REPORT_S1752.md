@@ -7,6 +7,10 @@
 - Four test costs changed: dengue 205 to 87, vitamin D 283.50 to 258.28, typhoid card 22.50 to 24, prolactin none to 114.40. No patient price changed.
 - HBsAg stays at 45 until you confirm the 9 a card on the bills. Gaurav's 5,000 for April and May is untouched until you confirm the return.
 
+**Added 30-Dec 21:05 IST:** the HBsAg cost is now 9 (was 45). The scans of Gaurav 715, 1442, 1860, 2217 and 2925 were read: "HBSAG CARD TULIP", in Pcs, 9.00 with 5% GST inside.
+The 45 was the June 2026 sheet's rapid card at 40 plus 5, with no bill behind it. Two `m_cost` rows via S1752, 45 kept in `old`; April to November frozen again; healthz 200; no
+patient or package price moved. Backup `/root/labdata/lab.db.bak_S1752_hbsag_20261230_210511`. The lines below about HBsAg staying at 45 are from before this.
+
 **For the chat**
 - `finance/lab_expense.py` 2aaa4abd -> 82128033e8108d5d26142c8ce0bf53a3; `finance/lab_test_costs.py` d78bb6f7 -> 428d03359b330b8314249f7d704948bb; both read back on the box.
 - Walk on copies 16/16 green; control (the live files) 16 red. Rehearsal on a made-up root with a forced red after the rows: files and rows went back.

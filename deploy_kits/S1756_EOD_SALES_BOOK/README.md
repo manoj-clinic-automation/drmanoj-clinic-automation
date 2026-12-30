@@ -1,0 +1,12 @@
+# S1756_EOD_SALES_BOOK — the evening sheet reads the report Darpan really exports (Sanjeevni S830, 30-Dec-2026; D1775, F-2552)
+
+His word 20:59: Darpan "will export only this report because he understands only this much. Any new report will not be possible for him to export." The report is Marg's **CONSOLIDATED SALES BOOK** (one line a bill, the total net of the credit notes). The evening sheet (S1726) waited for the BILL WISE SALES STATEMENT, so the medical PC refused his four exports of 30-Dec (20:41, 20:42 for 29-12; 20:56 twice for 30-12).
+
+**Medical PC** `D:\SendToClinic\marg_txt.py` 30b891ec -> pc/ (by Drive `ToMedical\_kit` and the manifest line, after the server): a fifth kind, SALE_BOOK, four columns -- day, bill, a LABEL (HOME MEDICINE · the procedure word · STOCK · blank), amount. No name, clinic ID or number leaves the PC. Held to Marg's own Total. Every text read before converts to the same bytes; the refused exports of the last three days are offered again by the watcher itself (S556).
+**Server** `/root/marg_ingest/`: signatures.json (+1 type), marg_take.py and marg_ingest.py (one hook each), NEW marg_sale_book.py -> mi_sale_book, mi_sale_book_line. It is never the day's sale report: the next morning's bill-wise report files the day as before and always wins.
+**The sheet** `/root/finance/darpan_eod.py` a704431d -> TO: the figures stand on the newest book of the evening by compute_day's own rules (home / procedure by the same word lists; a return on such a bill +/-; STOCK its own line); a later book makes the next sheet; a book with another day's date is said on his screen ("29-12 की report आई — Marg में आज की date लगाएँ"). The book does not say cash or UPI, so "Marg में UPI लिखे bill" is not shown in the evening.
+
+**Proof** `walk_s1756.py` 14/14 (control on the live files 3/14): made-up books through the PC's reader, the door and the sheet, by hand; 38 real days: the book's sale, home, procedure and STOCK = Kal ka hisaab's to the paisa. The four real exports read (28 lines, Rs 32,374.00 for 30-12; 25 lines, Rs 21,525.00 for 29-12, bill for bill the morning's report).
+**Install** `publish S1756`; then the assistant puts the PC's reader on Drive. **Undo** `bash /root/deploy/repo/deploy_kits/S1756_EOD_SALES_BOOK/undo_s1756.sh`.
+
+check: none — the evening sheet's page is already in the crawl; a report that is not read is on the owner's refused list as before.

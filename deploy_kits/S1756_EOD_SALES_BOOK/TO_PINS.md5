@@ -1,0 +1,5 @@
+4babe87e54a521fa2d3179846858ac61  marg_ingest/signatures.json
+09b010b96fdee81e7e1c492201cd9cf2  marg_ingest/marg_take.py
+01cb13808ed1caf742b26c8e9b5fa7b1  marg_ingest/marg_ingest.py
+cd7ef030dbf47b53558e89fe66dcdabf  marg_ingest/marg_sale_book.py
+3c3b02c57585025d1a1e64d3a3d3777b  finance/darpan_eod.py
