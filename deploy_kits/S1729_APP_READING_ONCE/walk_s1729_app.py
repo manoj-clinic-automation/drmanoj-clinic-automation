@@ -320,17 +320,22 @@ def _fake(req, timeout=None):
     d = CUR["ans"] if reading else {}
     return _Resp(200, {"content": [{"type": "text", "text": "```json\n" + json.dumps(d) + "\n```"}], "stop_reason": "end_turn"})
 _ur.urlopen = _fake
-from PIL import Image as _Img                                         # noqa: E402
-def scanfile(i, ext="jpg"):
+import zlib as _zl, struct as _st, random as _rnd                       # S1729: no PIL on the box -- a PNG drawn by hand (F-2490's lesson)
+def _png(w, h, rows):
+    def chunk(t, d): return _st.pack(">I", len(d)) + t + d + _st.pack(">I", _zl.crc32(t + d) & 0xffffffff)
+    raw = b"".join(b"\x00" + bytes(r) for r in rows)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", _st.pack(">IIBBBBB", w, h, 8, 0, 0, 0, 0)) + chunk(b"IDAT", _zl.compress(raw, 9)) + chunk(b"IEND", b"")
+def scanfile(i, ext="png"):
     p = os.path.join(work, "scan%02d.%s" % (i, ext))
-    import random as _rnd
-    rg = _rnd.Random(1729 + i); im = _Img.new("RGB", (320, 440), (250, 250, 245))
-    from PIL import ImageDraw as _Dr
-    dr = _Dr.Draw(im)
+    rg = _rnd.Random(1729 + i); W_, H_ = 320, 440
+    px = [[245] * W_ for _ in range(H_)]
     for _k in range(40):                                              # each paper its own look: never 'the same capture'
-        x, y = rg.randrange(0, 300), rg.randrange(0, 420)
-        dr.rectangle([x, y, x + rg.randrange(8, 90), y + rg.randrange(4, 30)], fill=(rg.randrange(0, 200),) * 3)
-    im.save(p, "JPEG" if ext == "jpg" else "PNG", quality=90)
+        x, y = rg.randrange(0, 300), rg.randrange(0, 420); w_, h_ = rg.randrange(8, 90), rg.randrange(4, 30); v = rg.randrange(0, 200)
+        for yy in range(y, min(H_, y + h_)):
+            row = px[yy]
+            for xx in range(x, min(W_, x + w_)):
+                row[xx] = v
+    open(p, "wb").write(_png(W_, H_, px))
     return p
 from werkzeug.datastructures import FileStorage                       # noqa: E402
 IT = {"name": "PARA 500 TAB", "qty": 10, "free": 2, "rate": 1.5, "amount": 15, "mrp": 2.2, "gst": 12, "batch": "B1", "expiry": "06/27", "hsn": "3004"}
@@ -376,7 +381,7 @@ def intake(i, lane, challan, ans):
     p = scanfile(i)
     try:
         with Ctx("owner") as db:
-            fs = FileStorage(stream=open(p, "rb"), filename="scan%02d.jpg" % i, content_type="image/jpeg")
+            fs = FileStorage(stream=open(p, "rb"), filename="scan%02d.png" % i, content_type="image/png")
             bid = A._create_intake_bill(fs, "walk %d" % i, lane, {}, challan=challan)
     except Exception as e:                                            # noqa: BLE001
         bid = "EXC %s: %s" % (type(e).__name__, e)
@@ -394,7 +399,7 @@ IB = [b for b in BIDS if isinstance(b, int)]
 for b in IB:
     with Ctx("owner") as db:
         for nm, fn in (("dup_by_triple", lambda: A._dup_by_triple(db, b)), ("dup_by_triple approved", lambda: A._dup_by_triple(db, b, approved_only=True)),
-                       ("s601_asked", lambda: A._s601_asked(b)), ("s550_claude", lambda: A._s550_claude(b, os.path.join(work, "scan01.jpg")))):
+                       ("s601_asked", lambda: A._s601_asked(b)), ("s550_claude", lambda: A._s550_claude(b, os.path.join(work, "scan01.png")))):
             CUR["ans"] = SCANS[(b - IB[0]) % len(SCANS)][2]; n0 = len(SENT)
             try:
                 v = fn(); v = [tuple(r) if isinstance(r, sqlite3.Row) else r for r in (v if isinstance(v, (tuple, list)) else [v])]
@@ -403,8 +408,8 @@ for b in IB:
             rec("fn %s %d" % (nm, b), clean_txt(repr([v, SENT[n0:]])))
 with Ctx("owner") as db:
     for nm, fn in (("pass_s441", lambda: A._pass_s441(db)), ("s973_heal", lambda: A._s973_heal()), ("dup_after_ocr", lambda: [A._dup_after_ocr(db, b) for b in IB]),
-                   ("bg_extract again", lambda: [A._bg_extract(b, os.path.join(work, "scan01.jpg")) for b in IB[:3]]),
-                   ("bg_extract with a reading", lambda: A._bg_extract(IB[0], os.path.join(work, "scan01.jpg"), _reading=({"vendor": "Walk Surgicals", "total_amount": 1180},
+                   ("bg_extract again", lambda: [A._bg_extract(b, os.path.join(work, "scan01.png")) for b in IB[:3]]),
+                   ("bg_extract with a reading", lambda: A._bg_extract(IB[0], os.path.join(work, "scan01.png"), _reading=({"vendor": "Walk Surgicals", "total_amount": 1180},
                                                                                                                   [dict(CON), {"name": "9988"}])))):
         CUR["ans"] = SCANS[0][2]; n0 = len(SENT)
         try:
