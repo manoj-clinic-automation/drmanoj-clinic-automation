@@ -1,0 +1,6 @@
+# S1743_GROUP_REVENUE (the parent, session 828, 30-Dec-2026; D1768)
+The Group revenue report's boards on S1741's file: `/finance/group` (the three together, head by head, against the month before; what is kept apart), `/practice` (the clinic + Sanjeevni's profit + the lab's net on his own patients), `/lab` (his patients beside the whole lab, the collection basis, the sources), `/profit` (S1741's, as it was, with links below), `/year` + `/year.xlsx`, `/settings`, `/api/month`. One tile, Group revenue, in his own Accounts & month-end folder.
+- No figure is computed here a second time (A-D166): clinic_revenue, sanjeevni_revenue, sanjeevni_cash, NK's lab_month (read only). A part that cannot be read is said, and no total is made without it. Days NK has not finished reading are said on every page that shows their month.
+- Files: finance/group_revenue.py 8e3b888d -> TO; portal/portal.py ed1de263 -> TO. No table, no crontab line.
+- Proof: walk_s1743.py 28 checks (the control, S1741's file: 28 red), walk_s1743p.py 8 (the control: 2 red), 12 broken copies each caught, the installer rehearsed (dry, forced reds, install, again, undo, drift).
+- Undo: undo_s1743.sh (before S1741's, if both are to go).
