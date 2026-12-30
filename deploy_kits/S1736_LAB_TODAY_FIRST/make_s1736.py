@@ -12,7 +12,7 @@ CSS = '''# S1736 (his 09:30 and 09:32, 30-Dec-2026): the day's patients are the 
 # The page's text keeps its order (form, coming, the day, older): the other modules find their places in it. Only the drawing moves the day's section
 # up. A phone: the first of the day's list on top, the rest by scrolling inside it, so the entry form stays near. A PC: the form left, the day right.
 AAJ_CSS = ("<style>.bd>section:has(>.aaj){order:-1}.bd>section:has(>.bhara){order:0}.aaj{max-height:300px;overflow-y:auto}"
-           "@media(min-width:900px){.wrap{max-width:980px}.bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}"
+           "@media(min-width:900px){.wrap{max-width:1180px}.bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}"
            ".bd>*{grid-column:1;min-width:0}.bd>section:has(>.aaj){grid-column:2;grid-row:1/span 12;order:0}"
            ".aaj{max-height:min(640px,calc(100vh - 190px))}}</style>")
 FILLED = ("pe", "bk", "pl", "held")                                        # the form opened filled for one patient: it stays on top on a phone

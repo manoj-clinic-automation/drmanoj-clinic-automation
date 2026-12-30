@@ -200,7 +200,7 @@ def each(u):
 
 
 def cards(h):
-    return [int(x) for x in re.findall(r"<a class='cp s-[^>]*><span class='cpa'><b>(\\d+) · ", h)]
+    return [int(x) for x in re.findall(r"<a class='cp s-[^>]*><span class='cpa'><b>(\d+) · ", h)]
 
 
 def l06():                                                                 # Dr Bhawna's own page of the day: the latest first, whatever its stage; an urgent one above
