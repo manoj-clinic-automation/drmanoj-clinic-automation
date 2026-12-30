@@ -1,0 +1,14 @@
+19520859d80f00361817ed078a0d1c7f  KIT_ID.txt
+418152304effa6f325fd7637d7fa36b0  README.md
+ea044717cf30c84657966e4a309b1656  TO_PINS.md5
+4fa9f8b8a05d0574df013c26947b8a8a  install_S1741_EXPENSE_TABLE.sh
+dad2af9af43bc9fd91a170ba4f9f2d39  to/clinic_money.py
+38c80817c89151966073724d7fbc3414  to/expense_feed.py
+8e3b888d2ff06c8b9e86345e412191ce  to/group_revenue.py
+3a6ae72e0c6dd92c5b4ab6964197acfd  to/lab_costs.py
+d712b5e7ec6f1a4234a6105d138072e5  to/month_read.py
+56d1ce16f1d91277da8463e8d13f6138  to/owner_console.py
+8b421f7dfc34dc59bd9fe06daf932cde  to/salary_door.py
+dcb194460c6c64c03796f40b17e09998  to/staff_register.py
+6664ba0c88d34db3994c659c42b32421  undo_s1741.sh
+65b5626aaeb7990d2f83f55edb0e287b  walk_s1741.py
