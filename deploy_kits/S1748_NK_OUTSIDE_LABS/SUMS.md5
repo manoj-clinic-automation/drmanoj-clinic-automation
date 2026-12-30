@@ -1,0 +1,11 @@
+6c86230745a478b7250a73bd54f28621  install_S1748_NK_OUTSIDE_LABS.sh
+152d2a3b3628be919e4be98177ecbd06  KIT_ID.txt
+59dcdf09589e98ba63baf78e5571c2a2  make_s1748.py
+c1567d28936eb1d6630a8ca60cdc7dbc  README.md
+8d62ae1e4bb8ba36f4ed85472abeefa0  to/expense_feed.py
+8b72a74e3d6085dfbc2af9f76df88d4e  to/group_revenue.py
+2aaa4abdb7bf7523dba16b2dc7d184d6  to/lab_expense.py
+3c46fdc063fcfccd2baf8238519ab799  to/lab_month.py
+9b33b1f2e6ef965a50c513dd763dafcd  TO_PINS.md5
+cb899af841f9d8b7f63f86b8105db971  undo_s1748.sh
+9ca4d513fe6f21e8e98d9cb3666d2394  walk_s1748.py
