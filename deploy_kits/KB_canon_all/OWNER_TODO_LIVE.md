@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S816 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S818 close** (the NK Pathology chat, full EOS), 30-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S816 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S806 close** (the Scan App chat, Opus 5.5, full EOS), 29-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S817 close** (the Sanjeevni chat), 29-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue page live; Darpan's end-of-day sheet FINAL, its build next on Opus, session 819); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S814 close** (the NK Pathology chat; written by session 818), 29-Dec-2026, evening — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -575,17 +576,27 @@
 
 *Detail: `START_HERE_SESSION_313.md` · `S311_BUILD_BRIEF.md` · `claude/S288_PENDING_LIST.md`. Your ruling of 17-Sep still governs this list — nothing here is chased. The Sanjeevni sections below are the S310 close's (13-Oct, early morning); `S310_BUILD_BRIEF.md` is their detail, `START_HERE_SESSION_312.md` that chat's entry.*
 
-## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S814 close (29-Dec, evening)
+## ⭐0 — WHAT NEEDS YOU · THE NK PATHOLOGY PROJECT (the lab) — refreshed at the S818 close (30-Dec, early morning)
 
 1. **Now:** the publish of this close — on manojz: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (nothing follows it).
-2. **Your look at the test volumes page:** https://followup.dr-manoj.in/finance/lab/volumes — say if anything on it is to change (what you said in the lost chat was not saved).
-3. **When you choose — the lab mobile's WhatsApp (on hold):** regular WhatsApp on the lab mobile (the 86 number; linked computers re-linked; the Business chats do not carry over), then a test; else SMS. Until then nothing goes from the lab mobile — the staff may press Send by hand on a message they see typed.
-4. **Carried:** whether one reception person may remove another's waiting entry; Dr Bhawna's OK on the 17 note wordings; the first TEST run.
-5. **Any time:** `D:\dr-manoj-git\_to_delete_S810\` and `D:\dr-manoj-git\drmanoj-clinic-automation\_to_delete_S798\` may be deleted (`WHY_SAFE.txt` inside each).
+2. **Dr Bhawna's OK on the 17 report notes:** https://followup.dr-manoj.in/finance/lab/tools/notes (a sheet to print is there). Until then the staff should not use HbA1c Comment 3.
+3. **The website's admin address** from Abhishek (Approids). Nothing on the site has been changed.
+4. **Ask the staff:** Ranjit, whose is the Ayushman slip photo of 27-Dec 14:35 (IPD ending 4372); Sandeep, whose are the two DTH photos of 28-Dec 12:27 and 12:37 (IPD ending 6326); Ranjit or Sukhveer to check the bottles page.
+5. **When you add bills:** the first pages of the Gaurav bills 1442 (July), 1860 (August), 2217 (September).
+6. **On hold, your word:** one reception login removing another's waiting entry · the lab mobile's WhatsApp.
+7. **Any time:** `D:\dr-manoj-git\_to_delete_S810\` and `D:\dr-manoj-git\drmanoj-clinic-automation\_to_delete_S798\` may be deleted (`WHY_SAFE.txt` inside each).
 
-## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S814 close
+## ⭐1 — WHAT I BUILD NEXT · THE NK PATHOLOGY PROJECT — refreshed at the S818 close
 
-No build waits. The 30-Dec bundle's five rows confirmed; December's freeze read on 1-Jan; the IPD list watched; the carried list (Runbook §2N). The WhatsApp hold untouched unless he lifts it (F-2518). No doctor work (D1659).
+No build waits. December's freeze read on 1-Jan; the state of the one sum (D1568) read before 1-Jan; the website's prices once the address is known; the carried list (Runbook §2N). The two holds untouched unless he lifts them. No doctor work (D1659).
+
+## ✅ DONE AT THE S818 CLOSE — 30-Dec-2026 (the NK Pathology project)
+
+- **The test volumes page corrected to your review and final** (S1721).
+- **Every test's price and cost on one page, 15 costs from the bills** (S1722, S1723).
+- **Tests per bottle, typed by the lab staff** (S1724).
+- **High / low marks back, certain slip photos joined, the 17 report notes in the system** (S1727).
+- **The website's list of price changes written** (nothing changed there).
 
 ## ✅ DONE AT THE S814 CLOSE — 29-Dec-2026 (the NK Pathology project)
 

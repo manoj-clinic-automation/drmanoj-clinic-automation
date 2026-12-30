@@ -1,0 +1,11 @@
+e26337dcf28c147dffa360932a166490  ./KIT_ID.txt
+21c17a9f2c717cccdc02e1bc992cbe1d  ./README.md
+824074b8c6fec6bb230f042cf02fba64  ./TO_PINS.md5
+65ed7516b69f405b3ed4bf982a31db23  ./install_S1730_EOD_RECEPTION.sh
+ea2762307539902b6c2e4e7ab0582221  ./to/darpan_eod.py
+a8e0779cc0349133e49e3c20d0707180  ./to/portal.py
+cb55c65b302cc841a4df229e718aff5b  ./undo_s1730.sh
+3caf3f8fc45d78be3d7a6e5e0076eb92  ./walk_s1730.py
+0a76048e4f3d9cbc35d46897631a4c04  ./walk_s1730p.py
+899bc2928ce4895aaa5fee7f1df6731c  ./was/darpan_eod.py
+8d1e609f629b764ef702e2eb04b71892  ./was/portal.py
