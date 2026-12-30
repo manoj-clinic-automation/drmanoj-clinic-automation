@@ -1,0 +1,11 @@
+3727a5d704d16777ab921be55e551b0c  install_S1746_NK_REAL_EXPENSES.sh
+697128d80bc05db04a602c676de9f6a7  KIT_ID.txt
+6f1795e7fab582c171035276c48207ae  make_s1746.py
+5597c144c5f9535c7be61a1d10848d87  README.md
+2e63907d112e5c3d258764ef61b2f591  to/expense_feed.py
+1d32e790e6dc6cc162b7bc4f109eb7ef  to/group_revenue.py
+210419b1c67167771f97e34f067f7fb8  to/lab_expense.py
+1acaab0778b0b00e3c9899b03d7e7bb3  to/lab_month.py
+1a8c31a51a90f64d934261c6a2483542  TO_PINS.md5
+6bb05d36478a27dfa57501ac463ed137  undo_s1746.sh
+26249732fa41dc65c54a019726c40cff  walk_s1746.py
