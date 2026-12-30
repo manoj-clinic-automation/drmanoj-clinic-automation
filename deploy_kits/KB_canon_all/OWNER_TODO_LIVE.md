@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S820 close** (the Scan App chat, Opus 5.5 then Fable 5.1, full EOS), 30-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S824 close** (the parent, Opus 5.6 then Fable 5.1, full EOS), 30-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S820 close** (the Scan App chat, Opus 5.5 then Fable 5.1, full EOS), 30-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S819 close** (the Sanjeevni chat), 30-Dec-2026, early morning — the Sanjeevni sections refreshed here (Darpan's end-of-day sheet live; Amir's step 5; the system order restarted; next on Opus, session 825); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S822 close** (the parent, Fable 5.1, EOS-light), 30-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S818 close** (the NK Pathology chat, full EOS), 30-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
@@ -1390,7 +1391,7 @@ No build waits. December's freeze read on 1-Jan; the state of the one sum (D1568
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S822 close (30-Dec, early morning)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S824 close (30-Dec, midday)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1410,7 +1411,13 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (824): OPEN A NEW CHAT ON OPUS AND TYPE start.** It builds the balance screens from the plan you made FINAL (slip desk Balances button, your OK on Shavez's marks and payments, cash / UPI / part, forgive); slips 1828 and 1829 are marked by that install.
+**1a138 · THE NEXT CLINIC SESSION (828): OPEN A NEW CHAT ON OPUS AND TYPE start.** It builds the one expense table and the Net profit tab from the plan you made FINAL, then your Group revenue page.
+
+**1a156 · BALANCE PAYMENTS — LIVE, NOTHING TO DO.** On the slip desk: *Pay later — balance* on a line; the **Balances** button at the top for you and Shavez; his marks and the money he takes wait for your OK there; only you forgive. Slips 1828 and 1829 are already marked as yours: `https://followup.dr-manoj.in/finance/slips/desk?bal=1`
+
+**1a157 · THE 29-DEC COUNTER SHEET — when filled, the day check shows the two balance notes by itself.** Nothing else to do; the next chat reads it.
+
+**1a158 · YOUR GROUP REVENUE PAGE — DESIGNED AND FINAL (your word 11:14).** Six screens, every figure real: `https://claude.ai/artifact/7SASsyYmtLu85NZXiet8PX`. The one expense table behind Net profit is the next build; the Scan App, Sanjeevni and NK chats have their small parts on the board.
 
 **1a155 · DONE 29-Dec 21:55** — the faster Call Console (S1725) is installed; nothing to do.
 
@@ -1809,6 +1816,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S824 CLOSE — 30-Dec-2026 (the parent, Opus 5.6 then Fable 5.1)
+
+- **Balance payments — built, proven and LIVE at 06:18** (S1732): marked on the slip desk by you or Shavez; his wait for your OK; the Balances button for both; cash / UPI / part taken there; a payment Shavez takes comes to you to accept; forgiving yours alone; never Docterz; counted on the day received on the day check, the morning match, the revenue page and your console. Yesterday's two balances marked as yours.
+- **Your Group revenue page — designed on the canvas through six rounds of your rulings and FINAL 11:14:** Group revenue, My practice, The lab — my patients (with the collection basis), Net profit, The year with monthly averages, the phone; the corporate look.
+- **One expense table — decided and planned:** every expense from the page that owns it, nightly, into one table every page reads; the plan written; the other three chats told on the board.
 
 ## ✅ DONE AT THE S822 CLOSE — 30-Dec-2026 (the parent, Fable 5.1)
 
