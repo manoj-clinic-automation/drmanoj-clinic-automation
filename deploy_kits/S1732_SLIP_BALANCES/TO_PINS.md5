@@ -1,0 +1,12 @@
+3131b14e823080e8108da902460c79de  finance/clinic_money.py
+f54a3a1b79b2591b84acd0ad5756ed85  finance/clinic_revenue.py
+31e7f4e67a8d0566d33f9880341d7a36  finance/day_check.py
+4fd24be1afa87e7ee049f3fb00148ca6  finance/desk_money.py
+9cde19859df1e91c5bd5ebf49374172a  finance/evening_check.py
+ed1d38c2d8acaffd3d2b80e4036183f6  finance/month_read.py
+203c8ef5a43b0d97208d8b43fe91b2a8  finance/not_in_docterz.py
+38d2744501736f5d2e13e4d7c56c2b20  finance/owner_console.py
+559a07735d350964ebcbb323c1a675e0  finance/parchi_desk.py
+850d265f363c93d2b49c5edd47ad22e5  finance/slip_balance.py
+9cd841800592eb1bed21cf82a597eedf  finance/slip_correct.py
+3627301933ba1b9a8fe849cf6631ba72  finance/slip_log.py
