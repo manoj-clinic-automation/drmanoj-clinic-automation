@@ -1,4 +1,6 @@
-# OWNER TO-DO — LIVE · refreshed at the **S822 close** (the parent, Fable 5.1, EOS-light), 30-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S820 close** (the Scan App chat, Opus 5.5 then Fable 5.1, full EOS), 30-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S819 close** (the Sanjeevni chat), 30-Dec-2026, early morning — the Sanjeevni sections refreshed here (Darpan's end-of-day sheet live; Amir's step 5; the system order restarted; next on Opus, session 825); the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S822 close** (the parent, Fable 5.1, EOS-light), 30-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S818 close** (the NK Pathology chat, full EOS), 30-Dec-2026, early morning — the NK Pathology sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S816 close** (the parent, Opus 5.5, full EOS), 29-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S806 close** (the Scan App chat, Opus 5.5, full EOS), 29-Dec-2026, evening — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -929,8 +931,9 @@ No build waits. December's freeze read on 1-Jan; the state of the one sum (D1568
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S806 close (29-Dec, evening)
-- **This close's records** — double-click `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only). Then a new Scan App chat on OPUS (session 820, the last tidy-up), type `start`; after it a new Scan App chat on FABLE (session 821, the scanner mock-up), type `start`.
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S820 close (30-Dec, morning)
+- **This close's records** — double-click `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only). Then a new Scan App chat on OPUS (session 826, the scanner build), type `start`.
+- **Ten photos for the scanner** — NK and clinic A4 bills taken on Shavez's phone (the S21 FE), into the Scan App folder on Drive, when convenient: the edge finder is tuned on them before staff use the new scanner.
 
 - **Variety's monthly statement** — never made (21 lines since 24-Aug unbilled, 14 without a rate). When you say: one tap makes November's on your Stationery page; the rates you or Shavez fill. `https://followup.dr-manoj.in/scanapp/stationery`
 - **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first (carried).
@@ -942,13 +945,17 @@ No build waits. December's freeze read on 1-Jan; the state of the one sum (D1568
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S806_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_820.md` (820 Opus, then 821 Fable).*
+*Detail: `S820_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_826.md` (Opus).*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S806 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S820 close
 
-- **820 (reserved, Opus)** — `c2f`, the app's reading step (F-2011 beside it), from `S806_C2F_STEP0.md`.
-- **821 (reserved, Fable)** — the scanner mock-up on Adobe Scan's flow (his report of 20:45, Shavez's phone), from `S806_SCANNER_PHONE_NOTE.md`; then the build on Opus, switched off until his OK.
-- F-2106(a) (`asset_machine.py`); the scanner_widget.js jsdom walk with its next change.
+- **826 (reserved, Opus)** — the phone scanner v3 from `S820_SCANNER_V3_PLAN.md` (your FINAL on mock-up v5.1): a new scanner file beside the old one, the intake under `scan.v3`, installed off; your login first.
+- F-2106(a) (`asset_machine.py`); renewals and R&M onto the new scanner by their own switches, on your word.
+
+## ✅ DONE AT THE S820 CLOSE — 30-Dec-2026 (the Scan App project)
+
+- **The scan app's reading step tidied inside** (S1729, 05:55) — the last of the eight tidy-ups; one visible change: a line the reader calls "unreadable" / "???" / "N/A" is no longer saved as an item.
+- **The phone scanner v3 FINAL** (09:03, mock-up v5.1) with its build plan and the analysis of 485 scans (the A4 lanes lose edges; pharmacy bills come out clean 7 in 10).
 
 ## ✅ DONE AT THE S806 CLOSE — 29-Dec-2026 (the Scan App project)
 
@@ -3276,12 +3283,12 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S817 close (29-Dec, 20:4x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S819 close (30-Dec, 06:1x)
 
-1. **Publish the records** when convenient — double-click on your PC: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only; the revenue page is already installed).
-2. **Next session (819):** open a new chat in this project on **Opus** and type `START` — it builds Darpan's end-of-day sheet from the plan you made FINAL.
-3. **Your revenue page:** `https://followup.dr-manoj.in/finance/sanjeevni/revenue` — the Expenses tab asks you once whether the store pays electricity, rent, internet or phone; answer there.
-4. **One word, whenever:** kit E (the system order's restart) now, or after Darpan's sheet?
+1. **Publish the records** when convenient — double-click on your PC: `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only; every kit is already installed).
+2. **Tell Darpan once:** this evening after the last bill he saves Marg's sale report, opens 'दिन का हिसाब' (his own login, his phone or the reception mobile), types the POS UPI total, Save twice, copies the figures into his notebook. Print only if wanted.
+3. **Next session (825):** a new chat in this project on **Opus**, type `START` — plan v2.1 step 5: the re-measure and the next clean rewrite.
+4. **The system order is ON again** (kit E, 06:1x): today's list at 09:30. Undo, if ever: the same line with `'0'`.
 5. **The Rs 3,50,000 bank receipt of 12-Nov:** say what it was, or record the deposit, on the Bank card: `https://followup.dr-manoj.in/finance/approvals#bankCard`
 6. **Gunina bill 100075:** tap "Amir fixes Marg" for the 5 free BRUTAFLAM GEL.
 7. **Shivaaz bill 4364:** compare the free TRAMAVIN with the paper.
@@ -3290,14 +3297,18 @@ The full list: `claude/S288_PENDING_LIST.md`.
 10. **The supplier message for Marg online purchase:** your wording and the Marg-registered mobile (as before).
 11. **When you like:** delete the folder `D:\dr-manoj-git\_to_delete_S769\` (two leftover test folders, nothing live).
 12. **Darpan's salary line in the register** (15,000 on the sheet, 20,000 your word) — the parent's file; one word there.
-13. **Your order section** (held preview until kit E): `https://followup.dr-manoj.in/finance/porders/flow#today`
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S817 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S819 close
 
-1. Darpan's end-of-day sheet, from `S817_DARPAN_EOD_PLAN` (session 819, Opus): his evening screen, the UPI box, the A4 sheet, the bill-number check, your Hub line.
-2. Amir's "Entered in Marg" step on the packs page (Opus, after it).
-3. Kit E (the restart) on your word.
-4. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+1. Plan v2.1 step 5: re-measure the most-patched files on the 31-Dec bundle; the next clean rewrite (one kit each, checked beside the old file on a copy).
+2. Read the system order's first days after kit E and the evening sheet's first real evenings.
+3. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S819 CLOSE — 30-Dec-2026 (the Sanjeevni project)
+
+- Darpan's end-of-day sheet built and live: `https://followup.dr-manoj.in/finance/darpan/eod` — the report's total, home and procedure bills with amounts, the POS UPI, cash to hand over, the bill-number check; Save is the day's record, printing optional; the tile on Darpan's home and yours, the tab on Kal ka hisaab; your Hub day line and two cash-month columns.
+- Amir's step 5: November's "Marg में entry" line waits on his page; the packs page can read it.
+- Kit E: the system order restarted on your word (06:1x).
 
 ## ✅ DONE AT THE S817 CLOSE — 29-Dec-2026 (the Sanjeevni project)
 
