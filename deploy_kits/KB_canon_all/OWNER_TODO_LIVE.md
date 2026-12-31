@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S828 close** (the parent, Opus 5.6, full EOS), 31-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S826 close** (the Scan App chat, Opus 5.6, filed without an end of session), 1-Jan-2027, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S828 close** (the parent, Opus 5.6, full EOS), 31-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S825 close** (the Sanjeevni chat), 30-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue page's expenses; Darpan's one order list next; no end of session from here); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S824 close** (the parent, Opus 5.6 then Fable 5.1, full EOS), 30-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S820 close** (the Scan App chat, Opus 5.5 then Fable 5.1, full EOS), 30-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
@@ -934,26 +935,30 @@ No build waits. December's freeze read on 1-Jan; the state of the one sum (D1568
 - The Diwali gift sticker sheet (A4, 8 per sheet) made.
 - Two project-only papers copied to the disk store.
 
-## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S820 close (30-Dec, morning)
-- **This close's records** — double-click `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat` (records only). Then a new Scan App chat on OPUS (session 826, the scanner build), type `start`.
-- **Ten photos for the scanner** — NK and clinic A4 bills taken on Shavez's phone (the S21 FE), into the Scan App folder on Drive, when convenient: the edge finder is tuned on them before staff use the new scanner.
-
+## ⭐0 — WHAT NEEDS YOU · THE SCAN APP PROJECT — refreshed at the S826 filing (1-Jan-2027)
+- **The new scanner for everyone** — after Shavez has used it for a few days: your word, then one switch.
+- **The OT store's minimum levels** — on your full page's edit form, when convenient; without them only 'out' and 'expired' reach your To order list. `https://followup.dr-manoj.in/scanapp/ot/store/admin?all=1`
 - **Variety's monthly statement** — never made (21 lines since 24-Aug unbilled, 14 without a rate). When you say: one tap makes November's on your Stationery page; the rates you or Shavez fill. `https://followup.dr-manoj.in/scanapp/stationery`
 - **Giving NK receipt books one by one** — switch it ON on your Switches card when the old NK book runs out; Shavez then gives 10301 – 10400 first (carried).
-- **Turn ON for the team when ready** (the Switches card on the scan app): the one-time count (`ots.count1` — the 58 lines left are blank and listed first), Round 2 cases (`ots.case`), the desk on phone (`desk.mobile`) (carried).
 - **Sceptre** — what is it? The one OT store line left unnamed (carried).
-- **The OT store** — the **minimum levels** (and the K-wires) on the new page's edit form; **Mask (Aug-25)** and **Epidural catheter (Jun-26)** are still dated expired (not in your list of 13): set them to 0 if they are off the shelf. `https://followup.dr-manoj.in/scanapp/ot/store/admin`
 - **The drum and pack photos** — when you have them (carried).
 - **Set your defaults per procedure, once** (carried). `https://followup.dr-manoj.in/scanapp/procroom/defaults`
 - **BioMérieux's tax invoice** for the Mini VIDAS AMC — the same money as B-0448 (carried).
 - Scan the five signed 2025 affidavits and NK's fire extinguisher bill · the CMO portal password into your password manager (carried).
 
-*Detail: `S820_BUILD_BRIEF.md`; the next chat's entry is `START_HERE_SESSION_826.md` (Opus).*
+*Detail: `S826_BUILD_BRIEF.md`; the live list is `claude/SCANAPP_NOW.md` in the project.*
 
-## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S820 close
+## ⭐1 — WHAT I BUILD NEXT · THE SCAN APP PROJECT — refreshed at the S826 filing
 
-- **826 (reserved, Opus)** — the phone scanner v3 from `S820_SCANNER_V3_PLAN.md` (your FINAL on mock-up v5.1): a new scanner file beside the old one, the intake under `scan.v3`, installed off; your login first.
-- F-2106(a) (`asset_machine.py`); renewals and R&M onto the new scanner by their own switches, on your word.
+- Read how the team's first days on the new OT screens land; your wording changes, if any.
+- Renewals and R&M onto the new scanner by their own switches, on your word.
+
+## ✅ DONE AT THE S826 FILING — 30-Dec-2026 to 1-Jan-2027 (the Scan App project)
+
+- **The new phone scanner**, live for you and Shavez (S1734, S1738, S1740, S1749, S1751); Sanjeevni on today's scanner; the Scanner tile in your portal (S1750).
+- **The OT store's new screens** as your FINAL, on for the team (S1772); both almirahs on the count page (S1771).
+- **The expense figures** for the clinic's and NK's pages (S1742); NK's Gaurav and Aastha bills all in.
+- **The genset's total** (₹5,200) — repaired on 26-Dec; my list had kept it open by mistake.
 
 ## ✅ DONE AT THE S820 CLOSE — 30-Dec-2026 (the Scan App project)
 

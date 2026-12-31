@@ -1,0 +1,8 @@
+# S1778_AMIR_DAY_ONCE — the facts of Amir's day, written once (Sanjeevni S830, 01-Jan-2027; plan v2.1 step 5, first file)
+
+`amir_day.py` had been patched since its last whole write in 45 repeated definitions, 13 deep (state() alone 14 times). It is written once: 4,404 → about 2,330 lines, no function twice. The old seven step screens are gone; their addresses (`/finance/amir/step/<n>`, in messages already sent) open his one-job page. What reads it is unchanged: `amir_page.py`, `amir_visit.py`, the owner's day page and Needs-you, stock_watch, stock_app, amir_salts, approvals.
+`amir_visit.py`: the report's list is his page's own jobs only (the older card list went with the step screens). `amir_page.py`: **F-2561** — the Scan App keeps a scan's time in UTC and his page compared it with IST taps: a bill scanned after his tap was not asked that day, and after the report was called "Marg में नहीं मिला"; now it is asked as new. The owner's look counts right.
+**Proof** side by side with the live files on the 1-Jan nightly database and a stock spine built from the Marg archive (`side_by_side.py`: every page of seven days, the owner's look at each job, a whole visit tapped through, Needs-you, the visit report, every table it writes; then again with corrections, questions, jobs and his own-correction waits put in): 161 answers and all tables equal but the kit's name, one link's words ("his page") and the counter. `walk_s1778.py` 16/16, control 7/16, four mutants red.
+Install: `publish S1778_AMIR_DAY_ONCE` — only after Amir's first stock-voucher visit on the page as it is. Undo: `undo_s1778.sh`. The switch `_off/AMIR_ONE_OFF` no longer brings the step screens back.
+
+check: https://followup.dr-manoj.in/finance/amir/day
