@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""walk_s1763.py -- S1763_NK_DTH_MATCH (NK Pathology, S829, 31-Dec-2026). The real pages of $FIN on COPIES of finance.db ($DB) and lab.db ($LABDB), every lab module mounted as on the
+server. A made-up statement (made-up names, cases put into the copy) is drawn as a PDF, read by the server's own reader and matched. The files before the kit are the control.
+KEEP=<folder>: also writes the pages. Of the real files waiting only numbers are printed, never a name."""
+import atexit
+import os
+import sqlite3
+import sys
+import time
+from urllib.parse import quote
+
+FIN, DB, LABDB, ASSETS, TMP = (os.environ[k] for k in ("FIN", "DB", "LABDB", "ASSETS", "TMP"))
+os.makedirs(os.path.join(TMP, "home", "cache", "month"), exist_ok=True)
+os.environ.update(FINANCE_DB=DB, FIN_DB=DB, LAB_DB=LABDB, LAB_HOME=os.path.join(TMP, "home"), LAB_ASSETS_DB=ASSETS, ASSETS_DB=ASSETS, FEED_LOCK=os.path.join(TMP, "lock"))
+sys.path.insert(0, FIN)
+os.chdir(TMP)
+R, TOTAL = [], 21
+
+
+def ok(n, f):
+    try:
+        c, why = f()
+    except Exception as ex:                                                # noqa: BLE001
+        c, why = False, "%s: %s" % (type(ex).__name__, ex)
+    R.append(bool(c))
+    print(("green " if c else "RED   ") + n + ("" if c else "  " + str(why)[:400]), flush=True)
+
+
+atexit.register(lambda: print("%d of %d green" % (sum(R), TOTAL)))
+from flask import Flask                                                    # noqa: E402
+
+import lab_staff as LS                                                     # noqa: E402
+
+me = {"u": "manoj"}
+
+
+def db():
+    c = sqlite3.connect(DB)
+    c.row_factory = sqlite3.Row
+    return c
+
+
+LS._fin_db = db
+LS.user = lambda: me["u"]
+import lab_door                                                            # noqa: E402
+import lab_dthpay as P                                                     # noqa: E402
+import lab_month as LM                                                     # noqa: E402
+
+app = Flask("fin")
+lab_door.init(app, db)
+cl = app.test_client()
+URL = "/finance/lab/dthpay"
+try:
+    import lab_dthread as X
+except ImportError:
+    X = None
+e = sqlite3.connect(LABDB, timeout=30)
+one = lambda q, *a: e.execute(q, a).fetchone()                             # noqa: E731
+act = lambda **k: cl.post(URL + "/in/act", json=k)                         # noqa: E731
+MON, NEXT = "2025-02", "2025-03"
+
+# made-up cases: name, admitted, discharged, rupees
+CASES = [("ZORAWAR QUILLPEN", "2025-02-03", "2025-02-07", 1850), ("PRAVEENA XYLOPHONE", "2025-02-05", "2025-02-09", 2650), ("OMKAR WAXWING", "2025-02-06", "2025-02-10", 1750),
+         ("OMKAR WAXWING", "2025-02-06", "2025-02-10", 1750), ("BHOLA KINGFISHER", "2025-02-08", "2025-02-12", 1400), ("GULAB VORTEX", "2025-02-11", "2025-02-14", 900),
+         ("TULSI JACKFRUIT", "2025-02-12", "2025-02-15", 3050), ("TULSI JACKFRUIT", "2024-02-12", "2024-02-15", 3050)]
+LINES = [("Zorawar Quillpen", 0, 1850), ("Parveena Xylophone", 1, 2650), ("Omkar Waxwing", 2, 1750), ("Bhola Kingfisher", 4, 900), ("Nobita Umbrella", None, 1300), ("Gulab Vortex", 5, 900), ("Tulsi Jackfruit", 6, 3050)]
+dmy = lambda d: "%s.%s.%s" % (d[8:], d[5:7], d[:4])                        # noqa: E731
+with app.test_request_context("/"):
+    P.ensure(e)
+ids = [e.execute("INSERT INTO admissions (fy, scheme, month, name, doa, dod, ipd, amount, source) VALUES (?,?,?,?,?,?,?,?,'excel')", ("2024-25" if a >= "2024-04" else "2023-24", "tpa", b[:7], n, a, b, "Z%d" % (900 + k), v)).lastrowid for k, (n, a, b, v) in enumerate(CASES)]
+KEY = ["x%d" % i for i in ids]
+e.commit()
+CS = dict((x["key"], x) for x in P.cases(e))
+P.put_line(e, "manoj", CS[KEY[5]], "paid", "2025-01", 900)                 # paid already, elsewhere
+e.commit()
+
+
+def pdf(rows, total, head="TPA PATHOLOGY FEBRUARY 2025"):
+    t = [(200, 60, head), (40, 95, "S. No."), (100, 95, "Name of Patient"), (290, 95, "DOA"), (390, 95, "DOD"), (490, 95, "Pathology amt")]
+    for k, (n, c, v) in enumerate(rows):
+        y, a = 120 + 24 * k, CASES[c] if c is not None else ("", "2025-02-20", "2025-02-22", 0)
+        t += [(50, y, str(k + 1)), (100, y, n), (290, y, dmy(a[1])), (390, y, dmy(a[2])), (500, y, str(v))]
+    y = 120 + 24 * len(rows)
+    t += [(390, y, "Total amt"), (500, y, str(total))]
+    s = "BT /F1 12 Tf %s ET" % " ".join("1 0 0 1 %d %d Tm (%s) Tj" % (x, 842 - y, w) for x, y, w in t)
+    o = ["<</Type/Catalog/Pages 2 0 R>>", "<</Type/Pages/Count 1/Kids[3 0 R]>>", "<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>", "<</Length %d>>stream\n%s\nendstream" % (len(s), s), "<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"]
+    b, at = "%PDF-1.4\n", []
+    for i, x in enumerate(o):
+        at.append(len(b))
+        b += "%d 0 obj\n%s\nendobj\n" % (i + 1, x)
+    return (b + "xref\n0 6\n0000000000 65535 f \n%strailer<</Size 6/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF" % ("".join("%010d 00000 n \n" % x for x in at), len(b))).encode("latin-1")
+
+
+def add(name, b):
+    cl.post(URL + "/in", data=b, headers={"Content-Type": "application/pdf", "X-File-Name": quote(name)})
+    return one("SELECT MAX(id) FROM dthpay_in WHERE name=?", name)[0]
+
+
+def wait():
+    for _ in range(120):
+        r = act(a="read")
+        if r.status_code != 200 or not r.get_json().get("left"):
+            return r.status_code
+        time.sleep(1.5)
+    return 0
+
+
+see = lambda i: cl.get(URL + "/in/see?id=%d" % i)                          # noqa: E731
+state = lambda i: X.stand(e, X.load(e, i))                                 # noqa: E731
+money = lambda: (one("SELECT COUNT(*) FROM dthpay_stmt WHERE gone_at IS NULL"), one("SELECT COUNT(*) FROM dthpay_line WHERE gone_at IS NULL"), dict(P.received(e)), len(P.paid(e)), [LM.dth_paid(e, m) for m in ("2026-04", "2026-05", "2026-11", "2026-12")])      # noqa: E731
+was = money()
+TOT = sum(r[2] for r in LINES)
+F, G = 0, 0
+
+
+def read_it():
+    global F, G
+    F = add("TPA Feb 2025 walk.pdf", pdf(LINES, TOT))
+    G = add("TPA Jan 2025 walk.pdf", pdf(LINES[:3], 9999, "TPA PATHOLOGY JANUARY 2025"))
+    w = wait()
+    d = X.load(e, F)
+    return w == 200 and d["state"] == "ok" and [r["amt"] for r in d["rows"]] == [r[2] for r in LINES] and d["total"] == TOT, (w, d["state"], [r["amt"] for r in d["rows"]], d["total"])
+
+
+ok("W01 the PDFs are read by this server by themselves: every line's rupees and the printed total", read_it)
+ok("W02 the days are read too", lambda: (lambda d: (d["rows"][0]["doa"] == "2025-02-03" and d["rows"][0]["dod"] == "2025-02-07", d["rows"][0]))(X.load(e, F)))
+hows = lambda i: [(r["how"], (r["x"] or {}).get("key")) for r in state(i)[0]]          # noqa: E731
+ok("W03 name, day and rupees agree: matched by itself, another spelling too, and the right year's stay", lambda: (lambda h: (h[0] == ("sure", KEY[0]) and h[1] == ("sure", KEY[1]) and h[6] == ("sure", KEY[6]), h))(hows(F)))
+ok("W04 the same patient and day with other rupees: matched, and marked", lambda: (hows(F)[3] == ("sure", KEY[4]) and "another amount" in see(F).get_data(as_text=True), hows(F)[3]))
+ok("W05 two cases alike, no case, a case paid already: never decided by itself", lambda: (lambda h: ([h[2][0], h[4][0], h[5][0]] == ["ask"] * 3, h))(hows(F)))
+h0 = see(F).get_data(as_text=True)
+ok("W06 the page asks only for those three, the likely cases to tap", lambda: ("Please answer these 3" in h0 and h0.count("This one</button>") >= 2 and "Agrees with the printed total" in h0 and "None of these" in h0, h0[-600:]))
+ok("W07 a case paid already is shown so, with nothing to tap", lambda: ("Paid: %s" % P.mn("2025-01") in h0 and "&quot;%s&quot;" % KEY[5] not in h0, ""))
+ok("W08 nothing is paid and no figure moves by reading and matching", lambda: (money() == was, ""))
+ok("W09 the button does nothing while a line is not answered", lambda: (lambda r: (r.status_code == 400 and money() == was and "disabled" in h0.split("class='b g big'")[1][:20], r.data[:120]))(act(a="sure", id=F, sig=state(F)[4])))
+ok("W10 a paid case, or one that does not exist, cannot be tapped in", lambda: (lambda r: (r == [400, 400], r))([act(a="pick", id=F, n=5, key=KEY[5]).status_code, act(a="pick", id=F, n=5, key="x0").status_code]))
+old_sig = None
+
+
+def answers():
+    global old_sig
+    old_sig = state(F)[4]
+    r = [act(a="pick", id=F, n=2, key=KEY[3]), act(a="pick", id=F, n=4, key="none"), act(a="pick", id=F, n=5, key="none")]
+    h = hows(F)
+    return all(x.status_code == 200 for x in r) and h[2] == ("said", KEY[3]) and h[4][0] == h[5][0] == "not" and state(F)[3] == 0, h
+
+
+ok("W11 three taps answer the three", answers)
+
+
+def change():
+    a = act(a="pick", id=F, n=0, key="ask").status_code
+    h, p = hows(F)[0], see(F).get_data(as_text=True)
+    b = act(a="pick", id=F, n=0, key=KEY[0]).status_code
+    return a == b == 200 and h[0] == "ask" and "&quot;%s&quot;" % KEY[0] in p and hows(F)[0] == ("said", KEY[0]), (a, b, h)
+
+
+ok("W12 a match can be changed: it is asked, the case offered again", change)
+ok("W13 a list that does not add up to the printed total cannot be confirmed, and says so", lambda: (lambda h, r: ("₹ 9,999" in h and "disabled" in h.split("class='b g big'")[1][:20] and r.status_code == 400, r.data[:90]))(see(G).get_data(as_text=True), act(a="sure", id=G, sig=state(G)[4])))
+ok("W14 the total put right by hand, then it adds up", lambda: (lambda r: (r.status_code == 200 and state(G)[2], state(G)[1:4]))(act(a="total", id=G, v=str(sum(r[2] for r in LINES[:3])))))
+KEEP = os.environ.get("KEEP")
+if KEEP and X:
+    open(os.path.join(KEEP, "see.html"), "w", encoding="utf-8").write(h0)
+    open(os.path.join(KEEP, "see2.html"), "w", encoding="utf-8").write(see(F).get_data(as_text=True))
+    # the list of files, without the real ones: their names say nothing, but a page kept for a look holds made-up data alone
+    e.execute("UPDATE dthpay_in SET gone_at='walk' WHERE id NOT IN (?,?) AND gone_at IS NULL", (F, G))
+    e.commit()
+    open(os.path.join(KEEP, "home.html"), "w", encoding="utf-8").write(cl.get(URL).get_data(as_text=True))
+    me["u"] = "shavez"
+    open(os.path.join(KEEP, "see_sh.html"), "w", encoding="utf-8").write(see(F).get_data(as_text=True))
+    me["u"] = "manoj"
+    e.execute("UPDATE dthpay_in SET gone_at=NULL WHERE gone_at='walk'")
+    e.commit()
+
+
+def logins():
+    out, sg = [], state(F)[4]
+    me["u"] = "shavez"
+    h = see(F).get_data(as_text=True)
+    out.append("पक्का: 7 मरीज़" in h and "Confirm:" not in h and "Take it back" not in h)
+    me["u"] = next(iter(P.W.desk_logins()))
+    h = see(F).get_data(as_text=True)
+    out.append("Zorawar" in h and "ina({" not in h and act(a="sure", id=F, sig=sg).status_code == 403)
+    for u in ("darpan", ""):
+        me["u"] = u
+        out.append("Zorawar" not in see(F).get_data(as_text=True) and act(a="sure", id=F, sig=sg).status_code == 403 and act(a="read").status_code == 403)
+    me["u"] = "manoj"
+    return all(out) and money() == was, out
+
+
+ok("W15 Shavez has it in Hindi; Dr Bhawna sees and changes nothing; anybody else, nothing", logins)
+me["u"] = "manoj"
+ok("W16 a page opened before something changed cannot confirm", lambda: (lambda r: (r.status_code == 400 and money() == was, r.data[:90]))(act(a="sure", id=F, sig=old_sig)))
+
+
+def sure():
+    r = act(a="sure", id=F, sig=state(F)[4])
+    s = one("SELECT stmt FROM dthpay_in WHERE id=?", F)[0]
+    st = one("SELECT scheme, paid_on, total, closed_at IS NOT NULL, tds FROM dthpay_stmt WHERE id=?", s)
+    ls = e.execute("SELECT key, paid, state, month FROM dthpay_line WHERE stmt=? AND gone_at IS NULL ORDER BY id", (s,)).fetchall()
+    pg = cl.get(URL + "/s?id=%d" % s)
+    return (r.status_code == 200 and st == ("tpa", NEXT, TOT, 1, None) and [x[1] for x in ls] == [x[2] for x in LINES] and [x[0] for x in ls] == [KEY[0], KEY[1], KEY[3], KEY[4], None, None, KEY[6]] and all(x[2:] == ("paid", NEXT) for x in ls)
+            and pg.status_code == 200 and "iframe" in pg.get_data(as_text=True)), (r.data[:120], st, ls)
+
+
+ok("W17 one tap: the statement, its seven lines and its PDF stand, paid in the month after", sure)
+ok("W18 the money received moves by this statement alone, in its month; his own figures of 2026 do not", lambda: (lambda n: (round(n[2][NEXT]["total"] - was[2].get(NEXT, {"total": 0})["total"], 2) == TOT and n[4] == was[4] and n[3] == was[3] + 5 and [k for k in n[2] if n[2][k] != was[2].get(k)] == [NEXT], n[3:]))(money()))
+
+
+def twice():
+    a = act(a="sure", id=F, sig=state(F)[4]).status_code
+    K = add("TPA Feb 2025 walk again.pdf", pdf(LINES[:2], 4500))
+    wait()
+    p = see(K).get_data(as_text=True)
+    b = act(a="sure", id=K, sig=state(K)[4]).status_code
+    return a == b == 400 and "confirmed already" in p, (a, b)
+
+
+ok("W19 it cannot be confirmed twice, nor another PDF of the same kind and month", twice)
+
+
+def undo():
+    me["u"] = "shavez"
+    a = act(a="undo", id=F).status_code
+    me["u"] = "manoj"
+    b = act(a="undo", id=F).status_code
+    return a == 400 and b == 200 and money() == was and state(F)[3] == 0, (a, b)
+
+
+ok("W20 he, and he alone, takes it back: every figure as before, the answers kept", undo)
+ok("W21 the list of files says where each stands", lambda: (lambda h: ("See it and confirm" in h and "7 patients" in h and "data-reading" not in h.split("<script>")[0], ""))(cl.get(URL).get_data(as_text=True)))
+if X:
+    for i in [r[0] for r in e.execute("SELECT id FROM dthpay_in WHERE gone_at IS NULL AND stmt IS NULL AND name NOT LIKE '%walk%'").fetchall()]:
+        d = X.load(e, i)
+        if d["scheme"] and d["month"]:
+            M, s, adds, ask, _ = X.stand(e, d)
+            print("      a real file: %s %s, %s, %d lines, adds up: %s, matched %d, to answer %d" % (d["scheme"], d["month"], d["state"], len(M), adds, len(M) - ask, ask))

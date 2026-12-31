@@ -1,0 +1,10 @@
+f478aee0a5d74d5e185c0d98e69806a2  KIT_ID.txt
+72fc74241077b340b0bc3b28c611069b  README.md
+0acea6e968e37912435ee5b6b7251820  TO_PINS.md5
+67747b2356c4e9ab4c323a613e9c7b38  install_S1762_NK_DTH_PDFS.sh
+193a066bbfdc51d0354ba86e690bdad0  make_s1762.py
+3aac6f19c02848b812eea23a4e7d0e8d  to/lab_door.py
+381b72771157aeb66737f4c06dbde0b4  to/lab_dthpay.py
+3e0d8cea60486e3eb55fa0c136c7492b  to/lab_dthpdf.py
+34abb3116356a7cfa2af0f88469d7ee0  undo_s1762.sh
+1a41b5ee64827012f295a2ba99566678  walk_s1762.py

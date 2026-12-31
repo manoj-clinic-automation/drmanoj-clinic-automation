@@ -1,0 +1,15 @@
+b85749393f79cc5b09fbd4a10fe5cf37  ./KIT_ID.txt
+fc2c42184d601ec3d9bd9cf9811d12e7  ./README.md
+fbc91d96186ce17598bbab1301fc37ff  ./TO_PINS.md5
+46649bad5cfe47e90fcfb233aebe34b0  ./install_S1761_ANYDESK_LOG.sh
+e2e57a23740fadf050ec2426d9eca82f  ./pc/anydesk_log.py
+7e26a36677167f634dfb1c461f8345dd  ./pc/marg_watch.py
+afcc3fd993958dc1db2dd092222c42f8  ./pc/marg_watch_was.py
+808c4a0cf36543675f39308bfffeda85  ./pc/walk_pc.py
+bcc1bf01a8d3f9fb14fa9314991c4ba6  ./to/amir_page.py
+fb27369e27fd114857fdd9d89322e36e  ./to/anydesk_book.py
+788b9e1ac9a1390769453674a5ef8b03  ./to/marg_door.py
+1e39f31c01e324d0720c78296441318f  ./undo_s1761.sh
+78309aef98c931ec68daccd3e12d5bd0  ./walk_s1761.py
+d84e5b2427ccc73c5df2f558f58f5d39  ./was/amir_page.py
+1296f1be72ea755d776571f4754854c0  ./was/marg_door.py
