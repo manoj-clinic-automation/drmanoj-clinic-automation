@@ -1,0 +1,11 @@
+ff1cc2c51c1ab75e524b0ce382300360  KIT_ID.txt
+9f4db6a9aa5bab98004448421d18cf8f  README.md
+98db86375225e20bfd31b2718d9f3a30  TO_PINS.md5
+8f4da4324d45b38c011f243a8bdaf57b  dth_months.txt
+aadbda0b7d949609c0d0ae969a00424c  install_S1760_NK_DTH_MONEY.sh
+8cdf123c3293bc63dc16d150444c1cc4  make_s1760.py
+02b4d2e86acdb6aedcae484dc4faa279  to/lab_dashboard.py
+e75869a6f7fc5438850aedf24e421977  to/lab_dthmoney.py
+8c0c20a19a79e13bacba57737ff8b1bc  to/lab_month.py
+bda0540b7cca892b14afadc5e8aa02a7  undo_s1760.sh
+e217d1afd3f2e34cc9a7dca345bd99f5  walk_s1760.py

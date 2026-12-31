@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S825 close** (the Sanjeevni chat), 30-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue page's expenses; Darpan's one order list next; no end of session from here); the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S828 close** (the parent, Opus 5.6, full EOS), 31-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S825 close** (the Sanjeevni chat), 30-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue page's expenses; Darpan's one order list next; no end of session from here); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S824 close** (the parent, Opus 5.6 then Fable 5.1, full EOS), 30-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S820 close** (the Scan App chat, Opus 5.5 then Fable 5.1, full EOS), 30-Dec-2026, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S819 close** (the Sanjeevni chat), 30-Dec-2026, early morning — the Sanjeevni sections refreshed here (Darpan's end-of-day sheet live; Amir's step 5; the system order restarted; next on Opus, session 825); the other projects' sections as their closes left them.
@@ -1392,7 +1393,7 @@ No build waits. December's freeze read on 1-Jan; the state of the one sum (D1568
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S824 close (30-Dec, midday)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S828 close (31-Dec, morning)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1412,25 +1413,13 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
 
-**1a138 · THE NEXT CLINIC SESSION (828): OPEN A NEW CHAT ON OPUS AND TYPE start.** It builds the one expense table and the Net profit tab from the plan you made FINAL, then your Group revenue page.
+**1a138 · THE NEXT CLINIC SESSION (831): OPEN A NEW CHAT ON OPUS AND TYPE start — from 1 January.** December's salary first; once it is locked, December's net profit becomes final by itself.
 
-**1a156 · BALANCE PAYMENTS — LIVE, NOTHING TO DO.** On the slip desk: *Pay later — balance* on a line; the **Balances** button at the top for you and Shavez; his marks and the money he takes wait for your OK there; only you forgive. Slips 1828 and 1829 are already marked as yours: `https://followup.dr-manoj.in/finance/slips/desk?bal=1`
+**1a159 · YOUR GROUP REVENUE AND NET PROFIT PAGES — LIVE, NOTHING TO DO.** In your Accounts & month-end folder: `https://followup.dr-manoj.in/finance/group`
 
 **1a157 · THE 29-DEC COUNTER SHEET — when filled, the day check shows the two balance notes by itself.** Nothing else to do; the next chat reads it.
 
-**1a158 · YOUR GROUP REVENUE PAGE — DESIGNED AND FINAL (your word 11:14).** Six screens, every figure real: `https://claude.ai/artifact/7SASsyYmtLu85NZXiet8PX`. The one expense table behind Net profit is the next build; the Scan App, Sanjeevni and NK chats have their small parts on the board.
-
-**1a155 · DONE 29-Dec 21:55** — the faster Call Console (S1725) is installed; nothing to do.
-
-**1a155 · THE FASTER CALL CONSOLE (S1725) — ONE DOUBLE-CLICK, THEN ONE WORD.** `D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat`, then in Termius `publish S1725` (about two minutes). It checks itself on the real data and stops if anything would differ.
-
-**1a153 · YOUR CLINIC REVENUE PAGE — LIVE, NOTHING TO DO.** The tile **Clinic revenue** in your Accounts & month-end folder (and **NK revenue** beside it): `https://followup.dr-manoj.in/finance/clinic/revenue`
-
-**1a154 · SANJEEVNI'S REVENUE PAGE — BUILT BY THE SANJEEVNI CHAT (S817).** Nothing to do here; the combined page of all three is the next Clinic build after the balance screens.
-
 **1a151 · YOUR ISSUES FOR CLAUDE — LIVE, USE IT WHEN SOMETHING COMES UP.** On your Tasks page, the list **For Claude**: write a line, add a photo or a screenshot (camera, or Ctrl+V); every Claude chat reads it when it starts and answers under your line — your phone rings. A voice note that starts with "Claude," lands there too: `https://followup.dr-manoj.in/finance/tasks`
-
-**1a152 · THE MONTH-END PACKS PAGE ON ONE SCREEN — LIVE, NOTHING TO DO.** Tick what is ready and press Send; each row shows when it went; Sent so far shows the last two batches; Amir's pack says its month. The old page is under Related pages: `https://followup.dr-manoj.in/finance/packs`
 
 **1a150 · FIVE LINES ON YOUR DOCTOR CARD FROM THE NEW CHECKS — one tap or one word each, whenever.** (a) ₹3,200 came into the clinic bank on 5-Dec with no counter money beside it — say what it was on the Morning match page (if 1a101 is done, it clears by itself). (b) Six locked statements no stored password opens (fetched 5-Nov to 16-Dec) — which bank are they from? (c) Two day-check lines you marked 'don't know' (14-Dec ₹600 consultation, 19-Dec ₹600 X-ray) wait for your word. (d) A parchi of 21-Dec has a missing payment — Shavez or reception enters it on the day check. (e) Awdhesh's phone gets no clinic notifications — he opens the clinic app and presses Allow. (The HDFC Regalia line: answered 27-Dec — no transactions on the card.) The card: `https://followup.dr-manoj.in/finance/console#s-doctor`
 
@@ -1439,18 +1428,6 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 **1a147 · TWO MONEY ITEMS FROM TODAY'S PHARMACY REVIEW — on your Sanjeevni hub (Cash and Bank).** (a) **The bank received ₹3,50,000 on 12-Nov and the books show no deposit for it** — record the deposit, or tell me what it was (counter cash banked / a transfer / the HUF), and the row closes. (b) **Three days' counter cash (22, 23, 25-Dec) are not yet logged as received** on your receipt log. One question for Darpan when convenient: was the counter open on Sunday 20-Dec? No sale report ever came for that day.
 
 **1a148 · FIVE LICENCES WITHOUT THEIR CURRENT PAPER** — the Licences page lists them; when the renewed papers are at hand, Shavez scans them at reception (the usual scan button). Until then the page keeps saying 'paper awaited'; nothing is broken.
-
-**1a146 · DONE 25–26-Dec (sessions 775–792)** — the Doctor card watches every scheduled job, the machines, the lab mobile, the sites, the self-tests, the report mails, your PC's nightly, the reception phone's messages, the slip books, the money-file copy, the lab's urine-later list, the lab database's lock, the centre samples on the way, saves sent twice, every login's home each night (calibrated 26-Dec) — and from 26-Dec evening the pharmacy's bank and cash, the medical PC, the order days, the nightly stock comparison and the Scan App's reader, stationery and scanner script; the Scan App's archive is restored on test every Sunday.
-
-**1a145 · DONE 25-Dec** — both publishes (the cause reader 17:04; the lab busy answer 17:22).
-
-**1a143 · DONE 25-Dec** — the three CA zips added; Returns reads Filed for 2025-26.
-
-**1a144 · DONE 25-Dec** — your three GST portal photos are in the guide (GSTIN and IP blacked out).
-
-**1a143 · THE CA'S THREE ZIPS — ONE PICK EACH.** From `D:\Downloads\Accounts\Tax_papers`, on the Income tax page's Tax files card: `https://followup.dr-manoj.in/finance/packs/tax`
-
-**1a144 · YOUR THREE GST PORTAL PHOTOS — say yes or no.** If yes, they go into the guide's steps with the GSTIN and IP cropped.
 
 **1a142 · THE OT LIBRARY — LIVE. Tick the Hindi lines marked 'to check' in the discharge sets; add Betadine lotion's and scrub's two sizes with 'Add a brand or a size'; tap Sceptre on 'From the OT store' when you know it:** `https://followup.dr-manoj.in/finance/ot`
 
@@ -1475,8 +1452,6 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 **1a128 · THE SCOOTY HAS ₹200 TWICE ON 7-DEC.** If it was one fill, void one: `https://followup.dr-manoj.in/scanapp/rm/vehicles/scooty`
 
 **1a129 · TELL RECEPTION ONCE.** The slip desk's clinic-ID box comes filled with the next new ID: for an old patient they type over it before Enter. One F5 on their PC.
-
-**1a126 · THE CALL LIST AND SHAVEZ'S RED BAR — LIVE, NOTHING TO DO.** Problems, cost, distance and bad language go to him by themselves; you hear when it is given and when it is settled.
 
 **1a123 · TELL SHAVEZ ONCE.** A slip written to the wrong patient: 'Theek karein' on that slip; never a second slip.
 
@@ -1817,6 +1792,14 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S828 CLOSE — 31-Dec-2026 (the parent, Opus 5.6)
+
+- **Your Group revenue page** — five boards on live figures: Group revenue, My practice, The lab — my patients, Net profit, The year.
+- **One expense table** — every expense read each night from the page that owns it; Net profit, the console's month view and the X-ray page show the same figure. November is complete.
+- **Staff pay by business** — Arjun shared in three, Pravesh in the lab, Darpan at 20,000.
+- **Shivani not punched out** — her phone asks once at 4:15 pm; no answer = the reception phone and her work pass on after her duty. No question on a day she covers.
+- **Taken off the list as finished:** 1a126, 1a143 – 1a146, 1a152 – 1a156, 1a158 (all live or done; nothing was waiting on you).
 
 ## ✅ DONE AT THE S824 CLOSE — 30-Dec-2026 (the parent, Opus 5.6 then Fable 5.1)
 

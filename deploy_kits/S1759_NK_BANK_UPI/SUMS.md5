@@ -1,0 +1,12 @@
+cff2caff15c7d8e7b4bf6ec4983d976a  KIT_ID.txt
+7360f7ef8434f03334334961ea3b4340  README.md
+159f8afd5951eaf1946d338a5cb76fd8  TO_PINS.md5
+e04cecb06897e35b19c1967ee2c1b7e9  install_S1759_NK_BANK_UPI.sh
+c069b65d0c6d33f43905aaf89339d6c5  make_s1759.py
+23350c4dbcf2d6626bc65cd4b9cd2e49  statement_days.txt
+69fa489990b744b6dcbd9ed4b7b1af78  to/lab_bankupi.py
+5fb88e219a971261c09d16312b527e74  to/lab_dashboard.py
+071e05fb03d150af36ff8893317ff1ef  to/lab_journey_web.py
+292d15f489a49c8e069d2400f798f264  to/lab_month.py
+30f0a4c312118f589d95c18a8f44d6d3  undo_s1759.sh
+7d3d8b0726f1e6146e7153fda84a822b  walk_s1759.py
