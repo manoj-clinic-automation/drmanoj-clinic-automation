@@ -291,12 +291,12 @@ def real():
                 x = r["x"]
                 f = x["doa"] if x["doa"] and not x.get("in") else x["first"]
                 n += 1
-                if (f and abs(X.gap(f, r["doa"])) > 3 and r.get("why") not in ("excel", "home")) or not (x["key"] in ow or x["xl"] or x.get("in")):
+                if (f and abs(X.gap(f, r["doa"])) > 3 and r.get("why") not in ("excel", "home", "sheet", "split", "part")) or not (x["key"] in ow or x["xl"] or x.get("in")):
                     bad.append(r["n"] + 1)
     return not bad, (n, bad)
 
 
-ok("W30 the real files waiting: no match has a day more than three off, unless the Excel has it paid for that month or the discharge day is the same; none pays a copy that is not the one owed", real)
+ok("W30 the real files waiting: no match has a day more than three off, unless the Excel has it paid for that month, the discharge day is the same or DTH's own sheet says so; none pays a copy that is not the one owed", real)
 HARD = [("Leela Marigold", "2024-11-02", "850"), ("Imran Saxophone", "2024-11-05", "2950 Refund"), ("Peter Rhubarb", "2024-11-09", "1250"), ("Wahida Clarinet", "2024-11-12", "2100")]
 T1 = [(200, 60, "AYUSHMANPATHOLOGYPAYMENTNOVEMBER2024"), (40, 95, "S. No."), (100, 95, "Name of Patient"), (330, 95, "DOA"), (450, 95, "Pathology")]
 for k_, (n_, d_, v_) in enumerate(HARD):
@@ -390,7 +390,7 @@ def nobody():
     ids = [r[0] for r in e.execute("SELECT id FROM dthpay_in WHERE gone_at IS NULL AND name NOT LIKE '%walk%'").fetchall()]
     ask = sum(state(i)[3] for i in ids if not X.load(e, i)["stmt"])
     a = [see(i).status_code for i in ids]
-    return set(a) <= {200} and n == (one("SELECT COUNT(*) FROM dthpay_line WHERE gone_at IS NULL"), one("SELECT COUNT(*), SUM(COALESCE(paid_month,'')<>'') FROM admissions WHERE sheet<>'walk'")) and ask <= 35, (len(ids), "files, to answer", ask)
+    return set(a) <= {200} and n == (one("SELECT COUNT(*) FROM dthpay_line WHERE gone_at IS NULL"), one("SELECT COUNT(*), SUM(COALESCE(paid_month,'')<>'') FROM admissions WHERE sheet<>'walk'")) and ask <= 22, (len(ids), "files, to answer", ask)
 
 
 ok("W41 every real file opens; nobody is marked paid by it; the lines to answer are fewer", nobody)
@@ -433,11 +433,11 @@ def paper():
     stay("Wilhelmina Oakhurst", "2025-08-18", 2222)
     stay("Gideon Marsh Kumar", "2025-08-12", 1300)
     stay("Rosalind Kestrel", "2025-08-26", 1400)
-    stay("Leopold Ashgrove", "2025-08-13", 1550)
+    e.execute("UPDATE admissions SET scheme='tpa' WHERE id=?", (int(stay("Leopold Ashgrove", "2025-08-13", 1550)[1:]),))
     stay("Hortensia Bluebel", "2025-08-18", 2300)
     for n, v in (("Tobias Merriweather", 650), ("Tobias Meriwethar", 900)):
         e.execute("UPDATE admissions SET ipd='770011' WHERE id=?", (int(stay(n, "2025-08-23", v)[1:]),))
-    e.execute("UPDATE admissions SET ipd='770022' WHERE id=?", (int(stay("Ignashus Farnsbee", "2025-08-19", 1700)[1:]),))
+    e.execute("UPDATE admissions SET ipd='770022' WHERE id=?", (int(stay("Ulrich Pemberton", "2025-08-19", 1700)[1:]),))
     e.commit()
     H7 = add("TPA Aug 2025 walk.pdf", pdf([(n, ("", d, d), v) for n, d, v in SRC7], sum(v for _, _, v in SRC7), "TPA PATHOLOGY AUGUST 2025"))
     wait()
@@ -458,7 +458,7 @@ sec = lambda h, n: h.split("id=%s>" % n, 1)[1].split("</section>", 1)[0]    # no
 def places():
     h = txt()
     a, b, z = sec(h, "tap"), sec(h, "paper"), sec(h, "settled")
-    return ("Hortensia" in a and "Octavia" in a and "Gideon" in a and "Barnaby Thistledown" in b and "1,545" in b and "Ignatius" in b and all(w in z for w in ("Rosalind", "Tobias", "Leopold"))
+    return ("Hortensia" in a and "Octavia" in a and "Octavia" not in b and "Gideon" in a and "Barnaby Thistledown" in b and "1,545" in b and "Ignatius" in b and all(w in z for w in ("Rosalind", "Tobias", "Leopold"))
             and not any(w in h for w in ("Cordelia", "Evangel", "Montague", "Philippa"))), (["%s %s" % (r["name"][:9], r["state"]) for r in KK.rows(e)[0] if r["a"][:7] == "2025-08"])
 
 

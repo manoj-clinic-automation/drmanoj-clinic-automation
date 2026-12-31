@@ -1,9 +1,9 @@
 26c3f8f1700ab6716fa845a40c850ab4  KIT_ID.txt
 46cf8062e926695ea1e69067a687026c  README.md
-b45928672798086b0eab1413bd15fd27  TO_PINS.md5
+ed74b9c5176e5d3aa0ff45f9f25a5c64  TO_PINS.md5
 473cf76f1c6ca7c2652d36a7f3743cbc  install_S1769_NK_DTH_PAPER.sh
-2e2ec67e897dca08ef8e0dd59ecb1e5b  make_s1769.py
-4312d1f6783ba40d0a75901dcb43ed3e  to/lab_dthlook.py
-00b1da0f7121002d56ea6f1be953e75d  to/lab_dthread.py
+689cc1c26c71d9cbf14029705ff75e3b  make_s1769.py
+6f0084337f2249a59648805afe19e9a0  to/lab_dthlook.py
+95cbf5350a9beb401d9a32e002b28a38  to/lab_dthread.py
 ea9e287a7e8c38cf8a5ee93a7b4ed81b  undo_s1769.sh
-04f9c0300c167cec008a9a1f539e1fed  walk_s1769.py
+5ab29d9ad53179af7ae4ace94846b558  walk_s1769.py

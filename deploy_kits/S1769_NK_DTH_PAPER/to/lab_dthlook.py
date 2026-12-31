@@ -212,7 +212,7 @@ CSS = ("<style>main{max-width:1680px!important}.lk{width:100%;border-collapse:co
        ".lk tbody.g:hover td{background:#F6FAFA}.lk tbody.g{border-bottom:1px solid #C9D3D3}.lk tbody.g td{border-bottom:0}.lk .no{color:#4A5656;font-variant-numeric:tabular-nums;white-space:nowrap;width:1%}.lk .nm{font-weight:600;min-width:150px}.lk .d{white-space:nowrap}.lk .l{border-left:2px solid #C9D3D3}"
        ".lk .b{min-height:38px;padding:0 12px;font-size:14px;white-space:nowrap}.lk input,.lk select{min-height:38px;font-size:15px;padding:0 8px}.an{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}.an .nt{width:150px}"
        ".ct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ct a{background:#fff;border:1px solid #DDE4E4;border-radius:12px;padding:12px 16px;text-decoration:none;color:#1E2A2A;display:flex;flex-direction:column}.ct b{font-size:28px;line-height:1.15;color:#0B5F5F}.hx{display:flex;justify-content:space-between;align-items:center;gap:16px}"
-       "summary{cursor:pointer;font-size:18px;font-weight:700;min-height:40px;display:flex;align-items:center}h3{margin:10px 0 0;font-size:16px}.fx{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:14px;margin-top:8px}</style>")
+       "summary::before{content:'\\25B8';margin-right:8px;color:#0B5F5F}details[open]>summary::before{content:'\\25BE'}summary{cursor:pointer;font-size:18px;font-weight:700;min-height:40px;display:flex;align-items:center}h3{margin:10px 0 0;font-size:16px}.fx{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:14px;margin-top:8px}</style>")
 SCRIPT = r"""<script>(function(){var U='%s/look/do';function snd(b,el){el.disabled=true;say(SV);fetch(U,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(!j.ok){el.disabled=false;say(j.error||NO,'bad');return}
 try{sessionStorage.setItem('lkY',String(window.scrollY))}catch(e){}location.reload()}).catch(function(){el.disabled=false;say(NC,'bad')})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-k]');if(!b)return;var k=b.getAttribute('data-k'),v=b.getAttribute('data-v');if(v==='back'){snd({a:'back',k:k},b);return}if(v){snd({a:'ans',k:k,v:v,of:b.getAttribute('data-of')||''},b);return}
@@ -258,7 +258,7 @@ def look(c, u):
     H = lambda *w: "<thead><tr>%s</tr></thead>" % "".join("<th%s>%s</th>" % (" class=r" if x == "₹" else "", x) for x in w)                        # noqa: E731
     money = lambda q: P.inr(sum(r["amt"] for r in q))                       # noqa: E731
     PT, KD, DY = T("मरीज़", "Patient"), T("किस्म", "Kind"), T("दिन", "Days")
-    h = CSS + "<div class=ct>%s</div>" % "".join("<a href='#%s'><b>%d</b><span>%s</span></a>" % x for x in (
+    h = CSS + "<h1 style='font-size:22px;margin:2px 0 0'>%s</h1>" % T("काग़ज़ से मिलाना", "Check against paper") + "<div class=ct>%s</div>" % "".join("<a href='#%s'><b>%d</b><span>%s</span></a>" % x for x in (
         ("tap", len(tap), T("सिर्फ़ हाँ या नहीं", "need only a yes or no")), ("paper", len(paper), T("काग़ज़ में देखने हैं", "to check on paper")), ("done", len(done), T("जवाब मिल गए", "answered")), ("settled", len(settled), T("बिना काग़ज़ निपटे", "settled without paper"))))
     # 1. one tap
     h += "<section id=tap><h2>1. %s</h2><div class=sm>%s</div>" % (T("क्या ये एक ही मरीज़ है?", "Is this the same patient?"), T("बाएँ DTH का, दाएँ हमारे register का। वही हो तो “हाँ”। पक्का न हो तो “काग़ज़ में देखें”।", "DTH's on the left, our register's on the right. Tap Yes if it is the same stay. If you are not sure, send it to the paper list."))
@@ -344,7 +344,7 @@ def look(c, u):
 PRINT_CSS = """@page{size:A4 landscape;margin:11mm 9mm 13mm;@bottom-left{content:"NK Pathology · DTH Ayushman / TPA";font:9px sans-serif;color:#444}@bottom-right{content:"Page " counter(page) " / " counter(pages);font:9px sans-serif;color:#444}}
 *{box-sizing:border-box}body{margin:0;font-family:'Noto Sans Devanagari','Nirmala UI',Arial,sans-serif;font-size:12px;line-height:1.35;color:#000;background:#fff}h1{font-size:17px;margin:0}h2{font-size:14px;margin:12px 0 4px;break-after:avoid}p{margin:3px 0}
 table{border-collapse:collapse;width:100%}thead{display:table-header-group}tr{break-inside:avoid}th,td{border:1px solid #555;padding:4px 6px;text-align:left;vertical-align:top}th{background:#E6E6E6;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.r{text-align:right;white-space:nowrap}.nw{white-space:nowrap}
-.tk{line-height:1.75}.tk span{white-space:nowrap;margin-right:12px}.bx{display:inline-block;width:11px;height:11px;border:1.3px solid #000;margin-right:4px;vertical-align:-1px}.ln{display:inline-block;border-bottom:1px solid #000;width:90px}.nt{width:15%}.sg{display:flex;gap:40px;margin-top:14px;break-inside:avoid}
+.tk{line-height:1.75}.tk span{white-space:nowrap;margin-right:12px}.bx{display:inline-block;width:11px;height:11px;border:1.3px solid #000;margin-right:4px;vertical-align:-1px}.ln{display:inline-block;border-bottom:1px solid #000;width:90px}.nt{width:15%}.sg{display:flex;gap:28px;align-items:baseline;margin-bottom:6px}.sg h1{flex:1}
 .bar{padding:10px 14px;background:#0B5F5F;display:flex;gap:12px;align-items:center;color:#fff;margin-bottom:12px}.bar button{min-height:40px;padding:0 18px;font-size:15px;font-weight:600;border:0;border-radius:8px;cursor:pointer}@media screen{main{max-width:1080px;margin:0 auto;padding:0 12px 40px}}@media print{.bar{display:none}}"""
 
 
@@ -357,7 +357,7 @@ def sheet(c, u):
     bx = lambda *w: "<div class=tk>%s</div>" % " ".join("<span><i class=bx></i>%s</span>" % x for x in w)                             # noqa: E731
     H = lambda *w: "<table><thead><tr>%s</tr></thead><tbody>" % "".join("<th>%s</th>" % x for x in w)                               # noqa: E731
     t = lambda h, e: h                                                     # noqa: E731
-    h = "<h1>DTH का रजिस्टर और slip देखकर भरें</h1><p>तारीख़ %s · कुल %d मरीज़ · हर मरीज़ के सामने सही खाने में ✓ लगाएँ। नाम की spelling थोड़ी अलग हो सकती है, तारीख़ और रक़म भी मिलाएँ।</p>" % (P.dm(J.today()), len(q))
+    h = "<div class=sg><h1>DTH का रजिस्टर और slip देखकर भरें</h1><span>किसने देखा: <i class=ln style='width:180px'></i></span><span>तारीख़: <i class=ln></i></span></div><p>तारीख़ %s · कुल %d मरीज़ · हर मरीज़ के सामने सही खाने में ✓ लगाएँ। नाम की spelling थोड़ी अलग हो सकती है, तारीख़ और रक़म भी मिलाएँ। बीच के जो नंबर नहीं हैं, उन्हें देखने की ज़रूरत नहीं।</p>" % (P.dm(J.today()), len(q))
     if A:
         h += "<h2>A. इन मरीज़ों का पैसा आया या नहीं? (%d)</h2>" % len(A) + H("नं.", "मरीज़", "किस्म", "IPD", "जाँच के दिन", "₹", "रजिस्टर में क्या मिला", "नोट")
         for r in A:
@@ -371,7 +371,7 @@ def sheet(c, u):
             h += "<tr><td class=nw>%s</td><td><b>%s</b></td><td>%s</td><td class=nw>%s</td><td class=nw>%s</td><td class=r>%s</td><td>%s</td><td class=nt></td></tr>" % (
                 r["no"], esc(r["name"]), P.SCHEMES[r["scheme"]], P.mn(r["month"]), span(r["a"], r["b"]), P.inr(r["amt"]), bx("IPD <i class=ln></i>", "हमारे register में नहीं", "नहीं मिला"))
         h += "</tbody></table>"
-    h += "<div class=sg><span>किसने देखा: <i class=ln style='width:180px'></i></span><span>तारीख़: <i class=ln></i></span></div>" if q else "<p>काग़ज़ में देखने को कुछ नहीं है।</p>"
+    h += "" if q else "<p>काग़ज़ में देखने को कुछ नहीं है।</p>"
     return Response("<!doctype html><html lang=hi><head><meta charset=utf-8><title>DTH Ayushman TPA %s</title><link rel=stylesheet href='%s'><style>%s</style></head><body><div class=bar><button onclick='window.print()'>Print</button><span>A4, landscape</span></div><main>%s</main></body></html>" % (
         J.today(), LS.DEVA, PRINT_CSS, h), mimetype="text/html", headers={"Cache-Control": "no-store"})
 

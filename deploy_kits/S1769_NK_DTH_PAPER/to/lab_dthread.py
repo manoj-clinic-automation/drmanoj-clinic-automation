@@ -987,7 +987,8 @@ def lookup(c):
         bad = bad or [q for q in s["fix"] if q[0][:4] != s["a"][:4] and any(is_amt(y["ours"], s["amt"]) and alike(s["fold"], y["fold"]) >= .8 for y in by.get(s["a"][:7], ()))]
         if bad and sum(q[1] for q in bad) > 200 and has_line(s, by):
             settled.append({"name": s["name"], "scheme": s["scheme"], "a": s["a"], "b": s["b"], "amt": s["amt"], "why": "date", "x": closest(s, xs)})
-    miss = [dict(s, ipd="", src="sheet") for s in S if s["a"] >= LOOK_FROM and s["amt"] > 200 and (s["a"], int(s["amt"])) not in OLD_PAID and not has_line(s, by) and not paid_for(s["fold"], s["a"]) and not any(have(k, s["a"]) for k in s["ips"])]
+    asked = set(id(o["sheet"]) for o in lines if o["sheet"] and is_amt(o["sheet"]["amt"], o["r"]["amt"]))                 # DTH has paid these on a statement: that line is the row, not the stay again
+    miss = [dict(s, ipd="", src="sheet") for s in S if id(s) not in asked and s["a"] >= LOOK_FROM and s["amt"] > 200 and (s["a"], int(s["amt"])) not in OLD_PAID and not has_line(s, by) and not paid_for(s["fold"], s["a"]) and not any(have(k, s["a"]) for k in s["ips"])]
     for x in P.cases(c, True):                                             # Labmate's stays, by the whole stay on DTH's sheet where it has one
         a = x["doa"][:10]
         if not x.get("in") or a < LOOK_FROM or x["key"] in paid_ or not (x["ours"] or 0) or (a, int(x["ours"])) in OLD_PAID or have(x["key"], a):
