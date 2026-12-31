@@ -1,0 +1,664 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""lab_dthread.py -- S1763_NK_DTH_MATCH (NK Pathology, session 829, 31-Dec-2026; his 10:52: "keep minimal manual work in this ... IPD numbers are not mentioned in the statement. Neither
+UHID numbers are mentioned"). DTH'S STATEMENTS READ AND MATCHED, ONE TAP TO CONFIRM.
+
+A PDF added on /finance/lab/dthpay (lab_dthpdf) is a phone's scan. This server turns its pages into pictures (pdftoppm) and reads them with its own RapidOCR (/root/xray_ocr/venv);
+nothing is sent out. Each line has a name, the day of admission (TPA: the discharge too) and the rupees. The rupees read must add up to the total printed on the statement, else it is said.
+A line is matched to a case of ours by name, day and rupees together. Sure ones stand ready; only the others are asked about, with the likely cases to tap.
+  GET  /finance/lab/dthpay/in/see?id=   the statement: what to answer, the list, the one button
+  POST /finance/lab/dthpay/in/act       {"a": "read"/"state"/"pick"/"amt"/"total"/"sure"/"undo", id, ...}
+S1764 (his 11:25: "it could be Ramvati from the previous year also. Have you confirmed these things?"): the discharge list from August has no IPD and no day of admission, so one stay stood twice, once in
+Labmate's admitted list and once among the discharges; the two are joined into one here. The day must agree, both days are shown beside each other, and the other stays of that name are listed.
+NOTHING IS PAID BEFORE THE TAP. The tap ("sure") writes the statement, its lines and its PDF as if typed by hand (lab_dthpay's own tables), closed, in one go; he can take it back ("undo").
+"""
+import difflib
+import fcntl
+import functools
+import hashlib
+import json
+import math
+import os
+import re
+import statistics
+import subprocess
+import sys
+import tempfile
+import threading
+from datetime import date
+
+from flask import jsonify, request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import lab_dthpay as P                                                     # noqa: E402
+import lab_journey as J                                                    # noqa: E402
+import lab_staff as LS                                                     # noqa: E402
+
+KIT = "S1765_NK_DTH_READ"
+OCR_PY = os.environ.get("LAB_OCR_PY", "/root/xray_ocr/venv/bin/python3")
+SCHEMA = "CREATE TABLE IF NOT EXISTS dthpay_read (inn INTEGER PRIMARY KEY, at TEXT, state TEXT, rows TEXT, total REAL, title TEXT, picks TEXT, who TEXT)"
+esc, No = P.esc, P.No
+
+
+def ensure(c):
+    c.execute(SCHEMA)
+
+
+# ------------------------------------------------------------------------------------------------------------ reading, on this server
+OCR = r"""
+import glob, json, sys
+from rapidocr_onnxruntime import RapidOCR
+o, out = RapidOCR(), []
+for f in sorted(glob.glob(sys.argv[1] + "/p*.png")):
+    r, _ = o(f)
+    out.append([[[[float(a) for a in p] for p in b], s, float(k)] for b, s, k in (r or [])])
+print("BOXES" + json.dumps(out))
+"""
+DAY = re.compile(r"(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})")
+NUM = re.compile(r"^[₹\s]*(\d[\d,]*(?:\.\d{1,2})?)(?:\s*/[-=]?)?\s*$")
+
+
+def boxes(pdf):
+    """The words of each page with their places."""
+    with tempfile.TemporaryDirectory(prefix="nkdth_") as d:                # made 0700
+        f = os.path.join(d, "s.pdf")
+        with open(f, "wb") as h:
+            h.write(pdf)
+        subprocess.run(["pdftoppm", "-r", "200", "-l", "12", "-png", f, os.path.join(d, "p")], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+        r = subprocess.run(["nice", "-n", "10", OCR_PY, "-B", "-c", OCR, d], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=280, cwd=d)
+        t = r.stdout.decode("utf-8", "replace")
+        if "BOXES" not in t:
+            raise RuntimeError("the reader did not answer")
+        return json.loads(t.split("BOXES", 1)[1])
+
+
+def iso(s, m):
+    """A day as read; a slip in its year is put right by the statement's month."""
+    x = DAY.search(s)
+    if not x:
+        return ""
+    d, n, y = int(x.group(1)), int(x.group(2)), x.group(3)
+    y = int(y) if len(y) == 4 and y[:2] == "20" else 2000 + int(y) if len(y) == 2 else int(m[:4]) - (1 if n > int(m[5:7]) else 0)
+    try:
+        return date(y, n, d).isoformat()
+    except ValueError:
+        return ""
+
+
+def tilts(B):
+    """The slope of the page's rows: by its words' own edges, and by the slope at which the rows stand clearest apart."""
+    A = [math.atan2(b[1][1] - b[0][1], b[1][0] - b[0][0]) for b, s, k in B if b[1][0] - b[0][0] > 60]
+    a = math.tan(statistics.median(A)) if A else 0.0
+
+    def clear(t):
+        Y = sorted((b[0][1] + b[2][1]) / 2 - b[0][0] * t for b, s, k in B)
+        return sum((q - p) ** 2 for p, q in zip(Y, Y[1:]))
+    return a, max((a + n * .002 for n in range(-50, 51)), key=clear)
+
+
+def flat(B):
+    """A curved page made flat: the k-th serial number, name, day and rupees are one row. None when the columns do not tell it."""
+    W = sorted([(b[0][1] + b[2][1]) / 2, b[0][0], b[1][0], b[2][1] - b[0][1], s.strip()] for b, s, k in B)
+    D = [w for w in W if DAY.search(w[4])]
+    if len(D) < 3 or max(w[1] for w in D) - min(w[1] for w in D) > (max(w[2] for w in W) - min(w[1] for w in W)) * .15:
+        return None
+    x0, x1, n = min(w[1] for w in D), max(w[2] for w in D), len(D)
+    S, V = [w for w in W if w[2] < x0 and re.match(r"^\d{1,3}$", w[4])], [w for w in W if w[1] > x1 and NUM.match(w[4])]
+    if not n <= len(S) <= n + 1 or not n <= len(V) <= n + 1:
+        return None
+    ls, lv = [(w[0], D[k][0] - w[0]) for k, w in enumerate(S[:n])], [(w[0], D[k][0] - w[0]) for k, w in enumerate(V[:n])]
+    N = [w for w in W if w[1] < x0 and re.search(r"[^\W\d_]", w[4]) and not re.match(r"total", w[4], re.I) and w[0] > S[0][0] - w[3] * .9]
+    if len(N) != n:                                                        # one name, one box, or this way does not hold
+        return None
+    for k, w in enumerate(N):
+        w[0] = D[k][0]
+        w.append(1)
+    move = lambda y, L: y + min(L, key=lambda q: abs(q[0] - y))[1]         # noqa: E731
+    T = [w for w in W if re.match(r"total", w[4], re.I)]
+    if len(V) > n and T and T[-1][0] > D[-1][0]:                           # the figure beside the word Total
+        V[n][4], T[-1][4] = "", T[-1][4] + " " + V[n][4]
+        T[-1][2], total = V[n][2], T[-1]
+        W = [w for w in W if w[4]] + [[total[0], V[n][1], V[n][2], V[n][3], total[4].split()[-1], 1]]
+        total[4] = "Total"
+        total.append(1)
+    return sorted((w[0] if len(w) > 5 or x0 - 5 <= w[1] <= x1 else move(w[0], ls if w[1] < x0 else lv), w[1], w[2], w[3], w[4]) for w in W)
+
+
+def one_way(pages, m, way, near):
+    """The pages read in one way: (lines, the printed total, the heading)."""
+    out, total, title = [], None, ""
+    for B in pages:
+        if not B:
+            continue
+        a = tilts(B)[way] if way < 2 else 0
+        W = (flat(B) if way == 2 else None) or sorted(((b[0][1] + b[2][1]) / 2 - b[0][0] * a, b[0][0], b[1][0], b[2][1] - b[0][1], s.strip()) for b, s, k in B)
+        h, R = statistics.median(w[3] for w in W), []
+        for w in W:
+            if R and w[0] - R[-1][-1][0] < h * near:
+                R[-1].append(w)
+            else:
+                R.append([w])
+        wide = max(w[2] for w in W if DAY.search(w[4]) or NUM.match(w[4])) if any(DAY.search(w[4]) or NUM.match(w[4]) for w in W) else max(w[2] for w in W)
+        for r in R:
+            r.sort(key=lambda w: w[1])
+            txt = " ".join(w[4] for w in r)
+            nums = [(w[1], float(NUM.match(w[4]).group(1).replace(",", ""))) for w in r if NUM.match(w[4])]
+            right = [v for x, v in nums if x > wide * .55]
+            days = [iso(w[4], m) for w in r if DAY.search(w[4])]
+            if re.search(r"\btotal", txt, re.I) and not days:
+                if right:
+                    total = right[-1]
+                    break                                                  # what is written by hand under the total is not the list
+                continue
+            odd = [w for w in r if w[1] > wide * .55 and not DAY.search(w[4]) and re.search(r"\d{2}", w[4]) and (not NUM.match(w[4]) or re.match(r"0\d", w[4]))]      # rupees not read for certain
+            name = re.sub(r"^[\W\d_]+", "", " ".join(DAY.sub(" ", w[4]) for w in r if w not in odd and re.search(r"[^\W\d_]", w[4]))).strip()
+            if not out and not days:
+                title += " " + txt
+                continue
+            line = {"name": name[:80] or "?", "doa": days[0] if days else "", "dod": days[1] if len(days) > 1 else "", "amt": right[-1] if right and not odd else 0}
+            if name and right and (days or not re.search(r"name|patient|payment|pathology", name, re.I)):
+                out.append(line)
+            elif days or (odd and name and out):                                                     # a line whose rupees were not read: kept, the sum will tell
+                out.append(line)
+    return out, total, title.strip()[:200]
+
+
+def rows_of(pages, m):
+    """(lines, the printed total, the heading) of the pages' words, read in several ways: the way that adds up to the printed total is kept. m = the month of the work."""
+    best = None
+    for near in (.5, .35, .7):
+        for way in (0, 1, 2):
+            ls, total, title = one_way(pages, m, way, near)
+            none, short = [r for r in ls if not r["amt"]], (total or 0) - sum(r["amt"] for r in ls)
+            if total and len(none) == 1 and 0 < short < 100000 and all(r["name"] != "?" and r["doa"] for r in ls):            # one line's rupees not read: they are what the total still lacks
+                none[0].update(amt=short, by="total")
+            adds = total is not None and abs(total - sum(r["amt"] for r in ls)) <= 1
+            sure = sum(1 for r in ls if r["name"] != "?" and r["doa"] and r["amt"] and "by" not in r)
+            v = (adds, sure, -sum(1 for r in ls if r["name"] == "?" or not r["doa"]), len(ls))    # and of two that add up, the one that lost no line
+            if best is None or v > best[0]:
+                best = (v, ls, total, title)
+    return best[1:]
+
+
+def work(i):
+    """One PDF read and kept; one at a time on this server."""
+    con = None
+    try:
+        with open(os.path.join(tempfile.gettempdir(), "nk_dthread.lock"), "w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            con = J.con()
+            r = con.execute("SELECT data, month FROM dthpay_in WHERE id=? AND gone_at IS NULL", (i,)).fetchone()
+            if not r or (con.execute("SELECT state FROM dthpay_read WHERE inn=?", (i,)).fetchone() or [""])[0] == "ok":
+                return
+            con.rollback()                                                 # nothing is held while it reads
+            ls, total, title = rows_of(boxes(bytes(r[0])), r[1] or J.today()[:7])
+            con.execute("UPDATE dthpay_read SET state=?, at=?, rows=?, total=?, title=? WHERE inn=?", ("ok" if ls else "none", J.stamp(), json.dumps(ls, ensure_ascii=False), total, title, i))
+            con.commit()
+    except Exception as ex:                                                # noqa: BLE001
+        print("lab_dthread: file %s not read: %s" % (i, type(ex).__name__), file=sys.stderr)
+        try:
+            con = con or J.con()
+            con.rollback()
+            con.execute("UPDATE dthpay_read SET state='none', at=? WHERE inn=?", (J.stamp(), i))
+            con.commit()
+        except Exception:                                                  # noqa: BLE001, S110
+            pass
+    finally:
+        if con:
+            con.close()
+
+
+def start(c, i):
+    """Read it, behind the page. A reading left half-way (a restart) is begun again after five minutes."""
+    ensure(c)
+    r = c.execute("SELECT state, at FROM dthpay_read WHERE inn=?", (i,)).fetchone()
+    if r and (r[0] == "ok" or (r[0] == "reading" and age(r[1]) < 300)):
+        return
+    c.execute("INSERT INTO dthpay_read (inn, at, state) VALUES (?,?,'reading') ON CONFLICT(inn) DO UPDATE SET at=excluded.at, state='reading'", (i, J.stamp()))
+    c.commit()
+    threading.Thread(target=work, args=(i,), daemon=True).start()
+
+
+def age(at):
+    from datetime import datetime                                          # noqa: PLC0415
+    try:
+        f = "%Y-%m-%d %H:%M:%S"
+        return (datetime.strptime(J.stamp()[:19].replace("T", " "), f) - datetime.strptime(at[:19].replace("T", " "), f)).total_seconds()
+    except (ValueError, TypeError):
+        return 9999
+
+
+# ------------------------------------------------------------------------------------------------------------ matching
+@functools.lru_cache(maxsize=20000)
+def fold(s):
+    """A name as it sounds: the ways of spelling one Hindi name in English come out alike."""
+    s = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", s or "").lower()
+    w = [x for x in re.findall(r"[a-z]+", s) if x not in ("mr", "mrs", "ms", "smt", "shri", "km", "kumari", "master", "baby", "md", "mohd", "of")]
+    out = []
+    for x in w:
+        for a, b in (("ee", "i"), ("oo", "u"), ("ou", "u"), ("aa", "a"), ("ph", "f"), ("sh", "s"), ("th", "t"), ("dh", "d"), ("bh", "b"), ("kh", "k"), ("gh", "g"), ("ck", "k"), ("w", "v"), ("z", "j"), ("y", "i"), ("q", "k")):
+            x = x.replace(a, b)
+        out.append(re.sub(r"(.)\1", r"\1", x))
+    return tuple(out)
+
+
+@functools.lru_cache(maxsize=200000)
+def alike(a, b):
+    """0 to 1: two folded names."""
+    if not a or not b:
+        return 0.0
+    q = lambda x, y: difflib.SequenceMatcher(None, x, y, False).ratio()    # noqa: E731
+    r = q("".join(a), "".join(b))
+    s, g = (a, b) if len(a) <= len(b) else (b, a)
+    if len(s) < len(g) and len("".join(s)) >= 3:                           # one word on one side, the whole name on the other
+        r = max(r, .92 * sum(max(q(x, y) for y in g) for x in s) / len(s))
+    return r
+
+
+def gap(a, b):
+    try:
+        return (date.fromisoformat(a[:10]) - date.fromisoformat(b[:10])).days
+    except (ValueError, TypeError):
+        return None
+
+
+def firsts(c):
+    """{(IPD, year): the first lab bill's day}, for the cases that have no day of admission written."""
+    if not J.has(c, "admissions_labmate"):
+        return {}
+    return dict(((P.digits(i), fy), (d or "")[:10]) for i, fy, d in c.execute("SELECT ipd_no, fy, first_bill FROM admissions_labmate"))
+
+
+def day_of(r, x, m=""):
+    """2 = the same admission by its day, 1 = it fits, .5 = it may, 0 = it does not, None = nothing to go by. m = the statement's month."""
+    if not r["doa"]:
+        return None
+    o = gap(x["dod"], r["doa"])
+    if o is not None and o < 0 and x["dod"][:4] >= "2020":                 # gone home before this admission (a year like 2006 is a slip of the pen)
+        return 0
+    d = gap(x["doa"], r["doa"])
+    if d is not None and not x.get("in"):
+        return 2 if abs(d) <= 1 else 1 if abs(d) == 2 else 0
+    f = gap(x.get("first") or "", r["doa"])
+    if f is not None:                                                      # the first lab bill: on the day, or soon after
+        return 1 if -1 <= f <= 3 else .5 if 3 < f <= 12 else 0
+    if r["dod"] and x["dod"]:
+        return 2 if abs(gap(x["dod"], r["dod"]) or 0) <= 1 else 0
+    return 0 if x["month"] and not r["doa"][:7] <= x["month"] <= (m or "9999") else None
+
+
+def later(r, x, m=""):
+    """Admitted after the statement's day: this cannot be the stay it paid for."""
+    d = x["doa"] or x.get("first") or ""
+    return (gap(d, r["doa"]) or 0) > (12 if x.get("in") or not x["doa"] else 2) if d and r["doa"] else bool(m and x["month"] > m)
+
+
+def months(a, b):
+    return (int(a[:4]) - int(b[:4])) * 12 + int(a[5:7]) - int(b[5:7])
+
+
+def ipds(c):
+    """{case: its IPDs}, as found on the backlog page (lab_register) from the slips and the statements."""
+    try:
+        import lab_register as G                                           # noqa: PLC0415
+        return dict(("x%d" % i, f["ips"]) for i, f in (G.fixes(c) or {}).items() if f["st"] or f["closed"])
+    except Exception as ex:                                                # noqa: BLE001 -- then the name joins them
+        print("lab_dthread: no IPDs from the backlog: %r" % ex, file=sys.stderr)
+        return {}
+
+
+def same_amt(x, v, sh):
+    """The rupees are our bill of this stay, or our share of it."""
+    return any(o and min(abs(o - v), abs(o * sh - v)) <= 1 for o in (x["ours"], x.get("alt")))
+
+
+def pool(c):
+    """Every stay once, and as the list of what DTH owes has it: the discharge stands, joined to its own admission in Labmate's list by the IPD found on the backlog page, else by name, month and rupees."""
+    st, fb = P.said(c), firsts(c)
+    out, full = [], P.cases(c, True)
+    days, owed = dict((x["key"], x) for x in full), P.cases(c)
+    for x in owed:
+        for k in ("doa", "dod"):
+            x[k] = x[k] or days.get(x["key"], x)[k]
+    for x in owed + [x for x in full if x.get("in")]:
+        s = st.get(x["key"])
+        out.append(dict(x, st=s, fold=fold(x["name"]), first=x["doa"] if x.get("in") else fb.get((P.digits(x["ipd"]), x["fy"]), ""), done=(s or {}).get("state") == "paid"))
+    by = dict(((P.digits(x["ipd"]), x["fy"]), x) for x in out if x.get("in"))
+    ips = ipds(c)
+    for a in out:
+        own = [by[k] for k in ((q, a["fy"]) for q in ips.get(a["key"], ())) if k in by and by[k] is not a]
+        if own:
+            a.update(first=min(b["doa"] for b in own), alt=sum(b["ours"] or 0 for b in own), done=a["done"] or any(b["done"] for b in own), one=1)
+            for b in own:
+                b["same"] = 1
+    out = [x for x in out if not x.get("same")]
+    A = [x for x in out if not x.get("in") and not x["first"] and (x["doa"] or x["month"])]
+    B, near = [x for x in out if x.get("in") and x["doa"]], []
+    for a in A:
+        for b in B:
+            if a["doa"]:
+                if not -1 <= (gap(b["doa"], a["doa"]) if gap(b["doa"], a["doa"]) is not None else 99) <= 5:
+                    continue
+            elif not 0 <= months(a["month"], b["doa"]) <= 2:
+                continue
+            v = alike(a["fold"], b["fold"])
+            if v >= .85:
+                near.append((bool(a["ours"]) and abs(a["ours"] - (b["ours"] or 0)) <= 1 and a["scheme"] == b["scheme"], v, a, b))
+    gone = set()
+    for eq in (True, False):                                               # equal rupees first; then one name alone on both sides
+        t = [n for n in near if n[0] == eq and n[2]["key"] not in gone and n[3]["key"] not in gone and (eq or (n[1] >= .92 and n[2]["scheme"] == n[3]["scheme"]))]
+        for _, v, a, b in t:
+            if sum(1 for n in t if n[2] is a) == 1 and sum(1 for n in t if n[3] is b) == 1:
+                gone |= {a["key"], b["key"]}
+                a.update(first=b["doa"], ipd=a["ipd"] or b["ipd"], done=a["done"] or b["done"], alt=b["ours"], one=1)
+                b["same"] = 1
+    for _, v, a, b in near:                                                # two of a name that could not be told apart: never decided by itself
+        if b["key"] not in gone:
+            b["may"] = 1
+            if a["key"] not in gone:
+                a["may"] = 1
+    return [x for x in out if not x.get("same")]
+
+
+def match(rows, xs, scheme, m, picks):
+    """Each line with its case: how = 'sure' (matched), 'said' (answered by a person), 'ask' (to answer; a pick of 'ask' keeps it so), 'not' (answered: not with us)."""
+    import lab_month as M                                                  # noqa: PLC0415
+    sh, byk, out = M.ours(m), dict((x["key"], x) for x in xs), []
+    for n, r in enumerate(rows):
+        f, L = fold(r["name"]), []
+        for x in xs:
+            a = same_amt(x, r["amt"], sh)
+            if later(r, x, m):
+                continue
+            d = day_of(r, x, m)
+            if not (a or d == 2 or (f and x["fold"] and f[0][:1] == x["fold"][0][:1])):
+                continue
+            s = alike(f, x["fold"])
+            if s < .5 and not (a and d == 2 and s >= .3):
+                continue
+            if (d == 0 or (d is None and not a)) and s < .85:
+                continue
+            ok = not x.get("may") and ((a and (d or 0) >= 1 and s >= .6) or (d == 2 and s >= .85) or (a and d is None and s >= .9))
+            L.append((bool(ok) and not x["done"] and not x.get("dropped") and (scheme == "both" or x["scheme"] == scheme), s + (.7 if a else 0) + .35 * (d or 0), a, d, x))
+        L.sort(key=lambda t: (-t[1], t[4]["key"]))
+        O = [t for t in L if t[3] == 0 and (not t[2] or t[4]["xl"] or t[4]["done"])]                  # other stays of this name: told, not offered
+        L = [t for t in L if t not in O]
+        out.append(dict(r, n=n, L=L, O=sorted(O, key=lambda t: t[4]["doa"] or t[4]["month"], reverse=True)[:8], how="ask", x=None))
+    pk = dict((int(k), v) for k, v in (picks or {}).items())
+    used = set()
+    for r in out:
+        v = pk.get(r["n"])
+        if not r["amt"]:
+            r["how"] = "nil"
+        elif v == "none":
+            r["how"] = "not"
+        elif v == "ask":
+            r["hold"] = 1
+        elif v in byk and v not in used and not byk[v]["done"]:
+            r["how"], r["x"] = "said", byk[v]
+            used.add(v)
+    todo = [r for r in out if r["how"] == "ask" and not r.get("hold")]
+    want = {}
+    for r in todo:
+        good = [t for t in r["L"] if t[0] and t[4]["key"] not in used]
+        if good and r["L"][0][1] - good[0][1] < .2 and (len(good) == 1 or good[0][1] - good[1][1] >= .15):
+            want.setdefault(good[0][4]["key"], []).append((good[0][1], r, good[0][4]))
+    for k, w in want.items():
+        w.sort(key=lambda t: -t[0])
+        if len(w) == 1 or w[0][0] - w[1][0] >= .3:
+            w[0][1].update(how="sure", x=w[0][2])
+            used.add(k)
+    for r in out:                                                          # what to offer: the likely ones, not those another line holds
+        r["L"] = [t for t in r["L"] if t[4]["key"] not in used][:4]
+    return out
+
+
+def load(c, i):
+    """The file with what was read of it, or None."""
+    ensure(c)
+    r = c.execute("SELECT i.id, i.name, i.scheme, i.month, i.stmt, r.state, r.rows, r.total, r.title, r.picks FROM dthpay_in i LEFT JOIN dthpay_read r ON r.inn=i.id WHERE i.id=? AND i.gone_at IS NULL", (i,)).fetchone()
+    if not r:
+        return None
+    d = dict(zip(("id", "name", "scheme", "month", "stmt", "state", "rows", "total", "title", "picks"), r))
+    d["rows"], d["picks"] = json.loads(d["rows"] or "[]"), json.loads(d["picks"] or "{}")
+    return d
+
+
+def stand(c, d, xs=None):
+    """The whole of it: the matched lines, the sum, what stops the tap."""
+    M = match(d["rows"], pool(c) if xs is None else xs, d["scheme"], d["month"], d["picks"])
+    s = round(sum(r["amt"] for r in M), 2)
+    sig = hashlib.sha256(json.dumps([[r["amt"], r["how"], (r["x"] or {}).get("key")] for r in M] + [d["total"], d["scheme"], d["month"]]).encode()).hexdigest()[:16]
+    return M, s, d["total"] is not None and abs(s - d["total"]) <= 1, sum(1 for r in M if r["how"] == "ask"), sig
+
+
+def twin(c, d):
+    """A statement of this kind and month closed already."""
+    import lab_dthpdf as F                                                 # noqa: PLC0415
+    return c.execute("SELECT id FROM dthpay_stmt WHERE gone_at IS NULL AND closed_at IS NOT NULL AND scheme=? AND substr(paid_on,1,7)=?", (d["scheme"], F.after(d["month"]))).fetchone()
+
+
+# ------------------------------------------------------------------------------------------------------------ the taps
+def act(c, u, j):
+    import lab_dthpdf as F                                                 # noqa: PLC0415
+    a, i = j.get("a"), J.as_int(j.get("id")) or 0
+    P.ensure(c)
+    F.ensure(c)
+    d = load(c, i)
+    if not d:
+        raise No("ये फ़ाइल नहीं मिली। पेज फिर से खोलें।", "This file was not found. Please open the page again.")
+    if a == "undo":
+        if not LS.is_owner(u):
+            raise No("ये सिर्फ़ Dr Manoj कर सकते हैं।", "Only Dr Manoj can do this.")
+        if not d["stmt"]:
+            raise No("", "This statement is not confirmed.")
+        P.drop_lines(c, u, P.lines(c, " AND stmt=?", (d["stmt"],)), "confirm taken back")
+        c.execute("UPDATE dthpay_stmt SET gone_at=?, gone_by=? WHERE id=? AND gone_at IS NULL", (J.stamp(), u, d["stmt"]))
+        c.execute("UPDATE dthpay_file SET gone_at=?, gone_by=? WHERE stmt=? AND gone_at IS NULL", (J.stamp(), u, d["stmt"]))
+        c.execute("UPDATE dthpay_in SET stmt=NULL WHERE id=?", (i,))
+        P.log(c, u, "confirm taken back", "", d["stmt"])
+        return {"ok": True}
+    if d["stmt"]:
+        raise No("ये statement पक्का हो चुका है।", "This statement is confirmed already.")
+    if a == "again":
+        c.execute("DELETE FROM dthpay_read WHERE inn=?", (i,))
+        c.commit()
+        start(c, i)
+        return {"ok": True}
+    if d["state"] != "ok":
+        raise No("ये अभी पढ़ा नहीं गया।", "This file is not read yet.")
+    n = j.get("n") if type(j.get("n")) is int else None                     # the first line is 0, which as_int does not take
+    if a in ("pick", "amt") and (n is None or not 0 <= n < len(d["rows"])):
+        raise No("ये लाइन नहीं मिली।", "This line was not found.")
+    if a == "pick":
+        k = str(j.get("key") or "")
+        if k not in ("", "none", "ask") and not any(x["key"] == k and not x["done"] for x in pool(c)):
+            raise No("ये केस नहीं मिला, या इसका पैसा आ चुका है।", "This case was not found, or is paid already.")
+        p = dict((q, v) for q, v in d["picks"].items() if v in ("none", "ask") or v != k)              # one case, one line
+        p.pop(str(n), None)
+        if k:
+            p[str(n)] = k
+        c.execute("UPDATE dthpay_read SET picks=?, who=? WHERE inn=?", (json.dumps(p), u, i))
+        return {"ok": True}
+    if a == "amt":
+        d["rows"][n]["amt"] = P.money(j.get("v"))
+        c.execute("UPDATE dthpay_read SET rows=?, who=? WHERE inn=?", (json.dumps(d["rows"], ensure_ascii=False), u, i))
+        return {"ok": True}
+    if a == "total":
+        c.execute("UPDATE dthpay_read SET total=?, who=? WHERE inn=?", (P.money(j.get("v")), u, i))
+        return {"ok": True}
+    if a == "sure":
+        if d["scheme"] not in P.SCHEMES or not d["month"]:
+            raise No("पहले किस्म और महीना बताएँ।", "First say which kind and which month it is.")
+        M, s, adds, ask, sig = stand(c, d)
+        if sig != j.get("sig"):
+            raise No("बीच में कुछ बदल गया। पेज फिर से खोलकर देखें।", "Something changed meanwhile. Please open the page again and look once more.")
+        if ask or not adds or not M:
+            raise No("पहले ऊपर के सवालों का जवाब दें।", "Please answer what is asked above first.")
+        if twin(c, d):
+            raise No("इस महीने का ये statement पहले से पक्का है।", "This kind's statement for this month is confirmed already.")
+        on = F.after(d["month"])
+        st = c.execute("INSERT INTO dthpay_stmt (scheme, paid_on, total, note, who, at, closed_at, closed_by) VALUES (?,?,?,?,?,?,?,?)", (d["scheme"], on, d["total"], "read from the PDF", u, J.stamp(), J.stamp(), u)).lastrowid
+        for r in M:
+            if r["how"] == "nil":
+                continue
+            P.put_line(c, u, r["x"] or {"name": r["name"][:60]}, "paid", on, r["amt"], st, "" if r["x"] else "not with us")
+        c.execute("INSERT INTO dthpay_file (stmt, mime, data, who, at) SELECT ?, 'application/pdf', data, who, at FROM dthpay_in WHERE id=?", (st, i))
+        c.execute("UPDATE dthpay_in SET stmt=? WHERE id=?", (st, i))
+        P.log(c, u, "confirmed from the PDF", "", st)
+        return {"ok": True, "go": "%s/in/see?id=%d" % (P.BASE, i)}
+    raise No("ये नहीं हो सका।", "Not saved.")
+
+
+def do():
+    u = LS.user()
+    j = request.get_json(silent=True) if request.is_json else None
+    en = P.eng(u) if u else True
+    if not isinstance(j, dict):
+        return jsonify(ok=False, error="JSON only"), 415
+    if not P.may_enter(u):
+        return jsonify(ok=False, error="You can see this, not change it." if en else "ये आपके लिए नहीं है।"), 403
+    c = J.con()
+    try:
+        ensure(c)
+        if j.get("a") == "read":                                           # those not read yet are begun; the page asks again until none is left
+            import lab_dthpdf as F                                         # noqa: PLC0415
+            F.ensure(c)
+            q = "SELECT i.id FROM dthpay_in i LEFT JOIN dthpay_read r ON r.inn=i.id WHERE i.gone_at IS NULL AND i.stmt IS NULL AND COALESCE(i.locked,0)=0 AND COALESCE(r.state,'reading')='reading'"
+            ids = [r[0] for r in c.execute(q).fetchall()]
+            for i in ids:
+                start(c, i)
+            return jsonify(ok=True, left=len(ids))
+        c.execute("BEGIN IMMEDIATE") if not c.in_transaction else None
+        r = act(c, u, j)
+        c.commit()
+        return jsonify(r)
+    except No as ex:
+        c.rollback()
+        return jsonify(ok=False, error=ex.args[1 if en else 0]), 400
+    finally:
+        c.close()
+
+
+# ------------------------------------------------------------------------------------------------------------ the pages
+def one_line(c, d, T, xs):
+    """For the list of files: where this one stands."""
+    if d["state"] in (None, "reading"):
+        return "<div class=sm data-reading=1>%s</div>" % T("पढ़ा जा रहा है…", "Being read…")
+    if d["state"] != "ok":
+        return "<div class=bad>%s</div><button class=b onclick=\"ina({a:'again',id:%d},this)\">%s</button>" % (T("ये फ़ाइल पढ़ी नहीं जा सकी। फिर से पढ़वाएँ, या हाथ से लिखें।", "This file could not be read. Try again, or type it by hand."), d["id"], T("फिर से पढ़ें", "Read it again"))
+    if not (d["scheme"] and d["month"]):
+        return ""
+    M, s, adds, ask, sig = stand(c, d, xs)
+    w = T("%d मरीज़ · ₹ %s", "%d patients · ₹ %s") % (len(M), P.inr(s))
+    w += " · <span class=ok>%s</span>" % T("%d मिल गए", "%d matched") % (len(M) - ask)
+    if ask:
+        w += " · <span class=bad>%s</span>" % T("%d बताने हैं", "%d to answer") % ask
+    if not adds:
+        w += " · <span class=bad>%s</span>" % T("जोड़ नहीं मिलता", "the total does not agree")
+    return "<div>%s</div><a class='b g' href='%s/in/see?id=%d'>%s</a>" % (w, P.BASE, d["id"], T("देखें और पक्का करें", "See it and confirm") if not ask and adds else T("देखें", "See it"))
+
+
+JS = r"""<script>(function(){var U='%s/in/act';window.ina=function(b,el){el.disabled=true;say(SV);fetch(U,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(!j.ok){el.disabled=false;say(j.error||NO,'bad');return}
+try{sessionStorage.setItem('inY',String(window.scrollY))}catch(e){}if(j.go){location.href=j.go}else{location.reload()}}).catch(function(){el.disabled=false;say(NC,'bad')})};
+try{var y=sessionStorage.getItem('inY');if(y!==null){sessionStorage.removeItem('inY');if(document.getElementById('insee'))window.scrollTo(0,+y)}}catch(e){}
+if(document.querySelector('[data-reading]')){var n=0,first=null;(function ask(){fetch(U,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{"a":"read"}'}).then(function(r){return r.json()}).then(function(j){if(!j.ok)return;if(first===null)first=j.left;if(j.left<first){location.reload();return}if(++n<150)setTimeout(ask,2500)}).catch(function(){if(++n<150)setTimeout(ask,5000)})})()}})();</script>""" % P.BASE
+
+
+def others(r, T):
+    """The other stays of this name, of any year: why they are not offered."""
+    if not r["O"]:
+        return ""
+    return "<details><summary class=sm style='cursor:pointer;min-height:36px'>%s</summary>%s</details>" % (T("इसी नाम के और केस: %d (तारीख़ नहीं मिलती)", "Other stays of this name: %d (the dates do not agree)") % len(r["O"]), "".join(
+        "<div class=sm>%s · %s · ₹ %s · %s</div>" % (esc(x["name"]), P.dm(x["doa"]) if x["doa"] else P.mn(x["month"]) if x["month"] else "—", P.inr(x["ours"]), T("पैसा आ चुका", "paid") if x["xl"] or x["done"] else T("पैसा बाक़ी", "not paid")) for _, _, _, _, x in r["O"]))
+
+
+def our_day(x, r, T):
+    """Our day of this stay, and how it stands to the statement's."""
+    d = x["doa"] if x["doa"] and not x.get("in") else x.get("first") or ""
+    if not d:
+        return "<span class=bad>%s</span>" % T("हमारे पास भर्ती की तारीख़ नहीं", "no admission date with us")
+    w = (T("भर्ती %s", "admitted %s") if x["doa"] and not x.get("in") else T("पहला बिल %s", "first bill %s")) % P.dm(d)
+    g = gap(d, r["doa"]) if r["doa"] else None
+    if g is None:
+        return w
+    return w + (" ✓" if abs(g) <= 1 else " <span class=%s>(%s)</span>" % ("sm" if abs(g) <= 3 else "bad", (T("statement से %d दिन बाद", "%d days after the statement's") if g > 0 else T("statement से %d दिन पहले", "%d days before the statement's")) % abs(g)))
+
+
+def see(c, u):
+    import lab_dthpdf as F                                                 # noqa: PLC0415
+    en, can = P.eng(u), P.may_enter(u)
+    T = (lambda h, e: e) if en else (lambda h, e: h)                       # noqa: E731
+    F.ensure(c)
+    d = load(c, J.as_int(request.args.get("id")) or 0)
+    page = lambda h, code=200: P.shell(en, "DTH statement", "", "<div id=insee hidden></div>" + h + JS, u, code)                  # noqa: E731
+    if not d:
+        return page("<section><h2>%s</h2></section>" % T("ये फ़ाइल नहीं मिली।", "This file was not found."), 404)
+    if not (d["scheme"] and d["month"]):
+        return page("<section><h2>%s</h2><a class=b href='%s'>%s</a></section>" % (T("पहले किस्म और महीना बताएँ", "First say which kind and which month it is"), P.BASE, T("वापस", "Back")))
+    head = "%s · %s · %s" % (F.KINDS[d["scheme"]], P.mn(d["month"]), T("पैसा %s में", "paid in %s") % P.mn(F.after(d["month"])))
+    pdf = "<a class=b href='%s/in/file?id=%d' target=_blank rel=noopener>%s</a>" % (P.BASE, d["id"], T("PDF खोलें", "Open the PDF"))
+    if d["stmt"]:
+        ls = P.lines(c, " AND stmt=?", (d["stmt"],))
+        h = "<section><h2>%s</h2><div class=ok>%s</div><div class=f><a class='b g' href='%s/s?id=%d'>%s</a>%s%s</div></section>" % (
+            head, T("पक्का हो गया: %d केस, ₹ %s", "Confirmed: %d cases, ₹ %s") % (len(ls), P.inr(sum(r["paid"] or 0 for r in ls))), P.BASE, d["stmt"], T("Statement देखें", "See the statement"), pdf,
+            "<button class='b r' onclick=\"ina({a:'undo',id:%d},this)\">Take it back</button>" % d["id"] if LS.is_owner(u) else "")
+        return page(h + "<a class=b href='%s'>%s</a>" % (P.BASE, T("और statement", "The other statements")))
+    if d["state"] != "ok":
+        return page("<section><h2>%s</h2>%s<div class=f>%s</div></section>" % (head, one_line(c, d, T, None), pdf))
+    M, s, adds, ask, sig = stand(c, d)
+    dt = lambda r: (P.dm(r["doa"]) if r["doa"] else "—") + (" → " + P.dm(r["dod"]) if r["dod"] else "")                          # noqa: E731
+    tot = T("छपे कुल से मिल गया ✓", "Agrees with the printed total ✓") if adds else T("छपा कुल नहीं पढ़ा गया", "The printed total was not read") if d["total"] is None else T("छपा कुल ₹ %s है, फ़र्क ₹ %s", "The printed total is ₹ %s, ₹ %s apart") % (P.inr(d["total"]), P.inr(abs(d["total"] - s)))
+    h = "<section><h2>%s</h2><div class='sum%s'><span>%s</span><span>%s</span></div>" % (head, "" if adds else " no", T("%d मरीज़ · ₹ %s", "%d patients · ₹ %s") % (len(M), P.inr(s)), tot)
+    k, m = F.guess(d["title"] or "", J.today()[:7])
+    if (k and k != d["scheme"] and d["scheme"] != "both") or (m and m != d["month"] and not re.search("|".join((date(2000, int(d["month"][5:7]), 1).strftime(q) for q in ("%B", "%b"))), d["title"] or "", re.I)):
+        h += "<div class=bad>%s</div>" % (T("PDF के अंदर लिखा है: %s", "The heading inside the PDF says: %s") % esc(d["title"]))
+    w = twin(c, d)
+    if w:
+        h += "<div class=bad>%s <a href='%s/s?id=%d'>%s</a></div>" % (T("इस महीने का ये statement पहले से पक्का है।", "This kind's statement for this month is confirmed already."), P.BASE, w[0], T("देखें", "See it"))
+    if not adds and can:
+        h += "<div class=sm>%s</div><div class=f><label>%s<input id=tot inputmode=decimal value='%s' style='width:150px'></label><button class=b onclick=\"ina({a:'total',id:%d,v:v('tot')},this)\">%s</button></div>" % (
+            T("PDF खोलकर मिलाएँ: नीचे जिस लाइन की रक़म ग़लत हो, या ये कुल, ठीक करें।", "Look at the PDF: correct the line below whose rupees are wrong, or this total."), T("छपा कुल ₹", "Printed total ₹"), "" if d["total"] is None else "%g" % d["total"], d["id"], T("ठीक करें", "Correct"))
+    h += "<div class=f>%s</div></section>" % pdf
+    if ask:
+        h += "<section><h2>%s</h2><div class=sm>%s</div>" % (T("ये %d बताएँ", "Please answer these %d") % ask, T("सही केस पर दबाएँ। कोई न हो तो “इनमें से नहीं”।", "Tap the right case. If it is none of them, tap “None of these”."))
+        for r in M:
+            if r["how"] != "ask":
+                continue
+            tap = "".join("<div class=kd style='grid-template-columns:minmax(0,1fr)'><div><b>%s</b> · IPD %s · %s</div><div class=sm>%s · %s · ₹ %s%s</div>%s</div>" % (
+                esc(x["name"] or "—"), esc(x["ipd"] or "—"), P.SCHEMES.get(x["scheme"], "—"), our_day(x, r, T),
+                T("डिस्चार्ज नहीं लिखा", "no discharge written") if x.get("in") else T("डिस्चार्ज %s", "discharged %s") % (P.dm(x["dod"]) if x["dod"] else P.mn(x["month"]) if x["month"] else "—"), P.inr(x["ours"]), "" if a else " · <span class=bad>%s</span>" % T("रक़म अलग", "another amount"),
+                "<div class=bad>%s</div>" % P.standing(x, en) if x["done"] else "<button class='b g' onclick=\"ina({a:'pick',id:%d,n:%d,key:%s},this)\">%s</button>" % (d["id"], r["n"], P.js(x["key"]), T("यही है", "This one")) if can else "") for _, _, a, _, x in r["L"])
+            h += "<div class='kd' style='grid-template-columns:minmax(0,1fr);background:#FFF9EE'><div class=t><span>%s</span><span>₹ %s</span></div><div class=sm>%s</div>%s%s</div>" % (
+                esc(r["name"]), P.inr(r["amt"]), T("Statement में: भर्ती %s", "On the statement: admitted %s") % dt(r), (tap or "<div class=sm>%s</div>" % T("मिलता-जुलता कोई केस नहीं मिला।", "No case like it was found.")) + others(r, T),
+                "<button class='b' onclick=\"ina({a:'pick',id:%d,n:%d,key:'none'},this)\">%s</button>" % (d["id"], r["n"], T("इनमें से नहीं", "None of these") if tap else T("हमारे पास नहीं", "Not with us")) if can else "")
+        h += "</section>"
+    if can and not w:
+        h += "<section>%s<button class='b g big'%s onclick=\"ina({a:'sure',id:%d,sig:'%s'},this)\">%s</button><div class=sm>%s</div></section>" % (
+            "<div class=bad>%s</div>" % T("पहले ऊपर के जवाब दें।", "First answer what is asked above.") if ask or not adds else "", " disabled" if ask or not adds else "", d["id"], sig,
+            T("पक्का: %d मरीज़, ₹ %s, पैसा %s में आया", "Confirm: %d patients, ₹ %s, paid in %s") % (len(M), P.inr(s), P.mn(F.after(d["month"]))), T("इस बटन से पहले कोई केस paid नहीं होता।", "No case is marked paid before this button."))
+    rows = ""
+    for r in M:
+        x = r["x"]
+        off = x and not same_amt(x, r["amt"], share(d["month"]))
+        st = "<span class=bad>%s</span>" % T("बताना है", "To answer") if r["how"] == "ask" else "<span class=bad>%s</span>" % T("हमारे पास नहीं", "Not with us") if r["how"] == "not" else "<span class=bad>%s</span>" % T("Statement में रक़म नहीं गिनी गई: paid नहीं होगा", "No rupees counted on the statement: not marked paid") if r["how"] == "nil" else "<b>%s</b><div class=sm>IPD %s · %s · ₹ %s%s</div>" % (esc(x["name"]), esc(x["ipd"] or "—"), our_day(x, r, T), P.inr(x["ours"]), " · <span class=bad>%s</span>" % T("रक़म अलग", "another amount") if off else "") if not x["xl"] else "<b>%s</b><div class=sm>IPD %s · %s · ₹ %s%s · %s</div>" % (
+            esc(x["name"]), esc(x["ipd"] or "—"), our_day(x, r, T), P.inr(x["ours"]), " · <span class=bad>%s</span>" % T("रक़म अलग", "another amount") if off else "", P.standing(dict(x, st=None), en))
+        ch = "" if not can or r["how"] in ("ask", "nil") else "<button class=b onclick=\"ina({a:'pick',id:%d,n:%d,key:'ask'},this)\">%s</button>" % (d["id"], r["n"], T("बदलें", "Change") if r["how"] != "sure" else T("ये नहीं है", "Not this one"))
+        amt = P.inr(r["amt"]) + (" <span class=sm>%s</span>" % T("(साफ़ नहीं, कुल से निकाला)", "(not clear, worked out from the total)") if r.get("by") else "") if adds or not can else "<span class=f style='gap:6px;flex-wrap:nowrap'><input id=a%d inputmode=decimal value='%g' style='width:100px'><button class=b onclick=\"ina({a:'amt',id:%d,n:%d,v:v('a%d')},this)\">✓</button></span>" % (r["n"], r["amt"], d["id"], r["n"], r["n"])
+        rows += "<tr class=cd><td class=wd>%d. %s</td><td data-l='%s' class=nw>%s</td><td class=r data-l='%s'>%s</td><td class=wd>%s</td><td class=wd>%s</td></tr>" % (r["n"] + 1, esc(r["name"]), T("भर्ती", "Admitted"), dt(r), T("DTH ने दिया ₹", "DTH paid ₹"), amt, st, ch)
+    h += "<section><h2>%s</h2><div class=w><table class=cards><thead><tr><th>%s</th><th>%s</th><th class=r>%s</th><th>%s</th><th></th></tr></thead><tbody>%s</tbody></table></div></section>" % (
+        T("पूरी सूची", "The whole list"), T("Statement में", "On the statement"), T("भर्ती", "Admitted"), T("DTH ने दिया ₹", "DTH paid ₹"), T("हमारा केस", "Our case"), rows)
+    return page(h)
+
+
+def share(m):
+    import lab_month as M                                                  # noqa: PLC0415
+    return M.ours(m)
+
+
+def attach(bp):
+    """Called by lab_dthpdf.attach."""
+    bp.add_url_rule(P.BASE + "/in/act", "s1763_act", do, methods=["POST"])
+    bp.add_url_rule(P.BASE + "/in/see", "s1763_see", P.frame(see))
