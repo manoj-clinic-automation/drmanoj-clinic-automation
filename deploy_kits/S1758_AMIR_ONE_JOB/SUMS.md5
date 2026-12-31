@@ -1,0 +1,14 @@
+eb603b3f062532d5778d8ec6b96e9037  ./KIT_ID.txt
+dc5073be29d1ab9e07c19c6a4a9cd811  ./README.md
+36717c55e207d15cdcfb1f9feb3a2967  ./TO_PINS.md5
+1f59f934a95b56cdca2a912c85ba17ea  ./install_S1758_AMIR_ONE_JOB.sh
+a0ba6c6550d0cab8c44bf0f56ddaf842  ./to/amir_day.py
+d84e5b2427ccc73c5df2f558f58f5d39  ./to/amir_page.py
+baaf95ade791a5763c6090beff6b6c02  ./to/amir_visit.py
+b7402b6bd8f99a0b505287f5e12abbe5  ./to/amir_vouchers.py
+0316cf72e65cbd8bd9f4b061404b65e8  ./to/expiry_watch.py
+15171dcbe40ea4258b8a81f2b0a1f5f6  ./undo_s1758.sh
+7f3702f0bb0a5906ad7195cfac6df578  ./walk_s1758.py
+f1365c0b41cf41ec267b775f4ff24212  ./was/amir_day.py
+1f4c0fa99ca095a2e451ed36ef1ff96f  ./was/amir_visit.py
+aee32de19c21967151d9fb3a1fc338c3  ./was/expiry_watch.py
