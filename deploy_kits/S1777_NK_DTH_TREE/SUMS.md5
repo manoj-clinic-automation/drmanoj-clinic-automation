@@ -1,0 +1,11 @@
+99514c77b87a586b047f3055e32efbf7  KIT_ID.txt
+07d9bc193ea7b5b4ec768931cfde9cb5  README.md
+f01ea0635b1439cf542a2ffdff68a0e5  TO_PINS.md5
+c072eb85486d1de06589ee34e513485a  install_S1777_NK_DTH_TREE.sh
+47d83b7d1fe1761749bcc124e02e3d23  make_s1777.py
+6ba2acf305bbaf37b991b8c323a6d70b  to/lab_discharge.py
+0d38a5e6c5173395ef3d108a93d24457  to/lab_dthpay.py
+c60252ae2d60e11734f1c9c76a7875f2  to/lab_dthsum.py
+accc3176689fdf2dc9489fd458b6d3ab  to/lab_dthtree.py
+977d69085ef7dbd22ecca7edba7e8f61  undo_s1777.sh
+05fa7a7403c4c5de12cfb34cd958e293  walk_s1777.py

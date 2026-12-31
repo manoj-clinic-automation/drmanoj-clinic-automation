@@ -1,0 +1,12 @@
+b68ecbf0ea88b12cfee4756784ce8818  KIT_ID.txt
+714339ac0adb3781734905fcbf992fb5  README.md
+16aa8cc5d8e1ef4a072e06696745931d  TO_PINS.md5
+7db166f00abee72261ec741841dbffbd  install_S1775_NK_DTH_AUTO.sh
+0b5a0f21f4883260988c3db8bf06cd48  make_s1775.py
+a98ddd844dc44283ce76b6e6e36ddf9d  to/lab_dthauto.py
+d12d64285912f951da4227f44611171a  to/lab_dthpay.py
+8920f19bb03b880884a7b3548ff32175  to/lab_dthpdf.py
+f0037a93c73a99404bc04316bb49415a  to/lab_dthread.py
+91dcfd798afb33686570805f88d01654  to/lab_dthsum.py
+1546c80bbfd58e14468fb7834699ca8f  undo_s1775.sh
+e3083e19b10074bc5a1383dffb4a7aa6  walk_s1775.py
