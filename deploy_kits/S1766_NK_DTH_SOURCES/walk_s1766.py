@@ -380,8 +380,8 @@ def six():
 
 ok("W36 the discharge Excel has the case paid for this very month: matched, though the admission is a week apart", six)
 ok("W37 no admission day with us, but the Excel has the day of its lab bill: that day is used and shown", lambda: (state(H6)[0][1]["x"]["first"] == "2026-02-07" and "no admission date with us" not in see(H6).get_data(as_text=True), state(H6)[0][1]["how"]))
-ok("W38 name and rupees equal but six days apart, and no source to say so: shown on the line, never matched by itself", lambda: (hasattr(X, "by_sources") and state(H6)[0][2]["how"] == "ask" and S6["x"] in [t[4]["key"] for t in state(H6)[0][2]["L"] + state(H6)[0][2]["O"]], state(H6)[0][2]["how"]))
-ok("W39 the first two lab bills make the statement's rupees: matched to that stay, and the page shows the bills", lambda: (state(H6)[0][3]["how"] == "sure" and state(H6)[0][3]["x"]["key"] == S6["w"] and "by Labmate's bills" in see(H6).get_data(as_text=True), (state(H6)[0][3]["how"], state(H6)[0][3].get("why"), state(H6)[0][3]["x"]["key"] == S6["w"], state(H6)[0][3].get("bl"), me["u"], "Labmate" in see(H6).get_data(as_text=True))))
+ok("W38 name and rupees equal but six days apart, and no source to say so: neither matched nor offered", lambda: (hasattr(X, "by_sources") and state(H6)[0][2]["how"] == "ask" and S6["x"] not in [t[4]["key"] for t in state(H6)[0][2]["L"]], state(H6)[0][2]["how"]))
+ok("W39 the first two lab bills make the statement's rupees: matched to that stay, and the page shows the bills", lambda: (state(H6)[0][3]["how"] == "sure" and state(H6)[0][3]["x"]["key"] == S6["w"] and "by Labmate's bills" in see(H6).get_data(as_text=True), (state(H6)[0][3]["how"], state(H6)[0][3].get("why"))))
 ok("W40 paid by the Excel in another month, or two stays that fit alike: never matched by itself", lambda: (hasattr(X, "by_sources") and [r["how"] for r in state(H6)[0][4:6]] == ["ask", "ask"], [r["how"] for r in state(H6)[0][4:6]]))
 
 

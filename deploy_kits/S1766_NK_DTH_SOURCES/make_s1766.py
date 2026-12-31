@@ -132,7 +132,8 @@ def in_labmate(r, T):
 
 def others(r, T):''')
 rep('''T("मिलता-जुलता कोई केस नहीं मिला।", "No case like it was found.")) + others(r, T),''', '''T("मिलता-जुलता कोई केस नहीं मिला।", "No case like it was found.")) + ("<div class=ok>%s</div>" % in_labmate(r, T) if r.get("bl") else "") + others(r, T),''')
-rep('''T("रक़म अलग", "another amount") if off else "", P.standing(dict(x, st=None), en))''', '''T("रक़म अलग", "another amount") if off else "", P.standing(dict(x, st=None), en)) + why_so(r, T)''') if s.count('''T("रक़म अलग", "another amount") if off else "", P.standing(dict(x, st=None), en))''') == 1 else None
+rep('''        ch = "" if not can or r["how"] in''', '''        st += why_so(r, T)
+        ch = "" if not can or r["how"] in''')
 os.makedirs(TO, exist_ok=True)
 open(os.path.join(TO, F), "wb").write(s.encode("utf-8"))
 print(F, PIN, "->", hashlib.md5(s.encode("utf-8")).hexdigest()[:8], "why shown", s.count("why_so(r, T)"))
