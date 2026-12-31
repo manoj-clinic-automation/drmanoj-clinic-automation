@@ -1,0 +1,10 @@
+eb52ebe6c7e3ee762b465a2d20437e1c  KIT_ID.txt
+26fa0f4891358d7ebd953ca6d50d2dc1  README.md
+529a04b8e457db2f02807a74e6bd7ecf  TO_PINS.md5
+56932555d75ca67a020e8020810b47b5  install_S1773_NK_DTH_ONEVIEW.sh
+320ef342e9386e7cf353bfd0b092b9f4  make_s1773.py
+df8428c92dd0efa6ffe171cce1c1f3f3  to/lab_dthpay.py
+2bd092afc41e8ba6e6391ac33c608b4d  to/lab_dthpdf.py
+de373db7b7378147fa3e5fdb65600782  to/lab_dthsum.py
+67dcd3018b1526888d62ce65b115cecf  undo_s1773.sh
+e949540a9b84cfd440269a8b1760e9f2  walk_s1773.py
