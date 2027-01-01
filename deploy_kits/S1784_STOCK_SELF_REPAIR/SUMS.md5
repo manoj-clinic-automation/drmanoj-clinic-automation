@@ -1,0 +1,11 @@
+1adfc18a1d4902d99e614890c4b357de  FROM_PINS.md5
+6c0e1034d8d324aba6c969d5bf75a8e2  KIT_ID.txt
+10e0d82f26261bfcb2746ecaee1f5699  README.md
+1d771580d8ddb58e5d18046fc6fa0dd5  TO_PINS.md5
+7cc2eb557835fe6bbf63abfb8f605055  install_S1784_STOCK_SELF_REPAIR.sh
+cbe09d1d402800a813685408cf1b5927  undo_s1784.sh
+910ea039554aa7cb396fb861440709bb  walk_s1784.py
+7ff89d866c3f0f62524c64ea494391a3  mutate_s1784.py
+b3f82f4e548f66f88cb2a648749c00a4  to/doctor_core.py
+e6997c97eb16a50e1eb6eba3ec24a3d4  to/spine_build.py
+c277cd9d42f0c8250e619d713fd03904  to/stock_ask.py
