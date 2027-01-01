@@ -1,0 +1,14 @@
+d0e2ac508d0c28fd7fe92bb8abe22f22  ./KIT_ID.txt
+2fc73a9dedfc2b818b1a8eb8025c73eb  ./README.md
+81f3365d41ac5309b1ce4210466b2f55  ./TO_PINS.md5
+4dbb8cb380cff27fe7c1d8ab9d76cf0d  ./install_S1789_MONTH_LISTS.sh
+c130220ccba1a12b0a055d752716c466  ./look_s1789.py
+5c1d644ce5ec18bbfd953628d3246ab1  ./to/check_screens.py
+a400a0d9f17abb2c2d6d2421ade0afdd  ./to/darpan_home.py
+e7f50a8b6ed8691a947e50db1c9042e5  ./to/purchase_statement.py
+d3dddd16913dc688879c32ee31a7c721  ./to/staff_jobs.py
+41e8c0887b9a1881c7ea76b9f6ffceca  ./undo_s1789.sh
+d8556507713279d9799afb0dc228bad4  ./walk_s1789.py
+9a27450d227a517c88e7360d629d3a63  ./was/check_screens.py
+4eec36004416856923fcc0b6f48279d4  ./was/darpan_home.py
+d83e6cbd1389226bc158f44993f43202  ./was/purchase_statement.py
