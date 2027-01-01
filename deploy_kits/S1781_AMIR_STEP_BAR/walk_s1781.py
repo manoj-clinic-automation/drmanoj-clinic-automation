@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""walk_s1781.py <folder of the finance files> -- S1781 on made-up data: 0 = all green.  The files before S1781 are the control (red)."""
+import os, re, sqlite3, sys, types
+R = os.path.abspath(sys.argv[1]); os.chdir(R); sys.path.insert(0, R); sys.dont_write_bytecode = True
+bad = 0
+def ck(what, ok):
+    global bad
+    bad += (not ok); print("%s  %s" % ("ok  " if ok else "FAIL", what))
+import amir_day as AD, amir_page as P
+real = dict(j=P.jobs, e=P._month_export, r=P._reports, t=P._taps)
+# ---- the scanned bills against his tap and Marg's report (F-2561)
+DAY = "2026-12-31"
+P._taps = lambda cx, day: {}
+P._scan_asks = lambda cx: ([], [])
+P._reports = lambda cx, S, day, T, t2, ask, now: dict(need=False, rows=[], waiting=False, job=None)
+P.AV = types.SimpleNamespace(spine=lambda: types.SimpleNamespace(close=lambda: None), model=lambda *a: dict(receive=[], issue=[], held=[]), next_voucher=lambda M: None)
+def page(scans, tap="2026-12-31 09:15:00", report=""):
+    P._month_export = lambda cx, k, f, l: report
+    S = types.SimpleNamespace(ticks={1: dict(done_at="2026-12-31 08:54:00", note="remote"), 2: dict(done_at=tap)} if tap else {1: dict(done_at="x", note="remote")},
+                              scans=scans, jobs={}, rates=[], expiry=[], bills={}, exports=[], neft_ok={})
+    J = P.jobs(None, S, DAY)[0]
+    return J[0] if J and J[0].key == "bills" else None
+b = lambda i, utc: dict(id=i, supplier="SAMPLE PHARMA %d" % i, bill_date="2026-12-30", bill_no="X%d" % i, created_at=utc)
+j = page([b(1, "2026-12-31 02:30:00")], tap="")
+ck("W03 before his tap: a scanned bill is asked", j is not None and "Marg में डालिए" in j.title)
+ck("W04 after his tap, no report yet: it is not asked again", page([b(1, "2026-12-31 02:30:00")]) is None)
+j = page([b(1, "2026-12-31 02:30:00")], report="2026-12-31 09:40:00")
+ck("W05 the report came without it: 'not found in Marg'", j is not None and "नहीं मिला" in j.title and len(j.rows) == 1)
+j = page([b(2, "2026-12-31 03:55:00")])
+ck("W06 scanned 09:25, ten minutes after his tap: asked as new", j is not None and "नहीं मिला" not in j.title)
+j = page([b(2, "2026-12-31 04:20:00")], report="2026-12-31 09:40:00")
+ck("W07 scanned 09:50, after the report: asked as new, never 'not found'", j is not None and "नहीं मिला" not in j.title and len(j.rows) == 1)
+j = page([b(1, "2026-12-31 02:30:00"), b(2, "2026-12-31 04:20:00")], report="2026-12-31 09:40:00")
+ck("W08 one missing, one new: only the missing one is 'not found'", j is not None and "नहीं मिला" in j.title and len(j.rows) == 1 and "SAMPLE PHARMA 1" in j.rows[0][0])
+j = page([b(2, "2026-12-31 03:55:00")], report="2026-12-31 09:40:00")
+ck("W09 scanned 09:25, the report of 09:40 lacks it: 'not found'", j is not None and "नहीं मिला" in j.title)
+from flask import Flask
+db = sqlite3.connect(":memory:"); db.row_factory = sqlite3.Row; app = Flask("w")
+# ---- the bar of steps, put off, close with work left (D1789)
+db.executescript("""CREATE TABLE amir_job_tap (id INTEGER PRIMARY KEY, at, day, by_user, key, said, detail); CREATE TABLE amir_step_log (id INTEGER PRIMARY KEY, day, step, done_at, by_user, note, replaces);
+CREATE TABLE amir_day (day PRIMARY KEY, opened_at); CREATE TABLE amir_visit (day PRIMARY KEY, sent_at); CREATE TABLE purchase_audit (at,who,action,ref,detail);""")
+A = [P.Job("bills", "B", [("<b>S</b>", "")], (("done", "x"),), "bills left"), P.Job("vch:RECEIVE", "V", [("CHEXID D", "0:4")], (("done", "x"),), "voucher left")]
+R0 = dict(need=True, waiting=False, rows=[], job=P.Job("reports", "R", [("1", ""), ("2", "")], (("done", "x"),), "reports left"))
+has = hasattr(P, "_bar")
+def scr(*a, **k):
+    try:
+        return P.screen(*a, **k) if has else ""
+    except Exception as e:
+        return "FAULT %s" % e
+def bar(h):
+    return [(c.split(), t) for c, t in re.findall(r"<a class='([^']*)' href='[^']*'[^>]*><i>(.*?)</i>", h.split("</nav>")[0])]
+h = scr(A, [], R0, DAY)
+ck("W02 seven steps on top, each one a link; the page leads to the first with work", len(bar(h)) == 7 and bar(h)[1] == (["c"], "2") and bar(h)[2] == (["d"], "✓"))
+h = scr(A, [], R0, DAY, (), 3)
+ck("W26 he taps step 4: its voucher, whatever is open before it", "value='vch:RECEIVE'" in h and "c" in bar(h)[3][0])
+h = scr([A[0]], [A[1]], R0, DAY, (), 3)
+ck("W27 a put-off job stays in its step, yellow, and can be done there", "value='vch:RECEIVE'" in h and "l" in bar(h)[3][0])
+h = scr([], A, dict(need=False), DAY)
+ck("W28 only put-off jobs left: the last step, with the list and the way out", "c" in (bar(h) or [([], "")] * 7)[6][0] and "value='shut'" in h and h.count("class=li") == 2)
+h = scr(A, [], R0, DAY, [(0, "Punch", "08:54")], 6)
+ck("W29 the last step lists what is left and what is done", all(x in h for x in ("2 report", "STOCK RECEIVE voucher", "Punch", "✓ 08:54", "value='shut'")))
+h = scr(A, [], R0, DAY, (), None, "", True)
+ck("W30 closed with work left: it says so, and opens again", "value='open'" in h and "3 काम" in h)
+S = types.SimpleNamespace(closed=None, s738=[], s738_ok=True, done={3: False}, bills=dict(today=[], carry=[]), ticks={}, day=DAY)
+ok = has and P.shut(db, S, DAY, "amir", A) and not P.shut(db, S, DAY, "amir", A)
+L = db.execute("SELECT step, note FROM amir_step_log").fetchall()
+ck("W31 closing writes the close once, with what was left; 'his work done' is not claimed", ok and [tuple(r) for r in L] == [(7, "close")] and "voucher left" in db.execute("SELECT detail FROM purchase_audit").fetchone()[0])
+db.execute("DELETE FROM amir_step_log"); real_jobs = P.jobs
+P.jobs = lambda cx, S, day: (list(A), [], dict(R0, M={}))
+def look(q):
+    with app.test_request_context("/finance/amir?" + q):
+        return P.preview(db, types.SimpleNamespace(ticks={1: dict(done_at=DAY + " 08:54:00", note="punched")}), DAY)
+n0 = db.total_changes
+h = look("key=bills&v=done") if has else ""
+ck("W32 the owner's look goes on as if he had tapped, and writes nothing", "value='vch:RECEIVE'" in h and "name=d value='bills'" in h and db.total_changes == n0)
+ck("W33 ... and closes the same way", has and "value='open'" in look("d=bills&v=shut") and db.total_changes == n0)
+P.jobs = real_jobs
+def trial(said):
+    for t in ("amir_job_tap", "amir_step_log", "amir_day", "amir_visit"):
+        db.execute("DELETE FROM " + t)
+    db.execute("INSERT INTO amir_step_log (day,step,done_at,by_user,note) VALUES (?,1,?,'amir','punched')", (DAY, DAY + " 05:23:00"))
+    db.execute("INSERT INTO amir_job_tap (at,day,by_user,key,said) VALUES (?,?,'amir','bills',?)", (DAY + " 05:24:00", DAY, said))
+    db.execute("INSERT INTO amir_day VALUES (?,?)", (DAY, DAY + " 05:23:00"))
+    n = P.fresh(db, DAY, DAY + " 08:00:00") if has else -1
+    return n, [db.execute("SELECT COUNT(*) FROM " + t).fetchone()[0] for t in ("amir_job_tap", "amir_step_log", "amir_day")]
+ck("W34 the owner's trial of the morning is taken out whole", trial("later") == (2, [0, 0, 0]))
+ck("W35 ... never when something was said done", trial("done") == (0, [1, 1, 1]))
+db.executescript("DELETE FROM amir_job_tap; DELETE FROM amir_step_log; DROP TABLE amir_job_tap;")
+# ---- the turn of the month (F-2562)
+P._month_export, P._reports = real["e"], real["r"]
+P.AV.tapped_today = lambda cx, day: ""
+db.executescript("CREATE TABLE purchase_export (type,period_from,period_to,received_at); CREATE TABLE bws_mark (id,month,state); CREATE TABLE mi_file (type,verdict,received_at);")
+def came(f, l, at):
+    for k in ("ITEMWISE", "BILLWISE"):
+        db.execute("INSERT INTO purchase_export VALUES (?,?,?,?)", (k, f, l, at))
+def ask(day, scans=(), months=()):
+    S = types.SimpleNamespace(ticks={1: {}}, scans=list(scans), exports=[dict(kind="ITEMWISE", have=False), dict(kind="BILLWISE", have=False)], batchstock={}, s864=list(months))
+    return [(r["first"], r["last"], r["st"]) for r in P._reports(db, S, day, {}, "", [], day + " 09:30:00")["rows"]]
+old, jan = dict(bill_date="2026-12-31"), dict(bill_date="2027-01-01")
+D, one = [("2026-12-01", "2026-12-31", "todo")] * 2, [("2027-01-01", "2027-01-01", "todo")] * 2
+db.executescript("CREATE TABLE purchase_bill (id,bill_date,amount_p);")
+dec = dict(month="2026-12", first="2026-12-01", last="2026-12-31", kinds=[("BILLWISE", "x")])
+came("2026-12-01", "2026-12-31", "2026-12-31T09:43:21")
+ck("W10 1-Jan, nothing of January yet: December's pair, 1st to 31st, and nothing else", ask("2027-01-01") == D)
+ck("W11 the month's own ask is not said twice", ask("2027-01-01", months=[dec]) == D)
+came("2027-01-01", "2027-01-01", "2027-01-01T09:40:00")
+ck("W12 a report of January does not answer it", ask("2027-01-01") == D)
+ck("W13 1-Jan with a bill of January: both pairs", [r[:2] for r in ask("2027-01-01", [jan])] == [D[0][:2]] * 2 + [one[0][:2]] * 2)
+came("2026-12-01", "2026-12-31", "2027-01-01T09:50:00")
+ck("W14 December's pair answers it; nothing is left to export", ask("2027-01-01") == [])
+ck("W15 4-Jan, December closed: this month's pair", ask("2027-01-04") == [("2027-01-01", "2027-01-04", "todo")] * 2)
+ck("W16 4-Jan, a bill of 31-Dec still not in Marg: December's pair again, and this month's", ask("2027-01-04", [old]) == D + [("2027-01-01", "2027-01-04", "todo")] * 2)
+db.execute("DELETE FROM purchase_export"); came("2026-11-01", "2026-11-30", "2026-12-01T08:52:00")
+ck("W17 20-Dec, November closed: 1-Dec to 20-Dec, as every visit", ask("2026-12-20") == [("2026-12-01", "2026-12-20", "todo")] * 2)
+P._reports = lambda cx, S, day, T, t2, ask, now: dict(need=False, rows=[], waiting=False, job=None)
+def turn(f, l):
+    P._month_export = lambda cx, k, a, b: "2027-01-01 09:40:00" if f <= a and b <= l else ""
+    S = types.SimpleNamespace(ticks={1: dict(done_at="x", note="remote"), 2: dict(done_at="2027-01-01 09:15:00")}, scans=[dict(id=1, supplier="SAMPLE", bill_date="2026-12-31", bill_no="1",
+                              created_at="2027-01-01 02:30:00")], jobs={}, rates=[], expiry=[], bills={}, exports=[], neft_ok={})
+    P.jobs = real["j"]
+    return [j for j in P.jobs(db, S, "2027-01-01")[0] if j.key == "bills"]
+ck("W18 a bill of 31-Dec is not 'not found' because January's report came", turn("2027-01-01", "2027-01-01") == [])
+ck("W19 it is when December's report came without it", [("नहीं मिला" in j.title) for j in turn("2026-12-01", "2026-12-31")] == [True])
+# ---- a return the newer bill list left out (F-2563)
+import scan_register as SR
+q = sqlite3.connect(":memory:"); q.row_factory = sqlite3.Row
+q.executescript("""CREATE TABLE purchase_export (md5,type,period_from,period_to,superseded_by); CREATE TABLE purchase_bill (id,supplier_norm,bill_no,bill_date,month,amount_p,bw_md5,sw_md5);
+CREATE TABLE purchase_line (supplier_norm,bill_no,bill_date,source_md5);
+INSERT INTO purchase_export VALUES ('b1','BILLWISE','2026-12-01','2026-12-31','b2'),('b2','BILLWISE','2026-12-01','2026-12-31',NULL),('i1','ITEMWISE','2026-12-01','2026-12-31',NULL),('i0','ITEMWISE','2026-12-01','2026-12-20','i1');
+INSERT INTO purchase_bill VALUES (1,'S','9','2026-12-02','2026-12',-100,'b1',NULL),(2,'S','10','2026-12-02','2026-12',-200,'b1',NULL),(3,'S','77','2026-12-03','2026-12',500,'b2',NULL);
+INSERT INTO purchase_line VALUES ('S','9','2026-12-02','i1'),('S','10','2026-12-02','i0');""")
+kept = getattr(SR, "_s740_kept", lambda c: [])
+ck("W20 a return the item list still prints is kept; one it no longer prints is not", [b["id"] for b in kept(q)] == [1])
+q.execute("INSERT INTO purchase_bill VALUES (4,'T','5','2026-12-04','2026-12',-50,'b2',NULL)")
+ck("W21 a bill list that prints returns is believed", kept(q) == [])
+# ---- an expired batch's voucher is answered by a Batch Stock, never by a purchase report (F-2564)
+P.jobs = real["j"]; P._month_export = lambda cx, k, a, b: "2027-01-01 09:55:00"; P._reports = real["r"]
+db.executescript("CREATE TABLE stock_expiry_run (id INTEGER PRIMARY KEY, export_md5); DROP TABLE mi_file; CREATE TABLE mi_file (md5,type,verdict,received_at);")
+def expired(tapped=True):
+    P._taps = lambda cx, day: {"expired": dict(key="expired", said="done", at="2027-01-01 09:40:00", day="2027-01-01")} if tapped else {}
+    S = types.SimpleNamespace(ticks={1: dict(done_at="x", note="remote")}, scans=[], jobs={}, rates=[], bills={}, exports=[], neft_ok={}, batchstock={},
+                              expiry=[("expired", "<li>SAMPLE 60 &middot; B1 &middot; 1:4</li>", "x", False)])
+    J, _l, R = P.jobs(db, S, "2027-01-01")
+    return [j.key for j in J], [r["kind"] for r in R["rows"]]
+ck("W22 it is asked; once done, the purchase report of 09:55 does not bring it back", expired(False)[0] == ["expired"] and "expired" not in expired()[0])
+ck("W23 the Batch Stock is asked after it", "BATCH" in expired()[1])
+db.executescript("INSERT INTO mi_file VALUES ('m1','BATCH_STOCK','VERIFIED','2027-01-01T10:05:00');")
+ck("W24 a Batch Stock not read yet does not bring it back", "expired" not in expired()[0])
+db.executescript("INSERT INTO stock_expiry_run (export_md5) VALUES ('m1');")
+ck("W25 one that is read and still shows it does", expired()[0] == ["expired"])
+print("RESULT %d/34" % (34 - bad)); sys.exit(1 if bad else 0)

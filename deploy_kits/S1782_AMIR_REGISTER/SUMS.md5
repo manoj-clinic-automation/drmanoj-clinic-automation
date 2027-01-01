@@ -1,0 +1,10 @@
+d484433e1f517e21e0c9a094530b9add  ./KIT_ID.txt
+212ffd6e3471aa3aadcee3eefbcde78a  ./README.md
+ce19d9709055ebffbcea6db6eff969d3  ./TO_PINS.md5
+fa9ce6ef83ce76b0cc2d306e22772ad8  ./install_S1782_AMIR_REGISTER.sh
+db4bf320315853981c2a69c0ec55df9a  ./to/amir_page.py
+5617d3e8af9d77144d0ed50de7971617  ./to/scan_register.py
+2f4368b1825ff7078de8f67f0633bdc7  ./undo_s1782.sh
+0e78028c3a621a582084e4674b9a9752  ./walk_s1782.py
+bcc1bf01a8d3f9fb14fa9314991c4ba6  ./was/amir_page.py
+5d16c082c55a35d58dae31efae81bc2b  ./was/scan_register.py
