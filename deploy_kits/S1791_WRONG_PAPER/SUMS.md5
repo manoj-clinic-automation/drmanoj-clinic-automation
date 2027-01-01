@@ -1,0 +1,16 @@
+b1bdd0f8bf16478f64de38c894969f0a  ./KIT_ID.txt
+4de918c2f9198bf5b719a11d7d2c76ec  ./README.md
+f84232a850d358b54507a788f3152565  ./TO_PINS.md5
+8cd142dd8b0bf46823cf8f232c233a0a  ./install_S1791_WRONG_PAPER.sh
+5a0d603cfe3ab0b7ae588d549ee4845e  ./look_s1791.py
+1f60d90693be1228b92d1f5eac70d686  ./to/purchase_statement.py
+1a8df9c9c55514c9d4333d4a7f4f35bd  ./to/scan_ask.py
+abd3d00e03076f59c12fc37b750d348d  ./to/scan_register.py
+2b9d49c86622deb386586a27093d34b2  ./to/staff_jobs.py
+82443aa109c6b104973dd12938e7de32  ./to/wrong_paper.py
+d4dcdd09424925dc2674c4e491d0eb2b  ./undo_s1791.sh
+ddb83c582b3d9f745c25053c71faba00  ./walk_s1791.py
+e7f50a8b6ed8691a947e50db1c9042e5  ./was/purchase_statement.py
+bea31182439e524687df169e07759f37  ./was/scan_ask.py
+fd38fef2ea321ad3fa7c5af3a6088364  ./was/scan_register.py
+d3dddd16913dc688879c32ee31a7c721  ./was/staff_jobs.py
