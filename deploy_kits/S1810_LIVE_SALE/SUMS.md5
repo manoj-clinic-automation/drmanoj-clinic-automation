@@ -1,0 +1,14 @@
+0b2e42842eb136ba27130087e104246f  KIT_ID.txt
+c40736e84873adafe6388b16edd35990  README.md
+6d0ac91a9871adaa077e78400d37d043  TO_PINS.md5
+a8fd0e6fdceded2c7ec347fe840c72ea  band_sample.png
+c1473659ab15a89d499b0dc28addb9a5  install_S1810_LIVE_SALE.sh
+c5e1013bf2363d2776d8df33ee48e3e1  undo_s1810.sh
+505151c311b8b7a60d842f6064e977cd  walk_s1810.py
+107d6f170ad8eda1b9398d4c23490e62  walk_s1810p.py
+4dacb556c06632ceabacb0be2b62aecd  to/live_sale.py
+20bbf3444039d4f5bea04d473b599f9b  to/live_sale_read.py
+d5354134bfeaa5a5806993d1ef84cf89  to/marg_door.py
+175950365a41bd2a736e04da3bd4d81c  to/portal.py
+8dd615da93f60dbbfc1276eada197a0e  was/marg_door.py
+ddbb9cc093cfa135e2843d7fa5b05170  was/portal.py

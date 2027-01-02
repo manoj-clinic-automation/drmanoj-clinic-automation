@@ -1,0 +1,5 @@
+# S1811_PRINT_SEND — every printed bill goes to the clinic's server within seconds (Sanjeevni S830, 02-Jan-2027; D1786, D1793)
+
+After S1810 is live. `print_watch.py` 56412ec1 -> see SUMS.md5: a picture of every bill (not the first eight), one a bill, the newest 300 kept; the wide look of S1787 is gone; and a sender beside the watch posts each bill once: Marg's small table and the top 200 rows of the picture, with the PC's own key (`marg_push`). It first asks the door whether it takes printed bills. What could not go waits a minute and goes later; the last ten days are made good by themselves (so 1 and 2 January appear as well). What went is in `_prints\sent.txt`.
+The medical PC only, by Drive `ToMedical\_kit`, on the owner's yes. Off: `D:\SendToClinic\_off\PRINT_SEND_OFF.txt` (the sending alone), `PRINT_WATCH_OFF.txt` (all of it). Back: `was\print_watch_S1794.py`. `marg_watch.py` here is S1776's, unchanged (the walk needs it).
+**Proof** `walk_print.py` 23/23, control (S1794) 15/23; the 18 bills of 1 and 2 January sent from a copy of `_prints` into the server's own door, each once.
