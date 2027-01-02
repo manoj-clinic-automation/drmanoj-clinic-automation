@@ -1,0 +1,15 @@
+a6590cf02b6017f2d441af619e7d1182  KIT_ID.txt
+b7ccc7dc0aa57781c0d8e1055ac33542  README.md
+71864755469ae7326ff0780eb3244672  TO_PINS.md5
+b86433c35efec36438c0d8c423a103e2  install_S1806_NK_DTH_PAID_CASES.sh
+4bb0fc099ed00cf6ee0438f5a8a3e59a  make_s1806.py
+8a21f8b03e034907077d796f17989805  to/lab_collect.py
+d45fe2539bdb7d93f23507f530251fb5  to/lab_correct.py
+3575b665c4ed05bc96db83bbdac257dc  to/lab_dthfix.py
+a7c7dfa25a6c7e52f58c40eb514e7c80  undo_s1806.sh
+2a293a8bcaa2d5314b7ae4c9451ef951  walk_s1643.py
+ab114337eb96db08cdd7aa7f0cbdcb81  walk_s1801.py
+2c9b1cfee97cd73372bf3f46205773fa  walk_s1802.py
+32c059d5502f86ecf524556a9f981339  walk_s1803.py
+1b2df37a256390578465fc9c2cedc1e2  walk_s1804.py
+33bf9a931bcd39ed0d7ee318345a4bd9  walk_s1806.py

@@ -1,0 +1,11 @@
+164baf41453c57241179fbfeb8026f9a  ./FROM_PINS.md5
+44406a45ce847ecf2700565a11a9dad9  ./KIT_ID.txt
+e331c8276ff23dcca4c060c8bd724488  ./README.md
+be7e3ab32c338c3679e93e7dba76baf1  ./TO_PINS.md5
+3e8eafe50a66e9f975c36790570881de  ./install_S1807_NO_PUNCH_CONFIRM.sh
+4d9678844537732aacfaf510621d9a05  ./liveread_s1807.py
+b8ee1e281ed6b0c06548b1609b87ae17  ./mutate_s1807.py
+af6d4890c31a85f0b08dfa3e5e512a4d  ./to/no_punch.py
+35b8c5a20fe5dbee2670704d7186c840  ./to/salary_month.py
+756e0dc4e89cae8235e56b8eb98a8f9b  ./undo_s1807.sh
+a31f2579828e83b1565be7957d077d82  ./walk_s1807.py
