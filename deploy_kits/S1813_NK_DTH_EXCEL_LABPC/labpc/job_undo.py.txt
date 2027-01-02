@@ -1,0 +1,9 @@
+# timeout=60
+# S1813 NK undo: the task and the program go; the Excel files and shortcuts stay where they are (the staff's own is theirs).
+import os, subprocess
+print(subprocess.run(["schtasks", "/delete", "/f", "/tn", "ClinicLabDthExcel"], capture_output=True, creationflags=0x08000000).returncode)
+for n in ("dth_excel.py", "dth_excel_state.json"):
+    p = os.path.join(r"C:\ClinicLabAgent", n)
+    if os.path.isfile(p):
+        os.replace(p, p + ".off")
+print("DONE")

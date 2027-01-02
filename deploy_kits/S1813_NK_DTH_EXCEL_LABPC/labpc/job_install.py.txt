@@ -1,0 +1,46 @@
+# timeout=120
+# S1813 NK: puts dth_excel.py beside the lab agent, its Windows task (every 30 minutes, this login), and runs it once. Prints names, sizes and marks only, never a patient.
+import base64, ctypes, datetime as dt, hashlib, os, stat, subprocess, sys, time
+B = "@@B64@@"
+A = r"C:\ClinicLabAgent"
+P = os.path.join(A, "dth_excel.py")
+src = base64.b64decode(B)
+compile(src, "dth_excel.py", "exec")
+with open(P + ".new", "wb") as fh:
+    fh.write(src)
+os.replace(P + ".new", P)
+print("dth_excel.py", hashlib.md5(open(P, "rb").read()).hexdigest()[:8])
+def run(c, t=60):
+    r = subprocess.run(c, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=t, creationflags=0x08000000)
+    return r.returncode, r.stdout.decode("utf-8", "replace").strip()[:400]
+py = os.path.join(A, "pyportable", "pythonw.exe")
+if not os.path.isfile(py):
+    py = os.path.join(A, "pyportable", "python.exe")
+for n in ("DTH STAFF SHEET (TYPE HERE).lnk", "DTH SYSTEM EXCEL (READ ONLY).lnk"):     # this kit's own earlier shortcut names
+    old = os.path.join(os.path.expanduser("~"), "Desktop", n)
+    if os.path.isfile(old):
+        os.remove(old)
+print("first run", run([os.path.join(A, "pyportable", "python.exe"), "-B", P], 100))
+print("task", run(["schtasks", "/create", "/f", "/tn", "ClinicLabDthExcel", "/sc", "minute", "/mo", "30", "/tr", '"%s" -B "%s"' % (py, P)]))
+print("task run", run(["schtasks", "/run", "/tn", "ClinicLabDthExcel"]))
+time.sleep(12)
+print("task state", run(["schtasks", "/query", "/tn", "ClinicLabDthExcel", "/fo", "csv", "/v", "/nh"])[1][:400])
+sys.path.insert(0, A)
+sys.dont_write_bytecode = True
+import dth_excel as X
+def show(p):
+    s = os.stat(p)
+    print("  ", p, s.st_size, "read-only" if not s.st_mode & stat.S_IWRITE else "can be typed in", dt.datetime.fromtimestamp(s.st_mtime).strftime("%d-%b %H:%M"))
+for d, _, fs in os.walk(X.DIR):
+    for f in fs:
+        show(os.path.join(d, f))
+S = os.path.join(X.STAFF, "2026-27")
+for f in sorted(os.listdir(S)):
+    if "2027" in f or "template" in f:
+        show(os.path.join(S, f))
+D = X.desktop()
+for f in os.listdir(D):
+    if "DTH" in f:
+        print("  desktop", f, "->", run(["powershell", "-NoProfile", "-Command", "(New-Object -ComObject WScript.Shell).CreateShortcut('%s').TargetPath" % os.path.join(D, f)])[1])
+print(open(X.LOG, encoding="utf-8").read()[-600:])
+print("DONE")
