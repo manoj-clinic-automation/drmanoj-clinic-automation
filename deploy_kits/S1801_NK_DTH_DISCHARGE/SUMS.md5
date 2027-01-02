@@ -1,0 +1,11 @@
+d49ef2ba5a0e25b487a8d6c8a01faa01  KIT_ID.txt
+b6886ba4937cb1bfe9a04d872bd39f63  README.md
+a83e7627b1a358343953d80143d43887  TO_PINS.md5
+c3665c16d7155b82466097a2bde15c93  install_S1801_NK_DTH_DISCHARGE.sh
+f1920dc738f690499acaacbf1ddd07d0  make_s1801.py
+02ccd067380c3bd6abf29fd8213a1f9f  to/lab_door.py
+ea099f4022fbacf5874e5d38b97ac6c8  to/lab_dthdis.py
+db6104e340581a758db5d2823a1d77c9  to/lab_slip.py
+22f2a603544550ded41679404d9d7263  undo_s1801.sh
+2a293a8bcaa2d5314b7ae4c9451ef951  walk_s1643.py
+ab114337eb96db08cdd7aa7f0cbdcb81  walk_s1801.py
