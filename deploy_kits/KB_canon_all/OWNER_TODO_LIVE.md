@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S826 close** (the Scan App chat, Opus 5.6, filed without an end of session), 1-Jan-2027, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
+# OWNER TO-DO — LIVE · refreshed at the **S830 filing** (the Sanjeevni chat), 2-Jan-2027 — the Sanjeevni sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S826 close** (the Scan App chat, Opus 5.6, filed without an end of session), 1-Jan-2027, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S828 close** (the parent, Opus 5.6, full EOS), 31-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S825 close** (the Sanjeevni chat), 30-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue page's expenses; Darpan's one order list next; no end of session from here); the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S824 close** (the parent, Opus 5.6 then Fable 5.1, full EOS), 30-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
@@ -3285,19 +3286,28 @@ The full list: `claude/S288_PENDING_LIST.md`.
 - ~~**The contacts work forgotten**~~ — re-found, analysed, and the plan settled with you (D614) for the next chat.
 - ~~**The 360° view**~~ — it is the *Patient records* tile. ~~**Sukhveer's and Dr Bhawna's passwords**~~ — the lines given.
 
-## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S825 close (30-Dec, 19:3x)
+## ⭐0 — WHAT NEEDS YOU · THE SANJEEVNI PROJECT (pharmacy & Marg) — refreshed at the S830 filing (2-Jan-2027)
 
-1. **Today's system order** waits for your OK (13 medicines). Decide POWERGESIC 100 PATCH and TELMIKIND 40 first: `https://followup.dr-manoj.in/finance/porders/flow#today`
-2. **Tell Amir:** on Shivaaz bill 4364 change only the free TRAMAVIN GEL.
+1. **Shivani:** the first check of December's bill list (79 bills).
+2. **Amir's own monthly sheet:** send one copy, so that its figures can be compared with the system's.
 3. **The Rs 3,50,000 bank receipt of 12-Nov:** say what it was, on the Bank card: `https://followup.dr-manoj.in/finance/approvals#bankCard`
 4. **Marg online purchase:** the wording of the message to the suppliers, and the mobile number registered with Marg.
 5. **When you like:** delete the folder `D:\dr-manoj-git\_to_delete_S769\` (two leftover test folders, nothing live).
 
-## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S825 close
+## ⭐1 — WHAT I BUILD NEXT · THE SANJEEVNI PROJECT — written at the S830 filing
 
-1. Darpan's one order list: the mock-up, your OK, then the build.
-2. Plan v2.1 step 5: the next clean rewrite of an old pharmacy file.
+1. Plan v2.1 step 5: the scan register written once, then the order file and Darpan's.
+2. The live-sale page, after them.
 3. **On hold by your word:** Shavez in every stock count. **Parked:** the console line for returns without a slip.
+
+## ✅ DONE AT THE S830 FILING — 2-Jan-2027 (the Sanjeevni project)
+
+- Darpan's one order list and his evening sheet.
+- Amir's page: one job at a time, the vouchers worked out in one place, AnyDesk days, the punch banner.
+- The month's list as first, second and final; wrong dealers and months found; wrong papers asked until answered.
+- The AnyDesk log with a message to your phone. The printed bills captured on the medical PC.
+- The stock record reads Marg's one-day reports.
+- Amir's file and the purchase file written once; nothing changed on a screen.
 
 ## ✅ DONE AT THE S825 CLOSE — 30-Dec-2026 (the Sanjeevni project)
 
