@@ -1,0 +1,12 @@
+89741af6978ec16121b496b2c0f1b628  KIT_ID.txt
+17f585ba2ad65ade1038dad16c64056c  README.md
+ce38e9d2943186b8c25432f5873aae7b  TO_PINS.md5
+ebab7ff845f2158e169cb576a9c5ce82  install_S1808_DARPAN_FLOW_ONCE.sh
+e9fe9ae83a0e52e56850623d9349e20c  undo_s1808.sh
+80f2285625170fa7b51c0062decab128  side_by_side.py
+d7c07eb7816d0a424c6f2a346672f19e  side_same.py
+c160bcd6dce0f0caf4deb09e38676e7b  walk_s1808.py
+aac51d4120a3d9d383485b659eef1a48  to/darpan_kal.py
+6ab5e765e6213e9a23af761ed21d4ec5  to/order_flow.py
+ad371e503a8290a9da5b42a1447b6184  was/darpan_kal.py
+943f02894e75dd20fb21d621b038a949  was/order_flow.py
