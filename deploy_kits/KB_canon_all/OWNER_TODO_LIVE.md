@@ -1,4 +1,5 @@
-# OWNER TO-DO — LIVE · refreshed at the **S830 filing** (the Sanjeevni chat), 2-Jan-2027 — the Sanjeevni sections refreshed here; the other projects' sections as their closes left them.
+# OWNER TO-DO — LIVE · refreshed at the **S831 filing** (the parent), 2-Jan-2027 — the parent's sections refreshed here; the other projects' sections as their closes left them.
+*(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S830 filing** (the Sanjeevni chat), 2-Jan-2027 — the Sanjeevni sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S826 close** (the Scan App chat, Opus 5.6, filed without an end of session), 1-Jan-2027, morning — the Scan App sections refreshed here; the other projects' sections stand as their closes left them
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S828 close** (the parent, Opus 5.6, full EOS), 31-Dec-2026 — the parent's sections refreshed here; the other projects' sections as their closes left them.
 *(Previous header, retained:)* OWNER TO-DO — LIVE · refreshed at the **S825 close** (the Sanjeevni chat), 30-Dec-2026, evening — the Sanjeevni sections refreshed here (the revenue page's expenses; Darpan's one order list next; no end of session from here); the other projects' sections as their closes left them.
@@ -1399,7 +1400,7 @@ No build waits. December's freeze read on 1-Jan; the state of the one sum (D1568
 
 ---
 
-## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S828 close (31-Dec, morning)
+## ⭐0 — WHAT NEEDS YOU · THIS PROJECT (the parent) — refreshed at the S831 filing (2-Jan-2027)
 
 *This is the same list as your System Board, in the same order. The board is the short one; tick there.*
 
@@ -1409,7 +1410,7 @@ https://claude.ai/artifact/EtwtRpK4nAbmY98KB4yijk
 
 **NOW**
 
-**1 · ONE DOUBLE-CLICK — this session's records** (nothing follows it on the server):
+**1 · THIS FILING'S RECORDS RIDE WITH YOUR NEXT PUBLISH** — nothing of its own to do:
 
 ```
 D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
@@ -1418,8 +1419,6 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 **1a86 · BIKE PUC — ADD ITS DATE WHEN YOU HAVE THE PAPER.** The other vehicle papers are done (your word 13-Dec).
 
 **1a85 · BHATI'S FINGER ON THE ATTENDANCE MACHINE — when convenient.** It is the one step before his physio presence (K5) can be built.
-
-**1a138 · THE NEXT CLINIC SESSION (831): OPEN A NEW CHAT ON OPUS AND TYPE start — from 1 January.** December's salary first; once it is locked, December's net profit becomes final by itself.
 
 **1a159 · YOUR GROUP REVENUE AND NET PROFIT PAGES — LIVE, NOTHING TO DO.** In your Accounts & month-end folder: `https://followup.dr-manoj.in/finance/group`
 
@@ -1449,7 +1448,7 @@ D:\dr-manoj-git\drmanoj-clinic-automation\PUBLISH_ALL.bat
 
 **1a131 · ONE TRIAL OF THE ADVANCE REQUEST — when convenient.** A staff member opens Meri attendance and asks for a small advance; it comes to your Command console; press Reject. The New advance page: `https://followup.dr-manoj.in/register/salary/advances`
 
-**1a132 · DECEMBER'S SALARY, FROM 1 JANUARY.** Six steps on one page; say it in the parent chat and it goes through the first one with you: `https://followup.dr-manoj.in/register/salary`. On the 1st the staff see December's no-punch days; what they ask comes to you after Shavez.
+**1a132 · DECEMBER'S SALARY — STEP 1.** Tell the eight staff to answer their No Punch days; when all have, say so in the Clinic chat, then approve the attendance: `https://followup.dr-manoj.in/register/salary/flow?ym=2026-12&step=1`
 
 **1a130 · DARPAN: 17-DEC'S CASH.** ₹14,560 expected; not shown as handed over on the morning of 19-Dec. And the HARD COLLAR box check, if not done yet.
 
@@ -1798,6 +1797,12 @@ https://followup.dr-manoj.in/finance/packs
 7. **Watching, at every open:** the call list on a day you do not sit · your home · your renewals (the morning mail, your taps) · your patient pages · the packs' downloads · November's pack once HDFC's statement is read · Google's monthly mail · the "away" rows · a WhatsApp from abroad · the X-ray messages · the attendance alarm.
 
 The full list: `claude/S288_PENDING_LIST.md`.
+
+## ✅ DONE AT THE S831 FILING — 2-Jan-2027 (the parent, Opus 5.6)
+
+- **Staff answer for their no-punch days** — on their own page; you see it on the salary page, step 1.
+- **The pharmacy stock repairs itself** — a list that does not fit is set aside, Amir is asked for it again, your phone rings after an hour of standstill.
+- **No end of session in the Clinic project** — the chat goes on; the records are filed by Claude.
 
 ## ✅ DONE AT THE S828 CLOSE — 31-Dec-2026 (the parent, Opus 5.6)
 
