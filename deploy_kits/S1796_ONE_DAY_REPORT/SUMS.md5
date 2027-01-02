@@ -1,0 +1,13 @@
+1a6d81f07c240eda9bee52bce6b8905d  KIT_ID.txt
+516bd9d759a0f099e80f084458c8b01f  README.md
+df066c1cba30a189a8a1c9fc74b0219f  TO_PINS.md5
+77210932e25b73d830c006cc793d657a  install_S1796_ONE_DAY_REPORT.sh
+1b1670aa2a0f4fb35b8856aec0c4bcde  to/marg_read.py
+02d51e83c87571ca3e6e43b55e2a9ba7  to/selftest_spine.py
+c680186b4ae59ec29a8ecde0e0073ec4  to/spine_build.py
+356e817fbe2345ad3c04041a819c1613  to/spine_evidence.py
+8384cb9a261741f1534e738eb5480423  undo_s1796.sh
+55efcbf79f12fe576e90a24c866eaf79  was/marg_read.py
+a05229e1b74f5cf629d36e0f9434aeee  was/selftest_spine.py
+e6997c97eb16a50e1eb6eba3ec24a3d4  was/spine_build.py
+0fcf6c6419d5a69d7314e152421a2aa7  was/spine_evidence.py
