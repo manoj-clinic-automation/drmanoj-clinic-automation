@@ -1,0 +1,10 @@
+52c0e7b6ff6d977baadbd2c3ef433391  ./FROM_PINS.md5
+2627f3f0e7796094fb11b67b7ba77297  ./KIT_ID.txt
+444462fc94795606bb20965a3b4e3939  ./README.md
+4a18b5a5eb1ce5739b8e88d1a50f8455  ./TO_PINS.md5
+5b71e3e82f1cfb820b0d2bcb9054cf17  ./install_S1814_SLIP_DISCOUNT_AFTER.sh
+f0698460c2bb88488af2ec6775618c3e  ./mutate_s1814.py
+a07c5bfaf5356a975be56cddd83051b9  ./to/parchi_desk.py
+7049c3a3c7b3b4138c96f06d2a784711  ./to/slip_discount.py
+718d3dc6e4a430c5d6ca87428fdd89c2  ./undo_s1814.sh
+d2ae9950364cf3a7c4a9e24b0ae3ccd1  ./walk_s1814.py
