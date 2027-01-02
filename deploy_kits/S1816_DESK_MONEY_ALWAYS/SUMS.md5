@@ -1,0 +1,10 @@
+5c078440b8440acbf1f1914777dd2ad0  ./FROM_PINS.md5
+1fbc4050aab236d4ed8957c35d9bb229  ./KIT_ID.txt
+26c479d1be45055c11974f7f309577bb  ./README.md
+4fa0f4d873c01aeb279d5f89dd63e203  ./TO_PINS.md5
+ab8b10c1ae371ee2bf5decd9988b51f4  ./install_S1816_DESK_MONEY_ALWAYS.sh
+caae9544774b3830078c8746635b64f0  ./mutate_s1816.py
+13c889cf03b4bf6e191e30241bdbe104  ./to/desk_place.py
+051bafdbe2050bfada6809996e32d269  ./to/parchi_desk.py
+2193ae9080782df3d40aae19929531ca  ./undo_s1816.sh
+2df8a0499bbbad14b9fa6086e8f628d9  ./walk_s1816.py
